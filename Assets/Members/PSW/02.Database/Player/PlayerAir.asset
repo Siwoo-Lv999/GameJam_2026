@@ -15,4 +15,4 @@ MonoBehaviour:
   stateName: Air
   className: Members.PSW._01.Code.PlayerSystem.States.PlayerAirState, Assembly-CSharp
   assetIndex: 2
-  animHash: {fileID: 0}
+  animHash: {fileID: 11400000, guid: e2f73244577abd946848cd6986498355, type: 2}

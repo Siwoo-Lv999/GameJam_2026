@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Members.PSW._01.Code.BossSystem
 {
     /// <summary>머리를 움직이고, 마디들이 앞 마디를 따라가게 한다. 어디로 갈지는 상태가 정한다.</summary>
-    public class WormMoveModule : MonoModule
+    public class WormMoveModule : MonoModule, IBossArea
     {
         [Header("Head")]
         [SerializeField] private Rigidbody2D head;
@@ -33,6 +33,8 @@ namespace Members.PSW._01.Code.BossSystem
         /// <summary>0번은 머리, 뒤로 갈수록 꼬리</summary>
         public IReadOnlyList<Rigidbody2D> Bodies => _bodies;
         public IReadOnlyList<Vector2> Positions => _positions;
+        /// <summary>월드 크기. 마디 프리팹의 CircleCollider2D 반지름을 따른다.</summary>
+        public IReadOnlyList<float> Radiuses => _radiuses;
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public Vector2 HeadPosition => _positions[0];
         public Vector2 HeadDirection => AngleToDirection(_angle);
@@ -45,6 +47,8 @@ namespace Members.PSW._01.Code.BossSystem
         private readonly List<Vector2> _positions = new();
         private readonly List<float> _scales = new();
         private readonly List<float> _radiuses = new();
+
+        private const float DepthStep = 0.01f;
 
         private float _angle;
         private float _targetAngle;
@@ -69,7 +73,9 @@ namespace Members.PSW._01.Code.BossSystem
                 Vector2 position = _positions[i - 1] + back * GetGap(_scales[i - 1], scale);
 
                 Rigidbody2D prefab = i == segmentCount ? tailPrefab : bodyPrefab;
-                Rigidbody2D segment = Instantiate(prefab, position, Quaternion.Euler(0f, 0f, _angle), transform);
+                // 앞 마디가 뒤 마디를 덮어 그리게 뒤로 갈수록 카메라에서 멀리 둔다
+                Vector3 spawnPosition = new(position.x, position.y, head.transform.position.z + i * DepthStep);
+                Rigidbody2D segment = Instantiate(prefab, spawnPosition, Quaternion.Euler(0f, 0f, _angle), transform);
                 segment.transform.localScale = Vector3.one * scale;
 
                 AddBody(segment, position, scale);
@@ -81,7 +87,7 @@ namespace Members.PSW._01.Code.BossSystem
             _bodies.Add(body);
             _positions.Add(position);
             _scales.Add(scale);
-            _radiuses.Add(body.GetComponent<SpriteRenderer>().sprite.bounds.extents.x * body.transform.lossyScale.x);
+            _radiuses.Add(body.GetComponent<CircleCollider2D>().radius * body.transform.lossyScale.x);
         }
 
         /// <summary>이 방향으로 서서히 머리를 돌린다.</summary>

@@ -15,4 +15,4 @@ MonoBehaviour:
   stateName: Move
   className: Members.PSW._01.Code.PlayerSystem.States.PlayerMoveState, Assembly-CSharp
   assetIndex: 1
-  animHash: {fileID: 0}
+  animHash: {fileID: 11400000, guid: e535c75614975a845accb064ded05849, type: 2}

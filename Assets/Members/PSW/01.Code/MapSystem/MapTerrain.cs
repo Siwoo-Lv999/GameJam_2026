@@ -34,6 +34,17 @@ namespace Members.PSW._01.Code.MapSystem
         private const int BottomMargin = 14;
         private const int DropDepth = 10;
         private const int SkyHeight = 30;
+        // 지상 타일은 지표면에서 이만큼 내려간 곳부터 옅어져 지하 타일로 바뀐다
+        private const int SurfaceDepth = 2;
+        private const int SurfaceFade = 7;
+        /// <summary>이 높이보다 아래가 지하다</summary>
+        public const int UndergroundTop = CellHeight - Wall;
+
+        /// <summary>표면에서 이만큼 들어간 곳까지만 타일을 깐다. 그 안쪽은 벽 안쪽 어둠이 완전히 가린다.</summary>
+        public const int PaintDepth = 7;
+        // 구역이 바뀌는 곳에서 두 타일이 섞이는 폭
+        private const float ZoneFade = 8f;
+        private const float ZoneWobble = 6f;
 
         /// <summary>땅 점이 있는 범위 (월드 좌표와 같다)</summary>
         public RectInt Bounds { get; }
@@ -45,13 +56,21 @@ namespace Members.PSW._01.Code.MapSystem
         private readonly bool[,] _solid;
         // 바위나 장식으로 막으면 안 되는 빈 곳
         private readonly bool[,] _keep;
-        private readonly System.Random _random;
+        private readonly IReadOnlyList<MapZone> _zones;
+        private readonly System.Random[] _randoms;
+        private readonly float[] _depths;
+        // 지금 만드는 방이 속한 구역의 난수
+        private System.Random _random;
         private readonly Vector2 _noiseOffset;
 
-        public MapTerrain(MapLayout layout, System.Random random)
+        public MapTerrain(MapLayout layout, IReadOnlyList<MapZone> zones)
         {
-            _random = random;
-            _noiseOffset = new Vector2(random.Next(1000, 9000), random.Next(1000, 9000));
+            _zones = zones;
+            _randoms = new System.Random[zones.Count];
+            for (int i = 0; i < zones.Count; i++)
+                _randoms[i] = new System.Random(zones[i].seed);
+            // 굴곡은 구역 경계에서 끊기지 않게 맵 전체가 같이 쓴다
+            _noiseOffset = new Vector2(_randoms[0].Next(1000, 9000), _randoms[0].Next(1000, 9000));
 
             RectInt entrance = GetPoints(layout.Entrance.Cells);
             SkyArea = new RectInt(entrance.xMin - CellWidth, SurfaceY + 1, CellWidth * 3, SkyHeight);
@@ -65,6 +84,7 @@ namespace Members.PSW._01.Code.MapSystem
             Carve(layout);
             FillEnclosed(new Vector2Int(SkyArea.x + SkyArea.width / 2, SkyArea.yMax - 1));
             CloseNarrowGaps();
+            _depths = CreateDepths();
         }
 
         private void Carve(MapLayout layout)
@@ -82,10 +102,16 @@ namespace Members.PSW._01.Code.MapSystem
 
             // 벽 모양이 정해진 뒤에야 발판을 벽에 붙일 수 있다
             foreach (MapLink link in layout.Links)
+            {
+                _random = _randoms[link.B.Zone];
                 if (link.IsVertical) AddSteps(link.Cell);
+            }
             foreach (MapRoom room in layout.Rooms)
+            {
+                _random = _randoms[room.Zone];
                 for (int y = room.Cells.yMin + 1; !room.IsBossRoom && y < room.Cells.yMax; y++)
                     AddSteps(new Vector2Int(room.Cells.xMin, y));
+            }
 
             RaiseGround(SkyArea.xMin, SkyArea.xMax, SurfaceY);
             RaiseRoomGrounds(layout);
@@ -134,6 +160,31 @@ namespace Members.PSW._01.Code.MapSystem
 
         public bool IsSolid(int x, int y) => Bounds.Contains(new Vector2Int(x, y)) && _solid[x - Bounds.x, y - Bounds.y];
 
+        /// <summary>가장 가까운 빈 점까지의 거리. 빈 점은 0이다.</summary>
+        public float GetDepth(int x, int y) =>
+            Contains(x, y) ? _depths[(y - Bounds.y) * Bounds.width + x - Bounds.x] : float.MaxValue;
+
+        /// <summary>점이 속한 구역. 어느 구역에도 들지 않으면 가장 가까운 구역</summary>
+        public int GetZone(int x, int y)
+        {
+            int nearest = 0;
+            for (int i = 1; i < _zones.Count; i++)
+                if (GetZoneDistance(i, x, y) < GetZoneDistance(nearest, x, y)) nearest = i;
+            return nearest;
+        }
+
+        // 구역 안쪽이면 음수다
+        private float GetZoneDistance(int zone, float x, float y)
+        {
+            RectInt points = GetPoints(_zones[zone].cells);
+            float dx = Mathf.Max(points.xMin - 0.5f - x, x - points.xMax + 0.5f);
+            float dy = Mathf.Max(points.yMin - 0.5f - y, y - points.yMax + 0.5f);
+            if (dx <= 0f || dy <= 0f) return Mathf.Max(dx, dy);
+            return Mathf.Sqrt(dx * dx + dy * dy);
+        }
+
+        public bool Contains(int x, int y) => Bounds.Contains(new Vector2Int(x, y));
+
         /// <summary>휴식방 가운데 바닥. 이 둘레는 항상 평평하다.</summary>
         public static Vector2 GetCellFloor(Vector2Int cell) => new(
             cell.x * CellWidth + (CellWidth - 1) * 0.5f, GetFloor(cell) + SurfaceOffset);
@@ -147,11 +198,11 @@ namespace Members.PSW._01.Code.MapSystem
         }
 
         /// <summary>적이 설 수 있는 바닥을 아무 데나 고른다.</summary>
-        public bool TryPickFloor(Vector2Int cell, int halfWidth, out Vector2 position)
+        public bool TryPickFloor(System.Random random, Vector2Int cell, int halfWidth, out Vector2 position)
         {
             for (int i = 0; i < 40; i++)
             {
-                int x = cell.x * CellWidth + _random.Next(Wall + halfWidth + 1, CellWidth - Wall - halfWidth - 1);
+                int x = cell.x * CellWidth + random.Next(Wall + halfWidth + 1, CellWidth - Wall - halfWidth - 1);
                 int floor = GetFloor(cell);
                 int y = floor;
                 while (y < floor + 4 && IsSolid(x, y + 1)) y++;
@@ -220,6 +271,7 @@ namespace Members.PSW._01.Code.MapSystem
 
         private void CarveRoom(MapRoom room)
         {
+            _random = _randoms[room.Zone];
             RectInt points = GetPoints(room.Cells);
             int left = points.xMin + Wall, right = points.xMax - Wall - 1;
             int bottom = points.yMin + Wall, top = points.yMax - Wall - 1;
@@ -400,6 +452,7 @@ namespace Members.PSW._01.Code.MapSystem
 
         private void Decorate(MapRoom room)
         {
+            _random = _randoms[room.Zone];
             if (room.IsBossRoom)
             {
                 AddArenaPlatforms(room);
@@ -604,17 +657,125 @@ namespace Members.PSW._01.Code.MapSystem
 
         #endregion
 
-        public void Paint(Tilemap tilemap, TileBase tile)
+        /// <summary>충돌을 맡는 타일맵은 지하 타일로 채우고, 그 위에 겹친 타일맵에 지상 타일을 그린다.</summary>
+        public void Paint(Tilemap tilemap, TileBase caveTile, Tilemap surfaceMap, TileBase surfaceTile)
         {
-            BoundsInt area = new(Bounds.x - 1, Bounds.y - 1, 0, Bounds.width + 1, Bounds.height + 1, 1);
+            // 한 줄 더 내려 칠해야 맨 아래에 테두리가 생기지 않는다
+            int fadeEnd = SurfaceY - SurfaceDepth - SurfaceFade;
+            Fill(tilemap, caveTile, Bounds.y - 1);
+            Fill(surfaceMap, surfaceTile, fadeEnd - 1);
+
+            for (int y = fadeEnd - 1; y < Bounds.yMax; y++)
+            {
+                float alpha = Mathf.Clamp01((y - fadeEnd) / (float)SurfaceFade);
+                Color surfaceColor = new(1f, 1f, 1f, alpha);
+                for (int x = Bounds.x - 1; x < Bounds.xMax; x++)
+                {
+                    Vector3Int position = new(x, y);
+                    surfaceMap.SetColor(position, surfaceColor);
+                    if (alpha >= 1f) tilemap.SetColor(position, Color.clear);
+                }
+            }
+        }
+
+        /// <summary>첫 구역 타일 위에 다른 구역의 타일을 겹쳐 그린다. 경계에서는 서서히 바뀐다.</summary>
+        public void PaintZone(Tilemap ground, Tilemap overlay, int zone)
+        {
+            // 이보다 위는 지상 타일이 완전히 가린다
+            int top = SurfaceY - SurfaceDepth + 2;
+            BoundsInt area = new(Bounds.x - 1, Bounds.y - 1, 0, Bounds.width + 1, top - Bounds.y + 1, 1);
+            TileBase[] tiles = new TileBase[area.size.x * area.size.y];
+            float[] weights = new float[tiles.Length];
+
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                int x = area.x + i % area.size.x, y = area.y + i / area.size.x;
+                if (!NeedsTile(x, y)) continue;
+
+                // 옅은 쪽 끝에 테두리가 보이지 않게 조금 더 넓게 깐다
+                weights[i] = GetZoneWeight(zone, x + 0.5f, y + 0.5f);
+                if (weights[i] > -0.2f) tiles[i] = _zones[zone].tile;
+            }
+
+            overlay.SetTilesBlock(area, tiles);
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                if (tiles[i] == null) continue;
+                Vector3Int position = new(area.x + i % area.size.x, area.y + i / area.size.x);
+                overlay.SetColor(position, new Color(1f, 1f, 1f, Mathf.Clamp01(weights[i])));
+                if (weights[i] >= 1f) ground.SetColor(position, Color.clear);
+            }
+        }
+
+        // 1이면 이 구역 타일만, 0이면 다른 구역 타일만 보인다
+        private float GetZoneWeight(int zone, float x, float y)
+        {
+            float other = float.MaxValue;
+            for (int i = 0; i < _zones.Count; i++)
+                if (i != zone) other = Mathf.Min(other, GetZoneDistance(i, x, y));
+
+            float wobble = (Noise(x, y) - 0.5f) * ZoneWobble;
+            return 0.5f + (other - GetZoneDistance(zone, x, y) + wobble) / (ZoneFade * 2f);
+        }
+
+        private void Fill(Tilemap tilemap, TileBase tile, int bottom)
+        {
+            BoundsInt area = new(Bounds.x - 1, bottom, 0, Bounds.width + 1, Bounds.yMax - bottom, 1);
             TileBase[] tiles = new TileBase[area.size.x * area.size.y];
 
             for (int y = 0; y < area.size.y; y++)
                 for (int x = 0; x < area.size.x; x++)
-                    if (TouchesSolid(area.x + x, area.y + y))
+                    if (NeedsTile(area.x + x, area.y + y))
                         tiles[y * area.size.x + x] = tile;
 
             tilemap.SetTilesBlock(area, tiles);
+        }
+
+        private bool NeedsTile(int x, int y)
+        {
+            if (!TouchesSolid(x, y)) return false;
+            float depth = Mathf.Min(Mathf.Min(GetDepth(x, y), GetDepth(x + 1, y)),
+                Mathf.Min(GetDepth(x, y + 1), GetDepth(x + 1, y + 1)));
+            return depth <= PaintDepth;
+        }
+
+        // 왼쪽 아래와 오른쪽 위에서 한 번씩 훑는다
+        private float[] CreateDepths()
+        {
+            const float diagonal = 1.4142f;
+            int width = Bounds.width, height = Bounds.height;
+            float[] depths = new float[width * height];
+
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                    depths[y * width + x] = _solid[x, y] ? float.MaxValue : 0f;
+
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    Relax(x, y, x - 1, y, 1f);
+                    Relax(x, y, x, y - 1, 1f);
+                    Relax(x, y, x - 1, y - 1, diagonal);
+                    Relax(x, y, x + 1, y - 1, diagonal);
+                }
+
+            for (int y = height - 1; y >= 0; y--)
+                for (int x = width - 1; x >= 0; x--)
+                {
+                    Relax(x, y, x + 1, y, 1f);
+                    Relax(x, y, x, y + 1, 1f);
+                    Relax(x, y, x + 1, y + 1, diagonal);
+                    Relax(x, y, x - 1, y + 1, diagonal);
+                }
+
+            return depths;
+
+            void Relax(int x, int y, int fromX, int fromY, float distance)
+            {
+                if (fromX < 0 || fromY < 0 || fromX >= width || fromY >= height) return;
+                int index = y * width + x;
+                depths[index] = Mathf.Min(depths[index], depths[fromY * width + fromX] + distance);
+            }
         }
 
         // 타일 (x, y)의 네 모서리 가운데 땅이 있는지

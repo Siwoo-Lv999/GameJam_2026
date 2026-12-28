@@ -1,31 +1,55 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>시작할 때 맵을 만들고 플레이어를 지상에 세운다.</summary>
+    /// <summary>방 하나가 차지하는 월드 범위</summary>
+    [Serializable]
+    public struct MapArea
+    {
+        public RoomType type;
+        /// <summary>몇 번째 구역인지</summary>
+        public int zone;
+        public Rect inside;
+    }
+
+    /// <summary>
+    /// 인스펙터의 맵 생성 버튼으로 맵을 만들어 씬에 저장한다.
+    /// 플레이할 때는 씬의 맵, 저장 파일의 맵 순서로 찾아 쓰고 둘 다 없을 때만 새로 만든다.
+    /// </summary>
     [DefaultExecutionOrder(-100)]
     public class MapGenerator : MonoBehaviour
     {
+        /// <summary>같은 시드에서 다른 맵이 나오게 생성 코드나 설정을 바꾸면 올린다. 예전 저장은 버려진다.</summary>
+        public const int Version = 2;
+
         [SerializeField] private MapSettingsSO settings;
-        [SerializeField] private bool useRandomSeed = true;
-        [Tooltip("같은 숫자면 항상 같은 맵이 나온다")]
-        [SerializeField] private int seed;
+        [Tooltip("첫 구역에 입구와 최종 보스방이 있고, 나머지 구역에는 보스방이 하나씩 있다")]
+        [SerializeField] private MapZone[] zones;
 
         [Header("Scene")]
         [SerializeField] private Tilemap tilemap;
+        [Tooltip("지상 타일만 겹쳐 그린다. 충돌은 없다")]
+        [SerializeField] private Tilemap surfaceTilemap;
         [SerializeField] private TileBase groundTile;
+        [SerializeField] private MapDecorator decorator;
+        [SerializeField] private MapSaveManager saveManager;
         [SerializeField] private Transform player;
 
         [Header("Prefab")]
         [SerializeField] private GameObject gatePrefab;
         [SerializeField] private GameObject restPrefab;
-        [Tooltip("보스방 순서대로 쓴다. 보스방보다 적으면 처음부터 다시 쓴다")]
-        [SerializeField] private GameObject[] bossPrefabs;
-        [SerializeField] private GameObject finalBossPrefab;
         [SerializeField] private GameObject[] enemyPrefabs;
+
+        // 만들어진 맵. 버튼을 누르면 채워지고 씬에 저장된다
+        [SerializeField, HideInInspector] private Transform map;
+        [SerializeField, HideInInspector] private PlayerTrigger startTrigger;
+        [SerializeField, HideInInspector] private List<BossRoom> bossRooms = new();
+        [SerializeField, HideInInspector] private BossRoom finalRoom;
+        [SerializeField, HideInInspector] private List<MapArea> areas = new();
 
         /// <summary>플레이어가 지상의 구멍으로 떨어졌을 때 한 번</summary>
         public event Action OnGameStarted;
@@ -33,55 +57,167 @@ namespace Members.PSW._01.Code.MapSystem
         public event Action<int> OnBossCleared;
         public event Action OnGameCleared;
 
-        public MapLayout Layout { get; private set; }
-        public MapTerrain Terrain { get; private set; }
-        public int Seed => seed;
+        public bool HasMap => map != null;
+        public IReadOnlyList<MapArea> Areas => areas;
+        public IReadOnlyList<MapZone> Zones => zones;
+        /// <summary>휴식 지점에서 이어 하면 처음부터 true다. 이때 OnGameStarted는 불리지 않는다.</summary>
         public bool IsStarted { get; private set; }
         public int BossesLeft { get; private set; }
 
-        private System.Random _random;
-        private BossRoom _finalRoom;
+        private System.Random[] _randoms;
+        private MapLayout _layout;
+        private MapTerrain _terrain;
+        private MapSaveData _save;
+        private RestPoint[] _restPoints;
 
         private void Awake()
         {
-            if (useRandomSeed)
-                seed = Environment.TickCount;
-            Generate();
+            LoadOrGenerate();
+            RestoreProgress();
+
+            startTrigger.OnEntered += StartGame;
+            finalRoom.OnCleared += HandleGameCleared;
+            foreach (BossRoom room in bossRooms)
+                room.OnCleared += HandleBossCleared;
+            for (int i = 0; i < _restPoints.Length; i++)
+            {
+                int index = i;
+                _restPoints[i].OnRested += () => HandleRested(index);
+            }
         }
 
-        private void Generate()
+        private void LoadOrGenerate()
         {
-            _random = new System.Random(seed);
-            Layout = MapLayout.Create(settings, _random);
-            Terrain = new MapTerrain(Layout, _random);
+            bool isLoaded = saveManager.TryLoad(out _save);
 
-            Terrain.Paint(tilemap, groundTile);
+            if (HasMap)
+            {
+                // 다른 맵에서 한 진행은 이 맵에 맞지 않는다
+                if (!isLoaded || _save.version != Version || !_save.seeds.SequenceEqual(zones.Select(zone => zone.seed)))
+                    _save = CreateSave();
+            }
+            else if (isLoaded && _save.version == Version && _save.seeds.Count == zones.Length)
+            {
+                for (int i = 0; i < zones.Length; i++)
+                    zones[i].seed = _save.seeds[i];
+                Build();
+            }
+            else
+            {
+                Generate();
+            }
+        }
+
+        private void RestoreProgress()
+        {
+            BossesLeft = bossRooms.Count;
+            foreach (int index in _save.clearedBosses)
+            {
+                if (index < 0 || index >= bossRooms.Count || bossRooms[index].IsCleared) continue;
+                bossRooms[index].RestoreCleared();
+                BossesLeft--;
+            }
+
+            if (_save.isFinalBossCleared)
+                finalRoom.RestoreCleared();
+            else if (BossesLeft == 0)
+                finalRoom.Unlock();
+
+            _restPoints = map.GetComponentsInChildren<RestPoint>(true);
+            if (_save.restIndex < 0 || _save.restIndex >= _restPoints.Length) return;
+
+            Vector2 rest = _restPoints[_save.restIndex].transform.position;
+            player.position = new Vector3(rest.x, rest.y + 1f, player.position.z);
+            IsStarted = true;
+        }
+
+        /// <summary>지금 맵을 지우고 새로 만들어 저장한다. 진행 상황도 처음으로 돌아간다.</summary>
+        public void Generate()
+        {
+            System.Random random = new();
+            foreach (MapZone zone in zones)
+                if (!zone.lockSeed) zone.seed = random.Next();
+
+            Build();
+            _save = CreateSave();
+            saveManager.Save(_save);
+        }
+
+        private MapSaveData CreateSave() => new()
+        {
+            seeds = zones.Select(zone => zone.seed).ToList(),
+            version = Version
+        };
+
+        /// <summary>씬의 맵을 지운다.</summary>
+        public void Clear()
+        {
+            tilemap.ClearAllTiles();
+            surfaceTilemap.ClearAllTiles();
+            bossRooms.Clear();
+            areas.Clear();
+            if (HasMap)
+                DestroyImmediate(map.gameObject);
+        }
+
+        private void Build()
+        {
+            Clear();
+            map = new GameObject("GeneratedMap").transform;
+            map.SetParent(transform, false);
+
+            _randoms = zones.Select(zone => new System.Random(zone.seed)).ToArray();
+            _layout = MapLayout.Create(settings, zones);
+            _terrain = new MapTerrain(_layout, zones);
+
+            _terrain.Paint(tilemap, zones[0].tile, surfaceTilemap, groundTile);
+            for (int i = 1; i < zones.Length; i++)
+                _terrain.PaintZone(tilemap, CreateZoneTilemap(i), i);
             if (tilemap.TryGetComponent(out TilemapCollider2D tileCollider))
                 tileCollider.ProcessTilemapChanges();
             if (tilemap.TryGetComponent(out CompositeCollider2D composite))
                 composite.GenerateGeometry();
 
+            decorator.Decorate(_terrain, _layout, tilemap.GetComponent<TilemapRenderer>(), zones, player, map);
+
             CreateSurface();
-            foreach (MapRoom room in Layout.Rooms)
+            foreach (MapRoom room in _layout.Rooms)
                 CreateContents(room);
 
-            Debug.Log($"맵 생성 완료 (시드 {seed}, 방 {Layout.Rooms.Count}개)", this);
+            Debug.Log($"맵 생성 완료 (방 {_layout.Rooms.Count}개, 시드 {string.Join(", ", zones.Select(zone => $"{zone.name} {zone.seed}"))})", this);
+        }
+
+        // 충돌은 바탕 타일맵이 맡고, 여기에는 그림만 겹친다
+        private Tilemap CreateZoneTilemap(int zone)
+        {
+            GameObject overlay = new($"{zones[zone].name} Tiles");
+            overlay.transform.SetParent(map, false);
+            overlay.AddComponent<Grid>().cellSize = tilemap.layoutGrid.cellSize;
+
+            Tilemap zoneTilemap = overlay.AddComponent<Tilemap>();
+            zoneTilemap.tileAnchor = tilemap.tileAnchor;
+
+            TilemapRenderer ground = tilemap.GetComponent<TilemapRenderer>();
+            TilemapRenderer zoneRenderer = overlay.AddComponent<TilemapRenderer>();
+            zoneRenderer.sharedMaterial = ground.sharedMaterial;
+            zoneRenderer.sortingLayerID = ground.sortingLayerID;
+            zoneRenderer.sortingOrder = ground.sortingOrder + 1;
+            return zoneTilemap;
         }
 
         private void CreateSurface()
         {
-            RectInt hole = Terrain.StartHole;
-            RectInt sky = Terrain.SkyArea;
+            RectInt hole = _terrain.StartHole;
+            RectInt sky = _terrain.SkyArea;
             int startX = hole.xMin - 14;
-            player.position = new Vector3(startX, Terrain.GetSurfaceHeight(startX) + 1.5f, player.position.z);
+            player.position = new Vector3(startX, _terrain.GetSurfaceHeight(startX) + 1.5f, player.position.z);
 
-            PlayerTrigger trigger = PlayerTrigger.Create("StartTrigger", transform,
+            startTrigger = PlayerTrigger.Create("StartTrigger", map,
                 new Rect(hole.x, hole.y, hole.width, hole.height * 0.5f));
-            trigger.OnEntered += StartGame;
 
             // 절벽을 타고 맵 밖으로 나가지 못하게 하늘을 막는다. 갈고리는 걸리지 않는 레이어다
             GameObject lid = new("SkyLid") { layer = LayerMask.NameToLayer("Ignore Raycast") };
-            lid.transform.SetParent(transform);
+            lid.transform.SetParent(map);
             lid.transform.position = new Vector3(sky.center.x, sky.yMax - 2f);
             lid.AddComponent<BoxCollider2D>().size = new Vector2(sky.width + 4f, 1f);
         }
@@ -96,38 +232,37 @@ namespace Members.PSW._01.Code.MapSystem
         private void CreateContents(MapRoom room)
         {
             Transform parent = new GameObject($"{room.Type} {room.Cells.position}").transform;
-            parent.SetParent(transform);
+            parent.SetParent(map);
+
+            areas.Add(new MapArea { type = room.Type, zone = room.Zone, inside = MapTerrain.GetInside(room) });
 
             switch (room.Type)
             {
                 case RoomType.Normal:
                     foreach (Vector2Int cell in room.Cells.allPositionsWithin)
-                        SpawnEnemies(cell, parent);
+                        SpawnEnemies(cell, _randoms[room.Zone], parent);
                     break;
                 case RoomType.Rest:
-                    Instantiate(restPrefab, MapTerrain.GetCellFloor(room.Cells.position), Quaternion.identity, parent);
+                    Spawn(restPrefab, MapTerrain.GetCellFloor(room.Cells.position), parent);
                     break;
                 case RoomType.Boss:
-                    GameObject prefab = bossPrefabs.Length > 0 ? bossPrefabs[BossesLeft % bossPrefabs.Length] : null;
-                    BossesLeft++;
-                    CreateBossRoom(room, parent, prefab, false).OnCleared += HandleBossCleared;
+                    bossRooms.Add(CreateBossRoom(room, parent, false));
                     break;
                 case RoomType.FinalBoss:
-                    _finalRoom = CreateBossRoom(room, parent, finalBossPrefab, true);
-                    _finalRoom.OnCleared += () => OnGameCleared?.Invoke();
+                    finalRoom = CreateBossRoom(room, parent, true);
                     break;
             }
         }
 
-        private BossRoom CreateBossRoom(MapRoom room, Transform parent, GameObject bossPrefab, bool isLocked)
+        private BossRoom CreateBossRoom(MapRoom room, Transform parent, bool isLocked)
         {
             // 보스방의 통로는 하나뿐이다
             Rect door = MapTerrain.GetDoor(room.Links[0]);
-            GameObject gate = Instantiate(gatePrefab, door.center, Quaternion.identity, parent);
+            GameObject gate = Spawn(gatePrefab, door.center, parent);
             gate.transform.localScale = new Vector3(1f, door.height, 1f);
 
             BossRoom bossRoom = parent.gameObject.AddComponent<BossRoom>();
-            bossRoom.Setup(bossPrefab, gate, MapTerrain.GetInside(room), isLocked);
+            bossRoom.Setup(zones[room.Zone].bossPrefab, gate, MapTerrain.GetInside(room), isLocked);
             return bossRoom;
         }
 
@@ -135,21 +270,56 @@ namespace Members.PSW._01.Code.MapSystem
         {
             BossesLeft--;
             if (BossesLeft == 0)
-                _finalRoom.Unlock();
+                finalRoom.Unlock();
+
+            _save.clearedBosses.Clear();
+            for (int i = 0; i < bossRooms.Count; i++)
+                if (bossRooms[i].IsCleared)
+                    _save.clearedBosses.Add(i);
+            saveManager.Save(_save);
+
             OnBossCleared?.Invoke(BossesLeft);
         }
 
-        private void SpawnEnemies(Vector2Int cell, Transform parent)
+        private void HandleGameCleared()
+        {
+            _save.isFinalBossCleared = true;
+            saveManager.Save(_save);
+            OnGameCleared?.Invoke();
+        }
+
+        private void HandleRested(int index)
+        {
+            if (_save.restIndex == index) return;
+            _save.restIndex = index;
+            saveManager.Save(_save);
+        }
+
+        // 씬에 놓인 뒤에도 프리팹을 고치면 따라 바뀌게 연결을 유지한다
+        private static GameObject Spawn(GameObject prefab, Vector2 position, Transform parent)
+        {
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                GameObject instance = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, parent);
+                instance.transform.position = position;
+                return instance;
+            }
+#endif
+            return Instantiate(prefab, position, Quaternion.identity, parent);
+        }
+
+        private void SpawnEnemies(Vector2Int cell, System.Random random, Transform parent)
         {
             if (enemyPrefabs.Length == 0) return;
 
-            int count = _random.Next(settings.enemiesPerCell.x, settings.enemiesPerCell.y + 1);
+            int count = random.Next(settings.enemiesPerCell.x, settings.enemiesPerCell.y + 1);
             for (int i = 0; i < count; i++)
             {
-                GameObject prefab = enemyPrefabs[_random.Next(enemyPrefabs.Length)];
-                if (!Terrain.TryPickFloor(cell, 2, out Vector2 floor)) continue;
+                GameObject prefab = enemyPrefabs[random.Next(enemyPrefabs.Length)];
+                if (!_terrain.TryPickFloor(random, cell, 2, out Vector2 floor)) continue;
 
-                GameObject enemy = Instantiate(prefab, floor, Quaternion.identity, parent);
+                GameObject enemy = Spawn(prefab, floor, parent);
                 // 발이 바닥에 닿게 올린다
                 if (enemy.TryGetComponent(out BoxCollider2D box))
                 {
@@ -161,11 +331,9 @@ namespace Members.PSW._01.Code.MapSystem
 
         private void OnDrawGizmos()
         {
-            if (Layout == null) return;
-
-            foreach (MapRoom room in Layout.Rooms)
+            foreach (MapArea area in areas)
             {
-                Gizmos.color = room.Type switch
+                Gizmos.color = area.type switch
                 {
                     RoomType.Entrance => Color.white,
                     RoomType.Rest => Color.green,
@@ -173,9 +341,9 @@ namespace Members.PSW._01.Code.MapSystem
                     RoomType.FinalBoss => Color.magenta,
                     _ => Color.gray
                 };
-                Rect inside = MapTerrain.GetInside(room);
-                Gizmos.DrawWireCube(inside.center, inside.size);
+                Gizmos.DrawWireCube(area.inside.center, area.inside.size);
             }
         }
     }
 }
+

@@ -1,6 +1,5 @@
 using System;
 using Members.PSW._01.Code.BossSystem;
-using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.MapSystem
@@ -13,63 +12,79 @@ namespace Members.PSW._01.Code.MapSystem
 
         public event Action OnCleared;
 
-        private GameObject _bossPrefab;
-        private GameObject _gate;
-        private Rect _inside;
-        private HealthModule _bossHealth;
-        private PlayerTrigger _trigger;
+        public bool IsCleared { get; private set; }
 
-        public void Setup(GameObject bossPrefab, GameObject gate, Rect inside, bool isLocked)
+        // 맵을 만들 때 채워져 씬에 저장된다
+        [SerializeField] private GameObject bossPrefab;
+        [SerializeField] private GameObject gate;
+        [SerializeField] private Rect inside;
+        [SerializeField] private PlayerTrigger trigger;
+
+        private BossGroup _bossGroup;
+
+        public void Setup(GameObject boss, GameObject door, Rect area, bool isLocked)
         {
-            _bossPrefab = bossPrefab;
-            _gate = gate;
-            _inside = inside;
-            _gate.SetActive(isLocked);
+            bossPrefab = boss;
+            gate = door;
+            inside = area;
+            gate.SetActive(isLocked);
 
-            Rect area = Rect.MinMaxRect(inside.xMin + EnterDistance, inside.yMin, inside.xMax - EnterDistance, inside.yMax);
-            _trigger = PlayerTrigger.Create("EnterTrigger", transform, area);
-            _trigger.OnEntered += StartFight;
+            Rect enterArea = Rect.MinMaxRect(inside.xMin + EnterDistance, inside.yMin, inside.xMax - EnterDistance, inside.yMax);
+            trigger = PlayerTrigger.Create("EnterTrigger", transform, enterArea);
         }
 
-        public void Unlock() => _gate.SetActive(false);
+        // 플레이 중에 만들면 Awake가 Setup보다 먼저 불린다
+        private void Start() => trigger.OnEntered += StartFight;
+
+        public void Unlock() => gate.SetActive(false);
+
+        /// <summary>저장에서 불러왔을 때 이미 잡은 방으로 만든다. 보스가 다시 나오지 않는다.</summary>
+        public void RestoreCleared()
+        {
+            IsCleared = true;
+            trigger.gameObject.SetActive(false);
+            Unlock();
+        }
 
         private void StartFight(GameObject player)
         {
-            _trigger.OnEntered -= StartFight;
+            trigger.OnEntered -= StartFight;
 
-            if (_bossPrefab == null)
+            if (bossPrefab == null)
             {
                 Debug.LogWarning("보스 프리팹이 비어 있어 바로 클리어로 처리한다.", this);
                 Clear();
                 return;
             }
 
-            _gate.SetActive(true);
+            gate.SetActive(true);
 
             // 플레이어 반대편 위쪽에서 나온다
-            float x = Mathf.Lerp(_inside.xMin, _inside.xMax, player.transform.position.x < _inside.center.x ? 0.75f : 0.25f);
-            Vector3 position = new(x, Mathf.Lerp(_inside.yMin, _inside.yMax, 0.8f));
-            GameObject boss = Instantiate(_bossPrefab, position, Quaternion.identity, transform);
+            float x = Mathf.Lerp(inside.xMin, inside.xMax, player.transform.position.x < inside.center.x ? 0.75f : 0.25f);
+            Vector3 position = new(x, Mathf.Lerp(inside.yMin, inside.yMax, 0.8f));
+            GameObject boss = Instantiate(bossPrefab, position, Quaternion.identity, transform);
 
-            if (boss.TryGetComponent(out WormMoveModule move))
-                move.MoveArea = _inside;
+            if (boss.TryGetComponent(out IBossArea area))
+                area.MoveArea = inside;
 
-            _bossHealth = boss.GetComponent<HealthModule>();
-            _bossHealth.OnDead += Clear;
+            // 보스가 분열하면 전부 죽어야 끝난다
+            _bossGroup = boss.GetComponent<Boss>().Group;
+            _bossGroup.OnDefeated += Clear;
         }
 
         private void Clear()
         {
+            IsCleared = true;
             Unlock();
             OnCleared?.Invoke();
         }
 
         private void OnDestroy()
         {
-            if (_bossHealth != null)
-                _bossHealth.OnDead -= Clear;
-            if (_trigger != null)
-                _trigger.OnEntered -= StartFight;
+            if (_bossGroup != null)
+                _bossGroup.OnDefeated -= Clear;
+            if (trigger != null)
+                trigger.OnEntered -= StartFight;
         }
     }
 }

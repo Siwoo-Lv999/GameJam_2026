@@ -7,13 +7,13 @@ using UnityEngine;
 namespace Members.PSW._01.Code.PlayerSystem.Modules
 {
     /// <summary>
-    /// 마우스 방향으로 갈고리를 쏜다. 지형과 고리에는 매달려 가속하고, 적(HealthModule)에게는 곧장 다가가 잠깐 멈춘다.
+    /// 마우스 방향으로 갈고리를 쏜다. 지형과 고리에는 매달려 가속하고, 적(HealthModule)에게 맞으면 바로 그 뒤로 이동해 잠깐 멈춘다.
     /// </summary>
     public class GrappleHookModule : MonoModule
     {
         private enum HookPhase
         {
-            None, Flying, Swing, Rush, Hover
+            None, Flying, Swing, Hover
         }
 
         [Header("Fire")]
@@ -35,11 +35,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float releaseJumpMultiplier = 0.62f;
 
         [Header("Enemy")]
-        [SerializeField] private float rushSpeed = 40f;
-        [Tooltip("적 콜라이더 표면까지 이 거리면 도착")]
-        [SerializeField] private float rushArriveDistance = 0.8f;
-        [SerializeField] private float maxRushTime = 0.8f;
-        [Tooltip("적 앞에서 멈춰 있는 시간")]
+        [Tooltip("뒤로 이동했을 때 적과 떨어진 거리")]
+        [SerializeField] private float behindGap = 0.3f;
+        [Tooltip("맞은 곳에서 이 거리 안에서 빈자리를 찾는다")]
+        [SerializeField] private float maxBehindDistance = 6f;
+        [Tooltip("적 뒤에서 멈춰 있는 시간")]
         [SerializeField] private float hoverTime = 0.4f;
         [Tooltip("멈춘 뒤 이 시간이 지나야 좌우 입력으로 벗어날 수 있다")]
         [SerializeField] private float hoverMoveLockTime = 0.15f;
@@ -51,6 +51,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private const float MinPointDistance = 1f;
         private const float MinEnemyDistance = 0.8f;
+        private const float SearchStep = 0.1f;
         private const int LinePointCount = 12;
 
         /// <summary>갈고리가 몸을 움직이기 시작할 때</summary>
@@ -58,18 +59,17 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         /// <summary>갈고리가 스스로 끝났을 때. Cancel로 끊으면 호출되지 않는다</summary>
         public event Action OnControlEnded;
 
-        public bool IsControlling => _phase is HookPhase.Swing or HookPhase.Rush or HookPhase.Hover;
-        /// <summary>적에게 돌진하는 중</summary>
-        public bool IsRushing => _phase == HookPhase.Rush;
-        /// <summary>적 앞에 멈춰 있는 중</summary>
+        public bool IsControlling => _phase is HookPhase.Swing or HookPhase.Hover;
+        /// <summary>적 뒤에 멈춰 있는 중</summary>
         public bool IsHovering => _phase == HookPhase.Hover;
-        /// <summary>갈고리로 다가간 적. 없으면 null</summary>
+        /// <summary>갈고리로 맞힌 적. 없으면 null</summary>
         public Collider2D Enemy { get; private set; }
 
         private PlayerController _player;
         private PlayerMover _mover;
         private PlayerFlip _flip;
         private PlayerDash _dash;
+        private BoxCollider2D _body;
         private Camera _camera;
 
         private HookPhase _phase;
@@ -83,6 +83,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private ContactFilter2D _filter;
         private readonly List<RaycastHit2D> _hits = new();
+        private readonly List<Collider2D> _overlaps = new();
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -92,6 +93,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _mover = owner.GetModule<PlayerMover>();
             _flip = owner.GetModule<PlayerFlip>();
             _dash = owner.GetModule<PlayerDash>();
+            _body = _player.GetComponent<BoxCollider2D>();
 
             _filter.SetLayerMask(whatIsTarget);
             _filter.useTriggers = true;
@@ -134,7 +136,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private void FixedUpdate()
         {
-            if (Time.time < _fireBufferEnd && _phase != HookPhase.Rush)
+            if (Time.time < _fireBufferEnd)
             {
                 _fireBufferEnd = 0f;
                 Release();
@@ -147,7 +149,6 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             {
                 case HookPhase.Flying: Fly(); break;
                 case HookPhase.Swing: Swing(); break;
-                case HookPhase.Rush: Rush(); break;
                 case HookPhase.Hover: Hover(); break;
             }
         }
@@ -230,15 +231,23 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             bool isEnemyHit = Enemy != null;
 
-            // 적에게 걸리면 키를 떼도 끌려간다
-            if (!_hasHit || (!isEnemyHit && !_isHeld))
+            // 적에게 걸리면 키를 떼도 이동한다
+            if (!_hasHit || (isEnemyHit ? !IsEnemyValid() : !_isHeld))
             {
                 Release();
                 return;
             }
 
-            _ropeLength = Vector2.Distance(_player.Rb.position, _hookPoint);
-            SetPhase(isEnemyHit ? HookPhase.Rush : HookPhase.Swing);
+            if (isEnemyHit)
+            {
+                MoveBehindEnemy();
+            }
+            else
+            {
+                _ropeLength = Vector2.Distance(_player.Rb.position, _hookPoint);
+                SetPhase(HookPhase.Swing);
+            }
+
             OnControlStarted?.Invoke();
         }
 
@@ -283,28 +292,85 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _player.Rb.linearVelocity = velocity;
         }
 
-        private void Rush()
+        #region Enemy
+
+        private void MoveBehindEnemy()
         {
-            if (!IsEnemyValid())
+            // 날아가는 동안 적이 움직였을 수 있다
+            _hookPoint = Enemy.ClosestPoint(_hookPoint);
+
+            if (TryFindBehind(out Vector2 position))
             {
-                Release();
-                return;
+                _player.Rb.position = position;
+                _player.transform.position = new Vector3(position.x, position.y, _player.transform.position.z);
             }
 
-            Vector2 position = _player.Rb.position;
-            Vector2 toEnemy = Enemy.ClosestPoint(position) - position;
-            _hookPoint = position + toEnemy;
+            _player.Rb.linearVelocity = Vector2.zero;
+            _flip.Flip(_hookPoint.x - _player.Rb.position.x);
+            SetPhase(HookPhase.Hover);
+            SetVisual(false);
+        }
 
-            if (toEnemy.magnitude < rushArriveDistance || _phaseTime > maxRushTime)
+        // 뒤가 벽이나 바닥으로 막혀 있으면 다른 뒤쪽, 위, 앞 순서로 빈자리를 찾는다
+        private bool TryFindBehind(out Vector2 position)
+        {
+            Vector2 direction = (_hookPoint - _player.Rb.position).normalized;
+            Vector2 side = direction.x < 0f ? Vector2.left : Vector2.right;
+            bool isVertical = Mathf.Abs(direction.y) > Mathf.Abs(direction.x);
+
+            return TryFindSpace(isVertical ? direction : side, out position)
+                   || TryFindSpace(isVertical ? side : direction, out position)
+                   || TryFindSpace(Vector2.up, out position)
+                   || TryFindSpace(-direction, out position);
+        }
+
+        // 맞은 곳에서 direction으로 나아가며 적의 몸을 벗어난 첫 자리를 찾는다
+        private bool TryFindSpace(Vector2 direction, out Vector2 position)
+        {
+            Vector2 size = _body.size + Vector2.one * (_body.edgeRadius * 2f);
+
+            for (float distance = 0f; distance <= maxBehindDistance; distance += SearchStep)
             {
-                _player.Rb.linearVelocity = Vector2.zero;
-                SetPhase(HookPhase.Hover);
-                SetVisual(false);
-                return;
+                Vector2 center = _hookPoint + direction * distance;
+                if (IsNearEnemy(center, size)) continue;
+
+                // 낮은 곳을 맞혀도 바닥에 끼지 않게 몸 높이만큼 올려 본다
+                for (float height = 0f; height <= size.y; height += SearchStep)
+                {
+                    position = center + Vector2.up * height;
+                    if (IsEmpty(position, size))
+                        return true;
+                }
             }
 
-            _player.Rb.linearVelocity = toEnemy.normalized * rushSpeed;
-            _flip.Flip(toEnemy.x);
+            position = default;
+            return false;
+        }
+
+        private bool IsNearEnemy(Vector2 position, Vector2 size)
+        {
+            Physics2D.OverlapBox(position, size + Vector2.one * (behindGap * 2f), 0f, _filter, _overlaps);
+            return _overlaps.Contains(Enemy);
+        }
+
+        private bool IsEmpty(Vector2 position, Vector2 size)
+        {
+            if (IsNearEnemy(position, size)) return false;
+
+            Physics2D.OverlapBox(position, size, 0f, _filter, _overlaps);
+            foreach (Collider2D overlap in _overlaps)
+            {
+                if (!overlap.isTrigger && overlap.attachedRigidbody != _player.Rb) return false;
+            }
+
+            // 벽 너머로는 넘어가지 않는다
+            Physics2D.Linecast(_hookPoint, position, _filter, _hits);
+            foreach (RaycastHit2D hit in _hits)
+            {
+                if (!hit.collider.isTrigger && !IsMine(hit) && !IsEnemy(hit.collider)) return false;
+            }
+
+            return true;
         }
 
         private void Hover()
@@ -319,6 +385,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         }
 
         private bool IsEnemyValid() => Enemy != null && Enemy.isActiveAndEnabled && IsEnemy(Enemy);
+
+        #endregion
 
         private void SetPhase(HookPhase phase)
         {

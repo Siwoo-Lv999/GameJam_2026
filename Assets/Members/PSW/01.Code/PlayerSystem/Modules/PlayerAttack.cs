@@ -1,3 +1,4 @@
+using _LumenLib.AnimatorSystem;
 using _LumenLib.ModuleSystem;
 using Members.PSW._01.Code.CombatSystem;
 using Members.PSW._01.Code.PlayerSystem.States;
@@ -27,13 +28,15 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float recoilSpeed = 5f;
         [Tooltip("아래로 벴을 때 튀어 오르는 속도 (점프 속도 배율)")]
         [SerializeField] private float pogoJumpMultiplier = 0.8f;
-        [Tooltip("갈고리로 다가간 적을 벴을 때 떠오르는 속도")]
+        [Tooltip("갈고리로 맞힌 적을 벴을 때 떠오르는 속도")]
         [SerializeField] private float hoverHitUpSpeed = 6f;
 
         [Header("Visual")]
         [Tooltip("오른쪽(+X)을 향해 그려진 스프라이트")]
         [SerializeField] private SpriteRenderer slashEffect;
         [SerializeField] private float sweepAngle = 35f;
+        [Tooltip("베기 시작할 때 켜는 애니메이터 트리거")]
+        [SerializeField] private AnimationHashSO attackHash;
 
         // 세로로 조금 더 기울어야 위아래 베기가 나간다
         private const float VerticalAimRatio = 1.15f;
@@ -47,6 +50,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private GrappleHookModule _hook;
         private GroundChecker _ground;
         private PlayerFlip _flip;
+        private PlayerAnimator _animator;
         private AttackModule _attack;
         private Camera _camera;
 
@@ -67,6 +71,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _hook = owner.GetModule<GrappleHookModule>();
             _ground = owner.GetModule<GroundChecker>();
             _flip = owner.GetModule<PlayerFlip>();
+            _animator = owner.GetModule<PlayerAnimator>();
 
             _attack = GetComponent<AttackModule>();
             _attack.ChangeHitRange(reach);
@@ -94,7 +99,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private void FixedUpdate()
         {
             bool isPressed = Time.time < _bufferEnd;
-            if (isPressed && Time.time >= _cooldownEnd && !_hook.IsRushing)
+            if (isPressed && Time.time >= _cooldownEnd)
                 StartSlash();
 
             if (!IsSlashing) return;
@@ -122,6 +127,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             IsSlashing = true;
 
             _flip.LockFacing(_direction.x);
+            _animator.SetTrigger(attackHash);
             slashEffect.enabled = true;
             UpdateEffect();
         }
@@ -130,7 +136,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         {
             Vector2 position = _player.Rb.position;
 
-            // 갈고리로 다가간 적은 조준하지 않아도 그쪽으로 벤다
+            // 갈고리로 맞힌 적은 조준하지 않아도 그쪽으로 벤다
             if (_hook.IsHovering && _hook.Enemy != null)
             {
                 Vector2 toEnemy = (Vector2)_hook.Enemy.ClosestPoint(position) - position;

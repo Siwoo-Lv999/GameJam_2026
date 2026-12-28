@@ -22,8 +22,8 @@ MonoBehaviour:
   warningColor: {r: 0.4, g: 1, b: 0.2, a: 1}
   breathTime: 1.8
   breathSpeed: 1
-  slowDistance: 3.5
-  stopDistance: 1.5
+  slowDistance: 4.2
+  stopDistance: 2.2
   breathTurn: 0.8
   damage: 1
   damageInterval: 0.3

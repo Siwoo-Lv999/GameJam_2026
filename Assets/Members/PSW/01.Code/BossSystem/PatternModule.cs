@@ -30,18 +30,19 @@ namespace Members.PSW._01.Code.BossSystem
             _summon = owner.GetModule<SummonModule>();
         }
 
-        public BossPattern PickNext()
+        /// <summary>거리를 넣으면 그 거리에서 쓸 수 있는 공격 중에서만 고른다.</summary>
+        public BossPattern PickNext(float? distance = null)
         {
             float total = 0f;
             for (int i = 0; i < patterns.Length; i++)
-                total += GetWeight(i);
+                total += GetWeight(i, distance);
 
             float random = UnityEngine.Random.value * total;
             int picked = Mathf.Max(_lastIndex, 0);
 
             for (int i = 0; i < patterns.Length; i++)
             {
-                float weight = GetWeight(i);
+                float weight = GetWeight(i, distance);
                 if (weight <= 0f) continue;
 
                 picked = i;
@@ -53,7 +54,12 @@ namespace Members.PSW._01.Code.BossSystem
             return patterns[picked];
         }
 
-        private float GetWeight(int index) => index == _lastIndex || !CanUse(patterns[index]) ? 0f : patterns[index].weight;
+        private float GetWeight(int index, float? distance)
+        {
+            BossPattern pattern = patterns[index];
+            bool isInRange = distance == null || pattern.IsInRange(distance.Value);
+            return index == _lastIndex || !isInRange || !CanUse(pattern) ? 0f : pattern.weight;
+        }
 
         // 미니 촌충이 이미 꽉 찼으면 생성 패턴은 고르지 않는다
         private bool CanUse(BossPattern pattern) =>

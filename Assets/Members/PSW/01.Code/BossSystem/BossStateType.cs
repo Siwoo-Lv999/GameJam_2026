@@ -3,6 +3,7 @@ namespace Members.PSW._01.Code.BossSystem
 {
     public enum BossStateType
     {
-        Idle = 0, Chase = 1, Charge = 2, Breath = 3, Summon = 4, Dead = 5
+        Idle = 0, Chase = 1, Charge = 2, Breath = 3, Summon = 4, Dead = 5, Shoot = 6,
+        Suction = 7, Roar = 8, Slam = 9, Spit = 10, Move = 11, Split = 12
     }
 }

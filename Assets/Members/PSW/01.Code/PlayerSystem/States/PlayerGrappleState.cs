@@ -14,10 +14,15 @@ namespace Members.PSW._01.Code.PlayerSystem.States
             _hook = _player.GetModule<GrappleHookModule>();
         }
 
-        public override void Enter() => _mover.enabled = false;
+        public override void Enter()
+        {
+            base.Enter();
+            _mover.enabled = false;
+        }
 
         public override void Exit()
         {
+            base.Exit();
             _hook.Cancel();
             _mover.enabled = true;
         }

@@ -27,6 +27,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float gravity = 48f;
         [SerializeField] private float maxFallSpeed = 24f;
 
+        private const float SnapMinDistance = 0.02f;
+
         public float MoveDirX { get; private set; }
         public float MoveSpeed => moveSpeed;
         public float JumpPower => jumpPower;
@@ -39,6 +41,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private int _airJumpLeft;
         private float _coyoteEnd;
         private float _jumpBufferEnd;
+        private bool _wasInAir;
+        private float _airVelocityX;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -71,23 +75,60 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private void HandleJump() => _jumpBufferEnd = Time.time + jumpBufferTime;
 
+        // 대시나 갈고리에 넘겨준 뒤에는 바닥에 붙이지 않는다
+        private void OnDisable()
+        {
+            _wasInAir = false;
+            if (_ground != null) _ground.SetWalking(false);
+        }
+
         private void FixedUpdate()
         {
             Vector2 velocity = _player.Rb.linearVelocity;
+            bool isGround = _ground.IsGround;
 
-            velocity.x = GetMoveVelocity(velocity.x);
-
-            if (_ground.IsGround)
+            if (isGround)
             {
                 _coyoteEnd = Time.time + coyoteTime;
                 ResetAirJump();
+
+                velocity = GetGroundVelocity(velocity);
+                SnapToGround();
+            }
+            else
+            {
+                velocity.x = GetMoveVelocity(velocity.x);
             }
 
-            TryJump(ref velocity);
+            bool isJumped = TryJump(ref velocity);
 
-            velocity.y = Mathf.Max(velocity.y - gravity * Time.fixedDeltaTime, -maxFallSpeed);
+            if (!isGround || isJumped)
+                velocity.y = Mathf.Max(velocity.y - gravity * Time.fixedDeltaTime, -maxFallSpeed);
+
+            _ground.SetWalking(isGround && !isJumped);
+            _wasInAir = !isGround || isJumped;
+            _airVelocityX = velocity.x;
 
             _player.Rb.linearVelocity = velocity;
+        }
+
+        // 경사를 따라 움직인다. 중력을 주지 않아서 가만히 있어도 미끄러지지 않는다
+        private Vector2 GetGroundVelocity(Vector2 velocity)
+        {
+            Vector2 normal = _ground.Normal;
+            Vector2 slope = new Vector2(normal.y, -normal.x);
+
+            // 착지할 때 떨어지던 속도가 경사를 타고 미끄러지는 속도로 바뀌지 않게 한다
+            float speed = _wasInAir ? _airVelocityX : Vector2.Dot(velocity, slope);
+
+            return slope * GetMoveVelocity(speed);
+        }
+
+        // 경사 끝에서 뜬 만큼 내려 붙인다
+        private void SnapToGround()
+        {
+            if (_ground.Distance > SnapMinDistance)
+                _player.Rb.position += Vector2.down * (_ground.Distance - Physics2D.defaultContactOffset);
         }
 
         private float GetMoveVelocity(float x)
@@ -104,9 +145,9 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 (isGround ? groundAcceleration : airAcceleration) * Time.fixedDeltaTime);
         }
 
-        private void TryJump(ref Vector2 velocity)
+        private bool TryJump(ref Vector2 velocity)
         {
-            if (!HasJumpBuffer) return;
+            if (!HasJumpBuffer) return false;
 
             if (Time.time < _coyoteEnd)
             {
@@ -117,10 +158,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 _airJumpLeft--;
                 velocity.y = jumpPower * airJumpMultiplier;
             }
-            else return;
+            else return false;
 
             _jumpBufferEnd = 0f;
             _coyoteEnd = 0f;
+            return true;
         }
     }
 }

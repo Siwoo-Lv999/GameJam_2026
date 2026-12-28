@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d557b16390f000240b917bde095af8c7, type: 3}
+  m_Name: TrumpetSuction
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.TrumpetSuctionStateSO
+  stateName: Suction
+  className: Members.PSW._01.Code.BossSystem.Trumpet.States.TrumpetSuctionState,
+    Assembly-CSharp
+  assetIndex: 7
+  animHash: {fileID: 0}
+  warningTime: 0.7
+  warningColor: {r: 0.5, g: 0.9, b: 1, a: 1}
+  suctionTime: 2.4
+  suctionTurn: 0.25
+  biteDamage: 5
+  spitOutSpeed: 16

@@ -13,12 +13,15 @@ namespace Members.PSW._01.Code.MapSystem
     {
         public RoomType Type { get; }
         public RectInt Cells { get; }
+        /// <summary>몇 번째 구역의 방인지</summary>
+        public int Zone { get; }
         public List<MapLink> Links { get; } = new();
 
         public bool IsBossRoom => Type is RoomType.Boss or RoomType.FinalBoss;
 
-        public MapRoom(RoomType type, RectInt cells)
+        public MapRoom(RoomType type, RectInt cells, int zone)
         {
+            Zone = zone;
             Type = type;
             Cells = cells;
         }

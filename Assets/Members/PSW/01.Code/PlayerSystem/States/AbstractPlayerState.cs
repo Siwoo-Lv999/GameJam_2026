@@ -10,6 +10,7 @@ namespace Members.PSW._01.Code.PlayerSystem.States
         protected readonly PlayerMover _mover;
         protected readonly GroundChecker _ground;
         protected readonly PlayerFlip _flip;
+        private readonly PlayerAnimator _animator;
 
         protected float InputX => _player.Input.MoveInput.x;
         protected bool HasMoveInput => Mathf.Abs(InputX) > 0.01f;
@@ -20,7 +21,18 @@ namespace Members.PSW._01.Code.PlayerSystem.States
             _mover = _player.GetModule<PlayerMover>();
             _ground = _player.GetModule<GroundChecker>();
             _flip = _player.GetModule<PlayerFlip>();
+            _animator = _player.GetModule<PlayerAnimator>();
+
+            // 애니메이터 기본값이 켜져 있을 수 있어서 끄고 시작한다
+            SetAnimation(false);
         }
+
+        /// <summary>StateSO의 animHash 파라미터를 상태에 있는 동안 켠다.</summary>
+        public override void Enter() => SetAnimation(true);
+
+        public override void Exit() => SetAnimation(false);
+
+        protected void SetAnimation(bool value) => _animator.SetBool(_stateSO.animHash, value);
 
         protected override void OnUpdate() => _mover.SetXMove(InputX);
     }

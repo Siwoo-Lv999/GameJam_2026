@@ -6,12 +6,14 @@ namespace Members.PSW._01.Code.MapSystem
 {
     /// <summary>
     /// 어떤 방이 어디에 놓이고 어떻게 이어지는지 정한다.
-    /// 입구에서 아래로 내려가는 큰길을 만들고, 도중에 보스 갈림길(일반 방 → 휴식방 → 보스방)을 하나씩 낸다.
-    /// 최종 보스방은 입구 옆 휴식방 너머에 잠겨 있어서, 보스를 모두 잡은 뒤 왔던 길을 되돌아와야 한다.
+    /// 첫 구역이 가운데에 있고 나머지 구역은 첫 구역의 방 하나와만 이어진다.
+    /// 구역마다 입구에서 보스까지 큰길을 하나 내고, 남는 방은 곁길로 붙인다.
+    /// 최종 보스방은 맵 입구 옆 휴식방 너머에 잠겨 있어서, 보스를 모두 잡은 뒤 왔던 길을 되돌아와야 한다.
     /// </summary>
     public class MapLayout
     {
-        private const int MaxAttempts = 300;
+        private const int MaxAttempts = 500;
+        private const int MaxFillTries = 300;
 
         public IReadOnlyList<MapRoom> Rooms => _rooms;
         public IReadOnlyList<MapLink> Links => _links;
@@ -21,53 +23,75 @@ namespace Members.PSW._01.Code.MapSystem
         private readonly List<MapLink> _links = new();
         private readonly Dictionary<Vector2Int, MapRoom> _roomByCell = new();
         private readonly MapSettingsSO _settings;
-        private readonly System.Random _random;
+        private readonly IReadOnlyList<MapZone> _zones;
 
-        private MapLayout(MapSettingsSO settings, System.Random random)
+        // 지금 만드는 구역
+        private int _zone;
+        private System.Random _random;
+
+        private MapLayout(MapSettingsSO settings, IReadOnlyList<MapZone> zones)
         {
             _settings = settings;
-            _random = random;
+            _zones = zones;
         }
 
-        public static MapLayout Create(MapSettingsSO settings, System.Random random)
+        public static MapLayout Create(MapSettingsSO settings, IReadOnlyList<MapZone> zones)
         {
-            // 방이 서로 길을 막아 놓을 자리가 없어지면 처음부터 다시 한다
+            MapLayout layout = new(settings, zones);
+            for (int i = 0; i < zones.Count; i++)
+                layout.BuildZone(i);
+            return layout;
+        }
+
+        private void BuildZone(int zone)
+        {
+            _zone = zone;
+            _random = new System.Random(_zones[zone].seed);
+            int roomCount = _rooms.Count;
+            int linkCount = _links.Count;
+
+            // 방이 서로 길을 막아 놓을 자리가 없어지면 이 구역만 처음부터 다시 한다
             for (int i = 0; i < MaxAttempts; i++)
             {
-                MapLayout layout = new(settings, random);
-                if (layout.TryBuild()) return layout;
+                if (TryBuildZone(roomCount)) return;
+                RemoveFrom(roomCount, linkCount);
             }
 
-            throw new InvalidOperationException("맵을 만들 자리가 없다. Max Half Width를 늘리거나 방 수를 줄여야 한다.");
+            throw new InvalidOperationException(
+                $"'{_zones[zone].name}' 구역을 만들 자리가 없다. Cells를 넓히거나 방 수를 줄여야 한다.");
         }
 
-        private bool TryBuild()
+        private bool TryBuildZone(int firstRoom)
         {
-            MapRoom trunk = AddRoom(RoomType.Entrance, new RectInt(0, 0, 1, 1));
-            if (!TryAddBoss(trunk, RoomType.FinalBoss)) return false;
-
-            for (int i = 0; i < _settings.bossCount; i++)
+            int target = Range(_settings.roomsPerZone);
+            MapRoom room;
+            if (_zone == 0)
             {
-                if (!TryGrowPath(ref trunk, _settings.trunkRooms, true)) return false;
-
-                MapRoom branch = trunk;
-                if (!TryGrowPath(ref branch, _settings.branchRooms, false)) return false;
-                if (!TryAddBoss(branch, RoomType.Boss)) return false;
+                room = AddRoom(RoomType.Entrance, new RectInt(0, 0, 1, 1));
+                if (!TryAddBoss(room, RoomType.FinalBoss)) return false;
+            }
+            else
+            {
+                room = EnterZone();
             }
 
-            AddExtraRooms();
-            AddLoops();
-            return true;
-        }
-
-        private bool TryGrowPath(ref MapRoom room, Vector2Int count, bool isTrunk)
-        {
-            for (int i = Range(count); i > 0; i--)
+            List<MapRoom> path = new();
+            for (int i = Range(_settings.mainPathRooms); i > 0; i--)
             {
-                room = Grow(room, RoomType.Normal, isTrunk);
+                room = Grow(room, RoomType.Normal, _zone == 0);
                 if (room == null) return false;
+                path.Add(room);
             }
 
+            if (_zone != 0 && !TryAddBoss(room, RoomType.Boss)) return false;
+            if (Grow(path[path.Count / 2], RoomType.Rest, false, true) == null) return false;
+            if (!TryFill(firstRoom + target)) return false;
+
+            AddLoops(firstRoom);
+
+            // 첫 구역은 다른 모든 구역으로 나갈 수 있어야 한다
+            for (int i = 1; _zone == 0 && i < _zones.Count; i++)
+                if (FindWaysInto(i).Count == 0) return false;
             return true;
         }
 
@@ -78,29 +102,77 @@ namespace Members.PSW._01.Code.MapSystem
             return rest != null && Grow(rest, bossType, false, true) != null;
         }
 
-        private void AddExtraRooms()
+        private MapRoom EnterZone()
         {
-            List<MapRoom> normals = _rooms.FindAll(room => room.Type == RoomType.Normal);
-            for (int i = Range(_settings.extraRooms); i > 0; i--)
+            List<(MapRoom from, Vector2Int cell)> ways = FindWaysInto(_zone);
+            (MapRoom from, Vector2Int cell) = ways[_random.Next(ways.Count)];
+
+            MapRoom room = AddRoom(RoomType.Normal, new RectInt(cell, Vector2Int.one));
+            LinkNeighbors(from, room);
+            return room;
+        }
+
+        /// <summary>첫 구역의 일반 방에서 바로 넘어갈 수 있는 칸을 모두 찾는다.</summary>
+        private List<(MapRoom from, Vector2Int cell)> FindWaysInto(int zone)
+        {
+            Vector2Int[] directions = { Vector2Int.left, Vector2Int.right, Vector2Int.down };
+            List<(MapRoom, Vector2Int)> ways = new();
+
+            foreach (MapRoom room in _rooms)
+            {
+                if (room.Zone != 0 || room.Type != RoomType.Normal) continue;
+                foreach (Vector2Int cell in room.Cells.allPositionsWithin)
+                    foreach (Vector2Int direction in directions)
+                        if (_zones[zone].cells.Contains(cell + direction))
+                            ways.Add((room, cell + direction));
+            }
+
+            return ways;
+        }
+
+        private bool TryFill(int roomCount)
+        {
+            List<MapRoom> normals = _rooms.FindAll(room => room.Zone == _zone && room.Type == RoomType.Normal);
+            for (int i = 0; i < MaxFillTries && _rooms.Count < roomCount; i++)
             {
                 MapRoom room = Grow(normals[_random.Next(normals.Count)], RoomType.Normal, false);
                 if (room != null) normals.Add(room);
             }
+
+            return _rooms.Count >= roomCount;
         }
 
-        private void AddLoops()
+        private void RemoveFrom(int roomCount, int linkCount)
         {
-            foreach (KeyValuePair<Vector2Int, MapRoom> pair in _roomByCell)
+            for (int i = linkCount; i < _links.Count; i++)
             {
-                TryAddLoop(pair.Value, pair.Key + Vector2Int.right, false, pair.Key + Vector2Int.right);
-                TryAddLoop(pair.Value, pair.Key + Vector2Int.down, true, pair.Key);
+                _links[i].A.Links.Remove(_links[i]);
+                _links[i].B.Links.Remove(_links[i]);
+            }
+            _links.RemoveRange(linkCount, _links.Count - linkCount);
+
+            for (int i = roomCount; i < _rooms.Count; i++)
+                foreach (Vector2Int cell in _rooms[i].Cells.allPositionsWithin)
+                    _roomByCell.Remove(cell);
+            _rooms.RemoveRange(roomCount, _rooms.Count - roomCount);
+        }
+
+        private void AddLoops(int firstRoom)
+        {
+            for (int i = firstRoom; i < _rooms.Count; i++)
+            {
+                foreach (Vector2Int cell in _rooms[i].Cells.allPositionsWithin)
+                {
+                    TryAddLoop(_rooms[i], cell + Vector2Int.right, false, cell + Vector2Int.right);
+                    TryAddLoop(_rooms[i], cell + Vector2Int.down, true, cell);
+                }
             }
         }
 
         private void TryAddLoop(MapRoom room, Vector2Int neighborCell, bool isVertical, Vector2Int linkCell)
         {
             if (!_roomByCell.TryGetValue(neighborCell, out MapRoom other) || other == room) return;
-            if (room.Type != RoomType.Normal || other.Type != RoomType.Normal) return;
+            if (other.Zone != room.Zone || room.Type != RoomType.Normal || other.Type != RoomType.Normal) return;
             if (room.Links.Exists(link => link.A == other || link.B == other)) return;
             if (_random.NextDouble() >= _settings.loopChance) return;
 
@@ -159,11 +231,8 @@ namespace Members.PSW._01.Code.MapSystem
 
         private void AddPlace(List<RectInt> places, RectInt place, int weight)
         {
-            // 0행 위는 지상이다
-            if (place.yMax > 1 || place.xMin < -_settings.maxHalfWidth || place.xMax > _settings.maxHalfWidth + 1) return;
-
             foreach (Vector2Int cell in place.allPositionsWithin)
-                if (_roomByCell.ContainsKey(cell)) return;
+                if (!_zones[_zone].cells.Contains(cell) || _roomByCell.ContainsKey(cell)) return;
 
             for (int i = 0; i < weight; i++)
                 places.Add(place);
@@ -171,7 +240,7 @@ namespace Members.PSW._01.Code.MapSystem
 
         private MapRoom AddRoom(RoomType type, RectInt cells)
         {
-            MapRoom room = new(type, cells);
+            MapRoom room = new(type, cells, _zone);
             _rooms.Add(room);
             foreach (Vector2Int cell in cells.allPositionsWithin)
                 _roomByCell.Add(cell, room);

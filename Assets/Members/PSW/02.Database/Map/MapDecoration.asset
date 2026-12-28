@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d298184c3a7dab940b7b34d7353ec0ba, type: 3}
+  m_Name: MapDecoration
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.MapSystem.MapDecorationSO
+  groups:
+  - name: Rock
+    sprites:
+    - {fileID: 21300000, guid: 0ef22138d977d3b42a2d49c4ea942324, type: 3}
+    - {fileID: 21300000, guid: cce5d155c24bd224782c4e86fce23e37, type: 3}
+    - {fileID: 21300000, guid: 0426a0e860c5b264895d0e916690466b, type: 3}
+    onCeiling: 0
+    inFront: 0
+    chance: 0.5
+    spacing: 4
+    halfWidth: 2
+    space: 3
+    scale: {x: 0.8, y: 1.6}
+    avoidRest: 1
+  - name: Mushroom
+    sprites:
+    - {fileID: 21300000, guid: b7daf3e47512d354a8ccb492ae2e3955, type: 3}
+    - {fileID: 21300000, guid: 500bc4de558a69245a6544ca9166f381, type: 3}
+    onCeiling: 0
+    inFront: 0
+    chance: 0.3
+    spacing: 5
+    halfWidth: 1
+    space: 3
+    scale: {x: 0.8, y: 1.3}
+    avoidRest: 1
+  - name: Bones
+    sprites:
+    - {fileID: 21300000, guid: b1532efaea623474eb498da11350b9d9, type: 3}
+    onCeiling: 0
+    inFront: 0
+    chance: 0.08
+    spacing: 14
+    halfWidth: 2
+    space: 3
+    scale: {x: 0.9, y: 1.2}
+    avoidRest: 1
+  - name: Pebbles
+    sprites:
+    - {fileID: 21300000, guid: b19bb5bd25791284e8bbcfa8c9f84f1e, type: 3}
+    onCeiling: 0
+    inFront: 0
+    chance: 0.45
+    spacing: 2
+    halfWidth: 1
+    space: 1
+    scale: {x: 0.8, y: 1.3}
+    avoidRest: 0
+  - name: Grass
+    sprites:
+    - {fileID: 21300000, guid: 06faca779ffabd84a87339b8cbabbb5c, type: 3}
+    - {fileID: 21300000, guid: dcf7b74cfa6f67a4b9f0050b81fd356e, type: 3}
+    onCeiling: 0
+    inFront: 1
+    chance: 0.85
+    spacing: 1
+    halfWidth: 1
+    space: 1
+    scale: {x: 0.8, y: 1.4}
+    avoidRest: 1
+  - name: Root
+    sprites:
+    - {fileID: 21300000, guid: fcc13694914dcd040bd412f5bf9bf1ff, type: 3}
+    - {fileID: 21300000, guid: 3fb1a31ef147c204a9943f8486bdf3c9, type: 3}
+    onCeiling: 1
+    inFront: 0
+    chance: 0.5
+    spacing: 3
+    halfWidth: 1
+    space: 4
+    scale: {x: 0.8, y: 1.4}
+    avoidRest: 0
+  - name: Stalactite
+    sprites:
+    - {fileID: 21300000, guid: 91a990258b0892b469beb8f8b31c04fe, type: 3}
+    onCeiling: 1
+    inFront: 0
+    chance: 0.45
+    spacing: 3
+    halfWidth: 1
+    space: 3
+    scale: {x: 0.7, y: 1.1}
+    avoidRest: 0
+  - name: Moss
+    sprites:
+    - {fileID: 21300000, guid: 8bc491c377146984fa3449b1026fc887, type: 3}
+    onCeiling: 1
+    inFront: 1
+    chance: 0.75
+    spacing: 1
+    halfWidth: 1
+    space: 2
+    scale: {x: 0.8, y: 1.3}
+    avoidRest: 0
+  shadeColor: {r: 0.03, g: 0.015, b: 0.04, a: 0.96}
+  shadeStart: 0.2
+  shadeLength: 3.5
+  vineMaterial: {fileID: 2100000, guid: 37c6d65a86eff214aa0952923c7dec62, type: 2}
+  vineArea: 70
+  vineSpan: {x: 5, y: 14}
+  vineSag: {x: 0.15, y: 0.35}
+  vineWidth: {x: 0.75, y: 1.05}

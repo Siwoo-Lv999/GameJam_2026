@@ -1,0 +1,71 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace Members.PSW._01.Code.MapSystem
+{
+    /// <summary>파일에 저장되는 맵 데이터</summary>
+    [Serializable]
+    public class MapSaveData
+    {
+        // 같은 시드는 같은 맵이 되므로 구역별 시드만 있으면 맵을 그대로 되살릴 수 있다
+        public List<int> seeds = new();
+        /// <summary>저장할 때의 MapGenerator.Version. 다르면 같은 시드라도 다른 맵이 나온다.</summary>
+        public int version;
+
+        /// <summary>잡은 보스방 번호 (최종 보스 제외)</summary>
+        public List<int> clearedBosses = new();
+        public bool isFinalBossCleared;
+        /// <summary>마지막으로 쉰 휴식 지점 번호. 아직 쉬지 않았으면 -1</summary>
+        public int restIndex = -1;
+    }
+
+    /// <summary>맵과 진행 상황을 파일로 저장하고 불러온다.</summary>
+    public class MapSaveManager : MonoBehaviour
+    {
+        [SerializeField] private string fileName = "map.json";
+
+        public string FilePath => Path.Combine(Application.persistentDataPath, fileName);
+        public bool HasSave => File.Exists(FilePath);
+
+        public void Save(MapSaveData data)
+        {
+            try
+            {
+                File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogError($"맵을 저장하지 못했다: {e.Message}", this);
+            }
+        }
+
+        /// <summary>저장 파일이 없거나 읽을 수 없으면 false</summary>
+        public bool TryLoad(out MapSaveData data)
+        {
+            data = null;
+            if (!HasSave) return false;
+
+            try
+            {
+                data = JsonUtility.FromJson<MapSaveData>(File.ReadAllText(FilePath));
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
+            {
+                Debug.LogWarning($"맵 저장 파일을 읽지 못했다: {e.Message}", this);
+            }
+
+            return data != null;
+        }
+
+        /// <summary>맵은 두고 잡은 보스와 휴식 지점만 지운다.</summary>
+        public void ResetProgress()
+        {
+            if (TryLoad(out MapSaveData data))
+                Save(new MapSaveData { seeds = data.seeds, version = data.version });
+        }
+
+        public void Delete() => File.Delete(FilePath);
+    }
+}

@@ -14,8 +14,17 @@ namespace Members.PSW._01.Code.BossSystem
 
         public Transform Target => target;
 
+        /// <summary>같은 전투에 속한 보스들. 분열하면 새 보스들이 이어받는다</summary>
+        public BossGroup Group { get; private set; } = new();
+
         private StateMachine _stateMachine;
         private HealthModule _health;
+
+        protected override void Awake()
+        {
+            Group.Add();
+            base.Awake();
+        }
 
         private void Start()
         {
@@ -43,7 +52,24 @@ namespace Members.PSW._01.Code.BossSystem
 
         public void ChangeState(BossStateType state) => _stateMachine.ChangeState((int)state);
 
-        private void Die() => ChangeState(BossStateType.Dead);
+        private void Die()
+        {
+            ChangeState(BossStateType.Dead);
+            Group.Remove();
+        }
+
+        public void JoinGroup(BossGroup group)
+        {
+            Group = group;
+            Group.Add();
+        }
+
+        /// <summary>죽지 않고 전투에서 빠진다. 분열한 뒤 원래 몸을 없앨 때 쓴다.</summary>
+        public void Retire()
+        {
+            Group.Remove();
+            Destroy(gameObject);
+        }
 
         public void SetTarget(Transform newTarget) => target = newTarget;
     }

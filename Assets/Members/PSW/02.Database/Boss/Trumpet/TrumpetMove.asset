@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b9c33b09f5431848a9627691195172b, type: 3}
+  m_Name: TrumpetMove
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.TrumpetMoveStateSO
+  stateName: Move
+  className: Members.PSW._01.Code.BossSystem.Trumpet.States.TrumpetMoveState, Assembly-CSharp
+  assetIndex: 11
+  animHash: {fileID: 0}
+  detachTime: 0.35
+  swimStretch: 0.5
+  attachTime: 0.4

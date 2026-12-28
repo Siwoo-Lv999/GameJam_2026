@@ -12,13 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd849fc7000f5d448a3ca3b47e98f076, type: 3}
   m_Name: MapSettings
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.MapSystem.MapSettingsSO
-  bossCount: 3
-  trunkRooms: {x: 2, y: 3}
-  branchRooms: {x: 1, y: 2}
-  extraRooms: {x: 3, y: 5}
+  roomsPerZone: {x: 24, y: 26}
+  mainPathRooms: {x: 7, y: 9}
   loopChance: 0.3
   bossRoomSize: {x: 2, y: 1}
   finalBossRoomSize: {x: 3, y: 1}
   bigRoomChance: 0.35
-  maxHalfWidth: 5
   enemiesPerCell: {x: 1, y: 2}

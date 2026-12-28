@@ -6,17 +6,11 @@ namespace Members.PSW._01.Code.MapSystem
     [CreateAssetMenu(fileName = "MapSettings", menuName = "SO/Map/Settings", order = 0)]
     public class MapSettingsSO : ScriptableObject
     {
-        [Header("Main path")]
-        [Tooltip("최종 보스방을 뺀 보스방 수")]
-        [Min(1)] public int bossCount = 3;
-        [Tooltip("보스 갈림길 사이마다 놓이는 일반 방 수")]
-        public Vector2Int trunkRooms = new(2, 3);
-        [Tooltip("갈림길에서 보스 앞 휴식방까지의 일반 방 수")]
-        public Vector2Int branchRooms = new(1, 2);
-
-        [Header("Extra")]
-        [Tooltip("막다른 길로 덧붙이는 일반 방 수")]
-        public Vector2Int extraRooms = new(3, 5);
+        [Header("Rooms")]
+        [Tooltip("구역 하나의 방 수. 보스방과 휴식방도 센다")]
+        public Vector2Int roomsPerZone = new(24, 26);
+        [Tooltip("구역 입구에서 보스 앞 휴식방까지의 일반 방 수. 남는 방은 곁길이 된다")]
+        public Vector2Int mainPathRooms = new(7, 9);
         [Tooltip("맞닿은 일반 방끼리 지름길을 뚫을 확률")]
         [Range(0f, 1f)] public float loopChance = 0.3f;
 
@@ -24,8 +18,6 @@ namespace Members.PSW._01.Code.MapSystem
         public Vector2Int bossRoomSize = new(2, 1);
         public Vector2Int finalBossRoomSize = new(3, 1);
         [Range(0f, 1f)] public float bigRoomChance = 0.35f;
-        [Tooltip("시작 지점에서 좌우로 뻗을 수 있는 칸 수")]
-        [Min(3)] public int maxHalfWidth = 5;
 
         [Header("Enemy")]
         [Tooltip("일반 방 한 칸에 나오는 적 수")]

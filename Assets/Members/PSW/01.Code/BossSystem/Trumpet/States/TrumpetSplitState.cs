@@ -1,0 +1,40 @@
+using _LumenLib.FsmSystem.Runtime;
+using UnityEngine;
+
+namespace Members.PSW._01.Code.BossSystem.Trumpet.States
+{
+    /// <summary>몸을 떨며 움츠렸다가 작은 나팔벌레들로 나뉜다.</summary>
+    public class TrumpetSplitState : TrumpetState
+    {
+        private readonly TrumpetSplitStateSO _data;
+        private readonly SplitModule _split;
+
+        private float _endTime;
+
+        public TrumpetSplitState(GameObject owner, StateSO stateData) : base(owner, stateData)
+        {
+            _data = stateData as TrumpetSplitStateSO;
+            Debug.Assert(_data != null, "Split 상태에는 TrumpetSplitStateSO를 넣어야 한다.");
+
+            _split = _boss.GetModule<SplitModule>();
+        }
+
+        public override void Enter()
+        {
+            _endTime = Time.time + _data.splitTime;
+            _body.StopSwim();
+            _body.AimUp();
+            _body.SwayMultiplier = 0f;
+            _warning.Play(_data.warningColor);
+        }
+
+        protected override void OnUpdate()
+        {
+            float shake = Mathf.Sin(Time.time * 40f) * _data.shakeAmount;
+            _body.SetStretch(0.6f + shake, 8f);
+
+            if (Time.time >= _endTime)
+                _split.Split();
+        }
+    }
+}

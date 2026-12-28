@@ -18,6 +18,7 @@ namespace Members.PSW._01.Code.PlayerSystem.States
 
         public override void Enter()
         {
+            base.Enter();
             _hook.Cancel();
             _mover.enabled = false;
         }
@@ -25,6 +26,7 @@ namespace Members.PSW._01.Code.PlayerSystem.States
         // 대시 중에 갈고리가 걸려도 여기서 끊긴다
         public override void Exit()
         {
+            base.Exit();
             _dash.Cancel();
             _mover.enabled = true;
         }
