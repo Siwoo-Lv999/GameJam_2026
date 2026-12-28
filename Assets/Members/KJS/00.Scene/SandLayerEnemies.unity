@@ -1122,6 +1122,64 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 08247b0cc352e1b23f6d7bd69ed0382e, type: 3}
+--- !u!1001 &256629811072038205
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 48526028311075867, guid: e56dd0fa62b08c0048bf41f566a881dc, type: 3}
+      propertyPath: m_Name
+      value: Kinorhynch
+      objectReference: {fileID: 0}
+    - target: {fileID: 181387026091371548, guid: e56dd0fa62b08c0048bf41f566a881dc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 181387026091371548, guid: e56dd0fa62b08c0048bf41f566a881dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 181387026091371548, guid: e56dd0fa62b08c0048bf41f566a881dc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e56dd0fa62b08c0048bf41f566a881dc, type: 3}
+--- !u!1001 &1096532426041967137
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 473422371845024653, guid: 9880f6ceabdfc8b707ab938614dbfa94, type: 3}
+      propertyPath: m_Name
+      value: Foraminifera
+      objectReference: {fileID: 0}
+    - target: {fileID: 614417384897521169, guid: 9880f6ceabdfc8b707ab938614dbfa94, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 66
+      objectReference: {fileID: 0}
+    - target: {fileID: 614417384897521169, guid: 9880f6ceabdfc8b707ab938614dbfa94, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.6099999999999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 614417384897521169, guid: 9880f6ceabdfc8b707ab938614dbfa94, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9880f6ceabdfc8b707ab938614dbfa94, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1135,3 +1193,5 @@ SceneRoots:
   - {fileID: 149414898158814662}
   - {fileID: 425906461019640680}
   - {fileID: 591414834508919344}
+  - {fileID: 256629811072038205}
+  - {fileID: 1096532426041967137}

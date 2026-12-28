@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af7040501f3ab7fedf4aa0a7e8580bc7, type: 3}
+  m_Name: HydraAttack
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SweepAttackDataSo
+  attackRange: 3.4
+  windup: 0.6
+  recovery: 0.6
+  canBeParried: 1
+  reach: 3.5
+  width: 0.4
+  arc: 170
+  sweepTime: 0.6
+  holdTime: 0.8

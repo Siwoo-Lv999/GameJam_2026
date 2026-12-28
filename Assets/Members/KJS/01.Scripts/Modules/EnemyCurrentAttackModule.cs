@@ -9,9 +9,11 @@ namespace Members.KJS._01.Scripts.Modules
     public class EnemyCurrentAttackModule : EnemyBodyAttackModule
     {
         private const float CiliaSpinSpeed = 720f;
+        private const float DropTravelTime = 0.35f;
 
         [SerializeField] private Transform cilia;
         [SerializeField] private SpriteRenderer area;
+        [SerializeField] private SpriteRenderer[] drops;
 
         private readonly List<RaycastHit2D> _walls = new();
         private CurrentAttackDataSo _data;
@@ -54,6 +56,7 @@ namespace Members.KJS._01.Scripts.Modules
             if (TryHit(out HealthModule target) && target.TryGetComponent(out Rigidbody2D body))
                 body.linearVelocity = new Vector2(_facing * _data.knockback, _data.knockback * 0.3f);
 
+            MoveDrops();
             if (Time.time < _endTime) return;
             Finish();
             ResetVisual();
@@ -80,11 +83,35 @@ namespace Members.KJS._01.Scripts.Modules
             if (_isSpinning) cilia.Rotate(0f, 0f, CiliaSpinSpeed * Time.deltaTime);
         }
 
+        private void OnDisable() => ResetVisual();
+
+        // 물방울은 겉모습이라 판정과 상관없다. 몸 쪽에서 차례로 나와 판정 범위 끝까지 흐른다.
+        private void MoveDrops()
+        {
+            float elapsed = Time.time - (_endTime - _data.duration);
+            for (int i = 0; i < drops.Length; i++)
+            {
+                SpriteRenderer drop = drops[i];
+                float flow = elapsed / DropTravelTime - (float)i / drops.Length;
+                drop.enabled = flow >= 0f;
+                if (!drop.enabled) continue;
+
+                float progress = Mathf.Repeat(flow, 1f);
+                float row = i * 3 % drops.Length / (drops.Length - 1f) * 2f - 1f;
+                Vector2 half = _data.size * 0.5f - (Vector2)drop.bounds.extents;
+                float x = Mathf.Lerp(-half.x, half.x, progress) * _facing;
+                float y = row * half.y * Mathf.Min(1f, progress * 3f);
+                drop.transform.position = Center + new Vector2(x, y);
+                drop.flipX = _facing < 0f;
+            }
+        }
+
         private void ResetVisual()
         {
             _isSpinning = false;
             cilia.localRotation = Quaternion.identity;
             area.enabled = false;
+            foreach (SpriteRenderer drop in drops) drop.enabled = false;
         }
     }
 }
