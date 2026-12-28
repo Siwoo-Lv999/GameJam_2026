@@ -1,0 +1,16 @@
+{
+    "name": "LumenLib.PoolingSystem.Runtime",
+    "rootNamespace": "",
+    "references": [
+        "ServiceLocator_assembly"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
