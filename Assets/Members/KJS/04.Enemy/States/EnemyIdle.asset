@@ -15,4 +15,4 @@ MonoBehaviour:
   stateName: Idle
   className: Members.KJS._01.Scripts.States.EnemyIdleState, Assembly-CSharp
   assetIndex: 0
-  animHash: {fileID: 0}
+  animHash: {fileID: 11400000, guid: 6c04fdfeba224e9a78a16330d53cdb24, type: 2}

@@ -9,6 +9,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         private readonly ContactPoint2D[] _contacts = new ContactPoint2D[8];
         private SpriteRenderer _visual;
+        private bool _facesLeft;
         private int _playerLayer;
 
         // 적과 플레이어, 트리거를 뺀 지형
@@ -26,6 +27,7 @@ namespace Members.KJS._01.Scripts.Modules
             EnemyInfoSo info = ((Enemy)owner).Info;
             _speed = info.enemySpeed;
             _patrolRange = info.patrolRange;
+            _facesLeft = info.spriteFacesLeft;
             _home = owner.transform.position;
             _playerLayer = LayerMask.NameToLayer("Player");
             ContactFilter2D filter = new() { useTriggers = false };
@@ -52,10 +54,11 @@ namespace Members.KJS._01.Scripts.Modules
 
         public virtual void Stop() => _velocity = Vector2.zero;
 
+        // 천장에 거꾸로 붙은 적은 좌우가 뒤집히므로 몸 기준으로 방향을 잰다.
         public void LookAt(Vector2 target)
         {
-            float deltaX = target.x - _rigidbody.position.x;
-            if (_visual != null && Mathf.Abs(deltaX) > 0.1f) _visual.flipX = deltaX < 0f;
+            float side = Vector2.Dot(target - _rigidbody.position, _rigidbody.transform.right);
+            if (_visual != null && Mathf.Abs(side) > 0.1f) _visual.flipX = side < 0f != _facesLeft;
         }
 
         public void DisablePhysics()
@@ -83,9 +86,38 @@ namespace Members.KJS._01.Scripts.Modules
             return false;
         }
 
+        private Vector2 _push;
+        private float _remainingPush;
+
+        public void Knockback(Vector2 direction, float distance)
+        {
+            if (this is EnemyFixedMovementModule || !_rigidbody.simulated) return;
+            if (this is EnemyGroundMovementModule) direction.y = 0f;
+            if (direction == Vector2.zero) return;
+            _push = direction * (distance / 0.1f);
+            _remainingPush = 0.1f;
+        }
+
         private void FixedUpdate()
         {
-            if (_rigidbody != null) ApplyVelocity();
+            if (_rigidbody == null || !_rigidbody.simulated) return;
+            if (_remainingPush > 0f)
+            {
+                float step = Mathf.Min(_remainingPush, Time.fixedDeltaTime);
+                _remainingPush -= step;
+                Vector2 speed = _push * (step / Time.fixedDeltaTime);
+                if (this is EnemyGroundMovementModule)
+                    _rigidbody.linearVelocityX = IsLedgeAhead(_push.normalized) ? 0f : speed.x;
+                else
+                    _rigidbody.linearVelocity = speed;
+                return;
+            }
+            if (_push != Vector2.zero)
+            {
+                _rigidbody.linearVelocityX = 0f;
+                _push = Vector2.zero;
+            }
+            ApplyVelocity();
         }
     }
 }

@@ -7,6 +7,8 @@ namespace Members.KJS._01.Scripts
     {
         public string enemyName;
         public Sprite enemySprite;
+        [Tooltip("그림이 왼쪽을 보고 있으면 켠다.")]
+        public bool spriteFacesLeft;
         
         public float enemySpeed;
         public int health;

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Vorticella
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
   enemyName: "\uc885\ubc8c\ub808"
-  enemySprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  enemySprite: {fileID: 8638223991865732471, guid: d00cd88d817566179ec73223aa6c946a, type: 3}
+  spriteFacesLeft: 1
   enemySpeed: 0
   health: 8
   damage: 2

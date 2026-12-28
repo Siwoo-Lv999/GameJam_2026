@@ -17,6 +17,7 @@ namespace Members.KJS._01.Scripts.Modules
         private JumpAttackDataSo _data;
         private Collider2D _body;
         private Vector2 _landing;
+        private float _footHeight;
         private float _endTime;
 
         public override void Initialize(ModuleOwner owner)
@@ -30,6 +31,7 @@ namespace Members.KJS._01.Scripts.Modules
         public override void Begin(Vector2 target)
         {
             base.Begin(target);
+            _footHeight = _body.bounds.min.y - _enemy.transform.position.y;
             _landing = GetLandingPoint(target);
             DrawMark();
         }
@@ -89,13 +91,14 @@ namespace Members.KJS._01.Scripts.Modules
             target.x = Mathf.Clamp(target.x, start.x - _data.maxDistance, start.x + _data.maxDistance);
 
             bool hasGround = Physics2D.Raycast(target, Vector2.down, _movement.SolidFilter, _hits, 30f) > 0;
-            float height = hasGround ? _hits[0].point.y + start.y - _body.bounds.min.y : start.y;
+            float height = hasGround ? _hits[0].point.y - _footHeight : start.y;
             return new Vector2(target.x, height);
         }
 
         private float GetClearance(Vector2 from)
         {
             Vector2 size = _body.bounds.size * 0.9f;
+            from += (Vector2)(_body.bounds.center - _enemy.transform.position);
             int count = Physics2D.BoxCast(from, size, 0f, Vector2.up, _movement.SolidFilter, _hits, _data.jumpHeight);
             return count > 0 ? _hits[0].distance - 0.1f : _data.jumpHeight;
         }
@@ -103,7 +106,7 @@ namespace Members.KJS._01.Scripts.Modules
         private void DrawMark()
         {
             mark.enabled = true;
-            mark.transform.position = _landing + Vector2.down * _body.bounds.extents.y;
+            mark.transform.position = _landing + Vector2.up * _footHeight;
             mark.transform.localScale = new Vector3(_data.hitRadius * 2f, MarkHeight, 1f) / mark.transform.parent.lossyScale.x;
         }
     }

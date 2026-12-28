@@ -9,7 +9,11 @@ namespace Members.KJS._01.Scripts.States
         [Preserve]
         public EnemyIdleState(GameObject owner, StateSO stateData) : base(owner, stateData) { }
 
-        public override void Enter() => _movement.Stop();
+        public override void Enter()
+        {
+            base.Enter();
+            _movement.Stop();
+        }
 
         protected override void OnUpdate()
         {

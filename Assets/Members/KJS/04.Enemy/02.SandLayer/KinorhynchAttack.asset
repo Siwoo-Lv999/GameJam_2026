@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c5a12d222648b7ec20b1c88af2f611, type: 3}
+  m_Name: KinorhynchAttack
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.BurstAttackDataSo
+  attackRange: 1.4
+  windup: 0.5
+  recovery: 1.5
+  canBeParried: 0
+  size: {x: 1.6, y: 1.6}
+  launchSpeed: 15

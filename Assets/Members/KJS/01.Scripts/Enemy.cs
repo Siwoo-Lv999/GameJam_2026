@@ -29,6 +29,7 @@ namespace Members.KJS._01.Scripts
             }
 
             base.Awake();
+            gameObject.AddComponent<EnemyFeedbackModule>().Bind(this);
             _stateMachine = new StateMachine(gameObject, stateList.states);
         }
 

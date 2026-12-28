@@ -11,6 +11,7 @@ namespace Members.KJS._01.Scripts.States
 
         public override void Enter()
         {
+            base.Enter();
             _movement.DisablePhysics();
             Object.Destroy(_enemy.gameObject, Info.deadDelay);
         }
