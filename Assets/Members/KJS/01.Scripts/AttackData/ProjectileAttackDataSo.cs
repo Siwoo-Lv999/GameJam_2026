@@ -9,5 +9,8 @@ namespace Members.KJS._01.Scripts
         public float projectileSpeed = 4f;
         public float projectileLifetime = 5f;
         public float keepDistance = 5f;
+        [Tooltip("2 이상이면 360도로 고르게 나눠 쏜다.")]
+        public int projectileCount = 1;
+        public bool standStill;
     }
 }
