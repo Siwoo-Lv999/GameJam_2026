@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 6872857889387473010}
   - component: {fileID: 3548090968680616365}
   - component: {fileID: 7589164104729812163}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -323,6 +323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.HealthModule
   <MaxHealth>k__BackingField: 100
+  <Health>k__BackingField: 0
 --- !u!1 &1886073250294518225
 GameObject:
   m_ObjectHideFlags: 0
@@ -619,7 +620,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.GrappleHookModule
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 641
+    m_Bits: 385
   range: 17
   hookSpeed: 95
   aimRadius: 0.35
@@ -982,7 +983,7 @@ GameObject:
   - component: {fileID: 3365523190760062869}
   - component: {fileID: 2258977421867223643}
   - component: {fileID: 2978562930007573148}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: Attack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1019,7 +1020,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.AttackModule
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 256
   hitRange: 1.35
 --- !u!114 &2978562930007573148
 MonoBehaviour:
