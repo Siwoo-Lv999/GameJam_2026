@@ -1,0 +1,126 @@
+using _LumenLib.ModuleSystem;
+using UnityEngine;
+
+namespace Members.PSW._01.Code.PlayerSystem.Modules
+{
+    /// <summary>걷기, 점프, 중력. 갈고리가 몸을 끄는 동안에는 상태가 이 모듈을 꺼 둔다.</summary>
+    public class PlayerMover : MonoModule
+    {
+        [Header("Move")]
+        [SerializeField] private float moveSpeed = 8.5f;
+        [SerializeField] private float groundAcceleration = 130f;
+        [SerializeField] private float airAcceleration = 85f;
+        [Tooltip("갈고리 등으로 이동 속도보다 빨라졌을 때 줄어드는 정도. 낮을수록 관성이 오래 간다")]
+        [SerializeField] private float groundOverspeedDrag = 40f;
+        [SerializeField] private float airOverspeedDrag = 9f;
+
+        [Header("Jump")]
+        [SerializeField] private float jumpPower = 17f;
+        [SerializeField] private int airJumpCount = 1;
+        [SerializeField] private float airJumpMultiplier = 0.88f;
+        [Tooltip("발판에서 떨어진 뒤에도 점프할 수 있는 시간")]
+        [SerializeField] private float coyoteTime = 0.09f;
+        [Tooltip("착지 직전에 누른 점프를 기억하는 시간")]
+        [SerializeField] private float jumpBufferTime = 0.13f;
+
+        [Header("Gravity")]
+        [SerializeField] private float gravity = 48f;
+        [SerializeField] private float maxFallSpeed = 24f;
+
+        public float MoveDirX { get; private set; }
+        public float MoveSpeed => moveSpeed;
+        public float JumpPower => jumpPower;
+        public float Gravity => gravity;
+        public float MaxFallSpeed => maxFallSpeed;
+
+        private PlayerController _player;
+        private GroundChecker _ground;
+
+        private int _airJumpLeft;
+        private float _coyoteEnd;
+        private float _jumpBufferEnd;
+
+        public override void Initialize(ModuleOwner owner)
+        {
+            base.Initialize(owner);
+
+            _player = owner as PlayerController;
+            _ground = owner.GetModule<GroundChecker>();
+
+            _player.Input.OnJump += HandleJump;
+        }
+
+        private void OnDestroy()
+        {
+            if (_player == null) return;
+            _player.Input.OnJump -= HandleJump;
+        }
+
+        public void SetXMove(float dir) => MoveDirX = Mathf.Abs(dir) < 0.01f ? 0f : Mathf.Sign(dir);
+
+        public void ResetAirJump() => _airJumpLeft = airJumpCount;
+
+        public bool HasJumpBuffer => Time.time < _jumpBufferEnd;
+
+        public bool ConsumeJumpBuffer()
+        {
+            if (!HasJumpBuffer) return false;
+            _jumpBufferEnd = 0f;
+            return true;
+        }
+
+        private void HandleJump() => _jumpBufferEnd = Time.time + jumpBufferTime;
+
+        private void FixedUpdate()
+        {
+            Vector2 velocity = _player.Rb.linearVelocity;
+
+            velocity.x = GetMoveVelocity(velocity.x);
+
+            if (_ground.IsGround)
+            {
+                _coyoteEnd = Time.time + coyoteTime;
+                ResetAirJump();
+            }
+
+            TryJump(ref velocity);
+
+            velocity.y = Mathf.Max(velocity.y - gravity * Time.fixedDeltaTime, -maxFallSpeed);
+
+            _player.Rb.linearVelocity = velocity;
+        }
+
+        private float GetMoveVelocity(float x)
+        {
+            bool isGround = _ground.IsGround;
+            bool isOverspeed = Mathf.Abs(x) > moveSpeed + 0.2f;
+            bool keepMomentum = MoveDirX == Mathf.Sign(x) || (!isGround && MoveDirX == 0f);
+
+            // 갈고리로 얻은 속도는 바로 자르지 않고 서서히 줄인다
+            if (isOverspeed && keepMomentum)
+                return Mathf.MoveTowards(x, 0f, (isGround ? groundOverspeedDrag : airOverspeedDrag) * Time.fixedDeltaTime);
+
+            return Mathf.MoveTowards(x, MoveDirX * moveSpeed,
+                (isGround ? groundAcceleration : airAcceleration) * Time.fixedDeltaTime);
+        }
+
+        private void TryJump(ref Vector2 velocity)
+        {
+            if (!HasJumpBuffer) return;
+
+            if (Time.time < _coyoteEnd)
+            {
+                velocity.y = jumpPower;
+            }
+            else if (_airJumpLeft > 0)
+            {
+                _airJumpLeft--;
+                velocity.y = jumpPower * airJumpMultiplier;
+            }
+            else return;
+
+            _jumpBufferEnd = 0f;
+            _coyoteEnd = 0f;
+        }
+    }
+}

@@ -22,6 +22,13 @@ namespace Members.PSW._01.Code.BossSystem
         [SerializeField] private BossPattern[] patterns;
 
         private int _lastIndex = -1;
+        private SummonModule _summon;
+
+        public override void Initialize(ModuleOwner owner)
+        {
+            base.Initialize(owner);
+            _summon = owner.GetModule<SummonModule>();
+        }
 
         public BossPattern PickNext()
         {
@@ -46,6 +53,10 @@ namespace Members.PSW._01.Code.BossSystem
             return patterns[picked];
         }
 
-        private float GetWeight(int index) => index == _lastIndex ? 0f : patterns[index].weight;
+        private float GetWeight(int index) => index == _lastIndex || !CanUse(patterns[index]) ? 0f : patterns[index].weight;
+
+        // 미니 촌충이 이미 꽉 찼으면 생성 패턴은 고르지 않는다
+        private bool CanUse(BossPattern pattern) =>
+            pattern.state != BossStateType.Summon || (_summon != null && _summon.CanSummon);
     }
 }

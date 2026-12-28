@@ -1,5 +1,6 @@
 using _LumenLib.FsmSystem.Runtime;
 using _LumenLib.ModuleSystem;
+using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem
@@ -14,6 +15,7 @@ namespace Members.PSW._01.Code.BossSystem
         public Transform Target => target;
 
         private StateMachine _stateMachine;
+        private HealthModule _health;
 
         private void Start()
         {
@@ -26,11 +28,22 @@ namespace Members.PSW._01.Code.BossSystem
 
             _stateMachine = new StateMachine(gameObject, stateList.states);
             ChangeState(startState);
+
+            _health = GetComponent<HealthModule>();
+            _health.OnDead += Die;
+        }
+
+        private void OnDestroy()
+        {
+            if (_health != null)
+                _health.OnDead -= Die;
         }
 
         private void Update() => _stateMachine.UpdateMachine();
 
         public void ChangeState(BossStateType state) => _stateMachine.ChangeState((int)state);
+
+        private void Die() => ChangeState(BossStateType.Dead);
 
         public void SetTarget(Transform newTarget) => target = newTarget;
     }

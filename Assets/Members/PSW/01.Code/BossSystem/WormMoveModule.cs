@@ -17,6 +17,10 @@ namespace Members.PSW._01.Code.BossSystem
         [SerializeField] private float wiggleAngle = 20f;
         [SerializeField] private float wiggleSpeed = 5f;
 
+        [Header("Area")]
+        [Tooltip("월드 좌표. 보스가 이 안에서만 움직인다. 크기가 0이면 제한 없음")]
+        [SerializeField] private Rect moveArea;
+
         [Header("Body")]
         [SerializeField] private Rigidbody2D bodyPrefab;
         [SerializeField] private Rigidbody2D tailPrefab;
@@ -26,6 +30,10 @@ namespace Members.PSW._01.Code.BossSystem
         [SerializeField] private float neckScale = 0.9f;
         [SerializeField] private float tailScale = 0.35f;
 
+        /// <summary>0번은 머리, 뒤로 갈수록 꼬리</summary>
+        public IReadOnlyList<Rigidbody2D> Bodies => _bodies;
+        public IReadOnlyList<Vector2> Positions => _positions;
+        public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public Vector2 HeadPosition => _positions[0];
         public Vector2 HeadDirection => AngleToDirection(_angle);
         public float SpeedMultiplier { get; set; } = 1f;
@@ -36,6 +44,7 @@ namespace Members.PSW._01.Code.BossSystem
         private readonly List<Rigidbody2D> _bodies = new();
         private readonly List<Vector2> _positions = new();
         private readonly List<float> _scales = new();
+        private readonly List<float> _radiuses = new();
 
         private float _angle;
         private float _targetAngle;
@@ -72,6 +81,7 @@ namespace Members.PSW._01.Code.BossSystem
             _bodies.Add(body);
             _positions.Add(position);
             _scales.Add(scale);
+            _radiuses.Add(body.GetComponent<SpriteRenderer>().sprite.bounds.extents.x * body.transform.lossyScale.x);
         }
 
         /// <summary>이 방향으로 서서히 머리를 돌린다.</summary>
@@ -95,9 +105,33 @@ namespace Members.PSW._01.Code.BossSystem
             float speed = moveSpeed * SpeedMultiplier;
             float moveAngle = _angle + Mathf.Sin(Time.time * wiggleSpeed) * wiggleAngle * _wiggleWeight;
             _positions[0] += AngleToDirection(moveAngle) * (speed * Time.fixedDeltaTime);
+            BounceHead();
 
             head.MovePosition(_positions[0]);
             head.MoveRotation(moveAngle);
+        }
+
+        private Vector2 ClampToArea(Vector2 position, float radius)
+        {
+            if (moveArea.width <= 0f || moveArea.height <= 0f) return position;
+
+            Vector2 margin = Vector2.one * radius;
+            return Vector2.Max(moveArea.min + margin, Vector2.Min(moveArea.max - margin, position));
+        }
+
+        private void BounceHead()
+        {
+            Vector2 inside = ClampToArea(_positions[0], _radiuses[0]);
+            Vector2 push = inside - _positions[0];
+            if (push == Vector2.zero) return;
+
+            _positions[0] = inside;
+
+            // 벽에 계속 머리를 박고 있지 않게 방 안쪽으로 방향을 튼다
+            Vector2 direction = AngleToDirection(_targetAngle);
+            if (push.x != 0f) direction.x = Mathf.Sign(push.x) * Mathf.Abs(direction.x);
+            if (push.y != 0f) direction.y = Mathf.Sign(push.y) * Mathf.Abs(direction.y);
+            SetDirection(direction);
         }
 
         private void FollowSegments()
@@ -105,7 +139,10 @@ namespace Members.PSW._01.Code.BossSystem
             for (int i = 1; i < _bodies.Count; i++)
             {
                 Vector2 toFront = (_positions[i - 1] - _positions[i]).normalized;
-                _positions[i] = _positions[i - 1] - toFront * GetGap(_scales[i - 1], _scales[i]);
+                Vector2 position = _positions[i - 1] - toFront * GetGap(_scales[i - 1], _scales[i]);
+
+                // 머리가 급하게 돌면 마디가 뒤로 밀려나므로 마디도 막는다
+                _positions[i] = ClampToArea(position, _radiuses[i]);
 
                 _bodies[i].MovePosition(_positions[i]);
                 _bodies[i].MoveRotation(DirectionToAngle(toFront));
@@ -122,5 +159,11 @@ namespace Members.PSW._01.Code.BossSystem
 
         private static float DirectionToAngle(Vector2 direction) =>
             Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireCube(moveArea.center, moveArea.size);
+        }
     }
 }

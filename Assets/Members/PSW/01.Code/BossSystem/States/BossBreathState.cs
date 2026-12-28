@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.States
 {
-    /// <summary>예고하며 조준 → 천천히 따라 돌며 산성 불 뿜기 → 후딜.</summary>
+    /// <summary>예고하며 조준 → 산성 불을 뿜으며 추적 → 후딜.</summary>
     public class BossBreathState : BossState
     {
         private enum Phase { Warning, Breath, Recover }
@@ -44,7 +44,7 @@ namespace Members.PSW._01.Code.BossSystem.States
                         StartBreath();
                     break;
                 case Phase.Breath:
-                    LookAtTarget();
+                    ChaseTarget();
                     UpdateDamage();
                     if (Time.time >= _phaseEndTime)
                         StartRecover();
@@ -62,12 +62,22 @@ namespace Members.PSW._01.Code.BossSystem.States
                 _move.SetDirection((Vector2)_boss.Target.position - _move.HeadPosition);
         }
 
+        private void ChaseTarget()
+        {
+            LookAtTarget();
+
+            // 바로 앞에서는 멈춰야 머리가 지나치지 않고 불이 계속 플레이어를 향한다
+            float distance = _boss.Target == null
+                ? 0f
+                : Vector2.Distance(_boss.Target.position, _move.HeadPosition);
+            _move.SpeedMultiplier = _data.breathSpeed * Mathf.InverseLerp(_data.stopDistance, _data.slowDistance, distance);
+        }
+
         private void StartBreath()
         {
             _warning.Stop();
             _breath.Play();
             _nextDamageTime = 0f;
-            _move.SpeedMultiplier = _data.breathSpeed;
             _move.TurnMultiplier = _data.breathTurn;
             SetPhase(Phase.Breath, _data.breathTime);
         }

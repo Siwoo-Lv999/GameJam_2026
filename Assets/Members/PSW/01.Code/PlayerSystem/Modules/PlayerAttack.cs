@@ -1,0 +1,208 @@
+using _LumenLib.ModuleSystem;
+using Members.PSW._01.Code.CombatSystem;
+using Members.PSW._01.Code.PlayerSystem.States;
+using UnityEngine;
+
+namespace Members.PSW._01.Code.PlayerSystem.Modules
+{
+    /// <summary>
+    /// 마우스 쪽으로 상하좌우 베기. 이동, 점프, 갈고리와 동시에 쓸 수 있어서 상태로 나누지 않는다.
+    /// 맞힐 대상(레이어)은 같은 오브젝트의 AttackModule에서 정한다.
+    /// </summary>
+    [RequireComponent(typeof(AttackModule))]
+    public class PlayerAttack : MonoModule
+    {
+        [Header("Slash")]
+        [SerializeField] private int damage = 5;
+        [Tooltip("몸에서 판정 중심까지의 거리이자 판정 반지름")]
+        [SerializeField] private float reach = 1.35f;
+        [SerializeField] private float cooldown = 0.27f;
+        [Tooltip("베기 시작부터 판정이 남아 있는 시간")]
+        [SerializeField] private float hitTime = 0.08f;
+        [SerializeField] private float slashTime = 0.17f;
+        [SerializeField] private float attackBufferTime = 0.13f;
+
+        [Header("On Hit")]
+        [Tooltip("옆으로 벴을 때 뒤로 밀리는 속도")]
+        [SerializeField] private float recoilSpeed = 5f;
+        [Tooltip("아래로 벴을 때 튀어 오르는 속도 (점프 속도 배율)")]
+        [SerializeField] private float pogoJumpMultiplier = 0.8f;
+        [Tooltip("갈고리로 다가간 적을 벴을 때 떠오르는 속도")]
+        [SerializeField] private float hoverHitUpSpeed = 6f;
+
+        [Header("Visual")]
+        [Tooltip("오른쪽(+X)을 향해 그려진 스프라이트")]
+        [SerializeField] private SpriteRenderer slashEffect;
+        [SerializeField] private float sweepAngle = 35f;
+
+        // 세로로 조금 더 기울어야 위아래 베기가 나간다
+        private const float VerticalAimRatio = 1.15f;
+        private const float DownHitThreshold = -0.6f;
+
+        public bool IsSlashing { get; private set; }
+
+        private PlayerController _player;
+        private PlayerMover _mover;
+        private PlayerDash _dash;
+        private GrappleHookModule _hook;
+        private GroundChecker _ground;
+        private PlayerFlip _flip;
+        private AttackModule _attack;
+        private Camera _camera;
+
+        private Vector2 _direction;
+        private float _slashTimer;
+        private float _cooldownEnd;
+        private float _bufferEnd;
+        private bool _hasHit;
+        private float _sweepSign = 1f;
+
+        public override void Initialize(ModuleOwner owner)
+        {
+            base.Initialize(owner);
+
+            _player = owner as PlayerController;
+            _mover = owner.GetModule<PlayerMover>();
+            _dash = owner.GetModule<PlayerDash>();
+            _hook = owner.GetModule<GrappleHookModule>();
+            _ground = owner.GetModule<GroundChecker>();
+            _flip = owner.GetModule<PlayerFlip>();
+
+            _attack = GetComponent<AttackModule>();
+            _attack.ChangeHitRange(reach);
+
+            slashEffect.enabled = false;
+            _player.Input.OnAttack += HandleAttack;
+        }
+
+        private void OnDestroy()
+        {
+            if (_player != null)
+                _player.Input.OnAttack -= HandleAttack;
+        }
+
+        private void HandleAttack() => _bufferEnd = Time.time + attackBufferTime;
+
+        /// <summary>피격처럼 밖에서 베기를 끊어야 할 때 쓴다.</summary>
+        public void Cancel()
+        {
+            IsSlashing = false;
+            slashEffect.enabled = false;
+            _flip.Unlock();
+        }
+
+        private void FixedUpdate()
+        {
+            bool isPressed = Time.time < _bufferEnd;
+            if (isPressed && Time.time >= _cooldownEnd && !_hook.IsRushing)
+                StartSlash();
+
+            if (!IsSlashing) return;
+
+            if (!_hasHit && _slashTimer < hitTime)
+                TryHit();
+
+            _slashTimer += Time.fixedDeltaTime;
+            if (_slashTimer >= slashTime)
+                Cancel();
+        }
+
+        private void StartSlash()
+        {
+            _bufferEnd = 0f;
+            _cooldownEnd = Time.time + cooldown;
+
+            if (_dash.IsDashing)
+                _player.ChangeState(PlayerState.Air);
+
+            _direction = GetDirection();
+            _slashTimer = 0f;
+            _hasHit = false;
+            _sweepSign = -_sweepSign;
+            IsSlashing = true;
+
+            _flip.LockFacing(_direction.x);
+            slashEffect.enabled = true;
+            UpdateEffect();
+        }
+
+        private Vector2 GetDirection()
+        {
+            Vector2 position = _player.Rb.position;
+
+            // 갈고리로 다가간 적은 조준하지 않아도 그쪽으로 벤다
+            if (_hook.IsHovering && _hook.Enemy != null)
+            {
+                Vector2 toEnemy = (Vector2)_hook.Enemy.ClosestPoint(position) - position;
+                if (toEnemy.sqrMagnitude > 0.0001f)
+                    return toEnemy.normalized;
+            }
+
+            if (_camera == null) _camera = Camera.main;
+            if (_camera == null) return Vector2.right * _flip.FacingDir;
+
+            Vector2 toMouse = (Vector2)_camera.ScreenToWorldPoint(_player.Input.PointerPosition) - position;
+
+            bool isVertical = Mathf.Abs(toMouse.y) > Mathf.Abs(toMouse.x) * VerticalAimRatio;
+            bool isDownOnGround = toMouse.y < 0f && _ground.IsGround;
+            if (isVertical && !isDownOnGround)
+                return toMouse.y > 0f ? Vector2.up : Vector2.down;
+
+            return Vector2.right * (Mathf.Abs(toMouse.x) > 0.01f ? Mathf.Sign(toMouse.x) : _flip.FacingDir);
+        }
+
+        private void TryHit()
+        {
+            _hasHit = _attack.TryAttack(_player.Rb.position + _direction * reach, damage);
+            if (!_hasHit) return;
+
+            bool wasHovering = _hook.IsHovering;
+            if (wasHovering)
+                _player.ChangeState(PlayerState.Air);
+
+            Vector2 velocity = _player.Rb.linearVelocity;
+
+            if (_direction.y < DownHitThreshold)
+            {
+                velocity.y = _mover.JumpPower * pogoJumpMultiplier;
+                _mover.ResetAirJump();
+                _dash.ResetDash();
+            }
+            else if (wasHovering)
+            {
+                velocity.y = hoverHitUpSpeed;
+            }
+            else if (!_hook.IsControlling && Mathf.Abs(_direction.x) > 0.5f)
+            {
+                velocity.x = -_direction.x * recoilSpeed;
+            }
+
+            _player.Rb.linearVelocity = velocity;
+        }
+
+        private void LateUpdate()
+        {
+            if (IsSlashing) UpdateEffect();
+        }
+
+        private void UpdateEffect()
+        {
+            float progress = Mathf.Clamp01(_slashTimer / slashTime);
+            float sweep = Mathf.Lerp(-sweepAngle, sweepAngle * 0.3f, 1f - (1f - progress) * (1f - progress));
+            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
+
+            slashEffect.transform.rotation = Quaternion.Euler(0f, 0f, angle + sweep * _sweepSign);
+            slashEffect.flipY = _sweepSign < 0f;
+
+            Color color = slashEffect.color;
+            color.a = 1f - progress * progress;
+            slashEffect.color = color;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position + transform.right * reach, reach);
+        }
+    }
+}

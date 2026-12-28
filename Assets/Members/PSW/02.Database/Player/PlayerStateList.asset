@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f72609441d21146947955d78de057d, type: 3}
+  m_Name: PlayerStateList
+  m_EditorClassIdentifier: LumenLib.FsmSystem.Runtime::_LumenLib.FsmSystem.Runtime.StateListSO
+  generatePath: 
+  enumName: PlayerState
+  states:
+  - {fileID: 11400000, guid: 923e0d45a1a80a0409bcafb56c6dff0a, type: 2}
+  - {fileID: 11400000, guid: ed0f0b5a5e249de469ab646786c29b5d, type: 2}
+  - {fileID: 11400000, guid: 3ad6a6d599cd6f24e92c89c638c87913, type: 2}
+  - {fileID: 11400000, guid: b1b1451356605e64ca9bf35ac166ca24, type: 2}
+  - {fileID: 11400000, guid: 8155d2db43848d7439c76af42c49bfcd, type: 2}
