@@ -15,6 +15,9 @@ namespace Members.KJS._01.Scripts.Modules
         private Vector2 _size;
         private float _endTime;
         private float _damageTime;
+        private Color _baseTint;
+        private float _nextBead;
+        private static readonly Color Amber = new Color32(255,189,86,255);
 
         public override bool IsFinished => !net.enabled;
 
@@ -23,6 +26,7 @@ namespace Members.KJS._01.Scripts.Modules
             base.Initialize(owner);
             _data = GetData<NetAttackDataSo>();
             _body = owner.GetComponent<Collider2D>();
+            _baseTint = net.color;
             net.enabled = false;
         }
 
@@ -41,6 +45,9 @@ namespace Members.KJS._01.Scripts.Modules
             net.enabled = true;
             net.transform.position = _center;
             net.transform.localScale = _size;
+            _nextBead = Time.time;
+            _enemy.Motion?.Strike(foot);
+            CombatParticles.Instance.Pulse(foot, Amber, 1.7f);
         }
 
         public override void Tick()
@@ -51,8 +58,19 @@ namespace Members.KJS._01.Scripts.Modules
                 return;
             }
 
+            float remaining = _endTime - Time.time;
+            float beat = .5f + .5f*Mathf.Cos(remaining * (remaining < .6f ? 32 : 9));
+            net.color = Color.Lerp(_baseTint, Color.white, beat*.34f);
+            if (Time.time >= _nextBead)
+            {
+                _nextBead = Time.time + .105f;
+                float offset = Mathf.PingPong((_data.duration-remaining)*1.9f,1)*_size.x*.48f;
+                for (int i=-1; i<=1; i+=2)
+                    CombatParticles.Instance.Trace(_center+Vector2.right*(offset*i),Vector2.up*.35f,Amber,.105f,true);
+            }
             if (Time.time < _damageTime || !TryFindTarget(out HealthModule target)) return;
             _damageTime = Time.time + _data.damageInterval;
+            CombatParticles.Instance.Pulse(new Vector2(target.transform.position.x,_center.y),Amber,.78f);
             target.CastDamage(_enemy.Info.damage);
         }
 

@@ -33,6 +33,7 @@ namespace Members.KJS._01.Scripts.Modules
             _movement.LookAt(_target);
             _movement.SetVelocity(_direction * _data.leapSpeed);
             _movement.Jump(_data.jumpSpeed);
+            _enemy.Motion?.Leap(_direction);
             Tick();
         }
 

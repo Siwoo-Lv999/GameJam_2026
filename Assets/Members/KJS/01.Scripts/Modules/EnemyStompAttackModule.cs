@@ -17,6 +17,8 @@ namespace Members.KJS._01.Scripts.Modules
         private float _rightReach;
         private float _moved;
         private float _step;
+        private float _nextDust;
+        private static readonly Color Dust = new Color32(194,151,255,255);
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -34,6 +36,9 @@ namespace Members.KJS._01.Scripts.Modules
             _leftReach = GroundPath.GetReach(_foot, -1f, _data.waveReach, _data.waveSize.y, _movement.SolidFilter);
             _rightReach = GroundPath.GetReach(_foot, 1f, _data.waveReach, _data.waveSize.y, _movement.SolidFilter);
             _moved = 0f;
+            _nextDust = 0;
+            _enemy.Motion?.Strike(_foot);
+            CombatParticles.Instance.Pulse(_foot,Dust,2.6f);
             Tick();
         }
 
@@ -44,6 +49,12 @@ namespace Members.KJS._01.Scripts.Modules
             DrawWave(leftWave, -1f, _leftReach);
             DrawWave(rightWave, 1f, _rightReach);
 
+            if (_moved >= _nextDust)
+            {
+                _nextDust = _moved + .46f;
+                if (leftWave.enabled) CombatParticles.Instance.Trace(GetWaveCenter(-1),new Vector2(.3f,.54f),Dust,.19f);
+                if (rightWave.enabled) CombatParticles.Instance.Trace(GetWaveCenter(1),new Vector2(-.3f,.54f),Dust,.19f);
+            }
             if (TryHit(out HealthModule target))
                 PlayerEffects.Get(target).Launch(Vector2.up * _data.popSpeed);
             if (!leftWave.enabled && !rightWave.enabled) Finish();
@@ -72,7 +83,9 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void DrawWave(SpriteRenderer wave, float direction, float reach)
         {
+            bool visible = wave.enabled;
             wave.enabled = _moved + _data.waveSize.x * 0.5f <= reach;
+            if (visible && !wave.enabled) CombatParticles.Instance.Splash(wave.transform.position, Vector2.up,Dust,5);
             wave.transform.position = GetWaveCenter(direction);
             wave.transform.localScale = _data.waveSize;
         }

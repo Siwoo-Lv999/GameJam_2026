@@ -15,6 +15,8 @@ namespace Members.KJS._01.Scripts.Modules
         [SerializeField] private SpriteRenderer bell;
         private Sprite _bellTop, _whole;
         private Vector3 _basePosition;
+        private float _nextRing;
+        private static readonly Color Lilac = new Color32(231,169,255,255);
 
         private readonly List<RaycastHit2D> _walls = new();
         private StretchAttackDataSo _data;
@@ -57,7 +59,15 @@ namespace Members.KJS._01.Scripts.Modules
             if (_rig) _rig.Aim(Origin, _direction, _data.windup, _data.neckWidth);
         }
 
-        public override void Execute() => Tick();
+        public override void Execute()
+        {
+            if (_bellTop)
+            {
+                CombatParticles.Instance.Pulse(Origin,Lilac,1.38f);
+                _nextRing = 0;
+            }
+            Tick();
+        }
 
         public override void Tick()
         {
@@ -67,6 +77,7 @@ namespace Members.KJS._01.Scripts.Modules
                 _length -= _data.retractSpeed * Time.deltaTime;
                 if (_length <= 0f)
                 {
+                    if (_bellTop) CombatParticles.Instance.Pulse(Origin,Lilac,1.15f);
                     Finish();
                     RestoreParts();
                     neck.enabled = false;
@@ -81,6 +92,12 @@ namespace Members.KJS._01.Scripts.Modules
                 if (hit || _length >= reach)
                 {
                     _isRetracting = true;
+                    if (_bellTop)
+                    {
+                        Vector2 tip = Origin+_direction*_length;
+                        CombatParticles.Instance.Pulse(tip,Lilac,hit ? 1.85f : 1.1f);
+                        CombatParticles.Instance.Splash(tip,_direction,Lilac,hit ? 10 : 5);
+                    }
                     CanBeParried = false;
                 }
             }
@@ -138,6 +155,12 @@ namespace Members.KJS._01.Scripts.Modules
                 if (!preview)
                 {
                     stalk.enabled = true;
+                    if (Time.time >= _nextRing)
+                    {
+                        _nextRing = Time.time+.054f;
+                        CombatParticles.Instance.Trace(Origin+_direction*length,-_direction*.19f,Lilac,.34f,true);
+                    }
+                    width *= 1 + (_isRetracting ? .14f : .07f)*Mathf.Sin(length*5);
                     bell.sprite = _bellTop;
                     float bellHeight = _bellTop.bounds.size.y * Mathf.Abs(bell.transform.lossyScale.y);
                     length = Mathf.Max(.06f * scale, length - bellHeight);

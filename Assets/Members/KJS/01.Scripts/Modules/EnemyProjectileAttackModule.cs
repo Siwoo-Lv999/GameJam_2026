@@ -34,11 +34,14 @@ namespace Members.KJS._01.Scripts.Modules
 
             Vector2 position = _enemy.transform.position;
             Vector2 direction = (_target - position).normalized;
+            _enemy.Motion?.Fire(direction);
             for (int i = 0; i < _data.projectileCount; i++)
             {
                 Vector2 shot = Quaternion.Euler(0f, 0f, 360f / _data.projectileCount * i) * direction;
                 EnemyProjectile projectile = Instantiate(_data.projectilePrefab, position, Quaternion.identity);
                 if (_data.projectileCount > 1) projectile.transform.right = shot;
+                if (_enemy.Info.name == "Volvox") projectile.EnableColony();
+                else if (_enemy.Info.name == "Radiolarian") projectile.EnableSpine(shot);
                 projectile.Launch(shot * _data.projectileSpeed, _enemy.Info.damage, _data.projectileLifetime);
             }
         }

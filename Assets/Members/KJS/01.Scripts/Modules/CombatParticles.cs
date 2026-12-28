@@ -20,7 +20,7 @@ namespace Members.KJS._01.Scripts.Modules
             public SpriteRenderer view;
             public Vector2 origin, travel;
             public float start, life, size;
-            public bool ring, inward;
+            public bool ring, inward, straight;
         }
 
         private readonly Drop[] _pool = new Drop[144];
@@ -58,7 +58,7 @@ namespace Members.KJS._01.Scripts.Modules
         }
 
         private void Emit(Vector2 origin, Vector2 travel, Color color, float size, float life,
-            bool ring = false, bool inward = false)
+            bool ring = false, bool inward = false, bool straight = false)
         {
             ref Drop d = ref _pool[_next];
             _next = (_next + 1) % _pool.Length;
@@ -79,6 +79,7 @@ namespace Members.KJS._01.Scripts.Modules
             d.size = size;
             d.ring = ring;
             d.inward = inward;
+            d.straight = straight;
             Draw(ref d, 0);
         }
 
@@ -93,6 +94,12 @@ namespace Members.KJS._01.Scripts.Modules
                     .09f + i % 4 * .044f, .22f + i % 5 * .035f, i % 5 == 0);
             }
         }
+
+        public void Trace(Vector2 point, Vector2 travel, Color color, float size, bool ring = false) =>
+            Emit(point, travel, color, size, .18f, ring, straight: true);
+
+        public void Pulse(Vector2 point, Color color, float size) =>
+            Emit(point, Vector2.zero, color, size, .22f, true);
 
         public void Ripple(Vector2 point, float size) =>
             Emit(point, Vector2.zero, new Color(.83f,1f,1f), size, .17f, true);
@@ -120,7 +127,7 @@ namespace Members.KJS._01.Scripts.Modules
             bool wave = d.travel == Vector2.zero;
             float ease = t * (2 - t);
             Vector2 pos = d.origin + d.travel * (d.inward ? t*t : ease);
-            if (!wave && !d.inward) pos.y -= .52f * t*t;
+            if (!wave && !d.inward && !d.straight) pos.y -= .52f * t*t;
             float width = d.size * (wave ? .15f + ease : 1f - t*t);
             d.view.transform.position = pos;
             d.view.transform.localScale = new Vector3(width * (d.ring ? 1 : 1.7f - ease*.7f),width,1);

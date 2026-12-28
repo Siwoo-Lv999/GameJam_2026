@@ -24,6 +24,7 @@ namespace Members.KJS._01.Scripts.Modules
             if (Time.time < _readyTime || !_detection.TryGetTouchingTarget(out HealthModule target, 1.1f)) return;
 
             _readyTime = Time.time + _enemy.Info.damageCooldown;
+            _enemy.Motion?.Contact(target.transform.position);
             target.CastDamage(_enemy.Info.damage);
         }
     }

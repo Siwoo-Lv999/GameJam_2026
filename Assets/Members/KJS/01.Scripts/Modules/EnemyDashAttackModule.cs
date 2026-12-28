@@ -35,6 +35,7 @@ namespace Members.KJS._01.Scripts.Modules
             // 플레이어를 벽에 밀어붙여 거리를 다 못 가도 끝나게 한다.
             _endTime = Time.time + _data.dashDistance / _data.dashSpeed + 0.1f;
             _movement.SetVelocity(_direction * _data.dashSpeed);
+            _enemy.Motion?.Dash(_direction);
         }
 
         public override void Tick()
@@ -53,6 +54,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void EndDash()
         {
+            _enemy.Motion?.Brake(_dashesLeft <= 0, _data.dashInterval);
             if (_dashesLeft <= 0)
             {
                 Finish();
@@ -63,6 +65,7 @@ namespace Members.KJS._01.Scripts.Modules
             _movement.Stop();
             ResetHit();
             if (_detection.HasTarget) Aim(_detection.TargetPosition);
+            _enemy.Motion?.Aim(_direction);
             _isWaiting = true;
             _nextDashTime = Time.time + _data.dashInterval;
         }

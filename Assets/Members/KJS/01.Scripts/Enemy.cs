@@ -14,6 +14,7 @@ namespace Members.KJS._01.Scripts
 
         private StateMachine _stateMachine;
 
+        internal CellMotion Motion { get; private set; }
         public EnemyInfoSo Info => enemyInfoSo;
         public EnemyStateType CurrentState { get; private set; }
         public bool IsDead => CurrentState == EnemyStateType.Dead;
@@ -29,7 +30,7 @@ namespace Members.KJS._01.Scripts
             }
 
             base.Awake();
-            gameObject.AddComponent<EnemyFeedbackModule>().Bind(this);
+            Motion = gameObject.AddComponent<EnemyFeedbackModule>().Bind(this);
             _stateMachine = new StateMachine(gameObject, stateList.states);
         }
 
