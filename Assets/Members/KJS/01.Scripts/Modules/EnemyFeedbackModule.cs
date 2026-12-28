@@ -13,6 +13,7 @@ namespace Members.KJS._01.Scripts.Modules
         private SpriteRenderer _view;
         private Transform _visual;
         private Vector3 _scale, _position;
+        private Quaternion _restRotation;
         private Color _baseColor, _tint;
         private Material _normal;
         private float _hitAt = -10, _windupAt, _bubbleAt;
@@ -20,7 +21,7 @@ namespace Members.KJS._01.Scripts.Modules
         private Vector2 _direction;
         private float _power;
 
-        public void Bind(Enemy enemy)
+        internal CellMotion Bind(Enemy enemy)
         {
             _enemy = enemy;
             _move = enemy.GetModule<EnemyMovementModule>();
@@ -30,8 +31,9 @@ namespace Members.KJS._01.Scripts.Modules
             if (!_visual || !_visual.TryGetComponent(out _view))
             {
                 enabled = false;
-                return;
+                return null;
             }
+            _restRotation = _visual.localRotation;
             _scale = _visual.localScale;
             _position = _visual.localPosition;
             _baseColor = _view.color;
@@ -39,12 +41,15 @@ namespace Members.KJS._01.Scripts.Modules
             _tint = enemy.Info.name switch
             {
                 "Chlorella" or "Volvox" or "Hydra" => new Color32(160,249,92,255),
-                "Tardigrade" or "Bladderwort" or "Lacrymaria" => new Color32(183,133,255,255),
+                "Lacrymaria" => new Color32(255,103,109,255),
+                "Tardigrade" or "Bladderwort" => new Color32(183,133,255,255),
                 "Planarian" or "PlanarianHalf" or "Radiolarian" => new Color32(255,117,174,255),
                 "Kinorhynch" or "Diatom" or "Foraminifera" => new Color32(255,184,80,255),
                 _ => new Color32(79,229,225,255)
             };
+            if (_attack && _attack.Data is SwarmAttackDataSo swarm) _tint = swarm.tint;
             enemy.OnEnemyDead += Died;
+            return CellMotion.Create(enemy, _view, _move, _tint);
         }
 
         private void Died(Enemy enemy) => _hitAt = Time.time;
@@ -61,9 +66,11 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void Restore()
         {
+            _enemy?.Motion?.Restore();
             if (!_deformed || !_view) return;
             _visual.localPosition = _position;
             _visual.localScale = _scale;
+            if (_attack is EnemySwarmAttackModule) _visual.localRotation = _restRotation;
             _view.color = _baseColor;
             _view.sharedMaterial = _normal;
             _deformed = false;
@@ -82,6 +89,7 @@ namespace Members.KJS._01.Scripts.Modules
         {
             if (_popped || !_view) return;
             float age = Time.time - _hitAt;
+            if (_enemy.IsDead && _enemy.Motion?.AnimateSplit(age) == true) return;
             if (_enemy.IsDead && age >= .1f)
             {
                 _popped = true;
@@ -111,6 +119,17 @@ namespace Members.KJS._01.Scripts.Modules
                 return;
             }
 
+            Anticipate();
+            _enemy.Motion?.Animate();
+            if (_attack is EnemySwarmAttackModule swarm && _enemy.CurrentState != EnemyStateType.Stun)
+            {
+                _deformed = true;
+                swarm.Animate(_visual);
+            }
+        }
+
+        private void Anticipate()
+        {
             if (!_charging || !_attack || !_attack.Data) return;
             float windup = _attack.Data.windup;
             float elapsed = Time.time - _windupAt;
@@ -127,12 +146,30 @@ namespace Members.KJS._01.Scripts.Modules
                     _visual.position -= Vector3.right * (side * progress * .22f);
                     shape += new Vector2(-.2f,.13f) * progress;
                     break;
-                case EnemyLeapAttackModule or EnemyJumpAttackModule or EnemyStompAttackModule:
+                case EnemyLeapAttackModule or EnemyJumpAttackModule:
                     _visual.position -= Vector3.up * (_view.bounds.extents.y * .27f * progress);
                     shape += new Vector2(.19f,-.27f) * progress;
                     break;
                 case EnemyProjectileAttackModule or EnemyBubbleAttackModule or EnemyNetAttackModule:
                     shape *= 1 + .24f * progress;
+                    if (_attack is EnemyProjectileAttackModule && _target.HasTarget && _enemy.Info.name == "Radiolarian" && Time.time >= _bubbleAt)
+                    {
+                        _bubbleAt = Time.time + .075f;
+                        Vector2 center = _enemy.transform.position;
+                        Vector2 direction = (_target.TargetPosition-center).normalized;
+                        int count = ((ProjectileAttackDataSo)_attack.Data).projectileCount;
+                        for (int i=0; i<count; i++)
+                        {
+                            Vector2 ray = Quaternion.Euler(0,0,360f/count*i)*direction;
+                            if (ray == Vector2.zero) break;
+                            CombatParticles.Instance.Trace(center+ray*(_view.bounds.extents.x+.08f),ray*.42f,_tint,.105f);
+                        }
+                    }
+                    break;
+                case EnemyStompAttackModule:
+                    float lift = Mathf.Sin(progress*2.2f);
+                    _visual.position += Vector3.up * (.32f*lift);
+                    shape += new Vector2(-.13f,.22f)*lift;
                     break;
                 case EnemySpinAttackModule:
                     _visual.position += Vector3.right * (Mathf.Sin(progress*progress*60) * .09f * progress);
@@ -155,6 +192,7 @@ namespace Members.KJS._01.Scripts.Modules
         private void OnDisable() => Restore();
         private void OnDestroy()
         {
+            _enemy?.Motion?.Dispose();
             if (_enemy) _enemy.OnEnemyDead -= Died;
         }
     }

@@ -9,7 +9,7 @@ namespace Members.KJS._01.Scripts.Modules
     public class EnemyJumpAttackModule : EnemyBodyAttackModule
     {
         private const float MaxJumpTime = 3f;
-        private const float MarkHeight = 0.15f;
+        private const float MarkHeight = 0.78f;
 
         [SerializeField] private SpriteRenderer mark;
 
@@ -106,7 +106,7 @@ namespace Members.KJS._01.Scripts.Modules
         private void DrawMark()
         {
             mark.enabled = true;
-            mark.transform.position = _landing + Vector2.up * _footHeight;
+            mark.transform.position = _landing + Vector2.up * (_footHeight + MarkHeight * .27f);
             mark.transform.localScale = new Vector3(_data.hitRadius * 2f, MarkHeight, 1f) / mark.transform.parent.lossyScale.x;
         }
     }

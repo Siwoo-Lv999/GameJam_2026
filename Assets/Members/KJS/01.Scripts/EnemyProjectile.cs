@@ -9,6 +9,40 @@ namespace Members.KJS._01.Scripts
         [SerializeField] private LayerMask whatIsTarget;
         private int _damage;
         private bool _isDone;
+        private Transform _colony;
+        private float _nextTrail;
+        private Vector2 _spine;
+        private Color _swarmTint;
+
+        internal void SetSwarmTint(Color color) => _swarmTint = color;
+        private static readonly Color Rose = new Color32(255,117,174,255);
+
+        internal void EnableSpine(Vector2 shot) => _spine = shot;
+
+        internal void EnableColony()
+        {
+            _colony = transform.Find("Visual");
+        }
+
+        private void Update()
+        {
+            if (_isDone) return;
+            if (_swarmTint.a > 0 && Time.time >= _nextTrail)
+            {
+                _nextTrail = Time.time+.16f;
+                Modules.CombatParticles.Instance.Trace(transform.position,-transform.right*.2f,_swarmTint,.105f,true);
+            }
+            if (_spine != Vector2.zero && Time.time >= _nextTrail)
+            {
+                _nextTrail = Time.time + .115f;
+                Modules.CombatParticles.Instance.Trace((Vector2)transform.position-_spine*.24f,-_spine*.26f,Rose,.105f);
+            }
+            if (!_colony) return;
+            _colony.Rotate(0, 0, 420f * Time.deltaTime);
+            if (Time.time < _nextTrail) return;
+            _nextTrail = Time.time + .075f;
+            Modules.CombatParticles.Instance.MintTrail(_colony.position);
+        }
 
         public void Launch(Vector2 velocity, int damage, float lifetime)
         {
@@ -30,6 +64,14 @@ namespace Members.KJS._01.Scripts
                 return;
 
             _isDone = true;
+            if (_swarmTint.a > 0) Modules.CombatParticles.Instance.Pulse(transform.position,_swarmTint,.66f);
+            if (_spine != Vector2.zero)
+                Modules.CombatParticles.Instance.Splash(transform.position,-_spine,Rose,4);
+            if (_colony)
+            {
+                Modules.CombatParticles.Instance.Splash(_colony.position, Vector2.zero, new Color32(160,249,92,255), 9);
+                Modules.CombatParticles.Instance.Ripple(_colony.position, 1.25f);
+            }
             Destroy(gameObject);
         }
     }

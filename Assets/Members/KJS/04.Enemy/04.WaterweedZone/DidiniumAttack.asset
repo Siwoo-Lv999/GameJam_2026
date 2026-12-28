@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da70a31cb109ff61d656fb63dab02386, type: 3}
   m_Name: DidiniumAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.DashAttackDataSo
-  attackRange: 5.5
-  windup: 0.35
-  recovery: 0.9
+  attackRange: 6.05
+  windup: 0.298
+  recovery: 0.72
   canBeParried: 1
-  dashSpeed: 18
-  dashDistance: 6
+  dashSpeed: 20.16
+  dashDistance: 6.6
   horizontalOnly: 0
   stopOnHit: 1
   dashCount: 3
-  dashInterval: 0.35
+  dashInterval: 0.28

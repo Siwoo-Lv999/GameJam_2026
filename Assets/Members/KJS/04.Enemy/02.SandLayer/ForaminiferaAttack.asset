@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 574e3bb0275a28be8233f1d7d677bbd9, type: 3}
   m_Name: ForaminiferaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.NetAttackDataSo
-  attackRange: 3
-  windup: 0.7
-  recovery: 0.8
+  attackRange: 3.3
+  windup: 0.595
+  recovery: 0.64
   canBeParried: 0
-  reach: 3.5
-  height: 0.6
+  reach: 3.85
+  height: 0.66
   duration: 4
-  damageInterval: 1
+  damageInterval: 0.85
   moveRate: 0.35
   jumpRate: 0.6

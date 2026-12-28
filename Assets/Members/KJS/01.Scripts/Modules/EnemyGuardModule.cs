@@ -9,6 +9,9 @@ namespace Members.KJS._01.Scripts.Modules
         [SerializeField] private SpriteRenderer shell;
         [SerializeField, Range(0f, 1f)] private float damageReduction = 0.5f;
         private Enemy _enemy;
+        private Vector3 _shellSize;
+        private Color _shellColor;
+        private float _blocked = -1;
 
         public bool IsGuarding => _enemy.CurrentState == EnemyStateType.Chase;
 
@@ -17,14 +20,28 @@ namespace Members.KJS._01.Scripts.Modules
             base.Initialize(owner);
             _enemy = (Enemy)owner;
             shell.enabled = false;
+            _shellSize = shell.transform.localScale;
+            _shellColor = shell.color;
         }
 
-        public int Reduce(int damage) =>
-            IsGuarding ? Mathf.Max(1, Mathf.RoundToInt(damage * (1f - damageReduction))) : damage;
+        public int Reduce(int damage)
+        {
+            if (IsGuarding)
+            {
+                _blocked = Time.time;
+                CombatParticles.Instance.Pulse(shell.bounds.center,new Color32(255,211,93,255),2.15f);
+            }
+            return IsGuarding ? Mathf.Max(1, Mathf.RoundToInt(damage * (1f - damageReduction))) : damage;
+        }
 
         private void Update()
         {
-            if (_enemy != null) shell.enabled = IsGuarding;
+            if (!_enemy) return;
+            shell.enabled = IsGuarding;
+            if (!shell.enabled) return;
+            float hit = Mathf.Max(0,1-(Time.time-_blocked)/.22f);
+            shell.transform.localScale = _shellSize*(1+.035f*Mathf.Sin(Time.time*7)+hit*.14f);
+            shell.color = Color.Lerp(_shellColor,new Color(1,.83f,.35f,1),hit);
         }
     }
 }

@@ -90,6 +90,7 @@ namespace Members.KJS._01.Scripts.Modules
         private void Face(Vector2 target)
         {
             _facing = target.x < Origin.x ? -1f : 1f;
+            lid.flipX = _facing < 0f;
             lid.transform.localPosition = new Vector3(_lidPosition.x * _facing, _lidPosition.y);
         }
 

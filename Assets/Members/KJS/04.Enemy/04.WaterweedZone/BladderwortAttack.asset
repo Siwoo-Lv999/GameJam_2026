@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd5ab623df7b91c0b276d84ab6000af1, type: 3}
   m_Name: BladderwortAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SnapAttackDataSo
-  attackRange: 2.4
-  windup: 0.3
-  recovery: 1.2
+  attackRange: 2.64
+  windup: 0.255
+  recovery: 0.96
   canBeParried: 1
-  size: {x: 1.7, y: 1.8}
+  size: {x: 1.87, y: 1.98}
   holdTime: 1
   spitSpeed: {x: 16, y: 8}

@@ -15,10 +15,10 @@ MonoBehaviour:
   enemyName: "\ud074\ub85c\ub810\ub77c"
   enemySprite: {fileID: -5192648571465720089, guid: 1b2e22d5411c2b389c0bdb47b70e787f, type: 3}
   enemySpeed: 2
-  health: 4
+  health: 9
   damage: 0
-  damageCooldown: 3
-  maxHealth: 4
+  damageCooldown: 2.4
+  maxHealth: 9
   maxDamage: 0
   detectRange: 8
   loseRange: 11

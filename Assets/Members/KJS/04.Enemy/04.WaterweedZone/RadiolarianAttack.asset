@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d46e3df93612a125fb652a1183767e20, type: 3}
   m_Name: RadiolarianAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.ProjectileAttackDataSo
-  attackRange: 6
-  windup: 0.7
-  recovery: 0.5
+  attackRange: 6.6
+  windup: 0.595
+  recovery: 0.4
   canBeParried: 0
   projectilePrefab: {fileID: 577181973425963958, guid: 80e759be9ad7bbaa6411132ffd73d499, type: 3}
-  projectileSpeed: 5
+  projectileSpeed: 5.5
   projectileLifetime: 4
   keepDistance: 5
   projectileCount: 8

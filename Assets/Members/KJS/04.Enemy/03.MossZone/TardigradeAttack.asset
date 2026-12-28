@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90ea1d7e3f07f5706264fdeffd97e6ed, type: 3}
   m_Name: TardigradeAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.StompAttackDataSo
-  attackRange: 5
-  windup: 0.7
-  recovery: 0.8
+  attackRange: 5.5
+  windup: 0.595
+  recovery: 0.64
   canBeParried: 1
-  waveSize: {x: 0.6, y: 0.5}
-  waveSpeed: 9
-  waveReach: 7
+  waveSize: {x: 0.66, y: 0.55}
+  waveSpeed: 10.08
+  waveReach: 7.7
   popSpeed: 11

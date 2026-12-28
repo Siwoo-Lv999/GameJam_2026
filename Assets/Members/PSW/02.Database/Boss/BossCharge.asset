@@ -16,12 +16,12 @@ MonoBehaviour:
   className: Members.PSW._01.Code.BossSystem.States.BossChargeState, Assembly-CSharp
   assetIndex: 2
   animHash: {fileID: 0}
-  warningTime: 0.7
+  warningTime: 0.595
   aimLockTime: 0.15
   warningSpeed: 0.15
   warningTurn: 2.5
   chargeTime: 0.45
-  chargeSpeed: 4
+  chargeSpeed: 4.4
   damage: 1
-  recoverTime: 0.6
+  recoverTime: 0.48
   recoverSpeed: 0.3

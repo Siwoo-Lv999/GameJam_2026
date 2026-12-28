@@ -38,6 +38,7 @@ namespace Members.KJS._01.Scripts.Modules
             EnemyBubble bubble = Instantiate(_data.bubblePrefab, position, Quaternion.identity);
             bubble.Release(new Vector2(_data.bubbleSpeed.x * side, _data.bubbleSpeed.y), _data.liftSpeed, _data.bubbleLifetime);
             _bubbles.Add(bubble);
+            _enemy.Motion?.Fire(new Vector2(side, .45f).normalized);
         }
     }
 }

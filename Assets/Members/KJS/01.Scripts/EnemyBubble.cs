@@ -11,10 +11,29 @@ namespace Members.KJS._01.Scripts
 
         private float _liftSpeed;
         private bool _isDone;
+        private SpriteRenderer _surface;
+        private Vector2 _size;
+        private float _born, _next;
+        private static readonly Color Foam = new Color32(121,241,255,255);
+
+        private void Update()
+        {
+            if (!_surface || _isDone) return;
+            float age = Time.time - _born;
+            float wave = .07f * Mathf.Sin(age*13) + .16f * Mathf.Max(0,1-age/.16f);
+            _surface.size = Vector2.Scale(_size,new Vector2(1-wave,1+wave));
+            if (Time.time < _next) return;
+            _next = Time.time + .19f;
+            Modules.CombatParticles.Instance.Trace(transform.position,
+                new Vector2(.23f*Mathf.Sin(age*17),.66f),Foam,.14f,true);
+        }
 
         public void Release(Vector2 velocity, float liftSpeed, float lifetime)
         {
             _liftSpeed = liftSpeed;
+            _surface = GetComponent<SpriteRenderer>();
+            if (_surface) _size = _surface.size;
+            _born = Time.time;
             GetComponent<Rigidbody2D>().linearVelocity = velocity;
             Destroy(gameObject, lifetime);
         }
@@ -31,6 +50,8 @@ namespace Members.KJS._01.Scripts
                 return;
 
             _isDone = true;
+            Modules.CombatParticles.Instance.Pulse(transform.position,Foam,1.45f);
+            Modules.CombatParticles.Instance.Splash(transform.position, Vector2.up,Foam,7);
             Destroy(gameObject);
         }
     }

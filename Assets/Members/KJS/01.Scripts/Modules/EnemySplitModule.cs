@@ -32,10 +32,15 @@ namespace Members.KJS._01.Scripts.Modules
             if (_enemy != null) _enemy.OnEnemyDead -= HandleDead;
         }
 
-        private void HandleDead(Enemy enemy) => Invoke(nameof(Split), splitDelay);
+        private void HandleDead(Enemy enemy)
+        {
+            enemy.Motion?.BeginSplit(splitDelay);
+            Invoke(nameof(Split), splitDelay);
+        }
 
         private void Split()
         {
+            _enemy.Motion?.FinishSplit();
             SpawnHalf(-1f);
             SpawnHalf(1f);
         }

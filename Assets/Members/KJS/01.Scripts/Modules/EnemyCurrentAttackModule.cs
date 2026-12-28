@@ -46,6 +46,7 @@ namespace Members.KJS._01.Scripts.Modules
         {
             _endTime = Time.time + _data.duration;
             area.enabled = true;
+            area.flipX = _facing < 0f;
             area.transform.position = Center;
             area.transform.localScale = new Vector3(_data.size.x, _data.size.y, 1f) / area.transform.parent.lossyScale.x;
             Tick();
