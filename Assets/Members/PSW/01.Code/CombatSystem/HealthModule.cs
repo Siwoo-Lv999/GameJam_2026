@@ -13,13 +13,15 @@ namespace Members.PSW._01.Code.CombatSystem
         [field:SerializeField]public int Health { get; private set; }
         public bool IsDead { get; private set; }
 
-        private void Start()
+        private void Awake()
         {
             Health = MaxHealth;
         }
 
         public void CastDamage(int value)
         {
+            if(IsDead) return;
+            
             Health = Mathf.Clamp(Health - value, 0, MaxHealth);
             OnDamage?.Invoke();
             
@@ -27,13 +29,21 @@ namespace Members.PSW._01.Code.CombatSystem
             {
                 IsDead = true;
                 OnDead?.Invoke();
+                Dead();
             }
         }
 
         public void Heal(int value)
         {
+            if(IsDead) return;
+            
             Health = Mathf.Clamp(Health + value, 0, MaxHealth);
             OnHeal?.Invoke();
+        }
+
+        public virtual void Dead()
+        {
+            //사망 처리
         }
     }
 }

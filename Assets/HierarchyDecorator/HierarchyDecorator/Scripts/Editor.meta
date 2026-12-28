@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Feel/MMTools/Accessories/Editor.meta
+guid: dfee77c6ad7a3a84a9945f68b5164175
+========
 guid: f6281b38eab01014eb80b37dc90c371c
+>>>>>>>> base:Assets/HierarchyDecorator/HierarchyDecorator/Scripts/Editor.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
