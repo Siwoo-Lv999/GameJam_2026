@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using _LumenLib.AnimatorSystem;
 using _LumenLib.ModuleSystem;
 using Members.PSW._01.Code.CombatSystem;
@@ -30,6 +31,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float pogoJumpMultiplier = 0.8f;
         [Tooltip("갈고리로 맞힌 적을 벴을 때 떠오르는 속도")]
         [SerializeField] private float hoverHitUpSpeed = 6f;
+        [Tooltip("체액이 튀는 레이어. AttackModule이 때리는 레이어와 같게 둔다")]
+        [SerializeField] private LayerMask whatIsEnemy;
 
         [Header("Visual")]
         [Tooltip("오른쪽(+X)을 향해 그려진 스프라이트")]
@@ -52,6 +55,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private PlayerFlip _flip;
         private PlayerAnimator _animator;
         private AttackModule _attack;
+        private PlayerFeedback _feedback;
         private Camera _camera;
 
         private Vector2 _direction;
@@ -60,6 +64,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private float _bufferEnd;
         private bool _hasHit;
         private float _sweepSign = 1f;
+        private readonly List<Vector2> _hitPoints = new();
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -72,6 +77,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _ground = owner.GetModule<GroundChecker>();
             _flip = owner.GetModule<PlayerFlip>();
             _animator = owner.GetModule<PlayerAnimator>();
+            _feedback = owner.GetModule<PlayerFeedback>();
 
             _attack = GetComponent<AttackModule>();
             _attack.ChangeHitRange(reach);
@@ -159,10 +165,16 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private void TryHit()
         {
-            _hasHit = _attack.TryAttack(_player.Rb.position + _direction * reach, damage);
+            Vector2 center = _player.Rb.position + _direction * reach;
+
+            // 맞고 죽으면 콜라이더가 꺼지므로 때리기 전에 찾아 둔다
+            FindHitPoints(center);
+            _hasHit = _attack.TryAttack(center, damage);
             if (!_hasHit) return;
 
             bool wasHovering = _hook.IsHovering;
+            PlayFeedback(wasHovering);
+
             if (wasHovering)
                 _player.ChangeState(PlayerState.Air);
 
@@ -184,6 +196,24 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             }
 
             _player.Rb.linearVelocity = velocity;
+        }
+
+        private void FindHitPoints(Vector2 center)
+        {
+            _hitPoints.Clear();
+            foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, reach, whatIsEnemy))
+            {
+                if (hit.TryGetComponent(out HealthModule health) && !health.IsDead)
+                    _hitPoints.Add(hit.ClosestPoint(_player.Rb.position));
+            }
+        }
+
+        private void PlayFeedback(bool isAmbush)
+        {
+            foreach (Vector2 point in _hitPoints)
+                _feedback.PlaySplash(point, _direction, isAmbush);
+
+            if (isAmbush) _feedback.PlayAmbush(_direction);
         }
 
         private void LateUpdate()

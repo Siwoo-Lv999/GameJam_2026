@@ -110,6 +110,7 @@ MonoBehaviour:
   shadeStart: 0.2
   shadeLength: 3.5
   vineMaterial: {fileID: 2100000, guid: 37c6d65a86eff214aa0952923c7dec62, type: 2}
+  waterMaterial: {fileID: 2100000, guid: 14621242f800a924895fd336eeb93170, type: 2}
   vineArea: 70
   vineSpan: {x: 5, y: 14}
   vineSag: {x: 0.15, y: 0.35}

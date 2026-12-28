@@ -24,7 +24,7 @@ namespace Members.PSW._01.Code.MapSystem
     public class MapGenerator : MonoBehaviour
     {
         /// <summary>같은 시드에서 다른 맵이 나오게 생성 코드나 설정을 바꾸면 올린다. 예전 저장은 버려진다.</summary>
-        public const int Version = 2;
+        public const int Version = 3;
 
         [SerializeField] private MapSettingsSO settings;
         [Tooltip("첫 구역에 입구와 최종 보스방이 있고, 나머지 구역에는 보스방이 하나씩 있다")]

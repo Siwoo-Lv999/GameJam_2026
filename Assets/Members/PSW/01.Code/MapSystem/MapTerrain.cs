@@ -30,6 +30,13 @@ namespace Members.PSW._01.Code.MapSystem
         private const int MaxHill = 4;
         private const int Headroom = 4;
 
+        private const int MaxPoolDepth = 3;
+        private const int MinPoolWidth = 18;
+        // 물과 구멍, 물 없는 방 사이에 남기는 디딜 곳
+        private const int PoolBank = 2;
+        // 아래층 천장이 뚫리지 않게 남기는 두께
+        private const int PoolBed = 2;
+
         private const int SideMargin = 22;
         private const int BottomMargin = 14;
         private const int DropDepth = 10;
@@ -52,10 +59,13 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>지상에서 하늘이 뚫린 가로 범위</summary>
         public RectInt SkyArea { get; }
         public RectInt StartHole { get; }
+        /// <summary>물이 찬 웅덩이. y는 물가 땅의 점, 폭은 파낸 점의 수다.</summary>
+        public IReadOnlyList<RectInt> Pools => _pools;
 
         private readonly bool[,] _solid;
         // 바위나 장식으로 막으면 안 되는 빈 곳
         private readonly bool[,] _keep;
+        private readonly List<RectInt> _pools = new();
         private readonly IReadOnlyList<MapZone> _zones;
         private readonly System.Random[] _randoms;
         private readonly float[] _depths;
@@ -112,6 +122,9 @@ namespace Members.PSW._01.Code.MapSystem
                 for (int y = room.Cells.yMin + 1; !room.IsBossRoom && y < room.Cells.yMax; y++)
                     AddSteps(new Vector2Int(room.Cells.xMin, y));
             }
+
+            // 언덕이 물가를 피해 가게 먼저 판다
+            AddPools(layout);
 
             RaiseGround(SkyArea.xMin, SkyArea.xMax, SurfaceY);
             RaiseRoomGrounds(layout);
@@ -205,6 +218,8 @@ namespace Members.PSW._01.Code.MapSystem
                 int x = cell.x * CellWidth + random.Next(Wall + halfWidth + 1, CellWidth - Wall - halfWidth - 1);
                 int floor = GetFloor(cell);
                 int y = floor;
+                if (IsPool(x, floor))
+                    while (!IsSolid(x, y)) y--;
                 while (y < floor + 4 && IsSolid(x, y + 1)) y++;
 
                 if (!IsFlat(x, y, halfWidth)) continue;
@@ -215,6 +230,9 @@ namespace Members.PSW._01.Code.MapSystem
             position = default;
             return false;
         }
+
+        private bool IsPool(int x, int floor) =>
+            _pools.Exists(pool => pool.y == floor && x >= pool.xMin && x < pool.xMax);
 
         private bool IsFlat(int centerX, int y, int halfWidth)
         {
@@ -412,6 +430,132 @@ namespace Members.PSW._01.Code.MapSystem
                 Fill(new RectInt(SkyArea.xMin + left, y, SkyArea.width - left - right, 1), false);
             }
         }
+
+        #endregion
+
+        #region Pool
+
+        /// <summary>가로로 이어진 일반 방들을 한 묶음으로 골라 바닥 전체를 얕은 물에 잠기게 한다.</summary>
+        private void AddPools(MapLayout layout)
+        {
+            // 물은 방의 맨 아래층에만 찬다
+            Dictionary<Vector2Int, MapRoom> rooms = new();
+            foreach (MapRoom room in layout.Rooms)
+                if (room.Type == RoomType.Normal && _zones[room.Zone].waterChance > 0f)
+                    for (int x = room.Cells.xMin; x < room.Cells.xMax; x++)
+                        rooms[new Vector2Int(x, room.Cells.yMin)] = room;
+
+            foreach (MapRoom room in layout.Rooms)
+            {
+                Vector2Int first = room.Cells.position;
+                if (!rooms.ContainsKey(first) || IsJoined(rooms, first)) continue;
+
+                Vector2Int last = first;
+                while (IsJoined(rooms, last + Vector2Int.right)) last.x++;
+
+                // 같은 시드에서 물 말고 다른 것은 달라지지 않게 난수를 따로 쓴다
+                MapZone zone = _zones[room.Zone];
+                System.Random random = new(zone.seed ^ (first.x * 73856093) ^ (first.y * 19349663));
+                if (random.NextDouble() < zone.waterChance)
+                    Flood(first.x * CellWidth, (last.x + 1) * CellWidth, GetFloor(first));
+            }
+        }
+
+        // 왼쪽 칸과 같은 방이거나 통로로 이어져 있는지
+        private static bool IsJoined(Dictionary<Vector2Int, MapRoom> rooms, Vector2Int cell)
+        {
+            if (!rooms.TryGetValue(cell, out MapRoom room)) return false;
+            if (!rooms.TryGetValue(cell + Vector2Int.left, out MapRoom left) || left.Zone != room.Zone) return false;
+            return room == left || room.Links.Exists(link => !link.IsVertical && link.Cell == cell);
+        }
+
+        private void Flood(int xMin, int xMax, int floor)
+        {
+            int[] depths = GetPoolDepths(xMin, xMax, floor);
+            for (int start = 0; start < depths.Length; start++)
+            {
+                if (depths[start] == 0) continue;
+
+                int end = start;
+                while (end < depths.Length && depths[end] > 0) end++;
+                if (end - start >= MinPoolWidth)
+                    DigPool(xMin + start, floor, depths, start, end);
+                start = end;
+            }
+        }
+
+        // 벽에는 바로 닿고, 땅으로 이어지는 쪽은 걸어 나올 수 있게 한 칸씩 얕아진다
+        private int[] GetPoolDepths(int xMin, int xMax, int floor)
+        {
+            int[] depths = new int[xMax - xMin];
+            bool[] isWall = new bool[depths.Length];
+
+            for (int i = 0; i < depths.Length; i++)
+            {
+                int x = xMin + i;
+                isWall[i] = IsSolid(x, floor + 1);
+                if (isWall[i] || IsNearDrop(x, floor)) continue;
+
+                depths[i] = 1 + Mathf.RoundToInt(Mathf.PerlinNoise(_noiseOffset.x + x * 0.09f, _noiseOffset.y + floor) * 2f);
+                for (int near = -1; near <= 1; near++)
+                    depths[i] = Mathf.Min(depths[i], Mathf.Max(0, GetThickness(x + near, floor) - PoolBed));
+            }
+
+            // 묶음의 양 끝이 벽이 아니면 물 없는 방과 이어진 통로다
+            for (int i = 0; i < depths.Length; i++)
+            {
+                if (!IsSolid(xMin - 1, floor + 1)) depths[i] = Mathf.Min(depths[i], Mathf.Max(0, i - PoolBank));
+                if (!IsSolid(xMax, floor + 1)) depths[i] = Mathf.Min(depths[i], Mathf.Max(0, depths.Length - 1 - i - PoolBank));
+            }
+
+            for (int i = 1; i < depths.Length; i++)
+                if (!isWall[i - 1]) depths[i] = Mathf.Min(depths[i], depths[i - 1] + 1);
+            for (int i = depths.Length - 2; i >= 0; i--)
+                if (!isWall[i + 1]) depths[i] = Mathf.Min(depths[i], depths[i + 1] + 1);
+            return depths;
+        }
+
+        private bool IsNearDrop(int x, int floor)
+        {
+            for (int near = x - PoolBank; near <= x + PoolBank; near++)
+                if (!IsSolid(near, floor)) return true;
+            return false;
+        }
+
+        private int GetThickness(int x, int floor)
+        {
+            int thickness = 0;
+            while (thickness < MaxPoolDepth + PoolBed && IsSolid(x, floor - thickness)) thickness++;
+            return thickness;
+        }
+
+        private void DigPool(int xMin, int floor, int[] depths, int start, int end)
+        {
+            for (int i = start; i < end; i++)
+                for (int y = 0; y < depths[i]; y++)
+                    Keep(xMin + i - start, floor - y);
+            _pools.Add(new RectInt(xMin, floor, end - start, 1));
+        }
+
+        /// <summary>웅덩이 왼쪽 물가부터 오른쪽 물가까지 한 점마다 잰 땅 표면의 높이</summary>
+        public float[] GetPoolFloors(RectInt pool)
+        {
+            float[] floors = new float[pool.width + 2];
+            for (int i = 0; i < floors.Length; i++)
+            {
+                int y = pool.y;
+                while (!IsSolid(pool.xMin - 1 + i, y)) y--;
+                floors[i] = y + SurfaceOffset;
+            }
+
+            // 벽 쪽 끝은 비탈이 아니라 수직이다
+            if (IsPoolWall(pool.xMin - 1, pool.y)) floors[0] = floors[1];
+            if (IsPoolWall(pool.xMax, pool.y)) floors[^1] = floors[^2];
+            return floors;
+        }
+
+        /// <summary>웅덩이 끝 점이 물가가 아니라 벽인지</summary>
+        public bool IsPoolWall(int x, int floor) => IsSolid(x, floor + 1);
 
         #endregion
 

@@ -8,12 +8,16 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
     public class PlayerAnimator : MonoModule
     {
         private Animator _animator;
+        private SpriteRenderer _renderer;
 
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
             _animator = GetComponent<Animator>();
+            _renderer = GetComponent<SpriteRenderer>();
         }
+
+        public void SetVisible(bool value) => _renderer.enabled = value;
 
         /// <summary>애니메이터의 bool 파라미터를 바꾼다. 해시가 없는 상태면 아무것도 하지 않는다.</summary>
         public void SetBool(AnimationHashSO hash, bool value)

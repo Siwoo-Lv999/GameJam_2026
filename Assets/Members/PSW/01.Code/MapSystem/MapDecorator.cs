@@ -13,6 +13,9 @@ namespace Members.PSW._01.Code.MapSystem
         private const int BackOrder = -1;
         private const int ShadeOrder = 3;
         private const int FrontOrder = 4;
+        // 플레이어와 적보다 앞에 그려서 물에 잠겨 보이게 한다
+        private const int WaterOrder = 11;
+        private const float WaterGap = 0.2f;
         private const float PatchScale = 0.09f;
 
         [SerializeField] private MapDecorationSO settings;
@@ -40,6 +43,7 @@ namespace Members.PSW._01.Code.MapSystem
 
             CreateShade(terrain, ground, map);
             CreateVines(terrain, ground, player, map);
+            CreateWaters(terrain, ground, player, map);
         }
 
         #region Decoration
@@ -241,6 +245,36 @@ namespace Members.PSW._01.Code.MapSystem
             line.positionCount = points.Length;
             line.SetPositions(points);
             return line;
+        }
+
+        #endregion
+
+        #region Water
+
+        private void CreateWaters(MapTerrain terrain, TilemapRenderer ground, Transform player, Transform map)
+        {
+            Transform parent = new GameObject("Waters").transform;
+            parent.SetParent(map, false);
+
+            foreach (RectInt pool in terrain.Pools)
+            {
+                float[] floors = terrain.GetPoolFloors(pool);
+                float surface = pool.y + MapTerrain.SurfaceOffset - WaterGap;
+                for (int i = 0; i < floors.Length; i++)
+                    floors[i] -= surface;
+
+                MapWater water = new GameObject("Water").AddComponent<MapWater>();
+                water.transform.SetParent(parent, false);
+                water.transform.position = new Vector3(pool.xMin - 1, surface);
+                water.Setup(player, _zones[terrain.GetZone(pool.xMin + pool.width / 2, pool.y)].waterColor, floors, new Vector2(
+                    terrain.IsPoolWall(pool.xMin - 1, pool.y) ? MapTerrain.SurfaceOffset : 0f,
+                    terrain.IsPoolWall(pool.xMax, pool.y) ? MapTerrain.SurfaceOffset : 0f));
+
+                MeshRenderer waterRenderer = water.GetComponent<MeshRenderer>();
+                waterRenderer.sharedMaterial = settings.waterMaterial;
+                waterRenderer.sortingLayerID = ground.sortingLayerID;
+                waterRenderer.sortingOrder = WaterOrder;
+            }
         }
 
         #endregion

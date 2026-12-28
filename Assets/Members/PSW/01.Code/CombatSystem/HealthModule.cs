@@ -18,7 +18,7 @@ namespace Members.PSW._01.Code.CombatSystem
             Health = MaxHealth;
         }
 
-        public void CastDamage(int value)
+        public virtual void CastDamage(int value)
         {
             if(IsDead) return;
             
@@ -33,7 +33,7 @@ namespace Members.PSW._01.Code.CombatSystem
             }
         }
 
-        public void Heal(int value)
+        public virtual void Heal(int value)
         {
             if(IsDead) return;
             

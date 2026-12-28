@@ -27,13 +27,22 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float gravity = 48f;
         [SerializeField] private float maxFallSpeed = 24f;
 
+        [Header("Water")]
+        [Tooltip("물속에서 걷는 속도 배율")]
+        [SerializeField, Range(0.1f, 1f)] private float waterMoveMultiplier = 0.6f;
+        [SerializeField] private float waterMaxFallSpeed = 6f;
+        [Tooltip("빠르게 떨어지다 물에 들어왔을 때 줄어드는 정도")]
+        [SerializeField] private float waterFallDrag = 220f;
+
         private const float SnapMinDistance = 0.02f;
 
         public float MoveDirX { get; private set; }
-        public float MoveSpeed => moveSpeed;
+        public float MoveSpeed => IsInWater ? moveSpeed * waterMoveMultiplier : moveSpeed;
         public float JumpPower => jumpPower;
         public float Gravity => gravity;
         public float MaxFallSpeed => maxFallSpeed;
+        /// <summary>물속에서는 걷기와 낙하만 느려진다. 점프, 대시, 갈고리는 그대로다.</summary>
+        public bool IsInWater { get; set; }
 
         private PlayerController _player;
         private GroundChecker _ground;
@@ -103,7 +112,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             bool isJumped = TryJump(ref velocity);
 
             if (!isGround || isJumped)
-                velocity.y = Mathf.Max(velocity.y - gravity * Time.fixedDeltaTime, -maxFallSpeed);
+                velocity.y = GetFallVelocity(velocity.y);
 
             _ground.SetWalking(isGround && !isJumped);
             _wasInAir = !isGround || isJumped;
@@ -131,17 +140,24 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 _player.Rb.position += Vector2.down * (_ground.Distance - Physics2D.defaultContactOffset);
         }
 
+        private float GetFallVelocity(float y)
+        {
+            float next = Mathf.Max(y - gravity * Time.fixedDeltaTime, -maxFallSpeed);
+            if (!IsInWater || next >= -waterMaxFallSpeed) return next;
+            return Mathf.Min(y + waterFallDrag * Time.fixedDeltaTime, -waterMaxFallSpeed);
+        }
+
         private float GetMoveVelocity(float x)
         {
             bool isGround = _ground.IsGround;
-            bool isOverspeed = Mathf.Abs(x) > moveSpeed + 0.2f;
+            bool isOverspeed = Mathf.Abs(x) > MoveSpeed + 0.2f;
             bool keepMomentum = MoveDirX == Mathf.Sign(x) || (!isGround && MoveDirX == 0f);
 
             // 갈고리로 얻은 속도는 바로 자르지 않고 서서히 줄인다
             if (isOverspeed && keepMomentum)
                 return Mathf.MoveTowards(x, 0f, (isGround ? groundOverspeedDrag : airOverspeedDrag) * Time.fixedDeltaTime);
 
-            return Mathf.MoveTowards(x, MoveDirX * moveSpeed,
+            return Mathf.MoveTowards(x, MoveDirX * MoveSpeed,
                 (isGround ? groundAcceleration : airAcceleration) * Time.fixedDeltaTime);
         }
 

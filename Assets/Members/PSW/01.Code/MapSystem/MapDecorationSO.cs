@@ -50,5 +50,9 @@ namespace Members.PSW._01.Code.MapSystem
         public Vector2 vineSag = new(0.15f, 0.35f);
         [Tooltip("잎까지 포함한 그림의 높이 (칸)")]
         public Vector2 vineWidth = new(0.75f, 1.05f);
+
+        [Header("Water")]
+        [Tooltip("메시를 그릴 수 있는 셰이더(PSW/2D/Water)를 써야 한다. 색은 구역에서 정한다")]
+        public Material waterMaterial;
     }
 }

@@ -21,5 +21,8 @@ namespace Members.PSW._01.Code.MapSystem
         public Color decorationTint = Color.white;
         [Tooltip("덩굴에 곱하는 색. 타일보다 어둡게 둔다")]
         public Color vineColor = new(0.3f, 0.3f, 0.3f);
+        [Tooltip("이어진 일반 방들의 바닥이 물에 잠길 확률")]
+        [Range(0f, 1f)] public float waterChance;
+        public Color waterColor = new(0.16f, 0.5f, 0.72f, 0.5f);
     }
 }
