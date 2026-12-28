@@ -11,6 +11,10 @@ namespace Members.KJS._01.Scripts.Modules
         private const float AimLineWidth = 0.06f;
 
         [SerializeField] private SpriteRenderer neck;
+        [SerializeField] private SpriteRenderer stalk;
+        [SerializeField] private SpriteRenderer bell;
+        private Sprite _bellTop, _whole;
+        private Vector3 _basePosition;
 
         private readonly List<RaycastHit2D> _walls = new();
         private StretchAttackDataSo _data;
@@ -28,6 +32,16 @@ namespace Members.KJS._01.Scripts.Modules
             base.Initialize(owner);
             _data = GetData<StretchAttackDataSo>();
             _rig = GetComponent<LacrymariaNeck>();
+            if (bell && stalk)
+            {
+                // The resting sprite already contains its foot. Only lift the upper bell.
+                _whole = _enemy.Info.enemySprite;
+                _basePosition = bell.transform.localPosition;
+                Rect rect = _whole.rect;
+                rect.yMin += rect.height * .405f;
+                _bellTop = Sprite.Create(_whole.texture, rect, new Vector2(_whole.pivot.x / rect.width, 0f),
+                    _whole.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            }
             neck.enabled = false;
         }
 
@@ -54,7 +68,7 @@ namespace Members.KJS._01.Scripts.Modules
                 if (_length <= 0f)
                 {
                     Finish();
-                    if (_rig) _rig.Hide();
+                    RestoreParts();
                     neck.enabled = false;
                     return;
                 }
@@ -78,7 +92,7 @@ namespace Members.KJS._01.Scripts.Modules
         public override void End()
         {
             base.End();
-            if (_rig) _rig.Hide();
+            RestoreParts();
             neck.enabled = false;
         }
 
@@ -94,9 +108,48 @@ namespace Members.KJS._01.Scripts.Modules
             return count > 0 ? _walls[0].distance + radius : _data.reach;
         }
 
+        private void RestoreParts()
+        {
+            if (_rig) _rig.Hide();
+            if (!_bellTop) return;
+            stalk.enabled = false;
+            if (bell.sprite == _bellTop) bell.sprite = _whole;
+            bell.transform.localPosition = _basePosition;
+        }
+
+        private void OnDisable()
+        {
+            if (neck) neck.enabled = false;
+            if (bell && stalk) RestoreParts();
+        }
+
+        private void OnDestroy()
+        {
+            if (_bellTop) Destroy(_bellTop);
+        }
+
         private void Draw(float length, float width)
         {
             neck.enabled = true;
+            if (_bellTop)
+            {
+                bool preview = width == AimLineWidth;
+                float scale = Mathf.Abs(neck.transform.parent.lossyScale.x);
+                if (!preview)
+                {
+                    stalk.enabled = true;
+                    bell.sprite = _bellTop;
+                    float bellHeight = _bellTop.bounds.size.y * Mathf.Abs(bell.transform.lossyScale.y);
+                    length = Mathf.Max(.06f * scale, length - bellHeight);
+                    bell.transform.position = Origin + _direction * length;
+                }
+                neck.sortingOrder = preview ? -1 : 0;
+                neck.color = preview ? new Color(1, .8f, 1, .68f) : Color.white;
+                neck.transform.SetPositionAndRotation(Origin + _direction * (length * .5f),
+                    Quaternion.Euler(0, 0, Angle - 90f));
+                neck.transform.localScale = new Vector3(width / scale, length / scale, 1f);
+                return;
+            }
             neck.transform.SetPositionAndRotation(Origin + _direction * (length * 0.5f), Quaternion.Euler(0f, 0f, Angle));
             neck.transform.localScale = new Vector3(length, width, 1f) / neck.transform.parent.lossyScale.x;
         }

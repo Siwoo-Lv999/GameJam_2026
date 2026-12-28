@@ -83,6 +83,8 @@ namespace Members.KJS._01.Scripts.Modules
             tentacle.enabled = true;
             tentacle.transform.position = Origin + Direction * (reach * 0.5f);
             tentacle.transform.up = Direction;
+            tentacle.flipX = _side < 0f;
+            tentacle.color = width == AimLineWidth ? new Color(1, 1, 1, .65f) : Color.white;
             tentacle.transform.localScale = new Vector3(width, reach, 1f);
         }
 

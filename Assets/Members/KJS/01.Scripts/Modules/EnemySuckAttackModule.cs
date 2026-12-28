@@ -42,6 +42,7 @@ namespace Members.KJS._01.Scripts.Modules
         {
             _endTime = Time.time + _data.duration;
             area.enabled = true;
+            area.flipX = _facing < 0f;
             area.transform.position = AreaCenter;
             area.transform.localScale = _data.size;
         }

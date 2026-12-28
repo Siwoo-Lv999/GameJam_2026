@@ -7,7 +7,7 @@ namespace Members.KJS._01.Scripts.Modules
     // 땅속에서 멈춰 자리를 표시한 뒤 튀어나와 위에 있는 플레이어를 띄운다. 그 뒤 recovery 동안 밖에 드러나 있다.
     public class EnemyBurstAttackModule : EnemyBodyAttackModule
     {
-        private const float MarkHeight = 0.15f;
+        private const float MarkHeight = 0.49f;
 
         [SerializeField] private SpriteRenderer mark;
 
@@ -30,7 +30,7 @@ namespace Members.KJS._01.Scripts.Modules
             base.Begin(target);
             _burrow.Burrow();
             mark.enabled = true;
-            mark.transform.position = _burrow.Foot;
+            mark.transform.position = _burrow.Foot + Vector2.up * (MarkHeight * .31f);
             mark.transform.localScale = new Vector3(_data.size.x, MarkHeight, 1f);
         }
 
