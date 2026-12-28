@@ -1,0 +1,17 @@
+{
+    "name": "LumenLib.SoundSystem.Runtime",
+    "rootNamespace": "",
+    "references": [
+        "ServiceLocator_assembly",
+        "LumenLib.PoolingSystem.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
