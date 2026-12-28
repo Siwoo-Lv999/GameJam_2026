@@ -10,7 +10,7 @@ namespace Members.PSW._01.Code.CombatSystem
         public event Action OnHeal;
         
         [field:SerializeField] public int MaxHealth { get; private set; }
-        public int Health { get; private set; }
+        [field:SerializeField]public int Health { get; private set; }
         public bool IsDead { get; private set; }
 
         private void Start()

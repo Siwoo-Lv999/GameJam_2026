@@ -14,9 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
   enemyName: "\uC544\uBA54\uBC14"
   enemySprite: {fileID: -5877994353016066691, guid: 23af0ffb4c6064449813874fba89bcc1, type: 3}
-  enemySpeed: 2
+  enemySpeed: 5
   health: 10
   damage: 3
   damageCooldown: 2
   maxHealth: 10
   maxDamage: 3
+  detectRange: 8
+  loseRange: 11
+  attackRange: 2.5
+  attackWindup: 0.45
+  attackRecovery: 0.3
+  hitStunTime: 0.2
+  parryStunTime: 1
+  deadDelay: 0.3
