@@ -86,9 +86,38 @@ namespace Members.KJS._01.Scripts.Modules
             return false;
         }
 
+        private Vector2 _push;
+        private float _remainingPush;
+
+        public void Knockback(Vector2 direction, float distance)
+        {
+            if (this is EnemyFixedMovementModule || !_rigidbody.simulated) return;
+            if (this is EnemyGroundMovementModule) direction.y = 0f;
+            if (direction == Vector2.zero) return;
+            _push = direction * (distance / 0.1f);
+            _remainingPush = 0.1f;
+        }
+
         private void FixedUpdate()
         {
-            if (_rigidbody != null) ApplyVelocity();
+            if (_rigidbody == null || !_rigidbody.simulated) return;
+            if (_remainingPush > 0f)
+            {
+                float step = Mathf.Min(_remainingPush, Time.fixedDeltaTime);
+                _remainingPush -= step;
+                Vector2 speed = _push * (step / Time.fixedDeltaTime);
+                if (this is EnemyGroundMovementModule)
+                    _rigidbody.linearVelocityX = IsLedgeAhead(_push.normalized) ? 0f : speed.x;
+                else
+                    _rigidbody.linearVelocity = speed;
+                return;
+            }
+            if (_push != Vector2.zero)
+            {
+                _rigidbody.linearVelocityX = 0f;
+                _push = Vector2.zero;
+            }
+            ApplyVelocity();
         }
     }
 }

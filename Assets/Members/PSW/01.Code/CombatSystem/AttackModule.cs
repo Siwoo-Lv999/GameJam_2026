@@ -12,7 +12,7 @@ namespace Members.PSW._01.Code.CombatSystem
             hitRange = range;
         }
         
-        public bool TryAttack(Vector2 pos, int damage)
+        public bool TryAttack(Vector2 pos, int damage, System.Action<HealthModule, Vector2> onHit = null)
         {
             bool isHit = false;
             Collider2D[] hits = Physics2D.OverlapCircleAll(pos, hitRange, whatIsTarget);
@@ -24,7 +24,10 @@ namespace Members.PSW._01.Code.CombatSystem
                     if(healthModule.IsDead)
                         continue;
                     
+                    Vector2 point = hit.ClosestPoint(pos);
+                    int before = healthModule.Health;
                     healthModule.CastDamage(damage);
+                    if (healthModule.Health < before) onHit?.Invoke(healthModule, point);
                     isHit =  true;
                 }
             }

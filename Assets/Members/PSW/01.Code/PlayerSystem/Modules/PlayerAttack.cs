@@ -1,4 +1,5 @@
 using _LumenLib.ModuleSystem;
+using Members.KJS._01.Scripts.Modules;
 using Members.PSW._01.Code.CombatSystem;
 using Members.PSW._01.Code.PlayerSystem.States;
 using UnityEngine;
@@ -56,6 +57,24 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private float _bufferEnd;
         private bool _hasHit;
         private float _sweepSign = 1f;
+        private float _dashUntil = -1f, _hookUntil = -1f;
+        private float _power;
+        private int _slashDamage;
+        private Vector3 _slashScale;
+        private CombatFeedback _feedback;
+        private System.Action<HealthModule, Vector2> _onHit;
+
+        private void DashEnded() => _dashUntil = Time.time + 0.12f;
+        private void HookEnded() => _hookUntil = Time.time + 0.15f;
+
+        private void Impact(HealthModule target, Vector2 point)
+        {
+            if (target.TryGetComponent(out EnemyFeedbackModule enemy))
+                enemy.Impact(point, _direction, _power);
+            else
+                CombatParticles.Instance.Splash(point, _direction, Color.cyan, 8);
+            _feedback.Hit(point, _direction, _power, target.IsDead);
+        }
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -70,6 +89,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             _attack = GetComponent<AttackModule>();
             _attack.ChangeHitRange(reach);
+            _feedback = owner.gameObject.AddComponent<CombatFeedback>();
+            _onHit = Impact;
+            _slashScale = slashEffect.transform.localScale;
+            _dash.OnDashEnded += DashEnded;
+            _hook.OnControlEnded += HookEnded;
 
             slashEffect.enabled = false;
             _player.Input.OnAttack += HandleAttack;
@@ -79,6 +103,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         {
             if (_player != null)
                 _player.Input.OnAttack -= HandleAttack;
+            if (_dash != null) _dash.OnDashEnded -= DashEnded;
+            if (_hook != null) _hook.OnControlEnded -= HookEnded;
         }
 
         private void HandleAttack() => _bufferEnd = Time.time + attackBufferTime;
@@ -111,6 +137,17 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         {
             _bufferEnd = 0f;
             _cooldownEnd = Time.time + cooldown;
+
+            bool dash = _dash.IsDashing || Time.time <= _dashUntil;
+            bool hook = _hook.IsHovering || _hook.IsControlling || Time.time <= _hookUntil;
+            float speed = _player.Rb.linearVelocity.magnitude;
+            // A dash has its own bonus. Swing and dive momentum scale up to double damage.
+            float momentum = dash ? 1f : 1f + Mathf.InverseLerp(17f, 24f, speed);
+            _power = Mathf.Max(momentum, hook ? 1.5f : dash ? 1.3f : 1f);
+            _slashDamage = Mathf.FloorToInt(damage * _power + 0.5f);
+            _dashUntil = _hookUntil = -1f;
+            slashEffect.transform.localScale = _slashScale * (dash ? 1.25f : 1f);
+            _attack.ChangeHitRange(reach * (dash ? 1.25f : 1f));
 
             if (_dash.IsDashing)
                 _player.ChangeState(PlayerState.Air);
@@ -153,7 +190,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private void TryHit()
         {
-            _hasHit = _attack.TryAttack(_player.Rb.position + _direction * reach, damage);
+            _hasHit = _attack.TryAttack(_player.Rb.position + _direction * reach, _slashDamage, _onHit);
             if (!_hasHit) return;
 
             bool wasHovering = _hook.IsHovering;
