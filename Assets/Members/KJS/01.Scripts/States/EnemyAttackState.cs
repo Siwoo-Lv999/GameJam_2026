@@ -15,6 +15,7 @@ namespace Members.KJS._01.Scripts.States
 
         public override void Enter()
         {
+            base.Enter();
             Vector2 target = _detection.HasTarget ? _detection.TargetPosition : (Vector2)_owner.transform.position;
             _movement.Stop();
             _movement.LookAt(target);

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 160296747233798815}
   - component: {fileID: 1100209994544767801}
   - component: {fileID: 161728613369422940}
+  - component: {fileID: 744765920865285062}
   m_Layer: 0
   m_Name: Modules
   m_TagString: Untagged
@@ -251,6 +252,7 @@ GameObject:
   m_Component:
   - component: {fileID: 209126364290884610}
   - component: {fileID: 705127717854591845}
+  - component: {fileID: 56915652039034505}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -332,3 +334,38 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &56915652039034505
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404480200893910796}
+  m_Enabled: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: d3c8b4a6bf6bf60024239da6aee66b90, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 1
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &744765920865285062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100798847651791216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ba1eaddd24c06ee8c251038945bce5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyAnimationModule
+  animator: {fileID: 56915652039034505}

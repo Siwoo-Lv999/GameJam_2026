@@ -13,6 +13,7 @@ namespace Members.KJS._01.Scripts.States
 
         public override void Enter()
         {
+            base.Enter();
             _movement.Stop();
             _endTime = Time.time + Info.hitStunTime;
         }

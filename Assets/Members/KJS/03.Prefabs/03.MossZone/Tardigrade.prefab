@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 966703570983998827}
   - component: {fileID: 946665683406157552}
   - component: {fileID: 662155517301504621}
+  - component: {fileID: 736737140630130221}
   m_Layer: 0
   m_Name: Modules
   m_TagString: Untagged
@@ -257,6 +258,7 @@ GameObject:
   m_Component:
   - component: {fileID: 213117859867213233}
   - component: {fileID: 780697684649956515}
+  - component: {fileID: 991313290272874415}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -552,3 +554,38 @@ Transform:
   - {fileID: 213117859867213233}
   m_Father: {fileID: 829640088964615786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &991313290272874415
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 843328956337233161}
+  m_Enabled: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 1e0aad5cf26775ae17b7a8bcbc40fb9d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 1
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &736737140630130221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117575943544258189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ba1eaddd24c06ee8c251038945bce5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyAnimationModule
+  animator: {fileID: 991313290272874415}
