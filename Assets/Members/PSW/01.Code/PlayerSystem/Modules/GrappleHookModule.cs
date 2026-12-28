@@ -7,13 +7,13 @@ using UnityEngine;
 namespace Members.PSW._01.Code.PlayerSystem.Modules
 {
     /// <summary>
-    /// 마우스 방향으로 갈고리를 쏜다. 지형과 고리에는 매달려 가속하고, 적(HealthModule)에게 맞으면 바로 그 뒤로 이동해 잠깐 멈춘다.
+    /// 마우스 방향으로 갈고리를 쏜다. 지형과 고리에는 매달려 가속하고, 적(HealthModule)에게 맞으면 순식간에 뚫고 지나가 그 뒤에서 잠깐 멈춘다.
     /// </summary>
     public class GrappleHookModule : MonoModule
     {
         private enum HookPhase
         {
-            None, Flying, Swing, Hover
+            None, Flying, Swing, Pierce, Hover
         }
 
         [Header("Fire")]
@@ -24,6 +24,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [Tooltip("고리와 적에게 적용하는 조준 보정 반지름")]
         [SerializeField] private float aimRadius = 0.35f;
         [SerializeField] private float fireBufferTime = 0.13f;
+        [Tooltip("쏜 뒤 버튼을 뗀 순간부터 다시 쏠 수 있을 때까지의 시간. 기습에 성공하면 바로 풀린다")]
+        [SerializeField] private float cooldown = 1f;
 
         [Header("Swing")]
         [SerializeField] private float pullAcceleration = 85f;
@@ -35,6 +37,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float releaseJumpMultiplier = 0.62f;
 
         [Header("Enemy")]
+        [Tooltip("적을 뚫고 뒤까지 가는 데 걸리는 시간. 거리와 상관없이 같다")]
+        [SerializeField] private float pierceTime = 0.07f;
+        [Tooltip("뚫고 가는 동안은 계속 무적이고, 도착한 뒤에도 이만큼 이어진다")]
+        [SerializeField] private float pierceInvincibleTime = 0.1f;
         [Tooltip("뒤로 이동했을 때 적과 떨어진 거리")]
         [SerializeField] private float behindGap = 0.3f;
         [Tooltip("맞은 곳에서 이 거리 안에서 빈자리를 찾는다")]
@@ -59,7 +65,9 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         /// <summary>갈고리가 스스로 끝났을 때. Cancel로 끊으면 호출되지 않는다</summary>
         public event Action OnControlEnded;
 
-        public bool IsControlling => _phase is HookPhase.Swing or HookPhase.Hover;
+        public bool IsControlling => _phase is HookPhase.Swing or HookPhase.Pierce or HookPhase.Hover;
+        /// <summary>적을 뚫고 지나가는 중</summary>
+        public bool IsPiercing => _phase == HookPhase.Pierce;
         /// <summary>적 뒤에 멈춰 있는 중</summary>
         public bool IsHovering => _phase == HookPhase.Hover;
         /// <summary>갈고리로 맞힌 적. 없으면 null</summary>
@@ -70,6 +78,9 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private PlayerFlip _flip;
         private PlayerDash _dash;
         private BoxCollider2D _body;
+        private PlayerHealthModule _health;
+        private PlayerFeedback _feedback;
+        private PlayerPierceEffect _pierceEffect;
         private Camera _camera;
 
         private HookPhase _phase;
@@ -77,9 +88,15 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private bool _hasHit;
         private bool _isHeld;
         private float _fireBufferEnd;
+        private float _cooldownEnd;
+        private bool _isWaitingRelease;
         private float _phaseTime;
         private float _flyTime;
         private float _ropeLength;
+        private Vector2 _pierceStart;
+        private Vector2 _pierceEnd;
+        private float _pierceTimer;
+        private LayerMask _excludeLayers;
 
         private ContactFilter2D _filter;
         private readonly List<RaycastHit2D> _hits = new();
@@ -94,6 +111,9 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _flip = owner.GetModule<PlayerFlip>();
             _dash = owner.GetModule<PlayerDash>();
             _body = _player.GetComponent<BoxCollider2D>();
+            _health = _player.GetComponent<PlayerHealthModule>();
+            _feedback = owner.GetModule<PlayerFeedback>();
+            _pierceEffect = owner.GetModule<PlayerPierceEffect>();
 
             _filter.SetLayerMask(whatIsTarget);
             _filter.useTriggers = true;
@@ -115,11 +135,28 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _isHeld = isPressed;
             if (isPressed)
                 _fireBufferEnd = Time.time + fireBufferTime;
+            else if (_isWaitingRelease)
+                StartCooldown();
+        }
+
+        private void StartCooldown()
+        {
+            _isWaitingRelease = false;
+            _cooldownEnd = Time.time + cooldown;
+        }
+
+        /// <summary>쿨타임을 없앤다. 버튼을 아직 누르고 있어도 떼는 순간 쿨타임이 돌지 않는다.</summary>
+        public void ResetCooldown()
+        {
+            _isWaitingRelease = false;
+            _cooldownEnd = 0f;
         }
 
         /// <summary>피격처럼 밖에서 갈고리를 끊어야 할 때 쓴다.</summary>
         public void Cancel()
         {
+            if (IsPiercing) EndPierce(false);
+
             _phase = HookPhase.None;
             Enemy = null;
             SetVisual(false);
@@ -136,7 +173,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private void FixedUpdate()
         {
-            if (Time.time < _fireBufferEnd)
+            if (Time.time < _fireBufferEnd && Time.time >= _cooldownEnd && !IsPiercing)
             {
                 _fireBufferEnd = 0f;
                 Release();
@@ -171,6 +208,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _flip.Flip(direction.x);
             SetPhase(HookPhase.Flying);
             SetVisual(true);
+
+            // 짧게 눌러서 쏘기 전에 이미 뗐으면 바로 쿨타임이 돈다
+            _isWaitingRelease = _isHeld;
+            if (!_isHeld) StartCooldown();
         }
 
         private void FindTarget(Vector2 origin, Vector2 direction)
@@ -240,7 +281,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             if (isEnemyHit)
             {
-                MoveBehindEnemy();
+                StartPierce();
             }
             else
             {
@@ -294,21 +335,76 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         #region Enemy
 
-        private void MoveBehindEnemy()
+        private void StartPierce()
         {
             // 날아가는 동안 적이 움직였을 수 있다
             _hookPoint = Enemy.ClosestPoint(_hookPoint);
+            _player.Rb.linearVelocity = Vector2.zero;
 
-            if (TryFindBehind(out Vector2 position))
+            _pierceStart = _player.Rb.position;
+            _feedback.PlayLatch(_hookPoint, (_hookPoint - _pierceStart).normalized);
+
+            if (!TryFindBehind(out _pierceEnd))
             {
-                _player.Rb.position = position;
-                _player.transform.position = new Vector3(position.x, position.y, _player.transform.position.z);
+                StartHover();
+                return;
             }
 
+            _pierceTimer = 0f;
+            SetPhase(HookPhase.Pierce);
+
+            // 적의 몸에 걸리거나 적을 밀지 않고 지나간다
+            _excludeLayers = _body.excludeLayers;
+            _body.excludeLayers = _excludeLayers | (1 << Enemy.gameObject.layer);
+            _health.StartInvincible(pierceInvincibleTime);
+            _pierceEffect.Begin(_pierceStart, _pierceEnd);
+        }
+
+        // 몇 프레임 만에 끝나서 물리 주기로 움직이면 끊겨 보인다
+        private void Update()
+        {
+            // 꽂힌 순간 게임이 멈춘 동안에는 출발하지 않는다
+            if (!IsPiercing || Time.timeScale <= 0f) return;
+
+            // 도착하기 전에 무적이 풀리지 않게 계속 늘린다
+            _health.StartInvincible(pierceInvincibleTime);
+
+            _pierceTimer += Time.deltaTime;
+            float progress = pierceTime > 0f ? Mathf.Clamp01(_pierceTimer / pierceTime) : 1f;
+
+            SetPosition(Vector2.Lerp(_pierceStart, _pierceEnd, progress));
+            _pierceEffect.Move(progress);
+
+            // 꽂힌 곳을 지나치면 줄이 거꾸로 늘어지므로 감춘다
+            bool isPassed = Vector2.Dot(_hookPoint - _player.Rb.position, _pierceEnd - _pierceStart) <= 0f;
+            if (isPassed) SetVisual(false);
+
+            if (progress < 1f) return;
+
+            EndPierce(true);
+            _feedback.PlayArrive((_pierceEnd - _pierceStart).normalized);
+            StartHover();
+        }
+
+        private void EndPierce(bool isArrived)
+        {
+            _body.excludeLayers = _excludeLayers;
+            _pierceEffect.End(isArrived, _hookPoint);
+        }
+
+        private void StartHover()
+        {
             _player.Rb.linearVelocity = Vector2.zero;
             _flip.Flip(_hookPoint.x - _player.Rb.position.x);
             SetPhase(HookPhase.Hover);
             SetVisual(false);
+        }
+
+        private void SetPosition(Vector2 position)
+        {
+            _player.Rb.position = position;
+            _player.Rb.linearVelocity = Vector2.zero;
+            _player.transform.position = new Vector3(position.x, position.y, _player.transform.position.z);
         }
 
         // 뒤가 벽이나 바닥으로 막혀 있으면 다른 뒤쪽, 위, 앞 순서로 빈자리를 찾는다

@@ -15,11 +15,15 @@ namespace Members.PSW._01.Code.PlayerSystem
 
         private float _invincibleEnd;
 
+        /// <summary>지금부터 duration초 동안 데미지를 받지 않는다. 이미 더 길게 무적이면 그대로 둔다.</summary>
+        public void StartInvincible(float duration) =>
+            _invincibleEnd = Mathf.Max(_invincibleEnd, Time.time + duration);
+
         public override void CastDamage(int value)
         {
             if (value <= 0 || IsInvincible) return;
 
-            _invincibleEnd = Time.time + invincibleTime;
+            StartInvincible(invincibleTime);
             base.CastDamage(Mathf.Min(value, MaxDamagePerHit));
         }
     }

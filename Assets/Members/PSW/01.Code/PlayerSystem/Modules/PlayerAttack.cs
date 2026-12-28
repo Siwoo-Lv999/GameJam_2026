@@ -105,7 +105,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private void FixedUpdate()
         {
             bool isPressed = Time.time < _bufferEnd;
-            if (isPressed && Time.time >= _cooldownEnd)
+            if (isPressed && Time.time >= _cooldownEnd && !_hook.IsPiercing)
                 StartSlash();
 
             if (!IsSlashing) return;
@@ -176,7 +176,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             PlayFeedback(wasHovering);
 
             if (wasHovering)
+            {
+                _hook.ResetCooldown();
                 _player.ChangeState(PlayerState.Air);
+            }
 
             Vector2 velocity = _player.Rb.linearVelocity;
 

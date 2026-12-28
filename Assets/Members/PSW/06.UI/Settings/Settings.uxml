@@ -1,0 +1,106 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Common/Menu.uss" />
+    <Style src="Settings.uss" />
+    <ui:VisualElement name="window" class="screen window hidden">
+        <ui:Label text="설정" class="heading" />
+
+        <ui:VisualElement class="tabs">
+            <ui:Button name="sound-tab" text="사운드" class="tab" />
+            <ui:Button name="display-tab" text="화면" class="tab" />
+            <ui:Button name="keys-tab" text="키" class="tab" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pages">
+            <ui:VisualElement name="sound-page">
+                <ui:VisualElement name="Master-volume" class="row">
+                    <ui:Label text="MST" class="row__label" />
+                    <ui:Slider low-value="0" high-value="100" fill="true" class="volume" />
+                    <ui:Label name="value" text="100" class="row__value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="BGM-volume" class="row">
+                    <ui:Label text="BGM" class="row__label" />
+                    <ui:Slider low-value="0" high-value="100" fill="true" class="volume" />
+                    <ui:Label name="value" text="100" class="row__value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="SFX-volume" class="row">
+                    <ui:Label text="SFX" class="row__label" />
+                    <ui:Slider low-value="0" high-value="100" fill="true" class="volume" />
+                    <ui:Label name="value" text="100" class="row__value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="UI-volume" class="row">
+                    <ui:Label text="UI" class="row__label" />
+                    <ui:Slider low-value="0" high-value="100" fill="true" class="volume" />
+                    <ui:Label name="value" text="100" class="row__value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="display-page" class="hidden">
+                <ui:VisualElement class="row">
+                    <ui:Label text="전체 화면" class="row__label row__label--wide" />
+                    <ui:Toggle name="fullscreen-toggle" class="check" />
+                </ui:VisualElement>
+                <ui:VisualElement name="resolution-row" class="row">
+                    <ui:Label text="해상도" class="row__label row__label--wide" />
+                    <ui:VisualElement class="selector">
+                        <ui:Button name="resolution-previous" text="&lt;" class="arrow" />
+                        <ui:Label name="resolution-value" text="1920 x 1080" class="selector__value" />
+                        <ui:Button name="resolution-next" text="&gt;" class="arrow" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- 보여 주기만 한다. 조작키를 바꾸면 여기 글자도 같이 고친다 -->
+            <ui:VisualElement name="keys-page" class="keys hidden">
+                <ui:VisualElement class="keys__column">
+                    <ui:VisualElement class="row">
+                        <ui:Label text="왼쪽" class="row__label row__label--wide" />
+                        <ui:Label text="A" class="key" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label text="오른쪽" class="row__label row__label--wide" />
+                        <ui:Label text="D" class="key" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label text="점프" class="row__label row__label--wide" />
+                        <ui:Label text="Space" class="key" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label text="대시" class="row__label row__label--wide" />
+                        <ui:Label text="Shift" class="key" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="keys__column">
+                    <ui:VisualElement class="row">
+                        <ui:Label text="공격" class="row__label row__label--wide" />
+                        <ui:VisualElement class="mouse">
+                            <ui:VisualElement class="mouse__button mouse__button--left mouse__button--pressed" />
+                            <ui:VisualElement class="mouse__button mouse__button--right" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label text="갈고리" class="row__label row__label--wide" />
+                        <ui:VisualElement class="mouse">
+                            <ui:VisualElement class="mouse__button mouse__button--left" />
+                            <ui:VisualElement class="mouse__button mouse__button--right mouse__button--pressed" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label text="휴식" class="row__label row__label--wide" />
+                        <ui:Label text="F" class="key" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Button name="back-button" class="menu-button">
+            <ui:VisualElement class="marker" picking-mode="Ignore" />
+            <ui:Label text="뒤로" class="menu-button__text" picking-mode="Ignore" />
+            <ui:VisualElement class="marker" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="title-button" class="menu-button">
+            <ui:VisualElement class="marker" picking-mode="Ignore" />
+            <ui:Label text="타이틀로" class="menu-button__text" picking-mode="Ignore" />
+            <ui:VisualElement class="marker" picking-mode="Ignore" />
+        </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>

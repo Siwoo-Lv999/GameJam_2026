@@ -1,0 +1,71 @@
+/* 타이틀과 설정 창이 같이 쓰는 폰트, 글자색, 메뉴 버튼. 기준 해상도 1920x1080 */
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    color: rgb(236, 241, 255);
+    -unity-font-definition: url("../../07.Font/KyoboHandwriting2019 UITK.asset");
+}
+
+.hidden {
+    display: none;
+}
+
+.menu-button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 380px;
+    height: 72px;
+    margin: 4px 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(168, 180, 214);
+    transition-property: color, scale;
+    transition-duration: 0.15s;
+}
+
+.menu-button:hover,
+.menu-button:active {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.menu-button:focus {
+    color: rgb(255, 255, 255);
+    scale: 1.06;
+}
+
+.menu-button:active {
+    scale: 1;
+}
+
+.menu-button__text {
+    margin: 0 26px;
+    padding: 0;
+    font-size: 52px;
+    -unity-text-align: middle-center;
+}
+
+.menu-button:focus .menu-button__text {
+    text-shadow: 0 0 14px rgba(150, 180, 255, 0.8);
+}
+
+/* 선택한 버튼 양옆의 줄표 */
+.marker {
+    width: 24px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgb(236, 241, 255);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+.menu-button:focus .marker {
+    opacity: 1;
+}
+

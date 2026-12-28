@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Common/Menu.uss" />
+    <Style src="Title.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="logo" class="logo" picking-mode="Ignore">
+            <ui:Label name="game-title" text="GameJam" class="logo__text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="content" class="content" picking-mode="Ignore">
+            <ui:VisualElement name="menu" class="panel" picking-mode="Ignore">
+                <ui:Button name="start-button" class="menu-button">
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                    <ui:Label text="시작" class="menu-button__text" picking-mode="Ignore" />
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="settings-button" class="menu-button">
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                    <ui:Label text="설정" class="menu-button__text" picking-mode="Ignore" />
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="quit-button" class="menu-button">
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                    <ui:Label text="나가기" class="menu-button__text" picking-mode="Ignore" />
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

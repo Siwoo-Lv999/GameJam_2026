@@ -59,6 +59,9 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>지상에서 하늘이 뚫린 가로 범위</summary>
         public RectInt SkyArea { get; }
         public RectInt StartHole { get; }
+        /// <summary>지상 휴식 지점의 바닥. 둘레는 항상 평평하다.</summary>
+        public Vector2 SurfaceRest => new(SurfaceRestX, SurfaceY + SurfaceOffset);
+        private int SurfaceRestX => StartHole.xMin - 19;
         /// <summary>물이 찬 웅덩이. y는 물가 땅의 점, 폭은 파낸 점의 수다.</summary>
         public IReadOnlyList<RectInt> Pools => _pools;
 
@@ -126,6 +129,8 @@ namespace Members.PSW._01.Code.MapSystem
             // 언덕이 물가를 피해 가게 먼저 판다
             AddPools(layout);
 
+            for (int x = SurfaceRestX - 2; x <= SurfaceRestX + 3; x++)
+                Keep(x, SurfaceY + 1);
             RaiseGround(SkyArea.xMin, SkyArea.xMax, SurfaceY);
             RaiseRoomGrounds(layout);
             foreach (MapRoom room in layout.Rooms)
@@ -186,10 +191,12 @@ namespace Members.PSW._01.Code.MapSystem
             return nearest;
         }
 
-        // 구역 안쪽이면 음수다
-        private float GetZoneDistance(int zone, float x, float y)
+        private float GetZoneDistance(int zone, float x, float y) => GetZoneDistance(_zones[zone], x, y);
+
+        /// <summary>구역 테두리까지의 거리. 구역 안쪽이면 음수다.</summary>
+        public static float GetZoneDistance(MapZone zone, float x, float y)
         {
-            RectInt points = GetPoints(_zones[zone].cells);
+            RectInt points = GetPoints(zone.cells);
             float dx = Mathf.Max(points.xMin - 0.5f - x, x - points.xMax + 0.5f);
             float dy = Mathf.Max(points.yMin - 0.5f - y, y - points.yMax + 0.5f);
             if (dx <= 0f || dy <= 0f) return Mathf.Max(dx, dy);

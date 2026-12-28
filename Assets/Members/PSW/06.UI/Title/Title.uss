@@ -1,0 +1,25 @@
+/* 제목 */
+.logo {
+    margin-top: 170px;
+    align-items: center;
+}
+
+.logo__text {
+    margin: 0;
+    padding: 0;
+    font-size: 185px;
+    letter-spacing: 14px;
+    -unity-text-align: middle-center;
+    text-shadow: 0 0 40px rgba(120, 150, 255, 0.45);
+}
+
+/* 메뉴 */
+.content {
+    margin-top: 60px;
+    height: 300px;
+    justify-content: center;
+}
+
+.panel {
+    align-items: center;
+}

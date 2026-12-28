@@ -1,0 +1,244 @@
+/* 뒤의 게임 화면을 어둡게 덮고 클릭도 막는다 */
+.window {
+    padding-top: 90px;
+    background-color: rgba(3, 5, 14, 0.92);
+}
+
+.heading {
+    margin: 0;
+    padding: 0;
+    font-size: 88px;
+    -unity-text-align: middle-center;
+}
+
+/* 탭 */
+.tabs {
+    flex-direction: row;
+    margin-top: 24px;
+}
+
+.tab {
+    width: 220px;
+    height: 76px;
+    margin: 0 10px;
+    padding: 0;
+    border-width: 0;
+    border-bottom-width: 3px;
+    border-radius: 0;
+    border-color: rgba(168, 180, 214, 0.25);
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(130, 142, 178);
+    font-size: 48px;
+    -unity-text-align: middle-center;
+    transition-property: color, border-color;
+    transition-duration: 0.15s;
+}
+
+.tab:hover,
+.tab:focus {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgb(168, 180, 214);
+    color: rgb(210, 220, 245);
+}
+
+.tab--selected,
+.tab--selected:hover,
+.tab--selected:focus {
+    border-color: rgb(236, 241, 255);
+    color: rgb(255, 255, 255);
+}
+
+.tab:focus {
+    text-shadow: 0 0 14px rgba(150, 180, 255, 0.8);
+}
+
+/* 탭 내용 */
+.pages {
+    width: 1100px;
+    height: 460px;
+    margin: 40px 0 24px 0;
+    align-items: center;
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+    width: 820px;
+    height: 100px;
+}
+
+.row__label {
+    width: 150px;
+    margin: 0;
+    padding: 0;
+    font-size: 46px;
+}
+
+.row__label--wide {
+    width: auto;
+    flex-grow: 1;
+}
+
+.row__value {
+    width: 100px;
+    margin: 0;
+    padding: 0;
+    font-size: 42px;
+    -unity-text-align: middle-right;
+}
+
+/* 음량 막대 */
+.volume {
+    flex-grow: 1;
+    height: 40px;
+    margin: 0;
+}
+
+.volume .unity-base-slider__tracker {
+    height: 14px;
+    margin-top: -7px;
+    border-width: 0;
+    border-radius: 7px;
+    background-color: rgba(168, 180, 214, 0.25);
+}
+
+.volume .unity-base-slider__fill {
+    border-radius: 7px;
+    background-color: rgb(150, 170, 225);
+}
+
+.volume .unity-base-slider__dragger {
+    width: 30px;
+    height: 30px;
+    margin-top: -15px;
+    border-width: 0;
+    border-radius: 15px;
+    background-color: rgb(205, 215, 240);
+}
+
+.volume .unity-base-slider__dragger-border {
+    display: none;
+}
+
+.volume:hover .unity-base-slider__dragger,
+.volume:focus .unity-base-slider__dragger {
+    background-color: rgb(255, 255, 255);
+}
+
+.volume:focus .unity-base-slider__fill {
+    background-color: rgb(185, 202, 250);
+}
+
+/* 전체 화면 */
+.check {
+    margin: 0;
+}
+
+.check .unity-toggle__checkmark {
+    width: 44px;
+    height: 44px;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(168, 180, 214);
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-image-tint-color: rgb(236, 241, 255);
+}
+
+.check:hover .unity-toggle__checkmark,
+.check:focus .unity-toggle__checkmark {
+    border-color: rgb(255, 255, 255);
+}
+
+/* 해상도 */
+.selector {
+    flex-direction: row;
+    align-items: center;
+}
+
+.selector__value {
+    width: 280px;
+    margin: 0;
+    padding: 0;
+    font-size: 44px;
+    -unity-text-align: middle-center;
+}
+
+.arrow {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(168, 180, 214);
+    font-size: 46px;
+    -unity-text-align: middle-center;
+}
+
+.arrow:hover,
+.arrow:focus {
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(255, 255, 255);
+    scale: 1.2;
+}
+
+#resolution-row:disabled {
+    opacity: 0.35;
+}
+
+/* 조작키 */
+.keys {
+    flex-direction: row;
+}
+
+.keys__column {
+    margin: 0 60px;
+}
+
+.keys .row {
+    width: 400px;
+}
+
+.key {
+    min-width: 60px;
+    height: 60px;
+    margin: 0;
+    padding: 0 14px;
+    border-width: 3px;
+    border-radius: 10px;
+    border-color: rgb(236, 241, 255);
+    font-size: 36px;
+    -unity-text-align: middle-center;
+}
+
+.mouse {
+    flex-direction: row;
+    width: 46px;
+    height: 64px;
+    margin-right: 7px;
+    border-width: 3px;
+    border-radius: 22px;
+    border-color: rgb(236, 241, 255);
+}
+
+.mouse__button {
+    width: 20px;
+    height: 28px;
+    border-width: 0;
+    border-bottom-width: 3px;
+    border-color: rgb(236, 241, 255);
+}
+
+.mouse__button--left {
+    border-right-width: 1px;
+    border-top-left-radius: 19px;
+}
+
+.mouse__button--right {
+    border-left-width: 1px;
+    border-top-right-radius: 19px;
+}
+
+.mouse__button--pressed {
+    background-color: rgb(236, 241, 255);
+}

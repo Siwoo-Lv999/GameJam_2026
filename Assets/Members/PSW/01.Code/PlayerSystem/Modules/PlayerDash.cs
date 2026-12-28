@@ -24,6 +24,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private PlayerMover _mover;
         private GroundChecker _ground;
         private PlayerFlip _flip;
+        private GrappleHookModule _hook;
 
         private bool _canDash = true;
         private float _direction;
@@ -39,6 +40,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _mover = owner.GetModule<PlayerMover>();
             _ground = owner.GetModule<GroundChecker>();
             _flip = owner.GetModule<PlayerFlip>();
+            _hook = owner.GetModule<GrappleHookModule>();
 
             SetTrail(false);
             _player.Input.OnDash += HandleDash;
@@ -73,7 +75,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 ResetDash();
 
             bool isPressed = Time.time < _bufferEnd;
-            if (isPressed && _canDash && Time.time >= _cooldownEnd)
+            if (isPressed && _canDash && Time.time >= _cooldownEnd && !_hook.IsPiercing)
                 StartDash();
         }
 

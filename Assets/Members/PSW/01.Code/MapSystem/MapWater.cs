@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Members.PSW._01.Code.PlayerSystem.Modules;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Members.PSW._01.Code.MapSystem
 {
@@ -28,8 +29,19 @@ namespace Members.PSW._01.Code.MapSystem
         // 이보다 빠르면 달리거나 대시한 것이 아니라 순간이동이다
         private const float TeleportSpeed = 80f;
 
+        // 이 속도부터 물이 튀고, 최대 속도에서 가장 크게 튄다
+        private const float MinSplashSpeed = 4f;
+        private const float MaxSplashSpeed = 24f;
+        private const float SplashGravity = 30f;
+        private const float FootOffset = 0.55f;
+
+        // 조명이 고르게 밝은 깊이. 그 바깥은 조명 프리팹의 Falloff만큼 번진다
+        private const float LightDepth = 0.6f;
+
         [SerializeField] private Transform player;
         [SerializeField] private Color color;
+        [SerializeField] private ParticleSystem splashPrefab;
+        [SerializeField] private Light2D lightPrefab;
         [Tooltip("왼쪽 끝부터 1칸 간격으로 잰 바닥 높이. 수면이 0이다")]
         [SerializeField] private float[] bottoms;
         [Tooltip("벽에 닿는 왼쪽, 오른쪽 끝에서 안으로 들어오는 폭")]
@@ -44,11 +56,15 @@ namespace Members.PSW._01.Code.MapSystem
         private Vector2 _lastPlayer;
         private PlayerMover _mover;
         private bool _hasPlayer;
+        private ParticleSystem _splash;
 
-        public void Setup(Transform target, Color waterColor, float[] floorHeights, Vector2 wallInsets)
+        public void Setup(Transform target, Color waterColor, ParticleSystem splash, Light2D surfaceLight,
+            float[] floorHeights, Vector2 wallInsets)
         {
             player = target;
             color = waterColor;
+            splashPrefab = splash;
+            lightPrefab = surfaceLight;
             bottoms = floorHeights;
             insets = wallInsets;
         }
@@ -57,6 +73,7 @@ namespace Members.PSW._01.Code.MapSystem
         {
             _renderer = GetComponent<MeshRenderer>();
             CreateMesh();
+            CreateLight();
         }
 
         private void Start()
@@ -71,12 +88,19 @@ namespace Members.PSW._01.Code.MapSystem
         {
             Vector2 position = player.position;
             Vector2 velocity = (position - _lastPlayer) / Time.fixedDeltaTime;
+            Vector2 local = position - (Vector2)transform.position;
+            float lastFoot = _lastPlayer.y - transform.position.y - FootOffset;
             _lastPlayer = position;
-            CheckPlayer(position - (Vector2)transform.position);
+            CheckPlayer(local);
 
             if (!_renderer.isVisible) return;
             if (velocity.sqrMagnitude < TeleportSpeed * TeleportSpeed)
-                Push(position - (Vector2)transform.position, velocity);
+            {
+                Push(local, velocity);
+                bool isOver = local.x > 0f && local.x < bottoms.Length - 1;
+                if (isOver && lastFoot > 0f && local.y <= FootOffset && -velocity.y >= MinSplashSpeed)
+                    Splash(local.x, -velocity.y);
+            }
             MoveWaves(Time.fixedDeltaTime);
         }
 
@@ -108,6 +132,39 @@ namespace Members.PSW._01.Code.MapSystem
                 if (Mathf.Abs(offset) > 2f) continue;
                 float strength = Mathf.Exp(-offset * offset) * Time.fixedDeltaTime * 12f;
                 _speeds[i] += (push.y + push.x * offset) * strength;
+            }
+        }
+
+        /// <summary>떨어진 자리의 수면이 꺼지고 양옆으로 물방울이 튄다. 빠를수록 크다.</summary>
+        private void Splash(float x, float speed)
+        {
+            float power = Mathf.InverseLerp(MinSplashSpeed, MaxSplashSpeed, speed);
+            for (int i = 0; i < _speeds.Length; i++)
+            {
+                float offset = i * Step - x;
+                if (Mathf.Abs(offset) < 2f)
+                    _speeds[i] -= Mathf.Exp(-offset * offset * 3f) * Mathf.Lerp(1.5f, 6f, power);
+            }
+
+            if (_splash == null) _splash = Instantiate(splashPrefab, transform);
+
+            int count = Mathf.RoundToInt(Mathf.Lerp(8f, 36f, power));
+            for (int i = 0; i < count; i++)
+            {
+                // 가운데는 높이, 바깥은 넓게 튄다
+                float side = Random.Range(-1f, 1f);
+                float up = Mathf.Lerp(4f, 12f, power) * Random.Range(0.45f, 1f) * (1f - Mathf.Abs(side) * 0.45f);
+                Vector3 position = transform.position + new Vector3(x + side * 0.4f, 0f);
+                ParticleSystem.EmitParams drop = new()
+                {
+                    position = position,
+                    velocity = new Vector3(side * Mathf.Lerp(1.8f, 4.5f, power), up),
+                    startSize = Random.Range(0.08f, 0.16f) * Mathf.Lerp(1f, 1.5f, power),
+                    startColor = Color.Lerp(new Color(color.r, color.g, color.b, 0.9f), Color.white, Random.Range(0.35f, 0.8f)),
+                    // 수면으로 되떨어지는 순간 사라진다
+                    startLifetime = up * 2f / SplashGravity
+                };
+                _splash.Emit(drop, 1);
             }
         }
 
@@ -163,6 +220,22 @@ namespace Members.PSW._01.Code.MapSystem
             _mesh.colors = colors;
             _mesh.SetTriangles(triangles, 0);
             GetComponent<MeshFilter>().sharedMesh = _mesh;
+        }
+
+        // 수면을 따라 물빛을 깔아 어두운 곳에서도 물이 보이게 한다
+        private void CreateLight()
+        {
+            Light2D surfaceLight = Instantiate(lightPrefab, transform);
+            float left = insets.x, right = bottoms.Length - 1 - insets.y;
+            surfaceLight.SetShapePath(new[]
+            {
+                new Vector3(left, -LightDepth), new Vector3(right, -LightDepth),
+                new Vector3(right, 0f), new Vector3(left, 0f)
+            });
+
+            Color lightColor = color / color.maxColorComponent;
+            lightColor.a = 1f;
+            surfaceLight.color = lightColor;
         }
 
         private static void AddQuad(List<int> triangles, int top)

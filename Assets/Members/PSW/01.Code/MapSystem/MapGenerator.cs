@@ -60,7 +60,7 @@ namespace Members.PSW._01.Code.MapSystem
         public bool HasMap => map != null;
         public IReadOnlyList<MapArea> Areas => areas;
         public IReadOnlyList<MapZone> Zones => zones;
-        /// <summary>휴식 지점에서 이어 하면 처음부터 true다. 이때 OnGameStarted는 불리지 않는다.</summary>
+        /// <summary>지하 휴식 지점에서 이어 하면 처음부터 true다. 이때 OnGameStarted는 불리지 않는다.</summary>
         public bool IsStarted { get; private set; }
         public int BossesLeft { get; private set; }
 
@@ -128,7 +128,8 @@ namespace Members.PSW._01.Code.MapSystem
 
             Vector2 rest = _restPoints[_save.restIndex].transform.position;
             player.position = new Vector3(rest.x, rest.y + 1f, player.position.z);
-            IsStarted = true;
+            // 지상에서 쉬었다면 아직 구멍으로 떨어지기 전이다
+            IsStarted = rest.y < MapTerrain.UndergroundTop;
         }
 
         /// <summary>지금 맵을 지우고 새로 만들어 저장한다. 진행 상황도 처음으로 돌아간다.</summary>
@@ -183,6 +184,8 @@ namespace Members.PSW._01.Code.MapSystem
             CreateSurface();
             foreach (MapRoom room in _layout.Rooms)
                 CreateContents(room);
+            // 저장된 휴식 지점 번호가 밀리지 않게 맨 뒤에 둔다
+            Spawn(restPrefab, _terrain.SurfaceRest, map);
 
             Debug.Log($"맵 생성 완료 (방 {_layout.Rooms.Count}개, 시드 {string.Join(", ", zones.Select(zone => $"{zone.name} {zone.seed}"))})", this);
         }

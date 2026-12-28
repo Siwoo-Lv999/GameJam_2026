@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Members.PSW._01.Code.MapSystem
 {
@@ -31,6 +32,14 @@ namespace Members.PSW._01.Code.MapSystem
     {
         public DecorationGroup[] groups;
 
+        [Header("Glow")]
+        [Tooltip("스스로 빛나는 장식. spacing은 위아래까지 따진 거리다. 색은 구역에서 정한다")]
+        public DecorationGroup glow;
+        [Tooltip("조명을 받지 않는 재질")]
+        public Material glowMaterial;
+        [Tooltip("장식마다 하나씩 붙는 조명")]
+        public Light2D glowLight;
+
         [Header("Wall shade")]
         [Tooltip("벽 안쪽을 덮는 색. 알파가 가장 깊은 곳의 진하기다")]
         public Color shadeColor = new(0.03f, 0.015f, 0.04f, 0.92f);
@@ -54,5 +63,9 @@ namespace Members.PSW._01.Code.MapSystem
         [Header("Water")]
         [Tooltip("메시를 그릴 수 있는 셰이더(PSW/2D/Water)를 써야 한다. 색은 구역에서 정한다")]
         public Material waterMaterial;
+        [Tooltip("플레이어가 물에 떨어질 때 튀는 물방울. 개수와 속도는 MapWater가 정한다")]
+        public ParticleSystem waterSplash;
+        [Tooltip("수면을 따라 깔리는 Freeform 조명. 모양과 색은 MapWater가 정한다")]
+        public Light2D waterLight;
     }
 }

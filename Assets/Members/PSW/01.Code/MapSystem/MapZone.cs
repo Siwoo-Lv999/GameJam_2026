@@ -21,6 +21,12 @@ namespace Members.PSW._01.Code.MapSystem
         public Color decorationTint = Color.white;
         [Tooltip("덩굴에 곱하는 색. 타일보다 어둡게 둔다")]
         public Color vineColor = new(0.3f, 0.3f, 0.3f);
+        [Tooltip("동굴 배경색. 배경 실루엣은 이 색을 밝거나 어둡게 해서 쓴다")]
+        public Color backdropColor = new(0.35f, 0.2f, 0.22f);
+        [Tooltip("이 구역에 있을 때의 전역광 색. 타일과 캐릭터까지 물든다")]
+        public Color lightColor = new(0.72f, 0.62f, 0.9f);
+        [Tooltip("빛나는 버섯과 그 둘레를 비추는 색")]
+        public Color glowColor = new(0.8f, 0.5f, 1f);
         [Tooltip("이어진 일반 방들의 바닥이 물에 잠길 확률")]
         [Range(0f, 1f)] public float waterChance;
         public Color waterColor = new(0.16f, 0.5f, 0.72f, 0.5f);

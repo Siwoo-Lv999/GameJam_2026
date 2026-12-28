@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
 namespace Members.PSW._01.Code.MapSystem
@@ -41,6 +42,7 @@ namespace Members.PSW._01.Code.MapSystem
                 if (group.sprites.Length > 0)
                     Place(group, terrain, layout, ground, parent);
 
+            PlaceGlows(terrain, layout, ground, map);
             CreateShade(terrain, ground, map);
             CreateVines(terrain, ground, player, map);
             CreateWaters(terrain, ground, player, map);
@@ -71,6 +73,58 @@ namespace Members.PSW._01.Code.MapSystem
                     nextX = x + group.spacing;
                 }
             }
+        }
+
+        /// <summary>스스로 빛나는 장식과 조명을 서로 떨어뜨려 놓는다.</summary>
+        private void PlaceGlows(MapTerrain terrain, MapLayout layout, TilemapRenderer ground, Transform map)
+        {
+            DecorationGroup group = settings.glow;
+            if (group.sprites.Length == 0) return;
+
+            Transform parent = new GameObject("Glows").transform;
+            parent.SetParent(map, false);
+
+            List<Vector2Int>[] spots = new List<Vector2Int>[_zones.Count];
+            for (int zone = 0; zone < spots.Length; zone++)
+                spots[zone] = new List<Vector2Int>();
+
+            RectInt bounds = terrain.Bounds;
+            for (int y = bounds.yMin; y < MapTerrain.UndergroundTop; y++)
+                for (int x = bounds.xMin; x < bounds.xMax; x++)
+                    if (CanPlace(group, terrain, x, y) && !(group.avoidRest && IsNearRest(layout, x, y)))
+                        spots[terrain.GetZone(x, y)].Add(new Vector2Int(x, y));
+
+            List<Vector2Int> used = new();
+            for (int zone = 0; zone < spots.Length; zone++)
+            {
+                // 덩굴과 다른 장식의 자리가 달라지지 않게 난수를 따로 쓴다
+                _random = new System.Random(~_zones[zone].seed);
+                List<Vector2Int> left = spots[zone];
+                while (left.Count > 0)
+                {
+                    int index = _random.Next(left.Count);
+                    Vector2Int spot = left[index];
+                    left[index] = left[^1];
+                    left.RemoveAt(left.Count - 1);
+
+                    if (_random.NextDouble() >= group.chance) continue;
+                    if (used.Exists(other => (other - spot).sqrMagnitude < group.spacing * group.spacing)) continue;
+
+                    used.Add(spot);
+                    CreateGlow(spot, _zones[zone].glowColor, ground, parent);
+                }
+            }
+        }
+
+        private void CreateGlow(Vector2Int spot, Color color, TilemapRenderer ground, Transform parent)
+        {
+            SpriteRenderer glow = Create(settings.glow, spot.x, spot.y, ground, parent);
+            glow.sharedMaterial = settings.glowMaterial;
+            glow.color = color;
+
+            Light2D glowLight = Instantiate(settings.glowLight, glow.transform);
+            glowLight.name = settings.glowLight.name;
+            glowLight.color = color;
         }
 
         private static bool CanPlace(DecorationGroup group, MapTerrain terrain, int x, int y)
@@ -266,7 +320,7 @@ namespace Members.PSW._01.Code.MapSystem
                 MapWater water = new GameObject("Water").AddComponent<MapWater>();
                 water.transform.SetParent(parent, false);
                 water.transform.position = new Vector3(pool.xMin - 1, surface);
-                water.Setup(player, _zones[terrain.GetZone(pool.xMin + pool.width / 2, pool.y)].waterColor, floors, new Vector2(
+                water.Setup(player, _zones[terrain.GetZone(pool.xMin + pool.width / 2, pool.y)].waterColor, settings.waterSplash, settings.waterLight, floors, new Vector2(
                     terrain.IsPoolWall(pool.xMin - 1, pool.y) ? MapTerrain.SurfaceOffset : 0f,
                     terrain.IsPoolWall(pool.xMax, pool.y) ? MapTerrain.SurfaceOffset : 0f));
 
