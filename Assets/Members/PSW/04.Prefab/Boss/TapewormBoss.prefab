@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: 3210128483646295444}
   - component: {fileID: 1114347299455638188}
   - component: {fileID: 9108054033006784528}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: TapewormBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116,7 +116,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.AttackModule
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 64
   hitRange: 0.7
 --- !u!114 &659521666664644526
 MonoBehaviour:
@@ -133,7 +133,7 @@ MonoBehaviour:
   flame: {fileID: 5319984976922108884}
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 64
   length: 7
   angle: 40
   flameSpeed: 14
@@ -176,6 +176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.HealthModule
   <MaxHealth>k__BackingField: 100
+  <Health>k__BackingField: 0
 --- !u!893571522 &1075189340512229198
 CustomCollider2D:
   m_ObjectHideFlags: 0
