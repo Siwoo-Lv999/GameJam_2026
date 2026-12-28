@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player : MonoBehaviour
+public class TemporaryMovement : MonoBehaviour
 {
     private Vector2 input;
     Rigidbody2D rb;
@@ -11,8 +11,7 @@ public class Player : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
     }
-
-
+    
     private void Update()
     {
         rb.linearVelocity = input * 8f;

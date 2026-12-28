@@ -74,10 +74,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1586822028769791825}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b73041063da4023a5535a9e06ab0606, type: 3}
+  m_Script: {fileID: 11500000, guid: 19f28ca4f819f7d7cde1fc5eb76bbdcc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyAttackModule
-  attackModule: {fileID: 5304627800720220292}
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyLeapAttackModule
 --- !u!114 &2600612382423985885
 MonoBehaviour:
   m_ObjectHideFlags: 0

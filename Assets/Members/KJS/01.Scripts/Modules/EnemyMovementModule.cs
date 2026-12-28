@@ -3,41 +3,57 @@ using UnityEngine;
 
 namespace Members.KJS._01.Scripts.Modules
 {
-    public class EnemyMovementModule : MonoModule
+    public abstract class EnemyMovementModule : MonoModule
     {
-        private Rigidbody2D _rigidbody;
+        protected const float PatrolSpeedRate = 0.5f;
+
+        private readonly ContactPoint2D[] _contacts = new ContactPoint2D[8];
         private SpriteRenderer _visual;
-        private float _speed;
-        private float _direction;
+        private int _playerLayer;
+
+        // 적과 플레이어, 트리거를 뺀 지형
+        public ContactFilter2D SolidFilter { get; private set; }
+
+        protected Rigidbody2D _rigidbody;
+        protected float _speed;
+        protected float _patrolRange;
+        protected Vector2 _home;
+        protected Vector2 _velocity;
 
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
             EnemyInfoSo info = ((Enemy)owner).Info;
             _speed = info.enemySpeed;
+            _patrolRange = info.patrolRange;
+            _home = owner.transform.position;
+            _playerLayer = LayerMask.NameToLayer("Player");
+            ContactFilter2D filter = new() { useTriggers = false };
+            filter.SetLayerMask(~LayerMask.GetMask("Player", "Enemy"));
+            SolidFilter = filter;
             _rigidbody = owner.GetComponent<Rigidbody2D>();
             _rigidbody.freezeRotation = true;
             _visual = owner.GetComponentInChildren<SpriteRenderer>();
             if (_visual != null && info.enemySprite != null) _visual.sprite = info.enemySprite;
         }
 
-        public void MoveTo(Vector2 target)
-        {
-            float deltaX = target.x - _rigidbody.position.x;
-            _direction = Mathf.Abs(deltaX) < 0.1f ? 0f : Mathf.Sign(deltaX);
-            LookAt(target);
-        }
+        public abstract void Patrol();
+        public abstract void MoveTo(Vector2 target);
+        public abstract void KeepDistance(Vector2 target, float distance);
+        protected abstract void ApplyVelocity();
+
+        public void SetVelocity(Vector2 velocity) => _velocity = velocity;
+
+        public void Jump(float speed) => _rigidbody.linearVelocityY = speed;
+
+        public bool HasLanded => _rigidbody.linearVelocityY <= 0.01f && IsBlocked(Vector2.down);
+
+        public virtual void Stop() => _velocity = Vector2.zero;
 
         public void LookAt(Vector2 target)
         {
             float deltaX = target.x - _rigidbody.position.x;
             if (_visual != null && Mathf.Abs(deltaX) > 0.1f) _visual.flipX = deltaX < 0f;
-        }
-
-        public void Stop()
-        {
-            _direction = 0f;
-            _rigidbody.linearVelocityX = 0f;
         }
 
         public void DisablePhysics()
@@ -46,10 +62,28 @@ namespace Members.KJS._01.Scripts.Modules
             _rigidbody.simulated = false;
         }
 
+        public virtual bool IsLedgeAhead(Vector2 direction) => false;
+
+        // 플레이어는 벽으로 치지 않는다.
+        public bool IsBlocked(Vector2 direction)
+        {
+            int count = _rigidbody.GetContacts(_contacts);
+            for (int i = 0; i < count; i++)
+            {
+                ContactPoint2D contact = _contacts[i];
+                Collider2D other = contact.rigidbody == _rigidbody ? contact.otherCollider : contact.collider;
+                if (other.gameObject.layer == _playerLayer) continue;
+
+                bool isAhead = Vector2.Dot(contact.point - _rigidbody.worldCenterOfMass, direction) > 0f;
+                if (isAhead && Mathf.Abs(Vector2.Dot(contact.normal, direction)) > 0.7f) return true;
+            }
+
+            return false;
+        }
+
         private void FixedUpdate()
         {
-            if (_rigidbody != null && _direction != 0f)
-                _rigidbody.linearVelocityX = _direction * _speed;
+            if (_rigidbody != null) ApplyVelocity();
         }
     }
 }

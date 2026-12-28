@@ -18,18 +18,21 @@ namespace Members.KJS._01.Scripts.States
             }
 
             Vector2 target = _detection.TargetPosition;
-            if (!_detection.IsTargetInRange(Info.attackRange))
+            if (_attack == null || !CanReach())
             {
                 _movement.MoveTo(target);
                 return;
             }
 
-            _movement.Stop();
-            _movement.LookAt(target);
+            _attack.MoveInRange(target);
             if (_attack.IsReady)
                 _enemy.ChangeState(EnemyStateType.Attack);
         }
 
         public override void Exit() => _movement.Stop();
+
+        // 몸집이 크면 맞닿아도 중심 거리가 사거리보다 멀 수 있다.
+        private bool CanReach() =>
+            _detection.IsTargetInRange(_attack.Data.attackRange) || _detection.TryGetTouchingTarget(out _);
     }
 }

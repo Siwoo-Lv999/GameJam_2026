@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace Members.KJS._01.Scripts
 {
+    [DefaultExecutionOrder(-100)]
     public class Enemy : ModuleOwner
     {
         [SerializeField] private EnemyInfoSo enemyInfoSo;
@@ -16,8 +17,6 @@ namespace Members.KJS._01.Scripts
         public EnemyInfoSo Info => enemyInfoSo;
         public EnemyStateType CurrentState { get; private set; }
         public bool IsDead => CurrentState == EnemyStateType.Dead;
-
-        // 연쇄 돌진 등 외부 시스템이 처치 순간을 알 수 있도록 알린다.
         public event Action<Enemy> OnEnemyDead;
 
         protected override void Awake()
@@ -48,10 +47,13 @@ namespace Members.KJS._01.Scripts
                 OnEnemyDead?.Invoke(this);
         }
 
-        // 플레이어의 패링 쪽에서 호출한다. 공격 준비 동작 중일 때만 성공한다.
+        // 플레이어의 패링 쪽에서 호출한다. 패링할 수 있는 공격 중일 때만 성공한다.
         public bool TryParry()
         {
-            if (_stateMachine == null || IsDead || !GetModule<EnemyAttackModule>().IsWindingUp) return false;
+            if (_stateMachine == null || IsDead) return false;
+
+            EnemyAttackModule attack = GetModule<EnemyAttackModule>();
+            if (attack == null || !attack.CanBeParried) return false;
 
             ChangeState(EnemyStateType.Stun);
             return true;

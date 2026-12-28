@@ -3,8 +3,8 @@ guid: 23af0ffb4c6064449813874fba89bcc1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5877994353016066691
-    second: "\uD22C\uBA85 \uBC30\uACBD\uC758 \uC12C\uC138\uD55C \uC544\uBA54\uBC14_0"
+      213: -3545020238726361183
+    second: Ameba_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 800
+  spritePixelsToUnits: 600
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uD22C\uBA85 \uBC30\uACBD\uC758 \uC12C\uC138\uD55C \uC544\uBA54\uBC14_0"
+      name: Ameba_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d7da9b4674b2d6ea0800000000000000
-      internalID: -5877994353016066691
+      spriteID: 1af052d00ee8dcec0800000000000000
+      internalID: -3545020238726361183
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\uD22C\uBA85 \uBC30\uACBD\uC758 \uC12C\uC138\uD55C \uC544\uBA54\uBC14_0": -5877994353016066691
+      Ameba_0: -3545020238726361183
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

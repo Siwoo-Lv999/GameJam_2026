@@ -15,14 +15,13 @@ namespace Members.KJS._01.Scripts
         public int maxHealth;
         public int maxDamage;
 
-        [Header("감지")]
+        [Header("감지와 순찰")]
         public float detectRange = 8f;
         public float loseRange = 11f;
+        public float patrolRange = 3f;
 
-        [Header("공격")]
-        public float attackRange = 2.5f;
-        public float attackWindup = 0.45f;
-        public float attackRecovery = 0.3f;
+        [Header("공격 (접촉 피해만 주는 적은 비워둔다)")]
+        public EnemyAttackDataSo attackData;
 
         [Header("피격과 패링")]
         public float hitStunTime = 0.2f;

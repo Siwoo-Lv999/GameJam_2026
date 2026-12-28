@@ -15,6 +15,8 @@ namespace Members.KJS._01.Scripts.States
         {
             if (_detection.FindTarget(Info.detectRange))
                 _enemy.ChangeState(EnemyStateType.Chase);
+            else
+                _movement.Patrol();
         }
     }
 }
