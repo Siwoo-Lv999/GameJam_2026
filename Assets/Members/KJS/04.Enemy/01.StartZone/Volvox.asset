@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Volvox
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
   enemyName: "\uBCFC\uBCF5\uC2A4"
-  enemySprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  enemySprite: {fileID: -2072120619618988601, guid: ffb431a7e48b2b1f2daa1977b3b4a75e, type: 3}
+  spriteFacesLeft: 1
   enemySpeed: 4.5
   health: 8
   damage: 1

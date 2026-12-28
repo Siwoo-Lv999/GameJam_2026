@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Didinium
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
   enemyName: "\ub514\ub514\ub2c8\uc6c0"
-  enemySprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  enemySprite: {fileID: 2876212954619341261, guid: d00cd88d817566179ec73223aa6c946a, type: 3}
+  spriteFacesLeft: 1
   enemySpeed: 6.5
   health: 6
   damage: 1

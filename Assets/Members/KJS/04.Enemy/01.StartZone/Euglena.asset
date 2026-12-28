@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Euglena
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
   enemyName: "\uC720\uAE00\uB808\uB098"
-  enemySprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  enemySprite: {fileID: -2989896388226049987, guid: ffb431a7e48b2b1f2daa1977b3b4a75e, type: 3}
+  spriteFacesLeft: 1
   enemySpeed: 5
   health: 6
   damage: 2

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Nematode
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
   enemyName: "\uc120\ucda9"
-  enemySprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  enemySprite: {fileID: -3734129641296673689, guid: 7827e370bb487f1d1f3bfb1ab5bf7fb5, type: 3}
+  spriteFacesLeft: 1
   enemySpeed: 3
   health: 8
   damage: 2

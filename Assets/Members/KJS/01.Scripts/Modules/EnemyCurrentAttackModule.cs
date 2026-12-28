@@ -15,6 +15,8 @@ namespace Members.KJS._01.Scripts.Modules
 
         private readonly List<RaycastHit2D> _walls = new();
         private CurrentAttackDataSo _data;
+        private SpriteRenderer _visual;
+        private Vector3 _ciliaPosition;
         private float _facing;
         private float _endTime;
         private bool _isSpinning;
@@ -27,6 +29,8 @@ namespace Members.KJS._01.Scripts.Modules
             base.Initialize(owner);
             _data = GetData<CurrentAttackDataSo>();
             area.enabled = false;
+            _visual = owner.GetComponentInChildren<SpriteRenderer>();
+            _ciliaPosition = cilia.localPosition;
         }
 
         public override void Begin(Vector2 target)
@@ -68,6 +72,11 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void Update()
         {
+            if (_visual == null) return;
+
+            // 그림이 뒤집히면 섬모도 같은 쪽으로 옮긴다.
+            float side = _visual.flipX ? -1f : 1f;
+            cilia.localPosition = new Vector3(_ciliaPosition.x * side, _ciliaPosition.y, _ciliaPosition.z);
             if (_isSpinning) cilia.Rotate(0f, 0f, CiliaSpinSpeed * Time.deltaTime);
         }
 
