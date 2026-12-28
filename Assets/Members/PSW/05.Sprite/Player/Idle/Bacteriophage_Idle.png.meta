@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: 445774d4c28bd794f8113a9af53a19fd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8387010802697743552
+    second: Bacteriophage_Idle_0
+  - first:
+      213: 8888975479153817461
+    second: Bacteriophage_Idle_1
+  - first:
+      213: -1043201462447006757
+    second: Bacteriophage_Idle_2
+  - first:
+      213: -5788438300719864043
+    second: Bacteriophage_Idle_3
+  - first:
+      213: 8099490600121982830
+    second: Bacteriophage_Idle_4
+  - first:
+      213: -861187416434067242
+    second: Bacteriophage_Idle_5
+  - first:
+      213: 301507626844730870
+    second: Bacteriophage_Idle_6
+  - first:
+      213: 679700309968972719
+    second: Bacteriophage_Idle_7
+  - first:
+      213: -6684786422154407264
+    second: Bacteriophage_Idle_8
+  - first:
+      213: -3510656521531041327
+    second: Bacteriophage_Idle_9
+  - first:
+      213: -5771056867717504372
+    second: Bacteriophage_Idle_10
+  - first:
+      213: -2646272135437407162
+    second: Bacteriophage_Idle_11
+  - first:
+      213: 1966262926111071346
+    second: Bacteriophage_Idle_12
+  - first:
+      213: 2678053156616857500
+    second: Bacteriophage_Idle_13
+  - first:
+      213: 7038036322242106095
+    second: Bacteriophage_Idle_14
+  - first:
+      213: 5630178222374058561
+    second: Bacteriophage_Idle_15
+  - first:
+      213: -1089388875899210881
+    second: Bacteriophage_Idle_16
+  - first:
+      213: 5726675219402026145
+    second: Bacteriophage_Idle_17
+  - first:
+      213: 6950163912946887621
+    second: Bacteriophage_Idle_18
+  - first:
+      213: -2509537481205635747
+    second: Bacteriophage_Idle_19
+  - first:
+      213: -138328029917202600
+    second: Bacteriophage_Idle_20
+  - first:
+      213: -2185547124535561609
+    second: Bacteriophage_Idle_21
+  - first:
+      213: -7472788335916345577
+    second: Bacteriophage_Idle_22
+  - first:
+      213: 6759087204234121374
+    second: Bacteriophage_Idle_23
+  - first:
+      213: 1134282715434439026
+    second: Bacteriophage_Idle_24
+  - first:
+      213: -8273861340598394496
+    second: Bacteriophage_Idle_25
+  - first:
+      213: 801747512163940053
+    second: Bacteriophage_Idle_26
+  - first:
+      213: 2568303667211184608
+    second: Bacteriophage_Idle_27
+  - first:
+      213: -2533195374593786125
+    second: Bacteriophage_Idle_28
+  - first:
+      213: -5897724911278575043
+    second: Bacteriophage_Idle_29
+  - first:
+      213: 1079579244365904986
+    second: Bacteriophage_Idle_30
+  - first:
+      213: -4099404456965620713
+    second: Bacteriophage_Idle_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 2338
+        width: 448
+        height: 726
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cca92683e5a46470800000000000000
+      internalID: 8387010802697743552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 2338
+        width: 448
+        height: 725
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577fe1c3a1cfb5b70800000000000000
+      internalID: 8888975479153817461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 2338
+        width: 448
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb9da90ccdc581f0800000000000000
+      internalID: -1043201462447006757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 2338
+        width: 448
+        height: 723
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517a351b8065bafa0800000000000000
+      internalID: -5788438300719864043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 2338
+        width: 448
+        height: 721
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fd2e1b9cb276070800000000000000
+      internalID: 8099490600121982830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 2597
+        y: 2338
+        width: 448
+        height: 717
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d839668b927c04f0800000000000000
+      internalID: -861187416434067242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 3109
+        y: 2338
+        width: 462
+        height: 714
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5b623d69b2f2400800000000000000
+      internalID: 301507626844730870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_7
+      rect:
+        serializedVersion: 2
+        x: 3621
+        y: 2338
+        width: 448
+        height: 711
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab6c69a4d7ce6900800000000000000
+      internalID: 679700309968972719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_8
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1570
+        width: 448
+        height: 708
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a2d124aa2eda33a0800000000000000
+      internalID: -6684786422154407264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_9
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 1570
+        width: 448
+        height: 704
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9dbb17e74a74fc0800000000000000
+      internalID: -3510656521531041327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_10
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 1570
+        width: 448
+        height: 702
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82ae1dea5619efa0800000000000000
+      internalID: -5771056867717504372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_11
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 1570
+        width: 448
+        height: 699
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c2d3c638d864bd0800000000000000
+      internalID: -2646272135437407162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_12
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 1570
+        width: 448
+        height: 697
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27cdedda6b1994b10800000000000000
+      internalID: 1966262926111071346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_13
+      rect:
+        serializedVersion: 2
+        x: 2597
+        y: 1570
+        width: 470
+        height: 695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97e2c1382b5a2520800000000000000
+      internalID: 2678053156616857500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_14
+      rect:
+        serializedVersion: 2
+        x: 3109
+        y: 1570
+        width: 448
+        height: 695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe29987feb02ca160800000000000000
+      internalID: 7038036322242106095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_15
+      rect:
+        serializedVersion: 2
+        x: 3621
+        y: 1570
+        width: 448
+        height: 694
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14afeb66349622e40800000000000000
+      internalID: 5630178222374058561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_16
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 802
+        width: 448
+        height: 695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73f3c5d696b1e0f0800000000000000
+      internalID: -1089388875899210881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_17
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 802
+        width: 448
+        height: 695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac6d7455cc397f40800000000000000
+      internalID: 5726675219402026145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_18
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 802
+        width: 448
+        height: 696
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb20f95141f37060800000000000000
+      internalID: 6950163912946887621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_19
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 802
+        width: 454
+        height: 697
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55a53af4f45c2dd0800000000000000
+      internalID: -2509537481205635747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_20
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 802
+        width: 448
+        height: 699
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8573e42c36f841ef0800000000000000
+      internalID: -138328029917202600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_21
+      rect:
+        serializedVersion: 2
+        x: 2597
+        y: 802
+        width: 448
+        height: 700
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7727e2248706ba1e0800000000000000
+      internalID: -2185547124535561609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_22
+      rect:
+        serializedVersion: 2
+        x: 3109
+        y: 802
+        width: 448
+        height: 703
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717160cd9925b4890800000000000000
+      internalID: -7472788335916345577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_23
+      rect:
+        serializedVersion: 2
+        x: 3621
+        y: 802
+        width: 448
+        height: 705
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e905346400a1dcd50800000000000000
+      internalID: 6759087204234121374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_24
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 34
+        width: 448
+        height: 708
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271d558be18cdbf00800000000000000
+      internalID: 1134282715434439026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_25
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 34
+        width: 448
+        height: 711
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081abc092f65d2d80800000000000000
+      internalID: -8273861340598394496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_26
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 34
+        width: 448
+        height: 714
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6b51e4d11602b00800000000000000
+      internalID: 801747512163940053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_27
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 34
+        width: 448
+        height: 716
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9a47fe39274a320800000000000000
+      internalID: 2568303667211184608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_28
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 34
+        width: 448
+        height: 719
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3febcae6a3848dcd0800000000000000
+      internalID: -2533195374593786125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_29
+      rect:
+        serializedVersion: 2
+        x: 2597
+        y: 34
+        width: 448
+        height: 721
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32b440d072172ea0800000000000000
+      internalID: -5897724911278575043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_30
+      rect:
+        serializedVersion: 2
+        x: 3109
+        y: 34
+        width: 448
+        height: 723
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c70575a9f6bfe00800000000000000
+      internalID: 1079579244365904986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bacteriophage_Idle_31
+      rect:
+        serializedVersion: 2
+        x: 3621
+        y: 34
+        width: 448
+        height: 725
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c39efad5dfb17c0800000000000000
+      internalID: -4099404456965620713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bacteriophage_Idle_0: 8387010802697743552
+      Bacteriophage_Idle_1: 8888975479153817461
+      Bacteriophage_Idle_10: -5771056867717504372
+      Bacteriophage_Idle_11: -2646272135437407162
+      Bacteriophage_Idle_12: 1966262926111071346
+      Bacteriophage_Idle_13: 2678053156616857500
+      Bacteriophage_Idle_14: 7038036322242106095
+      Bacteriophage_Idle_15: 5630178222374058561
+      Bacteriophage_Idle_16: -1089388875899210881
+      Bacteriophage_Idle_17: 5726675219402026145
+      Bacteriophage_Idle_18: 6950163912946887621
+      Bacteriophage_Idle_19: -2509537481205635747
+      Bacteriophage_Idle_2: -1043201462447006757
+      Bacteriophage_Idle_20: -138328029917202600
+      Bacteriophage_Idle_21: -2185547124535561609
+      Bacteriophage_Idle_22: -7472788335916345577
+      Bacteriophage_Idle_23: 6759087204234121374
+      Bacteriophage_Idle_24: 1134282715434439026
+      Bacteriophage_Idle_25: -8273861340598394496
+      Bacteriophage_Idle_26: 801747512163940053
+      Bacteriophage_Idle_27: 2568303667211184608
+      Bacteriophage_Idle_28: -2533195374593786125
+      Bacteriophage_Idle_29: -5897724911278575043
+      Bacteriophage_Idle_3: -5788438300719864043
+      Bacteriophage_Idle_30: 1079579244365904986
+      Bacteriophage_Idle_31: -4099404456965620713
+      Bacteriophage_Idle_4: 8099490600121982830
+      Bacteriophage_Idle_5: -861187416434067242
+      Bacteriophage_Idle_6: 301507626844730870
+      Bacteriophage_Idle_7: 679700309968972719
+      Bacteriophage_Idle_8: -6684786422154407264
+      Bacteriophage_Idle_9: -3510656521531041327
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
