@@ -473,6 +473,7 @@ GameObject:
   - component: {fileID: 146113420379778722}
   - component: {fileID: 203340500600015356}
   - component: {fileID: 1783426391251857182}
+  - component: {fileID: 4827163950271836455}
   m_Layer: 0
   m_Name: GrappleHook
   m_TagString: Untagged
@@ -639,6 +640,22 @@ MonoBehaviour:
   line: {fileID: 203340500600015356}
   hookHead: {fileID: 587528736470530816}
   ropeBend: 0.8
+--- !u!114 &4827163950271836455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3567053477373197385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56fdcf35e1884eabb258521a289b1e68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.HookCameraZoom
+  zoomOut: 0.1
+  zoomOutTime: 0.08
+  returnTime: 0.22
+  returnDelay: 0.15
 --- !u!1 &3597099706082918774
 GameObject:
   m_ObjectHideFlags: 0

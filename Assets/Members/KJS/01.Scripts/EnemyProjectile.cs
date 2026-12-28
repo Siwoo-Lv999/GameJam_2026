@@ -12,6 +12,9 @@ namespace Members.KJS._01.Scripts
         private Transform _colony;
         private float _nextTrail;
         private Vector2 _spine;
+        private Color _swarmTint;
+
+        internal void SetSwarmTint(Color color) => _swarmTint = color;
         private static readonly Color Rose = new Color32(255,117,174,255);
 
         internal void EnableSpine(Vector2 shot) => _spine = shot;
@@ -24,6 +27,11 @@ namespace Members.KJS._01.Scripts
         private void Update()
         {
             if (_isDone) return;
+            if (_swarmTint.a > 0 && Time.time >= _nextTrail)
+            {
+                _nextTrail = Time.time+.16f;
+                Modules.CombatParticles.Instance.Trace(transform.position,-transform.right*.2f,_swarmTint,.105f,true);
+            }
             if (_spine != Vector2.zero && Time.time >= _nextTrail)
             {
                 _nextTrail = Time.time + .115f;
@@ -56,6 +64,7 @@ namespace Members.KJS._01.Scripts
                 return;
 
             _isDone = true;
+            if (_swarmTint.a > 0) Modules.CombatParticles.Instance.Pulse(transform.position,_swarmTint,.66f);
             if (_spine != Vector2.zero)
                 Modules.CombatParticles.Instance.Splash(transform.position,-_spine,Rose,4);
             if (_colony)

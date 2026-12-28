@@ -1257,6 +1257,31 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c258f0aa8a65955c7958019485e2a856, type: 3}
+--- !u!1001 &878522700614702403
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 292092065884290107, guid: 7f536abffcf444a195d52d17a3d2d0e6, type: 3}
+      propertyPath: m_Name
+      value: MossBloom
+      objectReference: {fileID: 0}
+    - target: {fileID: 91143053277160245, guid: 7f536abffcf444a195d52d17a3d2d0e6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 82
+      objectReference: {fileID: 0}
+    - target: {fileID: 91143053277160245, guid: 7f536abffcf444a195d52d17a3d2d0e6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7f536abffcf444a195d52d17a3d2d0e6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1273,3 +1298,4 @@ SceneRoots:
   - {fileID: 855547284297805513}
   - {fileID: 785695941770733360}
   - {fileID: 881862276}
+  - {fileID: 878522700614702403}

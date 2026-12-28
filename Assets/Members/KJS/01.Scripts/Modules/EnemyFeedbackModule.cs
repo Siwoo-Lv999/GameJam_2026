@@ -13,6 +13,7 @@ namespace Members.KJS._01.Scripts.Modules
         private SpriteRenderer _view;
         private Transform _visual;
         private Vector3 _scale, _position;
+        private Quaternion _restRotation;
         private Color _baseColor, _tint;
         private Material _normal;
         private float _hitAt = -10, _windupAt, _bubbleAt;
@@ -32,6 +33,7 @@ namespace Members.KJS._01.Scripts.Modules
                 enabled = false;
                 return null;
             }
+            _restRotation = _visual.localRotation;
             _scale = _visual.localScale;
             _position = _visual.localPosition;
             _baseColor = _view.color;
@@ -45,6 +47,7 @@ namespace Members.KJS._01.Scripts.Modules
                 "Kinorhynch" or "Diatom" or "Foraminifera" => new Color32(255,184,80,255),
                 _ => new Color32(79,229,225,255)
             };
+            if (_attack && _attack.Data is SwarmAttackDataSo swarm) _tint = swarm.tint;
             enemy.OnEnemyDead += Died;
             return CellMotion.Create(enemy, _view, _move, _tint);
         }
@@ -67,6 +70,7 @@ namespace Members.KJS._01.Scripts.Modules
             if (!_deformed || !_view) return;
             _visual.localPosition = _position;
             _visual.localScale = _scale;
+            if (_attack is EnemySwarmAttackModule) _visual.localRotation = _restRotation;
             _view.color = _baseColor;
             _view.sharedMaterial = _normal;
             _deformed = false;
@@ -117,6 +121,11 @@ namespace Members.KJS._01.Scripts.Modules
 
             Anticipate();
             _enemy.Motion?.Animate();
+            if (_attack is EnemySwarmAttackModule swarm && _enemy.CurrentState != EnemyStateType.Stun)
+            {
+                _deformed = true;
+                swarm.Animate(_visual);
+            }
         }
 
         private void Anticipate()

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b340a673df4ae1924a60c81f85a200, type: 3}
+  m_Name: BubblePiper
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
+  enemyName: "\uB098\uD314\uBCF5\uC5B4"
+  enemySprite: {fileID: 7640128963801111000, guid: 38201b8e5b0b4b1a86a6a02280a76d16, type: 3}
+  spriteFacesLeft: 1
+  enemySpeed: 4.3
+  health: 16
+  damage: 1
+  damageCooldown: 1.8
+  maxHealth: 16
+  maxDamage: 1
+  detectRange: 10
+  loseRange: 13
+  patrolRange: 1.5
+  attackData: {fileID: 11400000, guid: 0936e524a6b5455a97a8bdc06e61ebde, type: 2}
+  hitStunTime: 0.2
+  parryStunTime: 1
+  deadDelay: 0.3

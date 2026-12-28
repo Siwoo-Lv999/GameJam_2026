@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cddcb45262d4764b342f0ef9be73306, type: 3}
+  m_Name: CrownMedusaAttack
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
+  attackRange: 8.5
+  windup: 0.66
+  recovery: 0.64
+  canBeParried: 0
+  style: 3
+  tint: {r: 1, g: 0.18, b: 0.55, a: 1}
+  shot: {fileID: 577181973425963958, guid: 80e759be9ad7bbaa6411132ffd73d499, type: 3}
+  waves: 6
+  rays: 3
+  spacing: 120
+  step: 19
+  interval: 0.18
+  speed: 5.8
+  lifetime: 2.9
+  distance: 5
+  dashDuration: 0.38
