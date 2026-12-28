@@ -9,5 +9,9 @@ namespace Members.KJS._01.Scripts
         public float dashDistance = 7f;
         public bool horizontalOnly;
         public bool stopOnHit;
+
+        [Header("연속 돌진")]
+        public int dashCount = 1;
+        public float dashInterval = 0.3f;
     }
 }

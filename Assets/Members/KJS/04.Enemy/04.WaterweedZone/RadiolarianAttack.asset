@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d46e3df93612a125fb652a1183767e20, type: 3}
+  m_Name: RadiolarianAttack
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.ProjectileAttackDataSo
+  attackRange: 6
+  windup: 0.7
+  recovery: 0.5
+  canBeParried: 0
+  projectilePrefab: {fileID: 577181973425963958, guid: 80e759be9ad7bbaa6411132ffd73d499, type: 3}
+  projectileSpeed: 5
+  projectileLifetime: 4
+  keepDistance: 5
+  projectileCount: 8
+  standStill: 1

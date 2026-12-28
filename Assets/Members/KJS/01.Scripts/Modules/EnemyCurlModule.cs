@@ -8,6 +8,8 @@ namespace Members.KJS._01.Scripts.Modules
     {
         [SerializeField] private Vector2 curlScale = new(0.5f, 0.8f);
         [SerializeField] private float curlTime = 0.15f;
+        [Tooltip("비우면 Visual을 움츠린다.")]
+        [SerializeField] private Transform target;
 
         private Enemy _enemy;
         private Transform _visual;
@@ -19,7 +21,7 @@ namespace Members.KJS._01.Scripts.Modules
         {
             base.Initialize(owner);
             _enemy = (Enemy)owner;
-            _visual = owner.GetComponentInChildren<SpriteRenderer>().transform;
+            _visual = target != null ? target : owner.GetComponentInChildren<SpriteRenderer>().transform;
             _originalScale = _visual.localScale;
         }
 

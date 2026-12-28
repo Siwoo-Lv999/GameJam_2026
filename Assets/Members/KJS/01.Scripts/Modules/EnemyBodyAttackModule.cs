@@ -33,9 +33,19 @@ namespace Members.KJS._01.Scripts.Modules
             _movement.Stop();
         }
 
-        protected bool TryHit()
+        // 연속 공격에서 다음 한 번을 다시 맞힐 수 있게 한다.
+        protected void ResetHit()
         {
-            if (_hasHit || !FindHitTarget(out HealthModule target)) return false;
+            _hasHit = false;
+            CanBeParried = Data.canBeParried;
+        }
+
+        protected bool TryHit() => TryHit(out _);
+
+        protected bool TryHit(out HealthModule target)
+        {
+            target = null;
+            if (_hasHit || !FindHitTarget(out target)) return false;
 
             _hasHit = true;
             CanBeParried = false;

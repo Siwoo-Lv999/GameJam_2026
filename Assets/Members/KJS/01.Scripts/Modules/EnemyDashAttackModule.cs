@@ -9,6 +9,9 @@ namespace Members.KJS._01.Scripts.Modules
         private Vector2 _direction;
         private Vector2 _startPosition;
         private float _endTime;
+        private float _nextDashTime;
+        private int _dashesLeft;
+        private bool _isWaiting;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -19,14 +22,15 @@ namespace Members.KJS._01.Scripts.Modules
         public override void Begin(Vector2 target)
         {
             base.Begin(target);
-            Vector2 delta = target - (Vector2)_enemy.transform.position;
-            if (_data.horizontalOnly) delta.y = 0f;
-            _direction = delta.normalized;
-            if (_direction == Vector2.zero) _direction = Vector2.right;
+            _dashesLeft = _data.dashCount;
+            _direction = Vector2.right;
+            Aim(target);
         }
 
         public override void Execute()
         {
+            _dashesLeft--;
+            _isWaiting = false;
             _startPosition = _enemy.transform.position;
             // 플레이어를 벽에 밀어붙여 거리를 다 못 가도 끝나게 한다.
             _endTime = Time.time + _data.dashDistance / _data.dashSpeed + 0.1f;
@@ -35,11 +39,40 @@ namespace Members.KJS._01.Scripts.Modules
 
         public override void Tick()
         {
-            float moved = Vector2.Distance(_startPosition, _enemy.transform.position);
-            if (moved >= _data.dashDistance || Time.time >= _endTime || _movement.IsBlocked(_direction) || _movement.IsLedgeAhead(_direction))
-                Finish();
+            if (_isWaiting)
+            {
+                if (Time.time >= _nextDashTime) Execute();
+                return;
+            }
 
-            if (TryHit() && _data.stopOnHit) Finish();
+            float moved = Vector2.Distance(_startPosition, _enemy.transform.position);
+            bool isDone = moved >= _data.dashDistance || Time.time >= _endTime || _movement.IsBlocked(_direction) || _movement.IsLedgeAhead(_direction);
+            if (TryHit() && _data.stopOnHit) isDone = true;
+            if (isDone) EndDash();
+        }
+
+        private void EndDash()
+        {
+            if (_dashesLeft <= 0)
+            {
+                Finish();
+                return;
+            }
+
+            // 연속 돌진은 매번 플레이어의 지금 위치로 다시 겨눈다.
+            _movement.Stop();
+            ResetHit();
+            if (_detection.HasTarget) Aim(_detection.TargetPosition);
+            _isWaiting = true;
+            _nextDashTime = Time.time + _data.dashInterval;
+        }
+
+        private void Aim(Vector2 target)
+        {
+            Vector2 delta = target - (Vector2)_enemy.transform.position;
+            if (_data.horizontalOnly) delta.y = 0f;
+            if (delta != Vector2.zero) _direction = delta.normalized;
+            _movement.LookAt(target);
         }
     }
 }

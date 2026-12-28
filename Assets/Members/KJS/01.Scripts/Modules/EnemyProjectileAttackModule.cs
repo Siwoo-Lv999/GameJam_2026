@@ -8,7 +8,7 @@ namespace Members.KJS._01.Scripts.Modules
         private ProjectileAttackDataSo _data;
         private Vector2 _target;
 
-        public override bool MovesWhileAttacking => true;
+        public override bool MovesWhileAttacking => !_data.standStill;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -16,7 +16,11 @@ namespace Members.KJS._01.Scripts.Modules
             _data = GetData<ProjectileAttackDataSo>();
         }
 
-        public override void MoveInRange(Vector2 target) => _movement.KeepDistance(target, _data.keepDistance);
+        public override void MoveInRange(Vector2 target)
+        {
+            if (_data.standStill) base.MoveInRange(target);
+            else _movement.KeepDistance(target, _data.keepDistance);
+        }
 
         public override void Begin(Vector2 target)
         {
@@ -30,8 +34,13 @@ namespace Members.KJS._01.Scripts.Modules
 
             Vector2 position = _enemy.transform.position;
             Vector2 direction = (_target - position).normalized;
-            EnemyProjectile projectile = Instantiate(_data.projectilePrefab, position, Quaternion.identity);
-            projectile.Launch(direction * _data.projectileSpeed, _enemy.Info.damage, _data.projectileLifetime);
+            for (int i = 0; i < _data.projectileCount; i++)
+            {
+                Vector2 shot = Quaternion.Euler(0f, 0f, 360f / _data.projectileCount * i) * direction;
+                EnemyProjectile projectile = Instantiate(_data.projectilePrefab, position, Quaternion.identity);
+                if (_data.projectileCount > 1) projectile.transform.right = shot;
+                projectile.Launch(shot * _data.projectileSpeed, _enemy.Info.damage, _data.projectileLifetime);
+            }
         }
     }
 }

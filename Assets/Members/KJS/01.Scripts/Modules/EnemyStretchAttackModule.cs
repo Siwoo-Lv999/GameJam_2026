@@ -31,7 +31,7 @@ namespace Members.KJS._01.Scripts.Modules
         public override void Begin(Vector2 target)
         {
             base.Begin(target);
-            _direction = (target - Origin).normalized;
+            _direction = _data.useLocalUp ? _enemy.transform.up : (target - Origin).normalized;
             if (_direction == Vector2.zero) _direction = Vector2.right;
             _length = 0f;
             _isRetracting = false;

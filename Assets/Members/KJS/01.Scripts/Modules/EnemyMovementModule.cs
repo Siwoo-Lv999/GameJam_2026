@@ -46,7 +46,9 @@ namespace Members.KJS._01.Scripts.Modules
 
         public void Jump(float speed) => _rigidbody.linearVelocityY = speed;
 
-        public bool HasLanded => _rigidbody.linearVelocityY <= 0.01f && IsBlocked(Vector2.down);
+        public float Gravity => -Physics2D.gravity.y * _rigidbody.gravityScale;
+        public bool IsFalling => _rigidbody.linearVelocityY <= 0.01f;
+        public bool HasLanded => IsFalling && IsBlocked(Vector2.down);
 
         public virtual void Stop() => _velocity = Vector2.zero;
 
