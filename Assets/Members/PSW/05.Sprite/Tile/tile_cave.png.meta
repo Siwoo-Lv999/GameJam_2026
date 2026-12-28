@@ -1,0 +1,503 @@
+fileFormatVersion: 2
+guid: 30fa346db72e4cc5a28d1ee6ad11a5bc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7399533318584292489
+    second: tile_cave_0
+  - first:
+      213: 7713819393718715255
+    second: tile_cave_1
+  - first:
+      213: -7289178230066185966
+    second: tile_cave_2
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 448
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tile_cave_TLTRBL
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -225, y: 225}
+        - {x: 225, y: 225}
+        - {x: 225, y: 145}
+        - {x: -145, y: -225}
+        - {x: -225, y: -225}
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6c8644ca21d4cd4bc1cfbc4b85b494e
+      internalID: -966749587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_TLTR
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 900
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -225, y: 225}
+        - {x: 225, y: 225}
+        - {x: 225, y: 145}
+        - {x: -225, y: 145}
+      tessellationDetail: 0
+      bones: []
+      spriteID: c82e483839644ddfa1a89ff6a947c8f7
+      internalID: -130877251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_TLTRBR
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 900
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -225, y: 225}
+        - {x: 225, y: 225}
+        - {x: 225, y: -225}
+        - {x: 145, y: -225}
+        - {x: -225, y: 145}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d64b2357c524ca99bc43d8470b71824
+      internalID: -1743710327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_TLBL
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 450
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -225, y: 225}
+        - {x: -145, y: 225}
+        - {x: -145, y: -225}
+        - {x: -225, y: -225}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66645752eeca4f4288d55e7ac02f9e3e
+      internalID: 244613695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_TRBR
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 450
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 145, y: 225}
+        - {x: 225, y: 225}
+        - {x: 225, y: -225}
+        - {x: 145, y: -225}
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0bb1fb477c942a68435573815f224b8
+      internalID: -1876977181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_TLBLBR
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -225, y: 225}
+        - {x: -145, y: 225}
+        - {x: 225, y: -145}
+        - {x: 225, y: -225}
+        - {x: -225, y: -225}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a1609eaac244f50b23481eee25b045a
+      internalID: 407738198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_BLBR
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 225, y: -145}
+        - {x: 225, y: -225}
+        - {x: -225, y: -225}
+        - {x: -225, y: -145}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09d0a99c719e462089a4307a55050edd
+      internalID: -1951355805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_TRBLBR
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 145, y: 225}
+        - {x: 225, y: 225}
+        - {x: 225, y: -225}
+        - {x: -225, y: -225}
+        - {x: -225, y: -145}
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6c62686b3e341409a3590696b0c5252
+      internalID: -1762618250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_BR
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 900
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 225, y: -145}
+        - {x: 225, y: -225}
+        - {x: 145, y: -225}
+      tessellationDetail: 0
+      bones: []
+      spriteID: b909652cd81c4176ac66c6129bae1901
+      internalID: 453757592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_BL
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 900
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -145, y: -225}
+        - {x: -225, y: -225}
+        - {x: -225, y: -145}
+      tessellationDetail: 0
+      bones: []
+      spriteID: e850a0af5ee74d45a4cc262a67a4ff01
+      internalID: 631157173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_TR
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 450
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 145, y: 225}
+        - {x: 225, y: 225}
+        - {x: 225, y: 145}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13fbdae39e2a4227b9dfa52e482e7265
+      internalID: -1332289167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_TL
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 452
+        width: 450
+        height: 448
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49776787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -225, y: 224}
+        - {x: -145, y: 224}
+        - {x: -225, y: 144}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eda0b2ddbda46fba607e9b1904ba00e
+      internalID: -304331619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tile_cave_Full
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 0
+        width: 450
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -225, y: 225}
+        - {x: 225, y: 225}
+        - {x: 225, y: -225}
+        - {x: -225, y: -225}
+      tessellationDetail: 0
+      bones: []
+      spriteID: c35356b84ba54959a145151633f751e1
+      internalID: -605019606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6f6f99b726784a6eb97ddc5c948af819
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tile_cave_BL: 631157173
+      tile_cave_BLBR: -1951355805
+      tile_cave_BR: 453757592
+      tile_cave_Full: -605019606
+      tile_cave_TL: -304331619
+      tile_cave_TLBL: 244613695
+      tile_cave_TLBLBR: 407738198
+      tile_cave_TLTR: -130877251
+      tile_cave_TLTRBL: -966749587
+      tile_cave_TLTRBR: -1743710327
+      tile_cave_TR: -1332289167
+      tile_cave_TRBLBR: -1762618250
+      tile_cave_TRBR: -1876977181
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
