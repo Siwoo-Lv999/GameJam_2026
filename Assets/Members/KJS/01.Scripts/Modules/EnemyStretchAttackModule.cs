@@ -18,36 +18,43 @@ namespace Members.KJS._01.Scripts.Modules
         private float _length;
         private bool _isRetracting;
 
-        private Vector2 Origin => _enemy.transform.position;
+        private LacrymariaNeck _rig;
+        private Vector2 _anchor;
+        private Vector2 Origin => _rig ? _anchor : (Vector2)_enemy.transform.position;
         private float Angle => Vector2.SignedAngle(Vector2.right, _direction);
 
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
             _data = GetData<StretchAttackDataSo>();
+            _rig = GetComponent<LacrymariaNeck>();
             neck.enabled = false;
         }
 
         public override void Begin(Vector2 target)
         {
             base.Begin(target);
+            if (_rig) _anchor = _rig.Anchor;
             _direction = _data.useLocalUp ? _enemy.transform.up : (target - Origin).normalized;
             if (_direction == Vector2.zero) _direction = Vector2.right;
             _length = 0f;
             _isRetracting = false;
             Draw(GetReach(), AimLineWidth);
+            if (_rig) _rig.Aim(Origin, _direction, _data.windup, _data.neckWidth);
         }
 
         public override void Execute() => Tick();
 
         public override void Tick()
         {
+            bool hit = false;
             if (_isRetracting)
             {
                 _length -= _data.retractSpeed * Time.deltaTime;
                 if (_length <= 0f)
                 {
                     Finish();
+                    if (_rig) _rig.Hide();
                     neck.enabled = false;
                     return;
                 }
@@ -56,19 +63,22 @@ namespace Members.KJS._01.Scripts.Modules
             {
                 float reach = GetReach();
                 _length = Mathf.Min(_length + _data.extendSpeed * Time.deltaTime, reach);
-                if (TryHit() || _length >= reach)
+                hit = TryHit();
+                if (hit || _length >= reach)
                 {
                     _isRetracting = true;
                     CanBeParried = false;
                 }
             }
 
-            Draw(_length, _data.neckWidth);
+            if (_rig) _rig.Strike(_length, _isRetracting, hit);
+            else Draw(_length, _data.neckWidth);
         }
 
         public override void End()
         {
             base.End();
+            if (_rig) _rig.Hide();
             neck.enabled = false;
         }
 

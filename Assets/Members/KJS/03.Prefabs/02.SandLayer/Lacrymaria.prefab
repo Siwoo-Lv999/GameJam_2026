@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 672688672001365926}
   - component: {fileID: 1143322535316395}
   - component: {fileID: 894470277945536218}
+  - component: {fileID: 724808162793050837}
   - component: {fileID: 1041384075796778872}
   - component: {fileID: 547489634029296570}
   - component: {fileID: 1018601631314660956}
@@ -62,6 +63,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyStretchAttackModule
   neck: {fileID: 897018266121229244}
+--- !u!114 &724808162793050837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206419237334261580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf7084f1e5584dbd8f42c728448ff1fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.LacrymariaNeck
+  visual: {fileID: 25469365453465309}
+  body: {fileID: 2157106301453321671, guid: b169bb9b221a48beb27c279247be7142, type: 3}
+  shaft: {fileID: 2157106301453321672, guid: b169bb9b221a48beb27c279247be7142, type: 3}
+  face: {fileID: 2157106301453321673, guid: b169bb9b221a48beb27c279247be7142, type: 3}
+  guide: {fileID: 897018266121229244}
 --- !u!114 &1041384075796778872
 MonoBehaviour:
   m_ObjectHideFlags: 0

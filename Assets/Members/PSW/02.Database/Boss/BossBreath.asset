@@ -16,7 +16,7 @@ MonoBehaviour:
   className: Members.PSW._01.Code.BossSystem.States.BossBreathState, Assembly-CSharp
   assetIndex: 3
   animHash: {fileID: 0}
-  warningTime: 0.6
+  warningTime: 0.51
   warningSpeed: 0.15
   warningTurn: 2.5
   warningColor: {r: 0.4, g: 1, b: 0.2, a: 1}
@@ -26,6 +26,6 @@ MonoBehaviour:
   stopDistance: 1.5
   breathTurn: 0.8
   damage: 1
-  damageInterval: 0.3
-  recoverTime: 0.6
+  damageInterval: 0.255
+  recoverTime: 0.48
   recoverSpeed: 0.3

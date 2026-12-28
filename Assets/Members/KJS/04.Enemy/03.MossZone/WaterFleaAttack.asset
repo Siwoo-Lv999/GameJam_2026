@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b2187b8c6bc58632dec34f8e8ff851e, type: 3}
   m_Name: WaterFleaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.JumpAttackDataSo
-  attackRange: 12
-  windup: 0.4
-  recovery: 0.5
+  attackRange: 13.2
+  windup: 0.34
+  recovery: 0.4
   canBeParried: 1
   jumpHeight: 4
-  maxDistance: 9
-  hitRadius: 1.4
+  maxDistance: 9.9
+  hitRadius: 1.54

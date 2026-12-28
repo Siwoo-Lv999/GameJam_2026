@@ -21,7 +21,7 @@ namespace Members.KJS._01.Scripts.Modules
         private void Update()
         {
             if (_enemy == null || _enemy.IsDead || _enemy.CurrentState == EnemyStateType.Stun) return;
-            if (Time.time < _readyTime || !_detection.TryGetTouchingTarget(out HealthModule target)) return;
+            if (Time.time < _readyTime || !_detection.TryGetTouchingTarget(out HealthModule target, 1.1f)) return;
 
             _readyTime = Time.time + _enemy.Info.damageCooldown;
             target.CastDamage(_enemy.Info.damage);

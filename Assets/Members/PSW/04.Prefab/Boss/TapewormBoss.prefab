@@ -117,7 +117,7 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 64
-  hitRange: 0.7
+  hitRange: 0.77
 --- !u!114 &659521666664644526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,9 +134,9 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 64
-  length: 7
+  length: 7.7
   angle: 40
-  flameSpeed: 14
+  flameSpeed: 15.4
 --- !u!114 &3046855989512144500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,16 +149,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3926254070a018d4c902a5bbb2ae3c3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.PatternModule
-  <AttackInterval>k__BackingField: 3
+  <AttackInterval>k__BackingField: 2.4
   patterns:
   - state: 2
     weight: 1
     minDistance: 4
-    maxDistance: 12
+    maxDistance: 13.2
   - state: 3
     weight: 1
     minDistance: 3
-    maxDistance: 6
+    maxDistance: 6.6
   - state: 4
     weight: 1
     minDistance: 0

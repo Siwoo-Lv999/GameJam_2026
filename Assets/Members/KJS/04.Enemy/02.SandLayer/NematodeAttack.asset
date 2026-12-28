@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da70a31cb109ff61d656fb63dab02386, type: 3}
   m_Name: NematodeAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.DashAttackDataSo
-  attackRange: 6
-  windup: 0.6
-  recovery: 0.6
+  attackRange: 6.6
+  windup: 0.51
+  recovery: 0.48
   canBeParried: 1
-  dashSpeed: 16
-  dashDistance: 10
+  dashSpeed: 17.92
+  dashDistance: 11
   horizontalOnly: 1
   stopOnHit: 1

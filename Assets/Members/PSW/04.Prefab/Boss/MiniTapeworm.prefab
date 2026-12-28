@@ -240,7 +240,7 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 64
-  hitRange: 0.35
+  hitRange: 0.385
 --- !u!114 &7256825221898523009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -345,7 +345,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.MiniTapeworm
   damage: 1
-  attackInterval: 1
+  attackInterval: 0.8
   speedVariation: 0.2
 --- !u!1 &8559514637389549971
 GameObject:

@@ -39,7 +39,8 @@ namespace Members.KJS._01.Scripts.Modules
             _tint = enemy.Info.name switch
             {
                 "Chlorella" or "Volvox" or "Hydra" => new Color32(160,249,92,255),
-                "Tardigrade" or "Bladderwort" or "Lacrymaria" => new Color32(183,133,255,255),
+                "Lacrymaria" => new Color32(255,103,109,255),
+                "Tardigrade" or "Bladderwort" => new Color32(183,133,255,255),
                 "Planarian" or "PlanarianHalf" or "Radiolarian" => new Color32(255,117,174,255),
                 "Kinorhynch" or "Diatom" or "Foraminifera" => new Color32(255,184,80,255),
                 _ => new Color32(79,229,225,255)

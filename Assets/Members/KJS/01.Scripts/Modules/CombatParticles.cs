@@ -26,6 +26,10 @@ namespace Members.KJS._01.Scripts.Modules
         private readonly Drop[] _pool = new Drop[144];
         private int _next;
         private Sprite _dot, _ring;
+        public Sprite RingSprite => _ring;
+
+        public void MintTrail(Vector2 point) =>
+            Emit(point, Vector2.up * .08f, new Color32(85,255,213,255), .112f, .15f, true);
         private Texture2D _texture;
         public Material Flash { get; private set; }
 

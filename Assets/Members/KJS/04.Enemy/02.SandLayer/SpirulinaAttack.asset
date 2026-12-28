@@ -12,10 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ed047cf7b1c09910811623bd5b67c28, type: 3}
   m_Name: SpirulinaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SpinAttackDataSo
-  attackRange: 2.8
-  windup: 0.6
-  recovery: 0.6
+  attackRange: 3.08
+  windup: 0.51
+  recovery: 0.48
   canBeParried: 1
-  radius: 2.2
+  radius: 2.42
   spinDuration: 0.8
-  spinSpeed: 900
+  spinSpeed: 1080
+  orbPrefab: {fileID: 148775930921192195, guid: e2714321a5994e179b79e2c994ed3aa0, type: 3}
+  shotsPerRing: 6
+  orbSpeed: 5.6
+  orbLifetime: 1.65
+  secondRingAt: 0.48

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4853f40fec517c383d539be07b8bc58a, type: 3}
   m_Name: StentorAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SuckAttackDataSo
-  attackRange: 5
-  windup: 0.6
-  recovery: 0.5
+  attackRange: 5.5
+  windup: 0.51
+  recovery: 0.4
   canBeParried: 0
-  size: {x: 5.1, y: 3}
+  size: {x: 5.61, y: 3.3}
   duration: 1.5
   pullSpeed: 5
   pushSpeed: {x: 12, y: 6}

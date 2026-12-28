@@ -44,10 +44,10 @@ namespace Members.KJS._01.Scripts.Modules
         }
 
         // 충돌 콜백은 Modules 자식까지 오지 않아서 몸 주변을 직접 검사한다.
-        public bool TryGetTouchingTarget(out HealthModule target)
+        public bool TryGetTouchingTarget(out HealthModule target, float scale = 1f)
         {
             Bounds bounds = _body.bounds;
-            return TryGetTargetInBox(bounds.center, bounds.size + Vector3.one * 0.1f, 0f, out target);
+            return TryGetTargetInBox(bounds.center, (bounds.size + Vector3.one * 0.1f) * scale, 0f, out target);
         }
 
         public bool TryGetTargetInBox(Vector2 center, Vector2 size, float angle, out HealthModule target) =>
