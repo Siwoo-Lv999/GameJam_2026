@@ -7,7 +7,7 @@ using UnityEngine.Rendering.Universal;
 namespace Members.PSW._01.Code.PlayerSystem.Modules
 {
     /// <summary>
-    /// 때리고 맞는 순간의 연출. 맞히면 체액이 튀고 빛이 번쩍인다. 갈고리 기습과 피격은 게임이 잠깐 멈추며 화면도 흔들린다.
+    /// 때리고 맞는 순간의 연출. 맞히면 체액이 튀고 빛이 번쩍이며 화면이 살짝 흔들린다. 갈고리 기습과 피격은 게임이 잠깐 멈추고 더 크게 흔들린다.
     /// </summary>
     public class PlayerFeedback : MonoModule
     {
@@ -30,6 +30,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             public float time;
         }
 
+        [Tooltip("평타로 맞힌 것. 흔들림은 베기 세기만큼 커진다")]
+        [SerializeField] private Impact hit = new() { stopTime = 0f, shakePower = 0.07f, shakeTime = 0.1f };
         [Tooltip("갈고리가 적에 꽂힌 것")]
         [SerializeField] private Impact latch = new() { stopTime = 0.06f, shakePower = 0.1f, shakeTime = 0.1f };
         [Tooltip("적을 뚫고 뒤에 도착한 것")]
@@ -93,6 +95,14 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         }
 
         public void PlayArrive(Vector2 direction) => Play(arrive, direction);
+
+        /// <summary>평타로 맞힌 연출. power는 베기 세기 배율이다.</summary>
+        public void PlayHit(Vector2 direction, float power)
+        {
+            Impact impact = hit;
+            impact.shakePower *= power;
+            Play(impact, direction);
+        }
 
         public void PlayAmbush(Vector2 direction) => Play(ambush, direction);
 

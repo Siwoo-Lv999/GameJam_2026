@@ -69,8 +69,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private float _dashUntil = -1f, _hookUntil = -1f;
         private float _power;
         private int _slashDamage;
+        private float _slashReach;
         private Vector3 _slashScale;
-        private CombatFeedback _feedback;
         private System.Action<HealthModule, Vector2> _onHit;
 
         private void DashEnded() => _dashUntil = Time.time + 0.12f;
@@ -82,7 +82,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 enemy.Impact(point, _direction, _power);
             else
                 CombatParticles.Instance.Splash(point, _direction, Color.cyan, 8);
-            _feedback.Hit(point, _direction, _power, target.IsDead);
+
+            if (_power > 1f) CombatParticles.Instance.Ripple(point, 1.25f * _power);
         }
 
         public override void Initialize(ModuleOwner owner)
@@ -100,7 +101,6 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             _attack = GetComponent<AttackModule>();
             _attack.ChangeHitRange(reach);
-            _feedback = owner.gameObject.AddComponent<CombatFeedback>();
             _onHit = Impact;
             _slashScale = slashEffect.transform.localScale;
             _dash.OnDashEnded += DashEnded;
@@ -158,7 +158,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _slashDamage = Mathf.FloorToInt(damage * _power + 0.5f);
             _dashUntil = _hookUntil = -1f;
             slashEffect.transform.localScale = _slashScale * (dash ? 1.25f : 1f);
-            _attack.ChangeHitRange(reach * (dash ? 1.25f : 1f));
+            _slashReach = reach * (dash ? 1.25f : 1f);
+            _attack.ChangeHitRange(_slashReach);
 
             if (_dash.IsDashing)
                 _player.ChangeState(PlayerState.Air);
@@ -206,8 +207,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             // 맞고 죽으면 콜라이더가 꺼지므로 때리기 전에 찾아 둔다
             FindHitPoints(center);
-            _hasHit = _attack.TryAttack(center, damage);
-            _hasHit = _attack.TryAttack(_player.Rb.position + _direction * reach, _slashDamage, _onHit);
+            _hasHit = _attack.TryAttack(center, _slashDamage, _onHit);
             if (!_hasHit) return;
 
             bool wasHovering = _hook.IsHovering;
@@ -242,7 +242,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private void FindHitPoints(Vector2 center)
         {
             _hitPoints.Clear();
-            foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, reach, whatIsEnemy))
+            foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, _slashReach, whatIsEnemy))
             {
                 if (hit.TryGetComponent(out HealthModule health) && !health.IsDead)
                     _hitPoints.Add(hit.ClosestPoint(_player.Rb.position));
@@ -255,6 +255,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 _feedback.PlaySplash(point, _direction, isAmbush);
 
             if (isAmbush) _feedback.PlayAmbush(_direction);
+            else _feedback.PlayHit(_direction, _power);
         }
 
         private void LateUpdate()

@@ -13,6 +13,10 @@ namespace Members.PSW._01.Code.TitleSystem
 
         [Tooltip("화면에 크게 보이는 게임 이름")]
         [SerializeField] private string gameTitle = "GameJam";
+        [Tooltip("게임 이름의 글자 크기. 1920x1080 화면 기준")]
+        [SerializeField, Range(50f, 350f)] private float titleSize = 185f;
+        [Tooltip("띄어쓰기 여백에 더할 크기. 글자 크기의 %이고, 0이면 폰트 기본 여백이고, 음수면 좁아진다")]
+        [SerializeField, Range(-50f, 200f)] private float titleWordSpacing;
         [Tooltip("시작을 누르면 열 씬 이름. Build Settings에 들어 있어야 한다")]
         [SerializeField] private string gameSceneName = "LumenScene";
         [SerializeField] private SettingsMenu settingsMenu;
@@ -52,7 +56,11 @@ namespace Members.PSW._01.Code.TitleSystem
         private void ApplyTitle()
         {
             Label label = GetComponent<UIDocument>().rootVisualElement?.Q<Label>("game-title");
-            if (label != null) label.text = gameTitle;
+            if (label == null) return;
+
+            label.text = gameTitle;
+            label.style.fontSize = titleSize;
+            label.style.wordSpacing = titleWordSpacing;
         }
 
 #if UNITY_EDITOR

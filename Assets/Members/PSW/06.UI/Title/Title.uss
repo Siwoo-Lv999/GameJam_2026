@@ -1,13 +1,16 @@
 /* 제목 */
+/* 높이를 고정해서 제목 크기를 바꿔도 메뉴가 밀리지 않는다 */
 .logo {
     margin-top: 170px;
+    height: 232px;
     align-items: center;
+    justify-content: center;
 }
 
 .logo__text {
     margin: 0;
     padding: 0;
-    font-size: 185px;
+    flex-shrink: 0;
     letter-spacing: 14px;
     -unity-text-align: middle-center;
     text-shadow: 0 0 40px rgba(120, 150, 255, 0.45);

@@ -8642,7 +8642,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 446ce4484e45fd44e9ef7a764f9221e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.TitleSystem.TitleMenu
-  gameTitle: TinyWorld
+  gameTitle: "\uC138\uADE0 \uC138\uADE0 \uC138\uADE0"
+  titleSize: 195
+  titleWordSpacing: -15
   gameSceneName: LumenScene
   settingsMenu: {fileID: 2662184964448102383}
 --- !u!114 &1370365649
