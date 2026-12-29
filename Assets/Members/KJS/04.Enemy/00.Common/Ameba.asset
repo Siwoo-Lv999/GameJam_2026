@@ -20,6 +20,7 @@ MonoBehaviour:
   damageCooldown: 0.96
   maxHealth: 19
   maxDamage: 3
+  gold: 10
   detectRange: 8
   loseRange: 11
   patrolRange: 3

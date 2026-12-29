@@ -5,6 +5,7 @@
         <ui:VisualElement name="frame" picking-mode="Ignore" class="frame">
             <ui:VisualElement name="picture" picking-mode="Ignore" class="picture">
                 <ui:VisualElement name="image" picking-mode="Ignore" class="image" />
+                <ui:VisualElement name="death" picking-mode="Ignore" class="death hidden" />
                 <ui:VisualElement name="portals" picking-mode="Ignore" class="portals hidden" />
                 <ui:VisualElement name="player" picking-mode="Ignore" class="player">
                     <ui:VisualElement name="ring" picking-mode="Ignore" class="ring" />

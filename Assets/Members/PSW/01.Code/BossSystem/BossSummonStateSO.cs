@@ -12,7 +12,7 @@ namespace Members.PSW._01.Code.BossSystem
         public Color warningColor = new(1f, 0.85f, 0.2f);
 
         [Header("생성")]
-        [Min(1)] public int summonCount = 3;
+        [Min(1)] public int summonCount = 5;
         [Tooltip("한 마리씩 나오는 간격")]
         public float summonInterval = 0.3f;
         public float summonSpeed = 0.5f;

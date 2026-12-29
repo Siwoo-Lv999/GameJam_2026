@@ -8,6 +8,7 @@
             <ui:Button name="sound-tab" text="사운드" class="tab" />
             <ui:Button name="display-tab" text="화면" class="tab" />
             <ui:Button name="keys-tab" text="키" class="tab" />
+            <ui:Button name="data-tab" text="데이터" class="tab" />
         </ui:VisualElement>
 
         <ui:VisualElement class="pages">
@@ -90,8 +91,30 @@
                     </ui:VisualElement>
                     <ui:VisualElement class="row">
                         <ui:Label text="지도" class="row__label row__label--wide" />
-                        <ui:Label text="M" class="key" />
+                        <ui:Label text="M · Tab" class="key" />
                     </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- 안내 글자는 SettingsMenu가 넣는다 -->
+            <ui:VisualElement name="data-page" class="data hidden">
+                <ui:Label name="data-message" class="data__message" />
+                <ui:Button name="reset-button" class="menu-button">
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                    <ui:Label text="데이터 초기화" class="menu-button__text" picking-mode="Ignore" />
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:VisualElement name="reset-confirm" class="data__confirm hidden">
+                    <ui:Button name="reset-cancel" class="menu-button">
+                        <ui:VisualElement class="marker" picking-mode="Ignore" />
+                        <ui:Label text="취소" class="menu-button__text" picking-mode="Ignore" />
+                        <ui:VisualElement class="marker" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="reset-accept" class="menu-button">
+                        <ui:VisualElement class="marker" picking-mode="Ignore" />
+                        <ui:Label text="초기화" class="menu-button__text" picking-mode="Ignore" />
+                        <ui:VisualElement class="marker" picking-mode="Ignore" />
+                    </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

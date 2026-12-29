@@ -1,0 +1,1273 @@
+fileFormatVersion: 2
+guid: 289299722d2276440b126bda0c033e57
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1299497428103900955
+    second: TardigradeSheet_0
+  - first:
+      213: 6082937611368268080
+    second: TardigradeSheet_1
+  - first:
+      213: 5655132702650123918
+    second: TardigradeSheet_2
+  - first:
+      213: -5535218342921011089
+    second: TardigradeSheet_3
+  - first:
+      213: -6664333701956925982
+    second: TardigradeSheet_4
+  - first:
+      213: -3324956701512179052
+    second: TardigradeSheet_5
+  - first:
+      213: -6672880271350144931
+    second: TardigradeSheet_6
+  - first:
+      213: 5536946567818279686
+    second: TardigradeSheet_7
+  - first:
+      213: 8458527495946747338
+    second: TardigradeSheet_8
+  - first:
+      213: 1930183043376964279
+    second: TardigradeSheet_9
+  - first:
+      213: -3977271288057402693
+    second: TardigradeSheet_10
+  - first:
+      213: 4908464892490673424
+    second: TardigradeSheet_11
+  - first:
+      213: 2375296150857174051
+    second: TardigradeSheet_12
+  - first:
+      213: -5091575650623039438
+    second: TardigradeSheet_13
+  - first:
+      213: 4586449187466690107
+    second: TardigradeSheet_14
+  - first:
+      213: -8714501053086409211
+    second: TardigradeSheet_15
+  - first:
+      213: 3117545911975487250
+    second: TardigradeSheet_16
+  - first:
+      213: -3497131701337590665
+    second: TardigradeSheet_17
+  - first:
+      213: -9097505908123680265
+    second: TardigradeSheet_18
+  - first:
+      213: 2276446340118178177
+    second: TardigradeSheet_19
+  - first:
+      213: 1499232556227571869
+    second: TardigradeSheet_20
+  - first:
+      213: -4423832052502040670
+    second: TardigradeSheet_21
+  - first:
+      213: 343132392322473844
+    second: TardigradeSheet_22
+  - first:
+      213: -7239835476272744931
+    second: TardigradeSheet_23
+  - first:
+      213: 9066463760033460429
+    second: TardigradeSheet_24
+  - first:
+      213: 1293982061747288621
+    second: TardigradeSheet_25
+  - first:
+      213: 1601595880885315321
+    second: TardigradeSheet_26
+  - first:
+      213: -4056645938205785453
+    second: TardigradeSheet_27
+  - first:
+      213: 7154280267199763120
+    second: TardigradeSheet_28
+  - first:
+      213: 277765395035088666
+    second: TardigradeSheet_29
+  - first:
+      213: 2584145969631337891
+    second: TardigradeSheet_30
+  - first:
+      213: -2860664274578032669
+    second: TardigradeSheet_31
+  - first:
+      213: 4897787333265721779
+    second: TardigradeSheet_32
+  - first:
+      213: -1867419105206807720
+    second: TardigradeSheet_33
+  - first:
+      213: 122264589295149237
+    second: TardigradeSheet_34
+  - first:
+      213: 4790938878173287343
+    second: TardigradeSheet_35
+  - first:
+      213: 6888311840084778893
+    second: TardigradeSheet_36
+  - first:
+      213: 4179075675363586101
+    second: TardigradeSheet_37
+  - first:
+      213: 4647687459496228273
+    second: TardigradeSheet_38
+  - first:
+      213: 8207039186014534675
+    second: TardigradeSheet_39
+  - first:
+      213: -6782572028988890707
+    second: TardigradeSheet_40
+  - first:
+      213: -6641186209340021949
+    second: TardigradeSheet_41
+  - first:
+      213: -4056722393153839374
+    second: TardigradeSheet_42
+  - first:
+      213: 8522937228308719405
+    second: TardigradeSheet_43
+  - first:
+      213: -4628243193016932145
+    second: TardigradeSheet_44
+  - first:
+      213: -5089999061863258827
+    second: TardigradeSheet_45
+  - first:
+      213: -8878629224030459289
+    second: TardigradeSheet_46
+  - first:
+      213: 1577323280552556631
+    second: TardigradeSheet_47
+  - first:
+      213: 2725045237347753807
+    second: TardigradeSheet_48
+  - first:
+      213: -3952291229699866472
+    second: TardigradeSheet_49
+  - first:
+      213: 8622484069058639500
+    second: TardigradeSheet_50
+  - first:
+      213: 3271159338934414624
+    second: TardigradeSheet_51
+  - first:
+      213: -3014371431604698883
+    second: TardigradeSheet_52
+  - first:
+      213: -6550746900294926504
+    second: TardigradeSheet_53
+  - first:
+      213: 2397571862625985915
+    second: TardigradeSheet_54
+  - first:
+      213: 8496328549923553611
+    second: TardigradeSheet_55
+  - first:
+      213: -1311120136517335088
+    second: TardigradeSheet_56
+  - first:
+      213: 1989369889746054293
+    second: TardigradeSheet_57
+  - first:
+      213: 4362038651527449199
+    second: TardigradeSheet_58
+  - first:
+      213: -438231341626017150
+    second: TardigradeSheet_59
+  - first:
+      213: 9079321987590317819
+    second: TardigradeSheet_60
+  - first:
+      213: -4737197914925237427
+    second: TardigradeSheet_61
+  - first:
+      213: 6711862185234267714
+    second: TardigradeSheet_62
+  - first:
+      213: 4994678002608821048
+    second: TardigradeSheet_63
+  - first:
+      213: 2396998570068857712
+    second: TardigradeSheet_64
+  - first:
+      213: -2224440903193368259
+    second: TardigradeSheet_65
+  - first:
+      213: 2510028247202715541
+    second: TardigradeSheet_66
+  - first:
+      213: -3221249854696889534
+    second: TardigradeSheet_67
+  - first:
+      213: 6698454484733270625
+    second: TardigradeSheet_68
+  - first:
+      213: -4206136399688490453
+    second: TardigradeSheet_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 57
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tardigrade_1_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2576
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 230841e791aac2a46a204a83a7197f18
+      internalID: -98305817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_1_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 2576
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14eff02ecea7ce541a4efaf2728b46ca
+      internalID: 1610763323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_1_3
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 2576
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d809d3fcf67d2e24cbc9f9f61b6b68fb
+      internalID: 555897531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_1_4
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 2576
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4401fc3dbc40c074888c98ffb0fc0fd2
+      internalID: 898488820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_1_5
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 2576
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eea6112e28485d24ab33cf694a80abe7
+      internalID: 330067842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_2_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2208
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8af39e05609e8894e91417a5987957d2
+      internalID: 393255937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_2_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 2208
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ad6c8a95e94b86429ac575947ba9e9a
+      internalID: -1741565328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_2_3
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 2208
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fb66151c04214246b432e086d8c04fa
+      internalID: 1855416112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_2_4
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 2208
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24470abed2a656541bd2599291973403
+      internalID: 1273279467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_2_5
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 2208
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5767205ffb76a947aba9e3ac7e784fc
+      internalID: 1080540076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_3_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1840
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02b7a0d5e75820749a91db9108cad10f
+      internalID: -1315918301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_3_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1840
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3383a79ed7101a4397e53eb091db125
+      internalID: 390801139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_3_3
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1840
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dd1f60be6984e549a335a2ad0915c41
+      internalID: -1708636346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_3_4
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 1840
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1c5cf77f6378cd449e48fd803f3b857
+      internalID: -1857801180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_3_5
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 1840
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07c5a98302f00a04783cd4594d5f0173
+      internalID: 1518454463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_3_6
+      rect:
+        serializedVersion: 2
+        x: 3400
+        y: 1840
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed049625528a3fd449c5d55f80595b10
+      internalID: 514227071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_4_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1472
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe1a397a0b3bb6d48ab3b3e9737c3722
+      internalID: -516942620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_4_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1472
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f79bfc5f7ea6a747a307f7956fbd433
+      internalID: -661450308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_4_3
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1472
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ece68723e6dd8d6498ecfa82a00751aa
+      internalID: -221673097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_4_4
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 1472
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e158f47254d8a0b4a80681a024d66df6
+      internalID: -2018247989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_4_5
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 1472
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b56ad2eea4197a45932bef79d57a8a0
+      internalID: -451443479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_4_6
+      rect:
+        serializedVersion: 2
+        x: 3400
+        y: 1472
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1cb58b3aad917f4992ea15163614e51
+      internalID: -1224626946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_5_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1104
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4601b98acc968b46a8e5603113d2a81
+      internalID: -489667255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_5_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1104
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e446593b993ea34a94995fa22e9319b
+      internalID: -1250060887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_5_3
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1104
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 205b03ddddb04674abe931ed75f34b7a
+      internalID: -1695258758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_6_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 736
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b32826d9183564b4087f6d71f580d4aa
+      internalID: 1331467889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_6_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 736
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 262c4e2f34feb374083601bfcd2ab636
+      internalID: -424864387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_6_3
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 736
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2811571045ad1d14cb07bebb3b4e0125
+      internalID: 988880113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_6_4
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 736
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c55ad844fc0950f429aedc2fa084bb61
+      internalID: -1558280549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_6_5
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 736
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb53298ea9e2bca47bc5ae6ee6d7cf0f
+      internalID: -1331217552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_6_6
+      rect:
+        serializedVersion: 2
+        x: 3400
+        y: 736
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4558811b03186944aa53bc1e7ec1c198
+      internalID: 1992248337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_7_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 368
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2be735a2d0b0dd141a910019b0381a92
+      internalID: -1624637383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_7_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 368
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fead76c8e5d4d4a4f86ef171f3018452
+      internalID: -816842015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_7_3
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 368
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 646399c64078dfd408e02b88ea7b79a2
+      internalID: 1451594036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_8_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0d70055c4fd464fabbc88f7099d127
+      internalID: -584206780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_8_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e2bc3cddcd89ef43ac820c42705327b
+      internalID: -1029492051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_8_3
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 352f1e03b0c2c674b90c2d9ae3ae3314
+      internalID: -1642173803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_8_4
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 0
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2180ee41d9e830f4a91539793bede7ce
+      internalID: -1127885586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_8_5
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 0
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19f0d1c5f08942c4199f8a686f414545
+      internalID: 1436901513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tardigrade_8_6
+      rect:
+        serializedVersion: 2
+        x: 3400
+        y: 0
+        width: 680
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054347824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f18f495324333ba4b90ddbb3cd04f752
+      internalID: -1722825326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d7e4a8f88ca373341a68a781cb974c55
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tardigrade_1_1: -98305817
+      Tardigrade_1_2: 1610763323
+      Tardigrade_1_3: 555897531
+      Tardigrade_1_4: 898488820
+      Tardigrade_1_5: 330067842
+      Tardigrade_2_1: 393255937
+      Tardigrade_2_2: -1741565328
+      Tardigrade_2_3: 1855416112
+      Tardigrade_2_4: 1273279467
+      Tardigrade_2_5: 1080540076
+      Tardigrade_3_1: -1315918301
+      Tardigrade_3_2: 390801139
+      Tardigrade_3_3: -1708636346
+      Tardigrade_3_4: -1857801180
+      Tardigrade_3_5: 1518454463
+      Tardigrade_3_6: 514227071
+      Tardigrade_4_1: -516942620
+      Tardigrade_4_2: -661450308
+      Tardigrade_4_3: -221673097
+      Tardigrade_4_4: -2018247989
+      Tardigrade_4_5: -451443479
+      Tardigrade_4_6: -1224626946
+      Tardigrade_5_1: -489667255
+      Tardigrade_5_2: -1250060887
+      Tardigrade_5_3: -1695258758
+      Tardigrade_6_1: 1331467889
+      Tardigrade_6_2: -424864387
+      Tardigrade_6_3: 988880113
+      Tardigrade_6_4: -1558280549
+      Tardigrade_6_5: -1331217552
+      Tardigrade_6_6: 1992248337
+      Tardigrade_7_1: -1624637383
+      Tardigrade_7_2: -816842015
+      Tardigrade_7_3: 1451594036
+      Tardigrade_8_1: -584206780
+      Tardigrade_8_2: -1029492051
+      Tardigrade_8_3: -1642173803
+      Tardigrade_8_4: -1127885586
+      Tardigrade_8_5: 1436901513
+      Tardigrade_8_6: -1722825326
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

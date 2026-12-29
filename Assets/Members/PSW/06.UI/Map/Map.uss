@@ -53,6 +53,16 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
+/* 마지막으로 죽은 자리. 그림자를 잡으면 사라진다 */
+.death {
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    translate: -50% -50%;
+    background-image: url("MapDeath.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
 /* 포탈로 갈 곳을 고를 때만 보인다 */
 .portals {
     position: absolute;

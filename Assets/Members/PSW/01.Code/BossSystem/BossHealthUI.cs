@@ -10,7 +10,7 @@ namespace Members.PSW._01.Code.BossSystem
     /// 보스 모양 체력바. 체력만큼만 그림을 남기고, 방금 잃은 체력은 잠깐 밝게 남았다가 줄어든다.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public class BossHealthUI : MonoModule
+    public class BossHealthUI : MonoModule, IBossName
     {
         private const float BarWidth = 784f;
 
@@ -39,6 +39,8 @@ namespace Members.PSW._01.Code.BossSystem
 
         // 나란히 놓을 체력바들. 함께 나온 보스끼리 자리를 나눈다
         private static readonly List<BossHealthUI> SideBySide = new();
+
+        public string BossName => bossName;
 
         private HealthModule _health;
         private VisualElement _bar;

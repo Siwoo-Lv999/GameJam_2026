@@ -121,8 +121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a4d6c34e52ed2a49bd4502d91662ce9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.HealthModule
-  <MaxHealth>k__BackingField: 30
-  <Health>k__BackingField: 30
+  <MaxHealth>k__BackingField: 20
+  <Health>k__BackingField: 20
 --- !u!114 &3545121598372659060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,7 +136,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.PlayerShadow
   body: {fileID: 3127956590771438768}
-  animator: {fileID: 8332560626628465908}
   damage: 1
   floatSpeed: 4.5
   detectDistance: 15
@@ -231,7 +230,7 @@ SpriteRenderer:
   m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: -894879348, guid: 0aad077e8f0bc3e468d371675c69726d, type: 3}
-  m_Color: {r: 0.55, g: 0.3, b: 0.85, a: 0.9}
+  m_Color: {r: 0.33, g: 0.17, b: 0.52, a: 0.9}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6649402198222911160}
   - component: {fileID: 6301046882961635482}
   - component: {fileID: 7845465119781023461}
-  - component: {fileID: 4695541686592561685}
+  - component: {fileID: -5674425758281156211}
   m_Layer: 0
   m_Name: SoundManger
   m_TagString: Untagged
@@ -60,12 +60,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25a26eb10a914ac68cc60b050abe86a2, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemySfx
   lightHits:
   - {fileID: 11400000, guid: c88cb01887904588b428fad0b495d923, type: 2}
   - {fileID: 11400000, guid: 1ba7c1775ae8444ba13b5a272d56fbb3, type: 2}
   - {fileID: 11400000, guid: 4d0326bd1f724aebb012248e007db4a0, type: 2}
+  - {fileID: 11400000, guid: 87f46d6cc1bae5c42b01403a938a8798, type: 2}
   heavyHit: {fileID: 11400000, guid: 94bb5e6881bc4ed4a8060f184ad62069, type: 2}
   death: {fileID: 11400000, guid: 8e3c4708083e4f819f66bf51ad6b2f52, type: 2}
   dash: {fileID: 11400000, guid: a972f1077c1748b0a596953c98944755, type: 2}
@@ -73,10 +74,7 @@ MonoBehaviour:
   shot: {fileID: 11400000, guid: fd49b46751e840608820309e1af00199, type: 2}
   pop: {fileID: 11400000, guid: 0e76c741b94a4b9aba692b7a8b806a45, type: 2}
   parry: {fileID: 11400000, guid: 14b36012b025478395a2ed6b85a821f4, type: 2}
-  charge: {fileID: 11400000, guid: ed8a9b6cea9a4510bf6c4d2ef08199ae, type: 2}
-  whip: {fileID: 11400000, guid: df3fb248a72146c2a88999bba4441ab8, type: 2}
-  suction: {fileID: 11400000, guid: 4e4d5845724b4a71aab2c7e7c00013b7, type: 2}
---- !u!114 &4695541686592561685
+--- !u!114 &-5674425758281156211
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -85,22 +83,207 @@ MonoBehaviour:
   m_GameObject: {fileID: 8472231222146243095}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b7c0fd064b546798e79d09d6643a8d8, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.GameplayMusic
-  bgmGroup: {fileID: 1772918336751555708, guid: b7c0e17640d060a48a5b15f9c9916904, type: 2}
-  exploration:
-  - {fileID: 11400000, guid: 3f698d00e21a4ad5b20f68816a3847f3, type: 2}
-  - {fileID: 11400000, guid: 5773b6da115e4ebabca82ed16e66f569, type: 2}
-  bosses:
-  - prefab: {fileID: 1034810053180025005, guid: bd3e3fb4e05263c479727a5ce63822f2, type: 3}
-    track: {fileID: 11400000, guid: b0e06391030f4885a5ca554d53319d43, type: 2}
-  - prefab: {fileID: 1643454846587448465, guid: 15bd7b161ac847f43bd71ff3eaa9094e, type: 3}
-    track: {fileID: 11400000, guid: 3fdb242fd631449aa54ab7ba04fd853a, type: 2}
-  - prefab: {fileID: 2492111097522250869, guid: 24a88089f42839a45bfeff27ac37262e, type: 3}
-    track: {fileID: 11400000, guid: 2cf580e822104ea582f4f6465a87c7df, type: 2}
-  - prefab: {fileID: 5908239672996645911, guid: 3d7d414bc0ebc8f4e81705c64ea07262, type: 3}
-    track: {fileID: 11400000, guid: 28d6ee9abec149ef9c0ca4ecb30aee2c, type: 2}
-  - prefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
-    track: {fileID: 11400000, guid: 607522c5c1c04e8787b5b492729c2d2f, type: 2}
-  transition: 0.75
+  m_Script: {fileID: 11500000, guid: a1f612f63f4a7bf4a971f3240f759db2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossSfx
+  entries:
+  - sound: 1
+    clips:
+    - {fileID: 11400000, guid: ea99eeae620a94c40a7aaa6037792d46, type: 2}
+  - sound: 2
+    clips:
+    - {fileID: 11400000, guid: a1d2b842134ee2e419d4ca0a06100957, type: 2}
+  - sound: 3
+    clips:
+    - {fileID: 11400000, guid: 6c73e298d87441641af02b4247f10c09, type: 2}
+  - sound: 4
+    clips:
+    - {fileID: 11400000, guid: 87f46d6cc1bae5c42b01403a938a8798, type: 2}
+  - sound: 5
+    clips:
+    - {fileID: 11400000, guid: 25280c97ec0ef4f409b54514da275552, type: 2}
+  - sound: 6
+    clips:
+    - {fileID: 11400000, guid: d5f951887884f9340ad2f9ebaa818259, type: 2}
+  - sound: 7
+    clips:
+    - {fileID: 11400000, guid: a155cba7d31d7de42a30290b0ff37354, type: 2}
+  - sound: 8
+    clips:
+    - {fileID: 11400000, guid: 56bbad2508bf8cf44b14ddd41179b415, type: 2}
+  - sound: 9
+    clips:
+    - {fileID: 11400000, guid: 9849e00200d50aa45869b18a5ab22092, type: 2}
+  - sound: 10
+    clips:
+    - {fileID: 11400000, guid: 3a1891c81a6804e40bfb2c006af3ad3e, type: 2}
+  - sound: 11
+    clips:
+    - {fileID: 11400000, guid: 3f9971a408c06c84fa897c2315c4e303, type: 2}
+  - sound: 12
+    clips:
+    - {fileID: 11400000, guid: fc2f3205e0ab3d147afe416cf113dc18, type: 2}
+  - sound: 13
+    clips:
+    - {fileID: 11400000, guid: cf45a7969d111a7409bd92cb5841adf9, type: 2}
+  - sound: 14
+    clips:
+    - {fileID: 11400000, guid: bb3c5666647dabf42bda9dd17f9e7fdc, type: 2}
+  - sound: 15
+    clips:
+    - {fileID: 11400000, guid: 66701226ece8e7b4085a1a52d4fe6cd4, type: 2}
+  - sound: 16
+    clips:
+    - {fileID: 11400000, guid: fccb94b9924926e4a913030ddc4dfc23, type: 2}
+  - sound: 17
+    clips:
+    - {fileID: 11400000, guid: f13940ee80a1d1d498a6f88f8a1a5b98, type: 2}
+  - sound: 18
+    clips:
+    - {fileID: 11400000, guid: 6a4cd56eaefbfe44db0c04cb4147aa6e, type: 2}
+  - sound: 19
+    clips:
+    - {fileID: 11400000, guid: 23eb41efe91f3734bbf21c31e16f7deb, type: 2}
+  - sound: 20
+    clips:
+    - {fileID: 11400000, guid: 99d58407f0d66ef4b80f44d0a6eb987a, type: 2}
+  - sound: 21
+    clips:
+    - {fileID: 11400000, guid: 11bf1dadfdb814d4c893f95ce18d2715, type: 2}
+  - sound: 22
+    clips:
+    - {fileID: 11400000, guid: 03d3e20fb6155764a8781a863566ca11, type: 2}
+  - sound: 23
+    clips:
+    - {fileID: 11400000, guid: 21eb43ebcd9c1bc498225a3578c263d6, type: 2}
+  - sound: 24
+    clips:
+    - {fileID: 11400000, guid: 413f997d66993094ea1754f61ebb6707, type: 2}
+    - {fileID: 11400000, guid: 68538dd40aadf4e4198e38dbe663728c, type: 2}
+  - sound: 25
+    clips:
+    - {fileID: 11400000, guid: 519a4a2f39bce9448848cb50ec727d61, type: 2}
+  - sound: 26
+    clips:
+    - {fileID: 11400000, guid: a2d8774a707f53f43a6334af145e1d00, type: 2}
+  - sound: 27
+    clips:
+    - {fileID: 11400000, guid: 3e20149ce1cb03e45a102cf6a75819fe, type: 2}
+  - sound: 28
+    clips:
+    - {fileID: 11400000, guid: e66a7cc97195c4d42a943309c23f5109, type: 2}
+  - sound: 29
+    clips:
+    - {fileID: 11400000, guid: 3c47b49ae2c4c7e4ca9ecebad7d61ea1, type: 2}
+  - sound: 30
+    clips:
+    - {fileID: 11400000, guid: 762191c0bef66a3448ebab2a175047b2, type: 2}
+  - sound: 31
+    clips:
+    - {fileID: 11400000, guid: 8f587364d08cd4f4ba840a89125dfc55, type: 2}
+  - sound: 32
+    clips:
+    - {fileID: 11400000, guid: 8f6ba4f73d8da6d4eae7eba4055c22a9, type: 2}
+  - sound: 33
+    clips:
+    - {fileID: 11400000, guid: 7afa52d44d082a448a6660867784871d, type: 2}
+  - sound: 34
+    clips:
+    - {fileID: 11400000, guid: 749336d00be96d241a6feb60e587ee49, type: 2}
+  - sound: 35
+    clips:
+    - {fileID: 11400000, guid: 1d6c996fae22f7f439169e52b5305900, type: 2}
+  - sound: 36
+    clips:
+    - {fileID: 11400000, guid: a869eb5806b024a4ba62b8d6ee30a960, type: 2}
+  - sound: 37
+    clips:
+    - {fileID: 11400000, guid: c339619a2369bd34d800780d8c6a5c72, type: 2}
+  - sound: 38
+    clips:
+    - {fileID: 11400000, guid: adc54bd3d6ffdc44996b9e9cc08a96e6, type: 2}
+  - sound: 39
+    clips:
+    - {fileID: 11400000, guid: d77a2f2220d734d4683e76e008d6c18d, type: 2}
+  - sound: 40
+    clips:
+    - {fileID: 11400000, guid: ea8f7e7a6bad47543a9534d3530461ac, type: 2}
+  - sound: 41
+    clips:
+    - {fileID: 11400000, guid: d7603c318f00a564f85d563d2af07ad8, type: 2}
+  - sound: 42
+    clips:
+    - {fileID: 11400000, guid: 58e496a40c7a67e4fa7c24de5f82d885, type: 2}
+  - sound: 43
+    clips:
+    - {fileID: 11400000, guid: 21aa5bed97413d74c9c5a77ce9ad01d8, type: 2}
+  - sound: 44
+    clips:
+    - {fileID: 11400000, guid: a11f55c8d0cc01146848da33023bd5bf, type: 2}
+  - sound: 45
+    clips:
+    - {fileID: 11400000, guid: 297d68714377b6f41b607535e6621026, type: 2}
+  - sound: 46
+    clips:
+    - {fileID: 11400000, guid: 77efb9c2cf1f8194a911f02943e020a7, type: 2}
+  - sound: 47
+    clips:
+    - {fileID: 11400000, guid: 420ee9d2993db6b4cb01478b134a76b5, type: 2}
+  - sound: 48
+    clips:
+    - {fileID: 11400000, guid: bcd5281e423004c4aaab91a9e7d34bf7, type: 2}
+  - sound: 49
+    clips:
+    - {fileID: 11400000, guid: 73c9497289a1afe4d9dd76dcbec90fd0, type: 2}
+  - sound: 50
+    clips:
+    - {fileID: 11400000, guid: 5aa742a15a567834faabc88cbb6bb712, type: 2}
+  - sound: 51
+    clips:
+    - {fileID: 11400000, guid: b2a051851bc93ca4fb2b1926dca48b5e, type: 2}
+  - sound: 52
+    clips:
+    - {fileID: 11400000, guid: e63421ebc9a848c4cb50714721a2d17b, type: 2}
+  - sound: 53
+    clips:
+    - {fileID: 11400000, guid: a50808e18cfbb134b86d5661a9fcad1f, type: 2}
+  - sound: 54
+    clips:
+    - {fileID: 11400000, guid: 2eb73ec8ef94eca4cb58b4f04652cde1, type: 2}
+  - sound: 55
+    clips:
+    - {fileID: 11400000, guid: 182810f3707d498419518ee4f8622f8b, type: 2}
+  - sound: 56
+    clips:
+    - {fileID: 11400000, guid: f637fcec7c970a04a9cf46bf0b8ff2e3, type: 2}
+  - sound: 57
+    clips:
+    - {fileID: 11400000, guid: cf6211ce699ca8746b72bec944ecb387, type: 2}
+  - sound: 58
+    clips:
+    - {fileID: 11400000, guid: 77fada2aa07013b42b7e8680afec6a69, type: 2}
+  - sound: 59
+    clips:
+    - {fileID: 11400000, guid: ab78a47cc0d45b644a503f8e18681672, type: 2}
+  - sound: 60
+    clips:
+    - {fileID: 11400000, guid: f9615cf279405784d9fb1d0d47252487, type: 2}
+  - sound: 61
+    clips:
+    - {fileID: 11400000, guid: daccf688c99696f4db9eea6d6972d79d, type: 2}
+  - sound: 62
+    clips:
+    - {fileID: 11400000, guid: b16b209b999665b48b3855c914b0dc7b, type: 2}
+  - sound: 63
+    clips:
+    - {fileID: 11400000, guid: 8c4b2c1e9235cdd4d90e1e14e3abf43f, type: 2}
+  - sound: 64
+    clips:
+    - {fileID: 11400000, guid: a6de5760b69e768479fb69084f409f5a, type: 2}
+  - sound: 65
+    clips:
+    - {fileID: 11400000, guid: 023f2e53791142d4cb56536bfbfa537e, type: 2}
+  - sound: 66
+    clips:
+    - {fileID: 11400000, guid: 871e5fe7af392a14ebe894a0a4fd7059, type: 2}
+  playerHurt: {fileID: 11400000, guid: a547adec682a0a04580f09c28675af34, type: 2}

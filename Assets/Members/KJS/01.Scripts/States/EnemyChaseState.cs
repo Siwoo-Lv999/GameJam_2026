@@ -11,14 +11,15 @@ namespace Members.KJS._01.Scripts.States
 
         protected override void OnUpdate()
         {
-            if (!_detection.IsTargetInRange(Mathf.Max(Info.loseRange, Info.detectRange)))
+            bool canSee = _detection.CanSeeTarget();
+            if (_detection.HasForgottenTarget || !_detection.IsTargetInRange(Mathf.Max(Info.loseRange, Info.detectRange)))
             {
                 _enemy.ChangeState(EnemyStateType.Idle);
                 return;
             }
 
             Vector2 target = _detection.TargetPosition;
-            if (_attack == null || !CanReach())
+            if (_attack == null || !canSee || !CanReach())
             {
                 _movement.MoveTo(target);
                 return;

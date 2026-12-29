@@ -16,6 +16,6 @@ MonoBehaviour:
   className: Members.PSW._01.Code.BossSystem.Tupan.States.TupanAppearState, Assembly-CSharp
   assetIndex: 21
   animHash: {fileID: 0}
-  meltTime: 1.6
-  shake: 0.06
+  meltTime: 1
+  tailTime: 0.6
   readyTime: 1.4

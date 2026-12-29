@@ -5,15 +5,15 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
 {
     /// <summary>
     /// 물곰의 몸. 기준점은 발밑이고, 방 바닥을 따라 걷고 뛰어오른다.
-    /// 자세(웅크림, 기울기, 뒤집힘, 부풀기)와 다리 여덟 개의 움직임도 여기서 만든다.
+    /// 동작별 그림을 넘기고 크기, 떨림, 휘청임을 더한다. 그림은 왼쪽을 본다.
     /// </summary>
     [RequireComponent(typeof(Collider2D))]
-    public class TardigradeBodyModule : MonoModule, IBossArea
+    public class TardigradeBodyModule : MonoModule, IBossArea, IBodyMark
     {
-        [Tooltip("몸통과 다리를 담은 자식. 몸 한가운데가 기준점")]
+        [Tooltip("그림을 담은 자식. 몸 한가운데가 기준점")]
         [SerializeField] private Transform pivot;
-        [Tooltip("뒤에서 앞 순서. 앞쪽 네 개가 가까운 다리, 뒤쪽 네 개가 먼 다리")]
-        [SerializeField] private Transform[] legs;
+        [SerializeField] private SpriteRenderer bodyRenderer;
+        [SerializeField] private TardigradeAnimationSO clips;
         [Tooltip("도약해서 떨어질 자리")]
         [SerializeField] private SpriteRenderer landingMark;
 
@@ -27,24 +27,19 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         [SerializeField] private Rect moveArea;
 
         [Header("Pose")]
-        [Tooltip("서 있을 때 몸 한가운데의 높이")]
-        [SerializeField] private float standHeight = 2.3f;
-        [Tooltip("뒤집혀 누웠을 때 몸 한가운데의 높이")]
-        [SerializeField] private float lieHeight = 1.45f;
-        [Tooltip("끝까지 웅크렸을 때 낮아지는 높이")]
-        [SerializeField] private float crouchDepth = 0.6f;
+        [Tooltip("발밑에서 몸 한가운데까지의 높이")]
+        [SerializeField] private float centerHeight = 2f;
         [SerializeField] private float poseSpeed = 12f;
-        [Tooltip("한 걸음에 다리가 흔들리는 각도")]
-        [SerializeField] private float stepAngle = 20f;
-        [Tooltip("뒤집혀서 버둥거리는 각도")]
-        [SerializeField] private float wiggleAngle = 28f;
 
-        private const int PairCount = 4;
         private const float BlinkInterval = 0.08f;
         private const float FloorFollowSpeed = 14f;
         private const float FootSpread = 1.5f;
+        private const float AimAlpha = 0.45f;
+        // 앞쪽을 들 때 뒷발이 바닥에 파묻히지 않을 만큼 몸을 올린다
+        private const float TiltLift = 1f;
 
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
+        public Renderer Mark => landingMark;
         public LayerMask GroundMask => whatIsGround;
         public LayerMask TargetMask => whatIsTarget;
         /// <summary>발밑</summary>
@@ -53,28 +48,28 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         /// <summary>1이면 오른쪽, -1이면 왼쪽</summary>
         public float Facing { get; private set; } = 1f;
         public bool IsGrounded { get; private set; }
+        public bool IsFalling => !IsGrounded && _airVelocity.y <= 0f;
 
         private Collider2D _collider;
-        private SpriteRenderer[] _renderers;
-        private Color[] _colors;
+        private Color _baseColor;
         private TardigradeHealthModule _health;
 
         private Vector2 _airVelocity;
         private float _walkSpeed;
         private float _walkPhase;
 
-        private float _crouch, _crouchGoal;
-        private float _tilt, _tiltGoal;
-        private float _roll, _rollGoal;
-        private float _rollSpeed = 360f;
+        private TardigradeAnimationSO.Clip _clip;
+        private TardigradeClip? _nextClip;
+        private float _clipTime;
+        private float _frameTime;
+
         private float _scale = 1f, _scaleGoal = 1f;
         private float _shake;
         private float _bump;
+        private float _tilt, _tiltGoal;
 
-        private int _swingPair = -1;
-        private float _swingAngle;
-        private float _swingStretch;
-        private bool _isLimp;
+        private Vector3 _markPosition;
+        private Quaternion _markRotation;
 
         private Color _warningColor;
         private float _warningEndTime;
@@ -84,10 +79,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
             base.Initialize(owner);
 
             _collider = owner.GetComponent<Collider2D>();
-            _renderers = pivot.GetComponentsInChildren<SpriteRenderer>();
-            _colors = new Color[_renderers.Length];
-            for (int i = 0; i < _renderers.Length; i++)
-                _colors[i] = _renderers[i].color;
+            _baseColor = bodyRenderer.color;
+            Play(TardigradeClip.Idle);
 
             _health = owner.GetComponent<TardigradeHealthModule>();
             _health.OnBlocked += HandleBlocked;
@@ -102,6 +95,19 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
 
         // 많이 맞을수록 크게 휘청여서 곧 뒤집힐 것을 알려 준다
         private void HandleBlocked(float progress) => _bump = Mathf.Lerp(3f, 14f, progress);
+
+        /// <summary>duration을 주면 그 시간에 맞춰 그림을 모두 보여 준다. 반복하지 않는 동작은 마지막 그림에서 멈춘다.</summary>
+        public void Play(TardigradeClip type, float duration = 0f)
+        {
+            _clip = clips.Get(type);
+            _clipTime = 0f;
+            _frameTime = Mathf.Max(duration > 0f ? duration / _clip.frames.Length : _clip.frameTime, 0.01f);
+            _nextClip = null;
+            bodyRenderer.sprite = _clip.frames[0];
+        }
+
+        /// <summary>지금 동작이 끝나면 이어서 보여 줄 동작</summary>
+        public void PlayNext(TardigradeClip type) => _nextClip = type;
 
         public void Face(float targetX)
         {
@@ -141,35 +147,12 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
 
         public void SetHittable(bool isHittable) => _collider.enabled = isHittable;
 
-        /// <summary>0이면 서 있고 1이면 끝까지 웅크린다.</summary>
-        public void SetCrouch(float amount) => _crouchGoal = amount;
-
-        /// <summary>양수면 머리를 든다.</summary>
-        public void SetTilt(float angle) => _tiltGoal = angle;
-
-        /// <summary>0이면 바로 서고 180이면 뒤집힌다.</summary>
-        public void SetRoll(float angle, float duration)
-        {
-            _rollSpeed = Mathf.Abs(angle - _rollGoal) / Mathf.Max(duration, 0.01f);
-            if (_rollSpeed <= 0f) _rollSpeed = 360f;
-            _rollGoal = angle;
-        }
-
         public void SetScale(float scale) => _scaleGoal = scale;
 
         public void SetShake(float amount) => _shake = amount;
 
-        /// <summary>다리 한 쌍(0이 맨 뒤, 3이 맨 앞)을 휘두른다. 각도는 아래가 0, 앞이 90이다.</summary>
-        public void SwingLegs(int pair, float angle, float stretch)
-        {
-            _swingPair = pair;
-            _swingAngle = angle;
-            _swingStretch = stretch;
-        }
-
-        public void ReleaseLegs() => _swingPair = -1;
-
-        public void GoLimp() => _isLimp = true;
+        /// <summary>뒷발을 바닥에 붙인 채 앞쪽을 이 각도만큼 든다.</summary>
+        public void SetTilt(float angle) => _tiltGoal = angle;
 
         public void Warn(Color color, float duration)
         {
@@ -177,30 +160,34 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
             _warningEndTime = Time.time + duration;
         }
 
-        public void ShowMark(float x)
+        /// <summary>떨어질 자리를 보여 준다. 조준하는 동안에는 흐리고, 자리가 정해지면 진해진다.</summary>
+        public void ShowMark(float x, bool isLocked)
         {
+            x = ClampX(x);
+            float slope = GetFloor(x + FootSpread) - GetFloor(x - FootSpread);
+            _markPosition = new Vector3(x, GetFloor(x) + 0.1f, 0f);
+            _markRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(slope, FootSpread * 2f) * Mathf.Rad2Deg);
+
+            Color color = landingMark.color;
+            color.a = isLocked ? 1f : AimAlpha;
+            landingMark.color = color;
             landingMark.enabled = true;
-            landingMark.transform.position = new Vector3(ClampX(x), GetFloor(x) + 0.1f, 0f);
+            PlaceMark();
         }
+
+        // 표시는 몸의 자식이라 뛰어오를 때 따라 올라가지 않게 매번 바닥에 다시 놓는다
+        private void PlaceMark() => landingMark.transform.SetPositionAndRotation(_markPosition, _markRotation);
 
         public void HideMark() => landingMark.enabled = false;
-
-        /// <summary>웅크림, 기울기, 다리를 기본으로 돌린다. 뒤집힘과 크기는 그대로 둔다.</summary>
-        public void ResetPose()
-        {
-            _crouchGoal = 0f;
-            _tiltGoal = 0f;
-            _shake = 0f;
-            ReleaseLegs();
-        }
 
         private void Update()
         {
             if (IsGrounded) UpdateWalk();
             else UpdateAir();
+            if (landingMark.enabled) PlaceMark();
 
+            UpdateFrame();
             UpdatePose();
-            UpdateLegs();
             UpdateColor();
         }
 
@@ -235,60 +222,46 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         // 비탈에서 몸이 갑자기 튀지 않게 앞발, 몸, 뒷발 자리의 평균을 쓴다
         private float GetBodyFloor(float x) => (GetFloor(x - FootSpread) + GetFloor(x) + GetFloor(x + FootSpread)) / 3f;
 
+        private void UpdateFrame()
+        {
+            _clipTime += Time.deltaTime;
+
+            int index = (int)(_clipTime / _frameTime);
+            if (index >= _clip.frames.Length)
+            {
+                if (_nextClip.HasValue)
+                {
+                    Play(_nextClip.Value);
+                    return;
+                }
+
+                index = _clip.isLooping ? index % _clip.frames.Length : _clip.frames.Length - 1;
+            }
+
+            bodyRenderer.sprite = _clip.frames[index];
+        }
+
         private void UpdatePose()
         {
             float delta = poseSpeed * Time.deltaTime;
-            _crouch = Mathf.Lerp(_crouch, _crouchGoal, delta);
-            _tilt = Mathf.Lerp(_tilt, _tiltGoal, delta);
             _scale = Mathf.Lerp(_scale, _scaleGoal, delta);
             _bump = Mathf.Lerp(_bump, 0f, delta * 0.5f);
-            _roll = Mathf.MoveTowards(_roll, _rollGoal, _rollSpeed * Time.deltaTime);
+            // 들 때는 천천히, 내려찍을 때는 빠르게
+            _tilt = Mathf.Lerp(_tilt, _tiltGoal, _tiltGoal > _tilt ? delta : delta * 3f);
 
-            float stand = (standHeight - _crouch * crouchDepth) * _scale;
-            float height = Mathf.Lerp(stand, lieHeight * _scale, _roll / 180f);
-            height += Mathf.Abs(Mathf.Sin(_walkPhase)) * 0.08f * (1f - _roll / 180f);
-
+            // 부풀어도 발밑은 바닥에 붙어 있다
+            float height = centerHeight * _scale + Mathf.Abs(Mathf.Sin(_walkPhase)) * 0.08f
+                + Mathf.Sin(_tilt * Mathf.Deg2Rad) * TiltLift;
             float wobble = Mathf.Sin(Time.time * 45f) * _bump;
             pivot.localPosition = new Vector3(Mathf.Sin(Time.time * 55f) * _shake, height, 0f);
-            pivot.localRotation = Quaternion.Euler(0f, 0f, (_tilt + _roll) * Facing + wobble);
-            pivot.localScale = new Vector3(_scale * Facing, _scale, 1f);
-        }
-
-        private void UpdateLegs()
-        {
-            for (int i = 0; i < legs.Length; i++)
-            {
-                int pair = i % PairCount;
-                bool isFar = i >= PairCount;
-                float angle;
-                float stretch = 1f;
-
-                if (_isLimp)
-                    angle = (pair - 1.5f) * 14f;
-                else if (pair == _swingPair)
-                {
-                    angle = _swingAngle - (isFar ? 12f : 0f);
-                    stretch = _swingStretch;
-                }
-                else if (_rollGoal > 90f)
-                    angle = Mathf.Sin(Time.time * 11f + i * 1.7f) * wiggleAngle;
-                else if (!IsGrounded)
-                    angle = (pair - 1.5f) * 18f;
-                else
-                    // 물곰처럼 뒤에서 앞으로 물결치듯 걷는다
-                    angle = Mathf.Sin(_walkPhase - pair * 1.3f + (isFar ? Mathf.PI : 0f)) * stepAngle * Mathf.Clamp01(Mathf.Abs(_walkSpeed));
-
-                Quaternion goal = Quaternion.Euler(0f, 0f, angle);
-                legs[i].localRotation = Quaternion.Slerp(legs[i].localRotation, goal, 20f * Time.deltaTime);
-                legs[i].localScale = Vector3.Lerp(legs[i].localScale, new Vector3(1f, stretch - _crouch * 0.3f, 1f), 20f * Time.deltaTime);
-            }
+            pivot.localRotation = Quaternion.Euler(0f, 0f, wobble + _tilt * Facing);
+            pivot.localScale = new Vector3(-_scale * Facing, _scale, 1f);
         }
 
         private void UpdateColor()
         {
             bool isBlinkOn = Time.time < _warningEndTime && (int)(Time.time / BlinkInterval) % 2 == 0;
-            for (int i = 0; i < _renderers.Length; i++)
-                _renderers[i].color = isBlinkOn ? _colors[i] * _warningColor : _colors[i];
+            bodyRenderer.color = isBlinkOn ? _baseColor * _warningColor : _baseColor;
         }
 
         private float ClampX(float x)

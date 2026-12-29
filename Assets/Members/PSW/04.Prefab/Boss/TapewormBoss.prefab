@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 1114347299455638188}
   - component: {fileID: 9108054033006784528}
   - component: {fileID: 5010920441594887959}
+  - component: {fileID: 2434228280973603623}
   m_Layer: 8
   m_Name: TapewormBoss
   m_TagString: Untagged
@@ -60,6 +61,8 @@ MonoBehaviour:
   stateList: {fileID: 11400000, guid: e1dc96f5d61f6bc438fd925598e0da79, type: 2}
   startState: 0
   target: {fileID: 0}
+  hitSound: 1
+  bgm: {fileID: 11400000, guid: 0e03305ac78b1c74f83253e081898d95, type: 2}
 --- !u!114 &6533567469896386534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151,7 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3926254070a018d4c902a5bbb2ae3c3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.PatternModule
-  <AttackInterval>k__BackingField: 3
+  <AttackInterval>k__BackingField: 1.5
   patterns:
   - state: 2
     weight: 1
@@ -181,7 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a4d6c34e52ed2a49bd4502d91662ce9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.HealthModule
-  <MaxHealth>k__BackingField: 100
+  <MaxHealth>k__BackingField: 200
   <Health>k__BackingField: 0
 --- !u!893571522 &1075189340512229198
 CustomCollider2D:
@@ -273,7 +276,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.SummonModule
   miniPrefab: {fileID: 3434130703071611629, guid: 8581bc3ff16d0de43b78b306cdd44fbf, type: 3}
-  maxAlive: 4
+  maxAlive: 5
   spreadAngle: 120
 --- !u!114 &5010920441594887959
 MonoBehaviour:
@@ -287,8 +290,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e50999e90e703ea45948c5d09063744c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.ShootModule
-  projectilePrefab: {fileID: 7032325931296865, guid: 3d219c7700e5c3246a9fd4e1ff9bf407, type: 3}
+  projectilePrefab: {fileID: 7032325931296865, guid: d6af661a55848ca3e0ad07801812ce57, type: 3}
   mouth: {fileID: 1285547236898147598}
+--- !u!114 &2434228280973603623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92238985684627617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7831f6a6a3dae2948b5ea4f161a22a57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossBurstModule
+  burstPrefab: {fileID: 1749102579719029876, guid: 25548a8c4c7b0a243b4ad3985c8dbbc1, type: 3}
+  colors:
+  - {r: 0.47843137, g: 0.3372549, b: 0.3254902, a: 1}
+  - {r: 0.47843137, g: 0.3372549, b: 0.3254902, a: 1}
+  - {r: 0.9411765, g: 0.47843137, b: 0.20784314, a: 1}
+  - {r: 0.9490196, g: 0.7372549, b: 0.33333334, a: 1}
+  popInterval: 0.12
+  popCount: 5
+  popSpeed: {x: 2, y: 6}
+  spacing: 0.8
+  countPerPoint: 3
+  burstSpeed: {x: 4, y: 13}
 --- !u!1 &731465277831226014
 GameObject:
   m_ObjectHideFlags: 0
@@ -1774,8 +1801,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.49, g: 0.83, b: 0.33, a: 1}
-        key1: {r: 0.3, g: 0.62, b: 0.33, a: 1}
+        key0: {r: 0.88, g: 0.27, b: 0.2, a: 1}
+        key1: {r: 0.62, g: 0.15, b: 0.15, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -5370,6 +5397,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45677a83c5cd0fb4da3efc0f34f7cf6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.TapewormHealthUI
+  bossName: "\uCD0C\uCDA9"
+  position: {x: 0, y: 18}
+  size: 1
   trailDelay: 0.4
   trailSpeed: 0.5
 --- !u!1 &7324398161301661143
@@ -15076,7 +15106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.ParticleLayer
   source: {fileID: 5319984976922108884}
-  color: {r: 0.87, g: 0.92, b: 0.31, a: 1}
+  color: {r: 1, g: 0.62, b: 0.4, a: 1}
   sizeScale: 0.62
   sizeOffset: 0
   shrinkWithAge: 1

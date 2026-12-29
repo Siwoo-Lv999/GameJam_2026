@@ -17,6 +17,6 @@ MonoBehaviour:
     Assembly-CSharp
   assetIndex: 0
   animHash: {fileID: 0}
-  idleTime: {x: 1, y: 1.8}
+  idleTime: {x: 0.4, y: 0.8}
   walkSpeed: 3.2
   stopDistance: 3.5

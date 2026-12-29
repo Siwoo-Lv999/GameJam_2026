@@ -9,7 +9,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         [Tooltip("몸을 낮추고 예고하는 시간")]
         public float readyTime = 0.75f;
         public float speed = 18f;
-        [Tooltip("이만큼 달리면 멈춘다. 그 전에 벽에 부딪히면 뒤집힌다")]
+        [Tooltip("이만큼 달리거나 벽에 부딪히면 멈춘다")]
         public float distance = 18f;
         public float recoverTime = 0.7f;
         public int damage = 1;

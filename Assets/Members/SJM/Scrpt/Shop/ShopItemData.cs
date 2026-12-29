@@ -9,7 +9,11 @@ public class ShopItemData : ScriptableObject
         HookRangeUp,
         MoveSpeedUp,
         JumpForceUp,
-        MaxHealthUp
+        MaxHealthUp,
+        /// <summary>이제 쓰지 않는다. 예전 저장 파일의 번호가 밀리지 않게 남겨 둔다</summary>
+        AirJumpUp,
+        AttackUp,
+        CriticalChanceUp
     }
 
     [Tooltip("산 횟수를 세고 저장하는 이름. 아이템마다 달라야 한다")]

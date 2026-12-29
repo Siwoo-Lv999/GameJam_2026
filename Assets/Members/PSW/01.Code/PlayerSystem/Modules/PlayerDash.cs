@@ -1,5 +1,7 @@
 using System;
 using _LumenLib.ModuleSystem;
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.PlayerSystem.Modules
@@ -12,7 +14,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [Tooltip("대시를 시작한 순간부터 잰다")]
         [SerializeField] private float cooldown = 0.38f;
         [SerializeField] private float dashBufferTime = 0.13f;
-        [SerializeField] private TrailRenderer trail;
+        [SerializeField] private PlayerDashTrail trail;
+        [SerializeField] private SoundClipSO dashSound;
 
         public event Action OnDashStarted;
         /// <summary>대시가 끝까지 갔을 때. Cancel로 끊으면 호출되지 않는다</summary>
@@ -42,7 +45,6 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _flip = owner.GetModule<PlayerFlip>();
             _hook = owner.GetModule<GrappleHookModule>();
 
-            SetTrail(false);
             _player.Input.OnDash += HandleDash;
         }
 
@@ -60,7 +62,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         public void Cancel()
         {
             IsDashing = false;
-            SetTrail(false);
+            trail.End();
         }
 
         private void FixedUpdate()
@@ -89,7 +91,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             IsDashing = true;
             _flip.Flip(_direction);
-            SetTrail(true);
+            trail.Begin(_direction, dashTime);
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.Play(dashSound);
             OnDashStarted?.Invoke();
 
             _player.Rb.linearVelocity = new Vector2(_direction * dashSpeed, 0f);
@@ -108,12 +111,6 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _player.Rb.linearVelocity = new Vector2(_direction * _mover.MoveSpeed, 0f);
             Cancel();
             OnDashEnded?.Invoke();
-        }
-
-        private void SetTrail(bool isActive)
-        {
-            if (trail != null)
-                trail.emitting = isActive;
         }
     }
 }

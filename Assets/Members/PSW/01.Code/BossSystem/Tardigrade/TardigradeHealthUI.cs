@@ -15,7 +15,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
 
         [Header("Flip")]
         [Tooltip("기포 수. 물곰이 뒤집히는 데 필요한 횟수와 맞추면 한 대에 하나씩 켜진다")]
-        [SerializeField, Min(1)] private int markCount = 8;
+        [SerializeField, Min(1)] private int markCount = 16;
 
         private TardigradeHealthModule _tardigrade;
         private VisualElement _marks;

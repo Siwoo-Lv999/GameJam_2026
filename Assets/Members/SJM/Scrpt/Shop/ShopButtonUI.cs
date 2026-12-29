@@ -147,7 +147,7 @@ public class ShopButtonUI : MonoBehaviour
 
         if (priceText != null)
         {
-            priceText.text = $"{item.price} G";
+            priceText.text = $"{item.price} C";
         }
 
         if (buyButton != null)

@@ -19,7 +19,7 @@ MonoBehaviour:
   warningTime: 0.51
   warningSpeed: 0.15
   warningTurn: 2.5
-  warningColor: {r: 0.4, g: 1, b: 0.2, a: 1}
+  warningColor: {r: 1, g: 0.4, b: 0.3, a: 1}
   breathTime: 1.8
   breathSpeed: 1
   slowDistance: 4.2

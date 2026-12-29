@@ -7,7 +7,7 @@ namespace Members.PSW._01.Code.BossSystem
 {
     /// <summary>촌충 모양 체력바. 꼬리부터 어두워지고, 방금 잃은 체력은 잠깐 밝게 남았다가 줄어든다.</summary>
     [RequireComponent(typeof(UIDocument))]
-    public class TapewormHealthUI : MonoModule
+    public class TapewormHealthUI : MonoModule, IBossName
     {
         private const int SegmentCount = 16;
         private const float SegmentSpacing = 39f;
@@ -32,6 +32,8 @@ namespace Members.PSW._01.Code.BossSystem
 
         private readonly VisualElement[] _fills = new VisualElement[SegmentCount];
         private readonly VisualElement[] _trails = new VisualElement[SegmentCount];
+
+        public string BossName => bossName;
 
         private HealthModule _health;
         private VisualElement _bar;

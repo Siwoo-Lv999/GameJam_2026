@@ -242894,6 +242894,7 @@ MonoBehaviour:
       width: 74.64285
       height: 16.642857
     gate: {fileID: 260307165}
+  introPrefab: {fileID: 999430468508596667, guid: 4e54037d9ccfe194c959fcfdfaf074f5, type: 3}
   player: {fileID: 1209440838}
   startDistance: 5
   whatIsGround:
@@ -263884,8 +263885,10 @@ MonoBehaviour:
     tile: {fileID: 11400000, guid: 48aa8069736070a4d8febfa877b89077, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
     enemies: []
+    flyingElites: []
     sealPrefab: {fileID: 0}
     sealTargetPrefab: {fileID: 0}
+    sealHelperPrefab: {fileID: 0}
     seed: 31070399
     lockSeed: 0
     cells:
@@ -263905,8 +263908,10 @@ MonoBehaviour:
     tile: {fileID: 11400000, guid: c5204a843d0a47c7ad2a4a0fbcc181c8, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
     enemies: []
+    flyingElites: []
     sealPrefab: {fileID: 0}
     sealTargetPrefab: {fileID: 0}
+    sealHelperPrefab: {fileID: 0}
     seed: 1678106607
     lockSeed: 0
     cells:
@@ -263926,8 +263931,10 @@ MonoBehaviour:
     tile: {fileID: 11400000, guid: 7a5bb711b77a464eb1b6999dda6092bb, type: 2}
     bossPrefab: {fileID: 1643454846587448465, guid: 15bd7b161ac847f43bd71ff3eaa9094e, type: 3}
     enemies: []
+    flyingElites: []
     sealPrefab: {fileID: 6783072691484326231, guid: 01efe4b7440dce643baf41e0a9db5f50, type: 3}
     sealTargetPrefab: {fileID: 5566335606524750963, guid: 526cc942ab2799549bf2a95fc798e9ca, type: 3}
+    sealHelperPrefab: {fileID: 0}
     seed: 1259723508
     lockSeed: 0
     cells:
@@ -263947,8 +263954,10 @@ MonoBehaviour:
     tile: {fileID: 11400000, guid: ff36acea689a44c0ad0de53cb381d1cf, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
     enemies: []
+    flyingElites: []
     sealPrefab: {fileID: 0}
     sealTargetPrefab: {fileID: 0}
+    sealHelperPrefab: {fileID: 0}
     seed: 54988206
     lockSeed: 0
     cells:
@@ -263973,12 +263982,15 @@ MonoBehaviour:
   gatePrefab: {fileID: 6296133551232249723, guid: 20cd4f479127d5c49a0df38b4c3bcc6c, type: 3}
   restPrefab: {fileID: 5076549123343761361, guid: 6af7ac72ab2736c4bbcfeb248c0ef9ba, type: 3}
   podPrefab: {fileID: 0}
+  portalPrefab: {fileID: 0}
+  surfacePortalColor: {r: 0.8, g: 0.95, b: 1, a: 1}
   map: {fileID: 0}
   startTrigger: {fileID: 0}
   bossRooms: []
   finalRoom: {fileID: 0}
   altar: {fileID: 0}
   seals: []
+  portals: []
   areas: []
 --- !u!4 &2026916430
 Transform:

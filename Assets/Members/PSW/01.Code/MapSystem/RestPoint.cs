@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using Members.PSW._01.Code.PlayerSystem;
 using Members.PSW._01.Code.PlayerSystem.Modules;
@@ -17,6 +19,8 @@ namespace Members.PSW._01.Code.MapSystem
         [SerializeField] private GameObject sleepingBottle;
         [Tooltip("죽었다가 병 안에서 되살아난 뒤 스스로 나올 때까지의 시간")]
         [SerializeField] private float respawnSleepTime = 2f;
+        [Tooltip("병에 들어가 쉬기 시작할 때 나고, 나오면 멈춘다")]
+        [SerializeField] private SoundClipSO restSound;
 
         public event Action OnRested;
 
@@ -91,6 +95,7 @@ namespace Members.PSW._01.Code.MapSystem
             _player.transform.position = new Vector3(transform.position.x, transform.position.y + footOffset, position.z);
             _player.ChangeState(PlayerState.Rest);
             ShowSleeping(true);
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.Play(restSound);
 
             health.Heal(health.MaxHealth);
             _player.GetModule<GrappleHookModule>().FillCharge();
@@ -101,6 +106,7 @@ namespace Members.PSW._01.Code.MapSystem
         {
             _isResting = false;
             ShowSleeping(false);
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.Stop(restSound);
             _player.ChangeState(PlayerState.Idle);
         }
 

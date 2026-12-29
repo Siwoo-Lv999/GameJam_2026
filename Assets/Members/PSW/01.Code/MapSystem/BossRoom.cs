@@ -1,20 +1,26 @@
 using System;
+using System.Collections;
 using Members.PSW._01.Code.BossSystem;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>플레이어가 들어오면 문을 닫고 보스를 부른다. 보스가 죽으면 문을 연다. 최종 보스방은 재단에서 불러야 보스가 나온다.</summary>
+    /// <summary>플레이어가 들어오면 문을 닫고, 방 가운데까지 오면 보스를 부른다. 보스가 죽으면 문을 연다. 최종 보스방은 재단에서 불러야 보스가 나온다.</summary>
     public class BossRoom : MonoBehaviour
     {
         // 문이 플레이어 몸 위에서 닫히지 않도록 이만큼 들어온 뒤에 시작한다
         private const float EnterDistance = 4f;
+        // 방 가운데에서 이만큼 앞까지 오면 가운데에 온 것으로 친다
+        private const float CenterDistance = 1.5f;
 
-        public event Action<GameObject> OnSummoned;
         public event Action OnCleared;
 
         public bool IsCleared { get; private set; }
         public Rect Inside => inside;
+        /// <summary>여기서 나오는 보스의 체력에 곱하는 값</summary>
+        public float HealthScale { get; set; } = 1f;
+        /// <summary>보스가 나올 때 보여 줄 연출. 없으면 바로 싸운다</summary>
+        public BossIntro IntroPrefab { get; set; }
         /// <summary>문 바깥쪽 바로 앞</summary>
         public Vector2 Entrance
         {
@@ -69,9 +75,19 @@ namespace Members.PSW._01.Code.MapSystem
         private void StartFight(GameObject player)
         {
             trigger.OnEntered -= StartFight;
+            Lock();
+            StartCoroutine(WaitForCenter(player.transform));
+        }
 
-            // 플레이어 반대편 위쪽에서 나온다
-            float x = Mathf.Lerp(inside.xMin, inside.xMax, player.transform.position.x < inside.center.x ? 0.75f : 0.25f);
+        private IEnumerator WaitForCenter(Transform player)
+        {
+            bool isFromLeft = player.position.x < inside.center.x;
+            float side = isFromLeft ? 1f : -1f;
+            while ((inside.center.x - player.position.x) * side > CenterDistance)
+                yield return null;
+
+            // 들어온 쪽의 반대편 위쪽에서 나온다
+            float x = Mathf.Lerp(inside.xMin, inside.xMax, isFromLeft ? 0.75f : 0.25f);
             Vector3 position = new(x, Mathf.Lerp(inside.yMin, inside.yMax, 0.8f));
             Summon(position);
         }
@@ -88,15 +104,18 @@ namespace Members.PSW._01.Code.MapSystem
 
             Lock();
 
-            GameObject boss = Instantiate(bossPrefab, position, Quaternion.identity, transform);
+            GameObject instance = Instantiate(bossPrefab, position, Quaternion.identity, transform);
 
-            if (boss.TryGetComponent(out IBossArea area))
+            if (instance.TryGetComponent(out IBossArea area))
                 area.MoveArea = inside;
 
             // 보스가 분열하면 전부 죽어야 끝난다
-            _bossGroup = boss.GetComponent<Boss>().Group;
+            Boss boss = instance.GetComponent<Boss>();
+            boss.ScaleHealth(HealthScale);
+            _bossGroup = boss.Group;
             _bossGroup.OnDefeated += Clear;
-            OnSummoned?.Invoke(bossPrefab);
+
+            if (IntroPrefab != null) Instantiate(IntroPrefab, transform).Play(boss);
         }
 
         private void Clear()

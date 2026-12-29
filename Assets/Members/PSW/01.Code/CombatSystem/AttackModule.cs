@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.CombatSystem
@@ -15,7 +16,7 @@ namespace Members.PSW._01.Code.CombatSystem
         public bool TryAttack(Vector2 pos, int damage, System.Action<HealthModule, Vector2> onHit = null)
         {
             bool isHit = false;
-            Collider2D[] hits = Physics2D.OverlapCircleAll(pos, hitRange, whatIsTarget);
+            using var _ = OverlapQuery.Circle(pos, hitRange, whatIsTarget, out List<Collider2D> hits);
 
             foreach(var hit in hits)
             {

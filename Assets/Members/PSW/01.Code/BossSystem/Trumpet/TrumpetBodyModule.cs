@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Trumpet
@@ -67,7 +68,6 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private float _bend;
         private float _targetBend;
         private float _lean;
-        private float _vanish = 1f;
 
         private Vector2 _swimStart;
         private Vector2 _swimEnd;
@@ -88,7 +88,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private TrumpetAnimationSO.Frame Frame => _clip.frames[_frameIndex];
 
         // 움츠리면 굵어지고 늘어나면 가늘어진다
-        private Vector2 Scale => size * _vanish * new Vector2(1f / Mathf.Sqrt(_stretch), _stretch);
+        private Vector2 Scale => size * new Vector2(1f / Mathf.Sqrt(_stretch), _stretch);
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -140,9 +140,6 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         }
 
         public void AimUp() => _targetBend = 0f;
-
-        /// <summary>사라질 때 쓴다. 1이면 원래 크기, 0이면 안 보인다.</summary>
-        public void SetVanish(float scale) => _vanish = Mathf.Clamp01(scale);
 
         /// <summary>발(0)과 입(1) 사이의 점</summary>
         public Vector2 GetPoint(float t) => Vector2.Lerp(FootPosition, MouthPosition, t);
@@ -308,7 +305,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         // 분열한 짝이 이미 붙어 있는 자리는 피한다
         private bool IsOccupied(Vector2 point)
         {
-            foreach (Collider2D hit in Physics2D.OverlapCircleAll(point, 3f * size, 1 << gameObject.layer))
+            using var _ = OverlapQuery.Circle(point, 3f * size, 1 << gameObject.layer, out List<Collider2D> hits);
+            foreach (Collider2D hit in hits)
             {
                 if (hit.attachedRigidbody != _rigid) return true;
             }

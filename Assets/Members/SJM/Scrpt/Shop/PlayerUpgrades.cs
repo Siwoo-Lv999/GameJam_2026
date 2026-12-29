@@ -67,6 +67,12 @@ public class PlayerUpgrades : MonoBehaviour
             case ShopItemData.ItemEffectType.MaxHealthUp:
                 GetComponent<HealthModule>().IncreaseMaxHealth(Mathf.RoundToInt(value));
                 break;
+            case ShopItemData.ItemEffectType.AttackUp:
+                GetComponentInChildren<PlayerAttack>(true).AddDamage(Mathf.RoundToInt(value));
+                break;
+            case ShopItemData.ItemEffectType.CriticalChanceUp:
+                GetComponentInChildren<PlayerAttack>(true).AddCriticalChance(value);
+                break;
         }
     }
 }

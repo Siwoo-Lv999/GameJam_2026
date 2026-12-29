@@ -22,6 +22,11 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         // 체력이 정수라서 1이 모일 때까지 쌓아 둔다
         private float _stored;
+        private bool _isSoundOn;
+        private float _soundEndTime;
+
+        // 체력이 가득 찬 채로 맞을 때마다 소리가 끊겼다 이어지지 않게 한다
+        private const float SoundTail = 1f;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -34,12 +39,20 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         private void Update()
         {
-            if (_health.IsDead) return;
+            if (_health.IsDead)
+            {
+                SetSound(false);
+                return;
+            }
 
             bool canRegen = _mushroom.HasMushroom;
             _body.SetTint(canRegen ? regenTint : weakTint);
 
-            if (!canRegen || _health.Health >= _health.MaxHealth)
+            bool isHealing = canRegen && _health.Health < _health.MaxHealth;
+            if (isHealing) _soundEndTime = Time.time + SoundTail;
+            SetSound(canRegen && Time.time < _soundEndTime);
+
+            if (!isHealing)
             {
                 _stored = 0f;
                 return;
@@ -51,6 +64,17 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
             _stored -= amount;
             _health.Heal(amount);
+        }
+
+        private void OnDisable() => SetSound(false);
+
+        private void SetSound(bool isOn)
+        {
+            if (_isSoundOn == isOn) return;
+
+            _isSoundOn = isOn;
+            if (isOn) BossSfx.Play(BossSound.HyRegen);
+            else BossSfx.Stop(BossSound.HyRegen, 0.3f);
         }
     }
 }

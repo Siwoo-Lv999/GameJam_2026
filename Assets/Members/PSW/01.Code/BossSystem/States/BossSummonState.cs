@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.States
 {
-    /// <summary>예고 → 꼬리에서 미니 촌충을 한 마리씩 생성 → 후딜.</summary>
+    /// <summary>예고 → 랜덤한 마디에서 미니 촌충을 한 마리씩 생성 → 후딜.</summary>
     public class BossSummonState : BossState
     {
         private enum Phase { Warning, Summon, Recover }

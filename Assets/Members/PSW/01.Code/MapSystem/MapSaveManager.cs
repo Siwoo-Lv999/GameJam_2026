@@ -29,6 +29,8 @@ namespace Members.PSW._01.Code.MapSystem
         public List<SealProgress> brokenSeals = new();
         /// <summary>한 번이라도 들른 포탈 방 번호</summary>
         public List<int> visitedPortals = new();
+        /// <summary>한 번이라도 들어간 방 번호 (MapGenerator.Areas의 순서). 맵 화면에 이 방만 그린다</summary>
+        public List<int> exploredAreas = new();
         /// <summary>마지막으로 쉰 휴식 지점 번호. 아직 쉬지 않았으면 -1</summary>
         public int restIndex = -1;
         /// <summary>죽은 자리에 아직 잡지 않은 그림자가 있는지</summary>
@@ -49,15 +51,18 @@ namespace Members.PSW._01.Code.MapSystem
         public string FilePath => Path.Combine(Application.persistentDataPath, fileName);
         public bool HasSave => File.Exists(FilePath);
 
-        public void Save(MapSaveData data)
+        /// <summary>저장하지 못했으면 false</summary>
+        public bool Save(MapSaveData data)
         {
             try
             {
                 File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+                return true;
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 Debug.LogError($"맵을 저장하지 못했다: {e.Message}", this);
+                return false;
             }
         }
 
@@ -79,11 +84,11 @@ namespace Members.PSW._01.Code.MapSystem
             return data != null;
         }
 
-        /// <summary>맵은 두고 잡은 보스, 봉인, 휴식 지점, 그림자만 지운다.</summary>
-        public void ResetProgress()
+        /// <summary>맵은 두고 보스, 봉인, 포탈, 들른 방, 휴식 지점, 그림자, 골드, 강화를 지운다. 지우지 못했으면 false</summary>
+        public bool ResetProgress()
         {
-            if (TryLoad(out MapSaveData data))
-                Save(new MapSaveData { seeds = data.seeds, version = data.version });
+            // 읽을 수 없는 저장은 게임도 버리고 처음부터 시작한다
+            return !TryLoad(out MapSaveData data) || Save(new MapSaveData { seeds = data.seeds, version = data.version });
         }
 
         public void Delete() => File.Delete(FilePath);

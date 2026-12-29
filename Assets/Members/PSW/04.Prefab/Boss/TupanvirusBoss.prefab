@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1836969594711039853}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.27, z: 0}
+  m_LocalPosition: {x: 0, y: 1.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -117,7 +117,7 @@ Transform:
   m_GameObject: {fileID: 2588313659046667631}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.1, y: 0.62, z: 0}
+  m_LocalPosition: {x: 1.1, y: 0.52, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -321,7 +321,7 @@ MonoBehaviour:
   trailImage: {fileID: 21300000, guid: b2b684e325313ed45aeb06c466233a28, type: 3}
   emptyImage: {fileID: 21300000, guid: 0419f467cafa9374a8a08cc9180d95e5, type: 3}
   headImage: {fileID: 21300000, guid: 343a164e2b799c74b9b4ba03659bd04e, type: 3}
-  fillRange: {x: 132, y: 748}
+  fillRange: {x: 141, y: 760}
   trailDelay: 0.4
   trailSpeed: 0.5
 --- !u!1 &5032498588313719541
@@ -405,7 +405,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 9
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bb0def8035315f540867bf6af6c635d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d17cb3c4f26bfb7449c6ee2958a93bba, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -433,6 +433,7 @@ GameObject:
   - component: {fileID: 2398313169221466827}
   - component: {fileID: 2141819445831836321}
   - component: {fileID: 5499373366584248787}
+  - component: {fileID: 6762310187506725660}
   m_Layer: 8
   m_Name: TupanvirusBoss
   m_TagString: Untagged
@@ -536,6 +537,8 @@ MonoBehaviour:
   stateList: {fileID: 11400000, guid: 66d9bbea091ad974e93bda9f45ffa76c, type: 2}
   startState: 21
   target: {fileID: 0}
+  hitSound: 1
+  bgm: {fileID: 11400000, guid: 2fe0e5b2feb37db458d9d4c5b0671f4a, type: 2}
 --- !u!114 &1548556144334641725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -565,6 +568,14 @@ MonoBehaviour:
   head: {fileID: 4066825682991145893}
   headRenderer: {fileID: 6589479069538891372}
   tail: {fileID: 7884935439638676246}
+  idleFrames:
+  - {fileID: 21300000, guid: d17cb3c4f26bfb7449c6ee2958a93bba, type: 3}
+  - {fileID: 21300000, guid: 094582b2a39b88041bf4bb4ab221e2f5, type: 3}
+  - {fileID: 21300000, guid: 2dd0be4d0008187428aa85ef3662ae08, type: 3}
+  - {fileID: 21300000, guid: adbc2329d92a73848a04289f2fe5360d, type: 3}
+  - {fileID: 21300000, guid: d96ee3ea1f344794eb9830e4d5f50ea4, type: 3}
+  frameTime: 0.15
+  deadFrame: {fileID: 21300000, guid: e8bd6939d6f13e343889af1c104acb2a, type: 3}
   moveSpeed: 4
   keepDistance: 6
   hoverHeight: 4
@@ -626,8 +637,8 @@ MonoBehaviour:
   meltWarningTime: 1.5
   meltTime: 1
   damage: 1
-  activeTint: {r: 0.92, g: 0.75, b: 1, a: 1}
-  warningColor: {r: 1, g: 0.45, b: 0.4, a: 1}
+  activeTint: {r: 1, g: 0.52, b: 0.48, a: 1}
+  warningColor: {r: 1, g: 0.3, b: 0.25, a: 1}
 --- !u!114 &2141819445831836321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -659,6 +670,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tupan.ReverseModule
   mark: {fileID: 325960965884303849}
   markHeight: 1.7
+--- !u!114 &6762310187506725660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6173735458008974231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7831f6a6a3dae2948b5ea4f161a22a57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossBurstModule
+  burstPrefab: {fileID: 1749102579719029876, guid: 25548a8c4c7b0a243b4ad3985c8dbbc1, type: 3}
+  colors:
+  - {r: 0.41568628, g: 0.26666668, b: 0.26666668, a: 1}
+  - {r: 0.5411765, g: 0.27450982, b: 0.26666668, a: 1}
+  - {r: 0.78431374, g: 0.2901961, b: 0.26666668, a: 1}
+  popInterval: 0.12
+  popCount: 5
+  popSpeed: {x: 2, y: 6}
+  spacing: 0.5
+  countPerPoint: 4
+  burstSpeed: {x: 4, y: 13}
 --- !u!1 &6564689449278961623
 GameObject:
   m_ObjectHideFlags: 0
@@ -685,7 +719,7 @@ Transform:
   m_GameObject: {fileID: 6564689449278961623}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.1, y: 0.62, z: 0}
+  m_LocalPosition: {x: -1.1, y: 0.52, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -1,0 +1,467 @@
+fileFormatVersion: 2
+guid: 19b926ea102f9224885e4d254272605c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3389478497469929854
+    second: PlayerAirJump_0
+  - first:
+      213: 2639478846421354659
+    second: PlayerAirJump_1
+  - first:
+      213: 9005557187629928896
+    second: PlayerAirJump_2
+  - first:
+      213: -8628304655123662492
+    second: PlayerAirJump_3
+  - first:
+      213: -5295601817084467076
+    second: PlayerAirJump_4
+  - first:
+      213: -6737478065447771233
+    second: PlayerAirJump_5
+  - first:
+      213: 3461142922768158712
+    second: PlayerAirJump_6
+  - first:
+      213: -3373296864017038198
+    second: PlayerAirJump_7
+  - first:
+      213: -2091779767537358323
+    second: PlayerAirJump_8
+  - first:
+      213: 8190424587375351431
+    second: PlayerAirJump_9
+  - first:
+      213: 7775238880406332427
+    second: PlayerAirJump_10
+  - first:
+      213: 1930534806451555360
+    second: PlayerAirJump_11
+  - first:
+      213: 3054646192287758979
+    second: PlayerAirJump_12
+  - first:
+      213: -5250895769049259207
+    second: PlayerAirJump_13
+  - first:
+      213: 616245892783513055
+    second: PlayerAirJump_14
+  - first:
+      213: 9134334371554844884
+    second: PlayerAirJump_15
+  - first:
+      213: 7183524119981182829
+    second: PlayerAirJump_16
+  - first:
+      213: 1322648886471313856
+    second: PlayerAirJump_17
+  - first:
+      213: -4160244544152852783
+    second: PlayerAirJump_18
+  - first:
+      213: 1661538964885358468
+    second: PlayerAirJump_19
+  - first:
+      213: 6924186794078587337
+    second: PlayerAirJump_20
+  - first:
+      213: -7348504287845142468
+    second: PlayerAirJump_21
+  - first:
+      213: -2794009121574944239
+    second: PlayerAirJump_22
+  - first:
+      213: -8528875688435564209
+    second: PlayerAirJump_23
+  - first:
+      213: 6864669857127522956
+    second: PlayerAirJump_24
+  - first:
+      213: 4830240080655890446
+    second: PlayerAirJump_25
+  - first:
+      213: -5829122505096238336
+    second: PlayerAirJump_26
+  - first:
+      213: -8607068979818502392
+    second: PlayerAirJump_27
+  - first:
+      213: -8352416592751707374
+    second: PlayerAirJump_28
+  - first:
+      213: -2449500298583764695
+    second: PlayerAirJump_29
+  - first:
+      213: -604324265785889762
+    second: PlayerAirJump_30
+  - first:
+      213: 5922468665983791522
+    second: PlayerAirJump_31
+  - first:
+      213: -6255833577456566716
+    second: PlayerAirJump_32
+  - first:
+      213: 2814517044007403194
+    second: PlayerAirJump_33
+  - first:
+      213: -7280817851354467808
+    second: PlayerAirJump_34
+  - first:
+      213: 7718562071226737539
+    second: PlayerAirJump_35
+  - first:
+      213: 1956556665747651456
+    second: PlayerAirJump_36
+  - first:
+      213: -5822886946805073275
+    second: PlayerAirJump_37
+  - first:
+      213: -2285714199680204496
+    second: PlayerAirJump_38
+  - first:
+      213: 5573392178575018206
+    second: PlayerAirJump_39
+  - first:
+      213: 5185930312864826721
+    second: PlayerAirJump_40
+  - first:
+      213: 1095257132337377067
+    second: PlayerAirJump_41
+  - first:
+      213: 5455260377761371673
+    second: PlayerAirJump_42
+  - first:
+      213: -3146277013433328699
+    second: PlayerAirJump_43
+  - first:
+      213: 8370912604666397017
+    second: PlayerAirJump_44
+  - first:
+      213: -4155913611112827492
+    second: PlayerAirJump_45
+  - first:
+      213: -7504499829563754335
+    second: PlayerAirJump_46
+  - first:
+      213: 381465700688914531
+    second: PlayerAirJump_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlayerAirJump_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 704
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.62890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7915873cb8d90f20800000000000000
+      internalID: 3389478497469929854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerAirJump_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1024
+        width: 704
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.62890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a84a19b60051a420800000000000000
+      internalID: 2639478846421354659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerAirJump_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 704
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.62890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1d5257c8a2afc70800000000000000
+      internalID: 9005557187629928896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerAirJump_3
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 512
+        width: 704
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.62890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469318181aa124880800000000000000
+      internalID: -8628304655123662492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerAirJump_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 704
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.62890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7864c4643e3286b0800000000000000
+      internalID: -5295601817084467076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerAirJump_5
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 704
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.62890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93effa656baf72a0800000000000000
+      internalID: -6737478065447771233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PlayerAirJump_0: 3389478497469929854
+      PlayerAirJump_1: 2639478846421354659
+      PlayerAirJump_10: 7775238880406332427
+      PlayerAirJump_11: 1930534806451555360
+      PlayerAirJump_12: 3054646192287758979
+      PlayerAirJump_13: -5250895769049259207
+      PlayerAirJump_14: 616245892783513055
+      PlayerAirJump_15: 9134334371554844884
+      PlayerAirJump_16: 7183524119981182829
+      PlayerAirJump_17: 1322648886471313856
+      PlayerAirJump_18: -4160244544152852783
+      PlayerAirJump_19: 1661538964885358468
+      PlayerAirJump_2: 9005557187629928896
+      PlayerAirJump_20: 6924186794078587337
+      PlayerAirJump_21: -7348504287845142468
+      PlayerAirJump_22: -2794009121574944239
+      PlayerAirJump_23: -8528875688435564209
+      PlayerAirJump_24: 6864669857127522956
+      PlayerAirJump_25: 4830240080655890446
+      PlayerAirJump_26: -5829122505096238336
+      PlayerAirJump_27: -8607068979818502392
+      PlayerAirJump_28: -8352416592751707374
+      PlayerAirJump_29: -2449500298583764695
+      PlayerAirJump_3: -8628304655123662492
+      PlayerAirJump_30: -604324265785889762
+      PlayerAirJump_31: 5922468665983791522
+      PlayerAirJump_32: -6255833577456566716
+      PlayerAirJump_33: 2814517044007403194
+      PlayerAirJump_34: -7280817851354467808
+      PlayerAirJump_35: 7718562071226737539
+      PlayerAirJump_36: 1956556665747651456
+      PlayerAirJump_37: -5822886946805073275
+      PlayerAirJump_38: -2285714199680204496
+      PlayerAirJump_39: 5573392178575018206
+      PlayerAirJump_4: -5295601817084467076
+      PlayerAirJump_40: 5185930312864826721
+      PlayerAirJump_41: 1095257132337377067
+      PlayerAirJump_42: 5455260377761371673
+      PlayerAirJump_43: -3146277013433328699
+      PlayerAirJump_44: 8370912604666397017
+      PlayerAirJump_45: -4155913611112827492
+      PlayerAirJump_46: -7504499829563754335
+      PlayerAirJump_47: 381465700688914531
+      PlayerAirJump_5: -6737478065447771233
+      PlayerAirJump_6: 3461142922768158712
+      PlayerAirJump_7: -3373296864017038198
+      PlayerAirJump_8: -2091779767537358323
+      PlayerAirJump_9: 8190424587375351431
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

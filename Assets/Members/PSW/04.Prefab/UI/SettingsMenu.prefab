@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1763762324723507019}
   - component: {fileID: 3372536473479179627}
   - component: {fileID: 1465608741507661924}
+  - component: {fileID: 6120394857261039482}
   m_Layer: 0
   m_Name: SettingsMenu
   m_TagString: Untagged
@@ -71,3 +72,19 @@ MonoBehaviour:
   mixer: {fileID: 24100000, guid: b7c0e17640d060a48a5b15f9c9916904, type: 2}
   isPauseMenu: 1
   playerInput: {fileID: 11400000, guid: 2e7aa7c9a347c3c41b96e1cbaced0710, type: 2}
+  titleSceneName: TitleScene
+  saveManager: {fileID: 6120394857261039482}
+  clickSound: {fileID: 11400000, guid: 741f032159c3e2141b7d6c63e6e116b8, type: 2}
+--- !u!114 &6120394857261039482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4789476218434490391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d58937eb435ab6478a431e11d26de46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.MapSystem.MapSaveManager
+  fileName: map.json

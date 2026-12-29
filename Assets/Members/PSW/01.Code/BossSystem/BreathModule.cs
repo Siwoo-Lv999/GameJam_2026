@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace Members.PSW._01.Code.BossSystem
         [SerializeField] private float flameSpeed = 14f;
 
         private float _startTime;
+        private bool _isPlaying;
 
         // 불이 실제로 닿은 곳까지만 판정한다
         private float CurrentLength => Mathf.Min(length, (Time.time - _startTime) * flameSpeed);
@@ -38,11 +40,25 @@ namespace Members.PSW._01.Code.BossSystem
         public void Play()
         {
             _startTime = Time.time;
+            _isPlaying = true;
             flame.Play();
+            BossSfx.Play(BossSound.TaFire);
         }
 
         /// <summary>새 불만 멈추고, 이미 나온 불은 자연스럽게 사라지게 둔다.</summary>
-        public void Stop() => flame.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        public void Stop()
+        {
+            flame.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            StopSound();
+        }
+
+        private void OnDisable() => StopSound();
+
+        private void StopSound()
+        {
+            if (_isPlaying) BossSfx.Stop(BossSound.TaFire, 0.25f);
+            _isPlaying = false;
+        }
 
         public bool TryAttack(int damage)
         {
@@ -50,7 +66,8 @@ namespace Members.PSW._01.Code.BossSystem
             Vector2 forward = flame.transform.right;
             bool isHit = false;
 
-            foreach (Collider2D hit in Physics2D.OverlapCircleAll(origin, CurrentLength, whatIsTarget))
+            using var _ = OverlapQuery.Circle(origin, CurrentLength, whatIsTarget, out List<Collider2D> hits);
+            foreach (Collider2D hit in hits)
             {
                 if (!hit.TryGetComponent(out HealthModule health) || health.IsDead)
                     continue;

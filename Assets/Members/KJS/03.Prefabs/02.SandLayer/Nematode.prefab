@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1121857265008979698}
   - component: {fileID: 248272721177959072}
-  - component: {fileID: 425400621661397478}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -82,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3734129641296673689, guid: 7827e370bb487f1d1f3bfb1ab5bf7fb5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4f2df3cb7ec84bd4a600d573b0486583, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -92,28 +91,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &425400621661397478
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 346660850788883806}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 2ace2282015d6e0cbbd4be24c5d2da5f, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 1
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &834835980874032369
 GameObject:
   m_ObjectHideFlags: 0
@@ -125,7 +102,6 @@ GameObject:
   - component: {fileID: 584729626945206844}
   - component: {fileID: 347084301588085859}
   - component: {fileID: 654556292477018566}
-  - component: {fileID: 337762162342953068}
   - component: {fileID: 882749752465672100}
   - component: {fileID: 125468662162551387}
   - component: {fileID: 1020409558270255646}
@@ -176,21 +152,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a78c797404f5d97fd464103f2cc0c8ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyDashAttackModule
---- !u!114 &337762162342953068
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 834835980874032369}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9b810c8fd2aa536571d051774193d8f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyCurlModule
-  curlScale: {x: 0.5, y: 0.8}
-  curlTime: 0.15
-  target: {fileID: 0}
 --- !u!114 &882749752465672100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,10 +190,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 834835980874032369}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ba1eaddd24c06ee8c251038945bce5b, type: 3}
+  m_Script: {fileID: 11500000, guid: 47a48082507945389a35eee202615c66, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyAnimationModule
-  animator: {fileID: 425400621661397478}
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyFrameModule
+  visual: {fileID: 248272721177959072}
+  idleFrameRate: 8
+  idle:
+  - {fileID: 21300000, guid: 4f2df3cb7ec84bd4a600d573b0486583, type: 3}
+  - {fileID: 21300000, guid: 1792d129be8a41dfa76cc244697d2d48, type: 3}
+  - {fileID: 21300000, guid: 3093ccced95e47d1b04955d1623bde7f, type: 3}
+  - {fileID: 21300000, guid: ebe8702c085e417083ec6c662c4e37a7, type: 3}
+  - {fileID: 21300000, guid: c6308fc8a30840a388e7a2b8656199d5, type: 3}
+  windup:
+  - {fileID: 21300000, guid: d285b1e0b1e2407abdb08fb4234e3390, type: 3}
+  - {fileID: 21300000, guid: a425b07f4961490a805830c514325336, type: 3}
+  - {fileID: 21300000, guid: 772ebb2c814c4788b0faae03fb0d4b77, type: 3}
+  - {fileID: 21300000, guid: 4fefce3c958a4e05bb12e326fc22c259, type: 3}
+  strike:
+  - {fileID: 21300000, guid: 16347a3851cd4482959f912722252e0a, type: 3}
+  - {fileID: 21300000, guid: 4f61dbd02c5d4910b37ceb114df110f6, type: 3}
+  - {fileID: 21300000, guid: 0c20aa2d02db4949b0a260cafc3cda03, type: 3}
+  - {fileID: 21300000, guid: b3de9ee59bb8483084282d4f313ac9da, type: 3}
+  strikeTime: 0.5
+  loopStrike: 0
+  recover:
+  - {fileID: 21300000, guid: 7879cb0677a4403b8d4e067df27a0c82, type: 3}
+  dead: {fileID: 21300000, guid: c4e4da10a6854727b9e8269ac100781e, type: 3}
 --- !u!1 &856115841198925758
 GameObject:
   m_ObjectHideFlags: 0

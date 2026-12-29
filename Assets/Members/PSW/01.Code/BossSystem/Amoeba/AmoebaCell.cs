@@ -8,23 +8,36 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
     [RequireComponent(typeof(Collider2D), typeof(AttackModule), typeof(AmoebaHealthModule))]
     public class AmoebaCell : MonoBehaviour
     {
-        [Tooltip("몸 그림과 핵을 담은 자식. 출렁이거나 녹을 때 이것만 늘어난다")]
+        [Tooltip("몸 그림을 담은 자식. 출렁이거나 녹을 때 이것만 늘어나고, 아메바가 돌아도 똑바로 서 있다")]
         [SerializeField] private Transform visual;
         [SerializeField] private SpriteRenderer body;
-        [SerializeField] private SpriteRenderer nucleus;
         [Tooltip("위족. 쉴 때는 몸 안에 숨는다")]
         [SerializeField] private HydraTentacle[] tentacles;
+
+        [Header("Animation")]
+        [Tooltip("반복해서 보여 줄 그림. 왼쪽을 보고 있다")]
+        [SerializeField] private Sprite[] idleFrames;
+        [SerializeField, Min(0.01f)] private float frameTime = 0.15f;
+        [Tooltip("튀어나갈 때 한 번 보여 줄 그림. 튀어나가는 방향에 맞춰 넣는다")]
+        [SerializeField] private Sprite[] splitFrames;
+        [SerializeField, Min(0.01f)] private float splitFrameTime = 0.12f;
+        [Tooltip("2페이즈 보스로 바뀌는 그림. 가운데 아메바만 쓴다")]
+        [SerializeField] private Sprite[] shiftFrames;
 
         [Header("Wobble")]
         [SerializeField] private float wobbleAmount = 0.05f;
         [SerializeField] private float wobbleSpeed = 2.2f;
-        [Tooltip("핵이 바라보는 쪽으로 쏠리는 거리")]
-        [SerializeField] private float nucleusShift = 0.25f;
+
+        /// <summary>2페이즈로 바뀌는 과정에서 몸이 다 감싸인 때</summary>
+        public const float WrapProgress = 2f / 3f;
 
         private const float BlinkInterval = 0.08f;
+        // 바로 위아래를 볼 때 좌우로 계속 뒤집히지 않게 한다
+        private const float FlipDistance = 0.4f;
 
         public Vector2 Position => transform.position;
         public int TentacleCount => tentacles.Length;
+        public bool IsFacingRight => body.flipX;
 
         /// <summary>위족이 전부 몸 안으로 돌아왔는지</summary>
         public bool IsIdle
@@ -40,7 +53,6 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         private Collider2D _collider;
         private AttackModule _attack;
         private Vector2 _velocity;
-        private Vector2 _nucleusRest;
         private Vector2 _lookPoint;
         private Color _tint = Color.white;
         private Color _warningColor;
@@ -48,12 +60,13 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         private float _seed;
         private float _squash;
         private float _melt;
+        private float _splitStartTime = float.NegativeInfinity;
+        private float _shift = -1f;
 
         private void Awake()
         {
             _collider = GetComponent<Collider2D>();
             _attack = GetComponent<AttackModule>();
-            _nucleusRest = nucleus.transform.localPosition;
             _lookPoint = Position;
             _seed = transform.GetSiblingIndex() * 1.7f;
         }
@@ -89,6 +102,19 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
             _warningEndTime = Time.time + duration;
         }
 
+        /// <summary>튀어나가는 그림을 한 번 보여 준다.</summary>
+        public void PlaySplit() => _splitStartTime = Time.time;
+
+        /// <summary>2페이즈 보스로 바뀌는 그림을 보여 준다. 1이면 다 바뀐 것</summary>
+        public void SetShift(float progress)
+        {
+            _shift = Mathf.Clamp01(progress);
+            _collider.enabled = false;
+
+            foreach (HydraTentacle tentacle in tentacles)
+                tentacle.SetWidthScale(1f - _shift);
+        }
+
         public void SetTint(Color tint) => _tint = tint;
 
         /// <summary>1에 가까울수록 퍼지며 녹아 없어진다. 녹기 시작하면 맞지 않는다.</summary>
@@ -111,16 +137,34 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
                            + Mathf.Cos(Time.time * 22f) * _squash;
             visual.localScale = new Vector3((1f + wobble) * (1f + _melt * 0.6f), (1f - wobble) * (1f - _melt * 0.85f), 1f);
 
-            UpdateNucleus();
+            visual.rotation = Quaternion.identity;
+
+            UpdateFrame();
             UpdateColor();
         }
 
-        private void UpdateNucleus()
+        private void UpdateFrame()
         {
-            Vector2 direction = transform.InverseTransformDirection((_lookPoint - Position).normalized);
-            Transform target = nucleus.transform;
-            target.localPosition = Vector2.Lerp(target.localPosition, _nucleusRest + direction * nucleusShift,
-                1f - Mathf.Exp(-4f * Time.deltaTime));
+            // 바뀌는 동안에는 보던 쪽을 그대로 본다
+            if (_shift >= 0f)
+            {
+                body.sprite = shiftFrames[Mathf.Min((int)(_shift * shiftFrames.Length + 0.001f), shiftFrames.Length - 1)];
+                return;
+            }
+
+            float splitFrame = (Time.time - _splitStartTime) / splitFrameTime;
+            if (splitFrame < splitFrames.Length)
+            {
+                body.sprite = splitFrames[(int)splitFrame];
+                body.flipX = false;
+                return;
+            }
+
+            body.sprite = idleFrames[(int)(Time.time / frameTime + _seed) % idleFrames.Length];
+
+            float distance = _lookPoint.x - Position.x;
+            if (Mathf.Abs(distance) > FlipDistance)
+                body.flipX = distance > 0f;
         }
 
         private void UpdateColor()
@@ -130,7 +174,6 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
             color.a = 1f - _melt;
 
             body.color = color;
-            nucleus.color = new Color(_tint.r, _tint.g, _tint.b, color.a);
         }
     }
 }

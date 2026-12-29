@@ -1,5 +1,7 @@
 using System;
 using _LumenLib.ModuleSystem;
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -46,12 +48,19 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private ParticleSystem splash;
         [SerializeField] private int splashCount = 10;
         [SerializeField] private int ambushSplashCount = 26;
+        [Tooltip("크리티컬일 때 체액 위에 더하는 파티클")]
+        [SerializeField] private ParticleSystem criticalSpark;
+        [SerializeField] private int criticalSparkCount = 18;
 
         [Header("Flash")]
         [SerializeField] private Light2D flashLight;
         [SerializeField] private Flash hitFlash = new() { color = new Color(1f, 0.9f, 0.7f), intensity = 1.2f, radius = 3.5f, time = 0.12f };
         [SerializeField] private Flash ambushFlash = new() { color = new Color(1f, 0.75f, 0.45f), intensity = 2.4f, radius = 6.5f, time = 0.25f };
         [SerializeField] private Flash hurtFlash = new() { color = new Color(1f, 0.25f, 0.2f), intensity = 1.8f, radius = 7f, time = 0.35f };
+
+        [Header("Sound")]
+        [Tooltip("플레이어가 맞을 때 난다")]
+        [SerializeField] private SoundClipSO hurtSound;
 
         private CameraShake _shake;
         private HealthModule _health;
@@ -85,6 +94,13 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             splash.transform.SetPositionAndRotation(point, Quaternion.Euler(0f, 0f, angle - halfArc));
             splash.Emit(isAmbush ? ambushSplashCount : splashCount);
             PlayFlash(isAmbush ? ambushFlash : hitFlash, point);
+        }
+
+        /// <summary>크리티컬로 맞힌 자리에서 사방으로 불꽃이 튄다. PlaySplash에 더해서 부른다.</summary>
+        public void PlayCritical(Vector2 point)
+        {
+            criticalSpark.transform.position = point;
+            criticalSpark.Emit(criticalSparkCount);
         }
 
         /// <summary>갈고리가 꽂힌 자리에서 쏜 쪽으로 체액이 튄다.</summary>
@@ -121,6 +137,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         {
             Play(hurt, Vector2.down);
             PlayFlash(hurtFlash, _health.transform.position);
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.Play(hurtSound);
         }
 
         private void PlayFlash(Flash flash, Vector2 point)

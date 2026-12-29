@@ -1,3 +1,4 @@
+using System;
 using _LumenLib.PoolingSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
@@ -27,11 +28,15 @@ namespace Members.PSW._01.Code.BossSystem
         private float _glowFadeSpeed;
         private bool _hasLeftGround;
         private bool _isBurst;
+        private BossSound _hitSound;
+        private BossSound _wallSound;
+        private Action<HealthModule, Vector2> _onHit;
 
         private void Awake()
         {
             _rigid = GetComponent<Rigidbody2D>();
             _attack = GetComponent<AttackModule>();
+            _onHit = (_, _) => BossSfx.PlayHit(_hitSound);
             _glowIntensity = glow.intensity;
         }
 
@@ -44,8 +49,11 @@ namespace Members.PSW._01.Code.BossSystem
             splash.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
-        public void Shoot(Vector2 velocity, int damage, float gravity = 0f)
+        /// <summary>isAcid면 맞거나 터질 때 산성 소리가 난다.</summary>
+        public void Shoot(Vector2 velocity, int damage, float gravity = 0f, bool isAcid = false)
         {
+            _hitSound = isAcid ? BossSound.TaAcidHit : BossSound.CommonProjHit;
+            _wallSound = isAcid ? BossSound.TaAcidWall : BossSound.CommonProjWall;
             _damage = damage;
             _gravity = gravity;
             _endTime = Time.time + lifeTime;
@@ -58,8 +66,19 @@ namespace Members.PSW._01.Code.BossSystem
 
             _rigid.linearVelocity += Vector2.down * (_gravity * Time.fixedDeltaTime);
 
-            if (_attack.TryAttack(_rigid.position, _damage) || IsGroundHit() || Time.time >= _endTime)
+            if (_attack.TryAttack(_rigid.position, _damage, _onHit))
+            {
                 Burst();
+            }
+            else if (IsGroundHit())
+            {
+                BossSfx.Play(_wallSound);
+                Burst();
+            }
+            else if (Time.time >= _endTime)
+            {
+                Burst();
+            }
         }
 
         private void Update()

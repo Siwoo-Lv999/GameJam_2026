@@ -17,9 +17,9 @@ MonoBehaviour:
     Assembly-CSharp
   assetIndex: 23
   animHash: {fileID: 0}
-  aimTime: 0.8
-  airTime: 1.2
-  recoverTime: 0.9
+  aimTime: 0.5
+  airTime: 0.9
+  recoverTime: 0.6
   damage: 1
   hitSize: {x: 8, y: 2.4}
   knockback: {x: 10, y: 13}

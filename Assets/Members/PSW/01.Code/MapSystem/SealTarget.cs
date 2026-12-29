@@ -10,6 +10,12 @@ namespace Members.PSW._01.Code.MapSystem
 
         public bool IsBroken { get; private set; }
 
+        /// <summary>물이 있는 방에 먼저 놓을지</summary>
+        public virtual bool PrefersPool => false;
+
+        /// <summary>맵을 만들 때 놓인 방(room)에 있는 것과 연결한다.</summary>
+        public virtual void Connect(Transform map, Rect room) { }
+
         /// <summary>저장에서 불러왔을 때 이미 해낸 모습으로 만든다. 알리지 않는다.</summary>
         public void RestoreBroken()
         {

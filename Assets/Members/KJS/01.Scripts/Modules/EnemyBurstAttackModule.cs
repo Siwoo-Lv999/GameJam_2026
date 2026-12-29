@@ -44,6 +44,7 @@ namespace Members.KJS._01.Scripts.Modules
             _burrow.Surface();
             _burstAt = Time.time;
             Vector2 foot = _burrow.Foot;
+            EnemySfx.Play(EnemySfx.Cue.Landing, foot);
             var fx = CombatParticles.Instance;
             fx.Pulse(foot, Sand, _data.size.x);
             fx.Splash(foot, Vector2.up*1.7f, Sand, 14);

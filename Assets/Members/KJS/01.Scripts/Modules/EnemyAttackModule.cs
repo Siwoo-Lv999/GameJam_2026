@@ -15,6 +15,12 @@ namespace Members.KJS._01.Scripts.Modules
         public bool IsReady => Time.time >= _readyTime;
         public bool CanBeParried { get; protected set; }
         public virtual bool IsFinished => true;
+        /// <summary>맞아도 끊기지 않는 구간인지. EnemyAttackState가 정한다.</summary>
+        public bool IsCommitted { get; set; }
+        /// <summary>준비가 끝나 실제로 공격했는지. 그 전에 끊기면 쿨타임이 돌지 않는다.</summary>
+        public bool HasExecuted { get; set; }
+        /// <summary>플레이어를 붙잡거나 오래 이어지는 공격은 때려서 끊을 수 있다.</summary>
+        public virtual bool BreaksOnHit => false;
         public virtual bool MovesWhileAttacking => false;
 
         public override void Initialize(ModuleOwner owner)
@@ -51,7 +57,8 @@ namespace Members.KJS._01.Scripts.Modules
         public virtual void End()
         {
             CanBeParried = false;
-            _readyTime = Time.time + _enemy.Info.damageCooldown;
+            IsCommitted = false;
+            if (HasExecuted) _readyTime = Time.time + _enemy.Info.damageCooldown;
         }
     }
 }

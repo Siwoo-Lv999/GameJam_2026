@@ -8,8 +8,6 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
     {
         private enum Phase { Raise, Down, Recover }
 
-        private const int FrontPair = 3;
-
         private readonly TardigradeStompStateSO _data;
         private readonly StompModule _stomp;
 
@@ -55,9 +53,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             SetPhase(Phase.Raise, _data.raiseTime);
             FaceTarget();
             _body.Walk(_data.walkSpeed * _body.Facing);
-            _body.SetTilt(_data.tilt);
-            _body.SetCrouch(0f);
-            _body.SwingLegs(FrontPair, 55f, 1f);
+            _body.Play(TardigradeClip.StompReady, _data.raiseTime);
+            _body.SetTilt(_data.raiseAngle);
             _body.Warn(_data.warningColor, _data.raiseTime);
         }
 
@@ -66,16 +63,16 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             SetPhase(Phase.Down, _data.downTime);
             _leftCount--;
             _body.Stop();
-            _body.SetTilt(-4f);
-            _body.SetCrouch(0.7f);
-            _body.SwingLegs(FrontPair, 0f, 1.1f);
+            _body.SetTilt(0f);
+            _body.Play(TardigradeClip.Stomp, _data.downTime);
             _stomp.Stomp();
+            BossSfx.Play(BossSound.TdStomp);
         }
 
         private void Recover()
         {
             SetPhase(Phase.Recover, _data.recoverTime);
-            _body.ResetPose();
+            _body.Play(TardigradeClip.Idle);
         }
 
         private void SetPhase(Phase phase, float duration)

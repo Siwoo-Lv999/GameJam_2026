@@ -165,7 +165,10 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         public void Split(float time)
         {
             for (int i = 0; i < petals.Length; i++)
+            {
                 _anchors[i] = ClampToArea(_corePosition + Directions[i] * splitDistance, cellMargin);
+                petals[i].PlaySplit();
+            }
 
             _formation = Formation.Split;
             _followTime = time;
@@ -228,7 +231,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
             return _anchors[index] + new Vector2(Mathf.Cos(time * 0.7f), Mathf.Sin(time)) * floatAmount;
         }
 
-        // 그림의 위쪽이 바깥을 향한다
+        // 위쪽이 바깥을 향한다. 위족이 이 방향을 따라가고 몸 그림은 돌지 않는다
         private float GetAngle(int index) => -90f * index + GetSway();
 
         private float GetSway() => Mathf.Sin(Time.time * swaySpeed) * swayAngle;
