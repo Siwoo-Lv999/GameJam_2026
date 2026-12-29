@@ -5804,6 +5804,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 857e1ae9dc9ce874ca7388ea43c46e95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.PlayerFeedback
+  hit:
+    stopTime: 0.04
+    shakePower: 0.12
+    shakeTime: 0.1
   latch:
     stopTime: 0.06
     shakePower: 0.1

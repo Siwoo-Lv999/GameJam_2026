@@ -5,6 +5,9 @@ namespace Members.KJS._01.Scripts.Modules
 {
     public class EnemyFloatMovementModule : EnemyMovementModule
     {
+        [SerializeField, Min(0)] private float groundClearance;
+        private readonly RaycastHit2D[] _floorHits = new RaycastHit2D[1];
+
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
@@ -42,6 +45,17 @@ namespace Members.KJS._01.Scripts.Modules
             _rigidbody.linearVelocity = Vector2.zero;
         }
 
-        protected override void ApplyVelocity() => _rigidbody.linearVelocity = _velocity;
+        protected override void ApplyVelocity()
+        {
+            Vector2 velocity = _velocity;
+            // Leave full-speed dives intact. Return to hovering after the strike.
+            if (groundClearance > 0 && velocity.sqrMagnitude <= _speed * _speed + .01f &&
+                _rigidbody.Cast(Vector2.down, SolidFilter, _floorHits, groundClearance) > 0)
+            {
+                float gap = groundClearance - _floorHits[0].distance;
+                velocity.y = Mathf.Max(velocity.y, Mathf.Min(_speed, gap * 6f));
+            }
+            _rigidbody.linearVelocity = velocity;
+        }
     }
 }

@@ -29,6 +29,8 @@ namespace Members.KJS._01.Scripts.Modules
 
         public override void Execute()
         {
+            if (_isWaiting && _movement is EnemyGroundMovementModule ground)
+                ground.AttackHop(.38f);
             _dashesLeft--;
             _isWaiting = false;
             _startPosition = _enemy.transform.position;
@@ -46,7 +48,8 @@ namespace Members.KJS._01.Scripts.Modules
                 return;
             }
 
-            float moved = Vector2.Distance(_startPosition, _enemy.transform.position);
+            Vector2 travel = (Vector2)_enemy.transform.position - _startPosition;
+            float moved = _data.horizontalOnly ? Mathf.Abs(travel.x) : travel.magnitude;
             bool isDone = moved >= _data.dashDistance || Time.time >= _endTime || _movement.IsBlocked(_direction) || _movement.IsLedgeAhead(_direction);
             if (TryHit() && _data.stopOnHit) isDone = true;
             if (isDone) EndDash();

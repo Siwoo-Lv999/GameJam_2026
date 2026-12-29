@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b340a673df4ae1924a60c81f85a200, type: 3}
+  m_Name: CapBomber
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
+  enemyName: "\uB3C5\uAC13\uD3EC\uC790\uCDA9"
+  enemySprite: {fileID: 21300000, guid: c271feec727041c69d68390deff13356, type: 3}
+  spriteFacesLeft: 1
+  enemySpeed: 4
+  health: 26
+  damage: 1
+  damageCooldown: 1.35
+  maxHealth: 26
+  maxDamage: 1
+  detectRange: 10
+  loseRange: 13
+  patrolRange: 1.5
+  attackData: {fileID: 11400000, guid: eb60ea49346b4e0c8a48fe0aced4bae5, type: 2}
+  hitStunTime: 0.2
+  parryStunTime: 1
+  deadDelay: 0.3

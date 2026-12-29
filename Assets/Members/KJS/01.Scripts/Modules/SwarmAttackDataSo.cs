@@ -5,7 +5,11 @@ namespace Members.KJS._01.Scripts.Modules
     [CreateAssetMenu(menuName = "SO/EnemyAttack/Swarm")]
     public sealed class SwarmAttackDataSo : EnemyAttackDataSo
     {
-        public enum Style { Fan, Drill, Bloom, Spiral }
+        public enum Style
+        {
+            Fan, Drill, Bloom, Spiral,
+            ShockDash, ClosingFan, Pincer, BrokenRing, Sweep, SporeBurst, Sniper, TwinSpiral
+        }
         public Style style;
         public Color tint = Color.white;
         public EnemyProjectile shot;

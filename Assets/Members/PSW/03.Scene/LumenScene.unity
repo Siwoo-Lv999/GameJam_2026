@@ -1427251,6 +1427251,9 @@ MonoBehaviour:
   - name: "\uBCF4\uB77C"
     tile: {fileID: 11400000, guid: 48aa8069736070a4d8febfa877b89077, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
+    flyingElites:
+    - {fileID: 292092065884290107, guid: 70c70cfd91a64318a5955a85553e0e73, type: 3}
+    - {fileID: 292092065884290107, guid: ec5c04d9bdeb4a72bae99c3aac2f085b, type: 3}
     seed: 31070399
     lockSeed: 0
     cells:
@@ -1427268,6 +1427271,9 @@ MonoBehaviour:
   - name: "\uD30C\uB791"
     tile: {fileID: 11400000, guid: c5204a843d0a47c7ad2a4a0fbcc181c8, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
+    flyingElites:
+    - {fileID: 292092065884290107, guid: 207101b718f24ac3a7e07b7c45d30838, type: 3}
+    - {fileID: 292092065884290107, guid: 3510ac50464b453db475e91f879d5b57, type: 3}
     seed: 1678106607
     lockSeed: 0
     cells:
@@ -1427285,6 +1427291,9 @@ MonoBehaviour:
   - name: "\uCD08\uB85D"
     tile: {fileID: 11400000, guid: 7a5bb711b77a464eb1b6999dda6092bb, type: 2}
     bossPrefab: {fileID: 1643454846587448465, guid: 15bd7b161ac847f43bd71ff3eaa9094e, type: 3}
+    flyingElites:
+    - {fileID: 292092065884290107, guid: fa0ff7e3d73241cbb5145f9b7323b4a8, type: 3}
+    - {fileID: 292092065884290107, guid: 9e13ab5399e64836bce4f1d12ad73d40, type: 3}
     seed: 1259723508
     lockSeed: 0
     cells:
@@ -1427302,6 +1427311,9 @@ MonoBehaviour:
   - name: "\uC8FC\uD669"
     tile: {fileID: 11400000, guid: ff36acea689a44c0ad0de53cb381d1cf, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
+    flyingElites:
+    - {fileID: 292092065884290107, guid: edea7a63e88f45acaeebdd8999a87c8a, type: 3}
+    - {fileID: 292092065884290107, guid: 9610824d89f240358529393a64b6bf85, type: 3}
     seed: 54988206
     lockSeed: 0
     cells:
@@ -1427350,6 +1427362,14 @@ MonoBehaviour:
   - {fileID: 586626562705288704, guid: 89f4900c11d17ab81fb4053c1c4cd65f, type: 3}
   - {fileID: 804089449435246834, guid: da00f9551ce4a8cf6841b112a8e05430, type: 3}
   - {fileID: 960413389904216701, guid: 3c86d571e0ff26a834f324aad3f255c7, type: 3}
+  - {fileID: 292092065884290107, guid: 70c70cfd91a64318a5955a85553e0e73, type: 3}
+  - {fileID: 292092065884290107, guid: ec5c04d9bdeb4a72bae99c3aac2f085b, type: 3}
+  - {fileID: 292092065884290107, guid: 207101b718f24ac3a7e07b7c45d30838, type: 3}
+  - {fileID: 292092065884290107, guid: 3510ac50464b453db475e91f879d5b57, type: 3}
+  - {fileID: 292092065884290107, guid: fa0ff7e3d73241cbb5145f9b7323b4a8, type: 3}
+  - {fileID: 292092065884290107, guid: 9e13ab5399e64836bce4f1d12ad73d40, type: 3}
+  - {fileID: 292092065884290107, guid: edea7a63e88f45acaeebdd8999a87c8a, type: 3}
+  - {fileID: 292092065884290107, guid: 9610824d89f240358529393a64b6bf85, type: 3}
   map: {fileID: 2097123969}
   startTrigger: {fileID: 985941748}
   bossRooms:

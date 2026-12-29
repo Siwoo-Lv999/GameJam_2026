@@ -71,6 +71,19 @@ namespace Members.PSW._01.Code.MapSystem
         private MapSaveData _save;
         private RestPoint[] _restPoints;
 
+        private GameObject[] _commonEnemies;
+        private GameObject[][] _zoneFlyers;
+
+        private void PrepareEnemyPools()
+        {
+            // Enemy Prefabs is the roster. Zone assignments reserve flyers for airborne rolls.
+            var roster = new HashSet<GameObject>(enemyPrefabs.Where(p => p != null));
+            _zoneFlyers = zones.Select(z => (z.flyingElites ?? Array.Empty<GameObject>())
+                .Where(roster.Contains).Distinct().ToArray()).ToArray();
+            var reserved = new HashSet<GameObject>(_zoneFlyers.SelectMany(pool => pool));
+            _commonEnemies = enemyPrefabs.Where(p => p != null && !reserved.Contains(p)).ToArray();
+        }
+
         private void Awake()
         {
             LoadOrGenerate();
@@ -245,7 +258,7 @@ namespace Members.PSW._01.Code.MapSystem
                 case RoomType.Normal:
                     if (Application.isPlaying)
                         foreach (Vector2Int cell in room.Cells.allPositionsWithin)
-                            SpawnEnemies(cell, parent);
+                            SpawnEnemies(cell, parent, room.Zone);
                     break;
                 case RoomType.Rest:
                     Spawn(restPrefab, MapTerrain.GetCellFloor(room.Cells.position), parent);
@@ -330,7 +343,7 @@ namespace Members.PSW._01.Code.MapSystem
                     Mathf.RoundToInt(bounds.yMax / MapTerrain.CellHeight));
                 Transform parent = map.Find($"{RoomType.Normal} {min}") ?? map;
                 foreach (Vector2Int cell in new RectInt(min, max - min).allPositionsWithin)
-                    SpawnEnemies(cell, parent);
+                    SpawnEnemies(cell, parent, area.zone);
             }
         }
 
@@ -368,9 +381,12 @@ namespace Members.PSW._01.Code.MapSystem
             return false;
         }
 
-        private void SpawnEnemies(Vector2Int cell, Transform parent)
+        private void SpawnEnemies(Vector2Int cell, Transform parent, int zone)
         {
-            if (enemyPrefabs.Length == 0) return;
+            if (_zoneFlyers == null) PrepareEnemyPools();
+            var flyers = _zoneFlyers[zone];
+            bool hasFlyers = flyers.Length > 0;
+            if (!hasFlyers && _commonEnemies.Length == 0) return;
 
             int count = _enemyRandom.Next(settings.enemiesPerCell.x, settings.enemiesPerCell.y + 1);
             _occupied.Clear();
@@ -380,13 +396,17 @@ namespace Members.PSW._01.Code.MapSystem
                 {
                     if (!TryEnemyFloor(cell, out Vector2 floor)) break;
                     if (_occupied.Exists(p => (p - floor).sqrMagnitude < 9f)) continue;
-                    GameObject prefab = enemyPrefabs[_enemyRandom.Next(enemyPrefabs.Length)];
+                    bool airborne = hasFlyers && (_commonEnemies.Length == 0 || _enemyRandom.Next(6) == 0);
+                    var pool = airborne ? flyers : _commonEnemies;
+                    GameObject prefab = pool[_enemyRandom.Next(pool.Length)];
                     if (!prefab) continue;
                     Vector2 position = floor;
                     if (prefab.TryGetComponent(out BoxCollider2D box))
                     {
                         float bottom = (box.offset.y - box.size.y * .5f) * prefab.transform.localScale.y;
-                        position.y += .05f - bottom;
+                        position.y += (airborne ? 1.15f : .05f) - bottom;
+                        if (airborne && Physics2D.OverlapBox(position + box.offset, box.size,
+                                0, 1 << tilemap.gameObject.layer)) continue;
                     }
                     Spawn(prefab, position, parent);
                     _occupied.Add(floor);

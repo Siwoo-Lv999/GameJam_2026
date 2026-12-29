@@ -77,7 +77,8 @@ namespace Members.KJS._01.Scripts.Modules
             if (!_deformed || !_view) return;
             _visual.localPosition = _position;
             _visual.localScale = _scale;
-            if (_attack is EnemySwarmAttackModule) _visual.localRotation = _restRotation;
+            if (_attack is EnemySwarmAttackModule or EnemyBurstAttackModule or EnemySuckAttackModule)
+                _visual.localRotation = _restRotation;
             _view.color = _baseColor;
             _view.sharedMaterial = _normal;
             _deformed = false;
@@ -117,10 +118,21 @@ namespace Members.KJS._01.Scripts.Modules
 
             Anticipate();
             _enemy.Motion?.Animate();
-            if (_attack is EnemySwarmAttackModule swarm && _enemy.CurrentState != EnemyStateType.Stun)
+            if (_enemy.CurrentState == EnemyStateType.Stun) return;
+            switch (_attack)
             {
-                _deformed = true;
-                swarm.Animate(_visual);
+                case EnemySwarmAttackModule swarm:
+                    _deformed = true;
+                    swarm.Animate(_visual);
+                    break;
+                case EnemyBurstAttackModule burst when _charging:
+                    _deformed = true;
+                    burst.Animate(_visual);
+                    break;
+                case EnemySuckAttackModule suck when _charging:
+                    _deformed = true;
+                    suck.Animate(_visual);
+                    break;
             }
         }
 
@@ -208,6 +220,8 @@ namespace Members.KJS._01.Scripts.Modules
                     _visual.position += Vector3.right * (Mathf.Sin(progress*progress*60) * .09f * progress);
                     break;
                 case EnemySuckAttackModule:
+                    shape += new Vector2(-.18f,.11f)*progress;
+                    _visual.localRotation *= Quaternion.Euler(0,0,side*9*progress);
                     if (Time.time >= _bubbleAt)
                     {
                         _bubbleAt = Time.time + .052f;

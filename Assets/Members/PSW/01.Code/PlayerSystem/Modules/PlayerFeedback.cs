@@ -109,7 +109,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         {
             float speed = Mathf.Clamp01(power - 1f);
             Impact impact = isAmbush ? ambush : hit;
-            impact.stopTime = Mathf.Max(impact.stopTime, .062f + .018f * speed);
+            impact.stopTime = Mathf.Max(impact.stopTime, .09f + .018f * speed);
             impact.shakePower = Mathf.Max(impact.shakePower, .19f + .09f * speed);
             impact.shakeTime = Mathf.Max(impact.shakeTime, .16f + .04f * speed);
             Play(impact, direction);

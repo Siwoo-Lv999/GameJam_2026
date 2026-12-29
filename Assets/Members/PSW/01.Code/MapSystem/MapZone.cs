@@ -11,6 +11,7 @@ namespace Members.PSW._01.Code.MapSystem
         public string name;
         public TileBase tile;
         public GameObject bossPrefab;
+        public GameObject[] flyingElites;
         [Tooltip("같은 숫자면 이 구역은 항상 같은 모양이 된다. 첫 구역이 바뀌면 다른 구역으로 들어가는 곳도 바뀐다")]
         public int seed;
         [Tooltip("켜면 맵 생성 버튼을 눌러도 시드를 바꾸지 않는다")]
