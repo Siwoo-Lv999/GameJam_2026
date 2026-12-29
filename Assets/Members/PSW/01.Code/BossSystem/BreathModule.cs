@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
@@ -50,7 +51,8 @@ namespace Members.PSW._01.Code.BossSystem
             Vector2 forward = flame.transform.right;
             bool isHit = false;
 
-            foreach (Collider2D hit in Physics2D.OverlapCircleAll(origin, CurrentLength, whatIsTarget))
+            using var _ = OverlapQuery.Circle(origin, CurrentLength, whatIsTarget, out List<Collider2D> hits);
+            foreach (Collider2D hit in hits)
             {
                 if (!hit.TryGetComponent(out HealthModule health) || health.IsDead)
                     continue;

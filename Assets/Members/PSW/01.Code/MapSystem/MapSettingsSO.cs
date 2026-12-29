@@ -29,6 +29,12 @@ namespace Members.PSW._01.Code.MapSystem
         [Tooltip("비행 적의 발이 바닥에서 떨어지는 높이")]
         [Min(0f)] public float flyingHeight = 1.15f;
 
+        [Header("Difficulty")]
+        [Tooltip("보스를 하나 잡을 때마다 적의 체력이 늘어나는 비율. 0.08이면 네 마리를 잡았을 때 1.32배다")]
+        [Range(0f, 0.3f)] public float enemyHealthPerBoss = 0.08f;
+        [Tooltip("보스를 하나 잡을 때마다 남은 보스의 체력이 늘어나는 비율. 최종 보스도 늘어난다")]
+        [Range(0f, 0.3f)] public float bossHealthPerBoss = 0.06f;
+
         [Header("Final boss")]
         [Tooltip("최종 보스방 가운데에 놓는다. 구슬이 모두 모이면 여기서 보스를 부른다")]
         public OrbAltar altarPrefab;

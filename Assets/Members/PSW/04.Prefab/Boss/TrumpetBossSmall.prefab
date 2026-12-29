@@ -9922,7 +9922,7 @@ MonoBehaviour:
   trailImage: {fileID: 21300000, guid: 026e42120d500a944a68b0290bdec6ad, type: 3}
   emptyImage: {fileID: 21300000, guid: 64474371c19bf5a4984dc8a6ecbcf3cc, type: 3}
   headImage: {fileID: 21300000, guid: 207cf955e399fed45be25076afd4c404, type: 3}
-  fillRange: {x: 114, y: 648}
+  fillRange: {x: 120, y: 608}
   trailDelay: 0.4
   trailSpeed: 0.5
 --- !u!1 &4449223361272661611

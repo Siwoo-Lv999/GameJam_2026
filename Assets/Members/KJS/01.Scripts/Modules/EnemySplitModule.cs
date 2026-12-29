@@ -53,7 +53,9 @@ namespace Members.KJS._01.Scripts.Modules
             Vector2 position = center + Vector2.right * (side * spread);
             // 옆이 막혔거나 땅이 없으면 원래 몸이 있던 자리에서 나온다.
             if (!IsFree(center, position, size)) position = center;
-            PoolManager.Spawn(half.Prefab, position, Quaternion.identity);
+            PoolingObject piece = PoolManager.Spawn(half.Prefab, position, Quaternion.identity);
+            piece.GetComponent<Enemy>().GetModule<EnemyHealthModule>()
+                .SetHealthScale(_enemy.GetModule<EnemyHealthModule>().HealthScale);
         }
 
         private bool IsFree(Vector2 center, Vector2 position, Vector2 size) =>

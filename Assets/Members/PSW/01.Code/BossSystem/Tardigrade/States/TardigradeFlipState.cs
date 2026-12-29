@@ -30,7 +30,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             SetPhase(Phase.Tumble, _data.tumbleTime);
             _health.Open();
             _body.Launch(new Vector2(-_body.Facing * 2f, _data.popSpeed));
-            _body.SetRoll(180f, _data.tumbleTime);
+            _body.Play(TardigradeClip.Tumble, _data.tumbleTime);
+            _body.PlayNext(TardigradeClip.FlipIdle);
         }
 
         public override void Exit()
@@ -94,7 +95,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             SetPhase(Phase.Rise, _data.riseTime);
             _health.Close();
             _body.SetScale(1f);
-            _body.SetRoll(0f, _data.riseTime);
+            _body.Play(TardigradeClip.Rise, _data.riseTime);
         }
 
         private void SetPhase(Phase phase, float duration)

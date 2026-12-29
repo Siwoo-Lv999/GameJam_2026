@@ -654,3 +654,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.MapSystem.RestPoint
   emptyBottle: {fileID: 3867744798042156602}
   sleepingBottle: {fileID: 4089517376978427877}
+  respawnSleepTime: 2
+  restSound: {fileID: 11400000, guid: c1ddabde9945be445b1cdb6c7049d402, type: 2}

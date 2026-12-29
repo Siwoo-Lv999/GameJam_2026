@@ -29,6 +29,8 @@ namespace Members.KJS._01.Scripts.Modules
         private Vector2 AreaCenter =>
             new(MouthX + _facing * _data.size.x * 0.5f, _body.bounds.min.y + _data.size.y * 0.5f);
 
+        public override bool BreaksOnHit => area.enabled;
+
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);

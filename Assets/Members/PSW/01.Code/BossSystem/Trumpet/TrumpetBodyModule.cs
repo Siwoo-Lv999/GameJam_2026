@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Trumpet
@@ -308,7 +309,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         // 분열한 짝이 이미 붙어 있는 자리는 피한다
         private bool IsOccupied(Vector2 point)
         {
-            foreach (Collider2D hit in Physics2D.OverlapCircleAll(point, 3f * size, 1 << gameObject.layer))
+            using var _ = OverlapQuery.Circle(point, 3f * size, 1 << gameObject.layer, out List<Collider2D> hits);
+            foreach (Collider2D hit in hits)
             {
                 if (hit.attachedRigidbody != _rigid) return true;
             }

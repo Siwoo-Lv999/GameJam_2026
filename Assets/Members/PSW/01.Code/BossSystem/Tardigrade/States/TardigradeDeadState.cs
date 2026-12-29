@@ -7,7 +7,6 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
     public class TardigradeDeadState : TardigradeState
     {
         private const float ShakeAmount = 0.07f;
-        private const float RollTime = 0.3f;
 
         private readonly BossDeadStateSO _data;
 
@@ -22,9 +21,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
         public override void Enter()
         {
             _body.SetHittable(false);
-            _body.SetRoll(180f, RollTime);
+            _body.Play(TardigradeClip.Dead);
             _body.SetShake(ShakeAmount);
-            _body.GoLimp();
             _vanishStartTime = Time.time + _data.stopTime;
         }
 

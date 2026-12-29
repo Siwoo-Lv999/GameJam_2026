@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>M으로 여닫는 전체 맵. 게임 화면 위에 반투명하게 겹치고 플레이어의 현재 위치를 보여 준다. 열려 있어도 게임은 계속된다.</summary>
+    /// <summary>M이나 Tab으로 여닫는 전체 맵. 지상과 한 번이라도 들어간 방만 보인다. 게임 화면 위에 반투명하게 겹치고 플레이어의 현재 위치를 보여 준다. 열려 있어도 게임은 계속된다.</summary>
     // Esc로 맵을 닫는 프레임에 설정 창이 같이 열리지 않도록 설정 창보다 나중에 처리한다
     [DefaultExecutionOrder(10)]
     [RequireComponent(typeof(UIDocument))]
@@ -32,8 +32,7 @@ namespace Members.PSW._01.Code.MapSystem
         private VisualElement _playerIcon;
         private VisualElement _playerRing;
         private VisualElement _playerBody;
-        private Texture2D _texture;
-        private Rect _world;
+        private MapPicture _drawing;
 
         private void OnEnable()
         {
@@ -64,19 +63,24 @@ namespace Members.PSW._01.Code.MapSystem
             if (IsOpen) Close();
         }
 
-        private void OnDestroy() => Destroy(_texture);
+        private void OnDestroy()
+        {
+            if (_drawing != null) Destroy(_drawing.Texture);
+        }
 
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return;
 
+            bool isPressed = keyboard.mKey.wasPressedThisFrame || keyboard.tabKey.wasPressedThisFrame;
+
             if (!IsOpen)
             {
-                if (keyboard.mKey.wasPressedThisFrame && playerInput.IsEnabled) Open();
+                if (isPressed && playerInput.IsEnabled) Open();
             }
             // 맵을 켠 채 쓰러지면 저절로 닫는다
-            else if (keyboard.mKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame || !playerInput.IsEnabled)
+            else if (isPressed || keyboard.escapeKey.wasPressedThisFrame || !playerInput.IsEnabled)
             {
                 Close();
             }
@@ -95,6 +99,7 @@ namespace Members.PSW._01.Code.MapSystem
         {
             IsOpen = true;
             _window.RemoveFromClassList(HiddenClass);
+            _drawing.Apply();
             FitPicture();
         }
 
@@ -107,14 +112,26 @@ namespace Members.PSW._01.Code.MapSystem
 
         private void CreatePicture()
         {
-            _texture = MapPicture.Create(generator.Ground, generator.Areas, generator.Zones, out _world);
-            _image.style.backgroundImage = _texture;
+            _drawing = new MapPicture(generator.Ground, generator.Areas, generator.Zones);
+            _image.style.backgroundImage = _drawing.Texture;
+
+            Rect world = _drawing.World;
+            _drawing.Reveal(Rect.MinMaxRect(world.xMin, MapTerrain.UndergroundTop, world.xMax, world.yMax));
+            foreach (int area in generator.ExploredAreas)
+                _drawing.Reveal(generator.Areas[area].inside);
+            generator.OnExplored += HandleExplored;
+        }
+
+        private void HandleExplored(int area)
+        {
+            _drawing.Reveal(generator.Areas[area].inside);
+            if (IsOpen) _drawing.Apply();
         }
 
         /// <summary>맵 그림 위에서 월드 위치 position에 해당하는 자리로 icon을 옮긴다.</summary>
         public void Place(VisualElement icon, Vector2 position)
         {
-            Vector2 ratio = Rect.PointToNormalized(_world, position);
+            Vector2 ratio = Rect.PointToNormalized(_drawing.World, position);
             icon.style.left = Length.Percent(ratio.x * 100f);
             icon.style.top = Length.Percent((1f - ratio.y) * 100f);
         }
@@ -123,11 +140,11 @@ namespace Members.PSW._01.Code.MapSystem
         private void FitPicture()
         {
             Rect area = _frame.contentRect;
-            if (_texture == null || !(area.width > 0f) || !(area.height > 0f)) return;
+            if (_drawing == null || !(area.width > 0f) || !(area.height > 0f)) return;
 
-            float scale = Mathf.Min(area.width / _world.width, area.height / _world.height);
-            _picture.style.width = _world.width * scale;
-            _picture.style.height = _world.height * scale;
+            float scale = Mathf.Min(area.width / _drawing.World.width, area.height / _drawing.World.height);
+            _picture.style.width = _drawing.World.width * scale;
+            _picture.style.height = _drawing.World.height * scale;
         }
 
         // 타격감으로 게임이 잠깐 멈춰도 끊기지 않게 실제 시간으로 움직인다

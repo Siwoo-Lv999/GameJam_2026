@@ -38,6 +38,9 @@ namespace Members.PSW._01.Code.MapSystem
         // 조명이 고르게 밝은 깊이. 그 바깥은 조명 프리팹의 Falloff만큼 번진다
         private const float LightDepth = 0.6f;
 
+        // 물이 빠질 때 수면이 내려가는 속도
+        private const float DrainSpeed = 1.6f;
+
         [SerializeField] private Transform player;
         [SerializeField] private Color color;
         [SerializeField] private ParticleSystem splashPrefab;
@@ -57,6 +60,20 @@ namespace Members.PSW._01.Code.MapSystem
         private PlayerMover _mover;
         private bool _hasPlayer;
         private ParticleSystem _splash;
+        private Transform _light;
+        private bool _isDraining;
+        // 물이 빠져 내려간 수면의 높이
+        private float _level;
+
+        /// <summary>물이 찬 범위 (월드)</summary>
+        public Rect Area
+        {
+            get
+            {
+                float deepest = Mathf.Min(bottoms);
+                return new Rect(transform.position.x, transform.position.y + deepest, bottoms.Length - 1, -deepest);
+            }
+        }
 
         public void Setup(Transform target, Color waterColor, ParticleSystem splash, Light2D surfaceLight,
             float[] floorHeights, Vector2 wallInsets)
@@ -69,29 +86,45 @@ namespace Members.PSW._01.Code.MapSystem
             insets = wallInsets;
         }
 
-        private void Awake()
+        // 플레이 중에 맵을 만들면 Awake가 Setup보다 먼저 불린다
+        private void Start()
         {
             _renderer = GetComponent<MeshRenderer>();
             CreateMesh();
             CreateLight();
-        }
-
-        private void Start()
-        {
             _lastPlayer = player.position;
             _mover = player.GetComponentInChildren<PlayerMover>();
         }
 
         private void OnDestroy() => Destroy(_mesh);
 
+        /// <summary>물을 뺀다. 다 빠지면 사라진다.</summary>
+        public void Drain(bool isInstant)
+        {
+            if (isInstant) gameObject.SetActive(false);
+            else _isDraining = true;
+        }
+
+        private void LowerLevel()
+        {
+            _level -= DrainSpeed * Time.fixedDeltaTime;
+            _light.localPosition = Vector3.up * _level;
+            if (_level > Mathf.Min(bottoms)) return;
+
+            if (_hasPlayer) _mover.IsInWater = false;
+            gameObject.SetActive(false);
+        }
+
         private void FixedUpdate()
         {
             Vector2 position = player.position;
             Vector2 velocity = (position - _lastPlayer) / Time.fixedDeltaTime;
-            Vector2 local = position - (Vector2)transform.position;
-            float lastFoot = _lastPlayer.y - transform.position.y - FootOffset;
+            float surface = transform.position.y + _level;
+            Vector2 local = new(position.x - transform.position.x, position.y - surface);
+            float lastFoot = _lastPlayer.y - surface - FootOffset;
             _lastPlayer = position;
             CheckPlayer(local);
+            if (_isDraining) LowerLevel();
 
             if (!_renderer.isVisible) return;
             if (velocity.sqrMagnitude < TeleportSpeed * TeleportSpeed)
@@ -113,7 +146,7 @@ namespace Members.PSW._01.Code.MapSystem
         private void CheckPlayer(Vector2 position)
         {
             bool isInside = position.x > 0f && position.x < bottoms.Length - 1 && position.y < 0f
-                && position.y > bottoms[Mathf.RoundToInt(position.x)] - 1f;
+                && position.y + _level > bottoms[Mathf.RoundToInt(position.x)] - 1f;
             if (isInside == _hasPlayer) return;
 
             _hasPlayer = isInside;
@@ -154,7 +187,7 @@ namespace Members.PSW._01.Code.MapSystem
                 // 가운데는 높이, 바깥은 넓게 튄다
                 float side = Random.Range(-1f, 1f);
                 float up = Mathf.Lerp(4f, 12f, power) * Random.Range(0.45f, 1f) * (1f - Mathf.Abs(side) * 0.45f);
-                Vector3 position = transform.position + new Vector3(x + side * 0.4f, 0f);
+                Vector3 position = transform.position + new Vector3(x + side * 0.4f, _level);
                 ParticleSystem.EmitParams drop = new()
                 {
                     position = position,
@@ -226,6 +259,7 @@ namespace Members.PSW._01.Code.MapSystem
         private void CreateLight()
         {
             Light2D surfaceLight = Instantiate(lightPrefab, transform);
+            _light = surfaceLight.transform;
             float left = insets.x, right = bottoms.Length - 1 - insets.y;
             surfaceLight.SetShapePath(new[]
             {
@@ -250,7 +284,7 @@ namespace Members.PSW._01.Code.MapSystem
                 float x = Mathf.Clamp(i * Step, insets.x, bottoms.Length - 1 - insets.y);
                 float worldX = transform.position.x + x;
                 float wave = Mathf.Sin(worldX * 1.3f + Time.time * 1.6f) + Mathf.Sin(worldX * 2.9f - Time.time * 2.3f) * 0.5f;
-                float top = _heights[i] + wave * WaveHeight;
+                float top = _level + _heights[i] + wave * WaveHeight;
                 float bottom = Mathf.Min(_floors[i], top);
                 float lineBottom = Mathf.Max(top - LineWidth, bottom);
 

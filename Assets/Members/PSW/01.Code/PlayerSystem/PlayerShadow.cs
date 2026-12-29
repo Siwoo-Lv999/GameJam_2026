@@ -19,7 +19,6 @@ namespace Members.PSW._01.Code.PlayerSystem
         }
 
         [SerializeField] private SpriteRenderer body;
-        [SerializeField] private Animator animator;
         [SerializeField] private int damage = 1;
 
         [Header("Chase")]
@@ -42,8 +41,6 @@ namespace Members.PSW._01.Code.PlayerSystem
         private const float HitTime = 0.12f;
         private const float HitRecoilSpeed = 5f;
         private const float TurnSpeed = 14f;
-
-        private static readonly int IsDashing = Animator.StringToHash("IsDashing");
 
         public event Action OnDefeated;
 
@@ -152,7 +149,6 @@ namespace Members.PSW._01.Code.PlayerSystem
         {
             _phase = phase;
             _phaseTime = 0f;
-            animator.SetBool(IsDashing, phase == Phase.Dash);
         }
 
         private void Update()

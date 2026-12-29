@@ -18,6 +18,8 @@ namespace Members.KJS._01.Scripts.Modules
 
         private Vector2 Origin => _enemy.transform.position;
 
+        public override bool BreaksOnHit => _held != null;
+
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);

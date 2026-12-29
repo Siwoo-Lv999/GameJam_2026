@@ -8,7 +8,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
     /// 히드라의 촉수 하나. 끝이 갈 곳만 정하면 나머지 마디는 IK가 따라온다.
     /// 공격 상태는 Stab이나 Sweep을 부르기만 하고, 예고부터 돌아오기까지는 촉수가 알아서 한다.
     /// </summary>
-    public class HydraTentacle : MonoBehaviour
+    public class HydraTentacle : MonoBehaviour, IBodyMark
     {
         private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, SwingReady, Swing, Retract, Limp, Latch }
 
@@ -44,6 +44,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         public event Action<HealthModule> OnHit;
 
         public bool IsIdle => _phase == Phase.Idle;
+        public Renderer Mark => aimLine;
         public float MaxLength => maxLength;
         public Vector2 TipPosition => _tipPosition;
         public Vector2 RestDirection => GetDirection(restAngle);

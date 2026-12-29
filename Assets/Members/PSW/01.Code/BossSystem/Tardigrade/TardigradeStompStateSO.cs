@@ -13,8 +13,6 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         public float downTime = 0.25f;
         [Tooltip("발을 드는 동안 플레이어 쪽으로 다가가는 속도")]
         public float walkSpeed = 4f;
-        [Tooltip("앞발을 들 때 몸이 기우는 각도")]
-        public float tilt = 16f;
         public float recoverTime = 0.6f;
         public Color warningColor = new(1f, 0.75f, 0.45f);
     }

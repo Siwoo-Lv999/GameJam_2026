@@ -15,4 +15,4 @@ MonoBehaviour:
   stateName: Dash
   className: Members.PSW._01.Code.PlayerSystem.States.PlayerDashState, Assembly-CSharp
   assetIndex: 4
-  animHash: {fileID: 11400000, guid: 8933cddd8e844e940bcfc23ac635d9fc, type: 2}
+  animHash: {fileID: 0}

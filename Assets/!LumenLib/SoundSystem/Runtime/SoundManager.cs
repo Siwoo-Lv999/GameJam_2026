@@ -33,12 +33,34 @@ namespace _LumenLib.SoundSystem.Runtime
                 _currentBgm = player;
         }
 
+        /// <summary>data로 재생 중인 소리만 모두 멈춘다.</summary>
+        public void Stop(SoundClipSO data)
+        {
+            if (data == null)
+                return;
+
+            if (_currentBgm != null && _currentBgm.Data == data)
+                _currentBgm = null;
+
+            SoundPlayer.Stop(data);
+        }
+
         public void StopBGM()
         {
             if (_currentBgm == null)
                 return;
 
             _currentBgm.ReturnToPool();
+            _currentBgm = null;
+        }
+
+        /// <summary>duration초에 걸쳐 BGM을 줄인 뒤 멈춘다.</summary>
+        public void FadeOutBGM(float duration)
+        {
+            if (_currentBgm == null)
+                return;
+
+            _currentBgm.FadeOut(duration);
             _currentBgm = null;
         }
 

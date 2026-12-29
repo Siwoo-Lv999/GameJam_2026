@@ -14,6 +14,8 @@ namespace Members.PSW._01.Code.MapSystem
 
         public bool IsCleared { get; private set; }
         public Rect Inside => inside;
+        /// <summary>여기서 나오는 보스의 체력에 곱하는 값</summary>
+        public float HealthScale { get; set; } = 1f;
         /// <summary>문 바깥쪽 바로 앞</summary>
         public Vector2 Entrance
         {
@@ -87,13 +89,15 @@ namespace Members.PSW._01.Code.MapSystem
 
             Lock();
 
-            GameObject boss = Instantiate(bossPrefab, position, Quaternion.identity, transform);
+            GameObject instance = Instantiate(bossPrefab, position, Quaternion.identity, transform);
 
-            if (boss.TryGetComponent(out IBossArea area))
+            if (instance.TryGetComponent(out IBossArea area))
                 area.MoveArea = inside;
 
             // 보스가 분열하면 전부 죽어야 끝난다
-            _bossGroup = boss.GetComponent<Boss>().Group;
+            Boss boss = instance.GetComponent<Boss>();
+            boss.ScaleHealth(HealthScale);
+            _bossGroup = boss.Group;
             _bossGroup.OnDefeated += Clear;
         }
 

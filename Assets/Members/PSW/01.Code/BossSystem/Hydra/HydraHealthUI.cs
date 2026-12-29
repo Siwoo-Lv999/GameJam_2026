@@ -6,14 +6,14 @@ using UnityEngine.UIElements;
 namespace Members.PSW._01.Code.BossSystem.Hydra
 {
     /// <summary>
-    /// 히드라 모양 체력바. 몸속 액체가 발 쪽부터 줄고, 방금 잃은 체력은 잠깐 밝게 남았다가 줄어든다.
+    /// 히드라 모양 체력바. 몸 색이 발 쪽부터 빠지고, 방금 잃은 체력은 잠깐 밝게 남았다가 줄어든다.
     /// 위의 버섯은 재생시키는 발광 버섯이 몇 개 살아 있는지 보여 준다.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class HydraHealthUI : MonoModule
     {
-        // 액체 그림에서 머리에 가려지는 폭, 액체가 끝나는 폭, 그림 전체 폭
-        private const float LiquidStart = 42f;
+        // 색 그림에서 입 쪽 외곽선 폭, 색이 끝나는 폭, 그림 전체 폭
+        private const float LiquidStart = 10f;
         private const float LiquidEnd = 609f;
         private const float LiquidWidth = 700f;
 

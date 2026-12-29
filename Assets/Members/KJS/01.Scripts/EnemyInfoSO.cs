@@ -16,6 +16,8 @@ namespace Members.KJS._01.Scripts
         public float damageCooldown;
         public int maxHealth;
         public int maxDamage;
+        [Tooltip("잡으면 플레이어가 얻는 골드")]
+        [Min(0)] public int gold = 10;
 
         [Header("감지와 순찰")]
         public float detectRange = 8f;
@@ -27,6 +29,10 @@ namespace Members.KJS._01.Scripts
 
         [Header("피격과 패링")]
         public float hitStunTime = 0.2f;
+        [Tooltip("한 번 굳은 뒤 이 시간(초) 동안은 맞아도 다시 굳지 않는다.")]
+        public float staggerInterval = 1f;
+        [Tooltip("켜면 맞아도 굳지 않고 하던 공격을 계속한다. 엘리트에 쓴다.")]
+        public bool neverStaggers;
         public float parryStunTime = 1f;
         public float deadDelay = 0.3f;
     }

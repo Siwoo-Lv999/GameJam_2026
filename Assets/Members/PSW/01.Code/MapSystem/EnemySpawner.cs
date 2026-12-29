@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using _LumenLib.PoolingSystem.Runtime;
 using _LumenLib.ServiceLocatorSystem;
 using Members.KJS._01.Scripts;
+using Members.KJS._01.Scripts.Modules;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.MapSystem
@@ -32,24 +33,31 @@ namespace Members.PSW._01.Code.MapSystem
         private PoolManager _pool;
 
         public int Count => _points.Count;
+        /// <summary>지금부터 나오는 적의 체력에 곱하는 값</summary>
+        public float HealthScale { get; set; } = 1f;
 
         public void Setup(Transform target) => player = target;
 
         /// <summary>적의 발이 floor보다 height만큼 위에 오는 자리를 스폰 지점으로 더한다. 몸이 blockMask에 걸리면 더하지 않는다.</summary>
         public bool TryAddPoint(PoolingObjectDataSO enemy, Vector2 floor, float height, LayerMask blockMask)
         {
-            Vector2 position = floor + Vector2.up * height;
-            if (enemy.Prefab.TryGetComponent(out BoxCollider2D box))
-            {
-                Vector2 scale = enemy.Prefab.transform.localScale;
-                Vector2 offset = box.offset * scale;
-                Vector2 size = box.size * scale;
-                position.y += size.y * 0.5f - offset.y;
-                if (Physics2D.OverlapBox(position + offset, size, 0f, blockMask)) return false;
-            }
+            if (!TryGetPosition(enemy, floor, height, blockMask, out Vector2 position)) return false;
 
             _points.Add(new SpawnPoint { enemy = enemy, position = position });
             return true;
+        }
+
+        /// <summary>적의 발이 floor보다 height만큼 위에 오는 position을 구한다. 몸이 blockMask에 걸리면 false다.</summary>
+        public static bool TryGetPosition(PoolingObjectDataSO enemy, Vector2 floor, float height, LayerMask blockMask, out Vector2 position)
+        {
+            position = floor + Vector2.up * height;
+            if (!enemy.Prefab.TryGetComponent(out BoxCollider2D box)) return true;
+
+            Vector2 scale = enemy.Prefab.transform.localScale;
+            Vector2 offset = box.offset * scale;
+            Vector2 size = box.size * scale;
+            position.y += size.y * 0.5f - offset.y;
+            return !Physics2D.OverlapBox(position + offset, size, 0f, blockMask);
         }
 
         private void Start()
@@ -85,6 +93,7 @@ namespace Members.PSW._01.Code.MapSystem
         private void Spawn(SpawnPoint point)
         {
             point.spawned = (EnemyPoolObject)_pool.Pop(point.enemy.ID, point.position);
+            point.spawned.Enemy.GetModule<EnemyHealthModule>().SetHealthScale(HealthScale);
             point.spawned.Enemy.OnEnemyDead += HandleEnemyDead;
         }
 

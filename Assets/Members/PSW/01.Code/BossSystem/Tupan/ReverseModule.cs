@@ -7,10 +7,12 @@ using UnityEngine;
 namespace Members.PSW._01.Code.BossSystem.Tupan
 {
     /// <summary>플레이어의 이동 방향을 잠시 뒤집고, 그동안 머리 위에 표시를 띄운다.</summary>
-    public class ReverseModule : MonoModule
+    public class ReverseModule : MonoModule, IBodyMark
     {
         [SerializeField] private SpriteRenderer mark;
         [SerializeField] private float markHeight = 1.7f;
+
+        public Renderer Mark => mark;
 
         private PlayerMover _mover;
 

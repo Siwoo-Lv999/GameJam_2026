@@ -10,15 +10,19 @@ namespace Members.KJS._01.Scripts.Modules
         [SerializeField] private HealthModule healthModule;
         private Enemy _enemy;
         private EnemyGuardModule _guard;
+        private EnemyAttackModule _attack;
         private int _lastHealth;
+        private float _nextStaggerTime;
 
         public HealthModule Health => healthModule;
+        public float HealthScale { get; private set; } = 1f;
 
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
             _enemy = (Enemy)owner;
             _guard = owner.GetModule<EnemyGuardModule>();
+            _attack = owner.GetModule<EnemyAttackModule>();
             _lastHealth = _enemy.Info.maxHealth;
             if (healthModule == null) healthModule = owner.GetComponentInChildren<HealthModule>();
 
@@ -32,8 +36,17 @@ namespace Members.KJS._01.Scripts.Modules
             healthModule.OnDead += HandleDead;
         }
 
+        /// <summary>EnemyInfoSo의 최대 체력에 scale을 곱하고 체력을 가득 채운다.</summary>
+        public void SetHealthScale(float scale)
+        {
+            HealthScale = scale;
+            healthModule.SetMaxHealth(Mathf.RoundToInt(_enemy.Info.maxHealth * scale));
+            _lastHealth = healthModule.Health;
+        }
+
         public void Respawn()
         {
+            _nextStaggerTime = 0f;
             healthModule.Revive();
             _lastHealth = healthModule.Health;
         }
@@ -61,9 +74,24 @@ namespace Members.KJS._01.Scripts.Modules
         {
             ReturnGuardedDamage();
 
-            // 스턴 중에 맞아도 스턴이 짧아지지 않게 한다.
-            if (healthModule.Health <= 0 || _enemy.CurrentState == EnemyStateType.Stun) return;
+            if (healthModule.Health <= 0 || !CanStagger()) return;
+            _nextStaggerTime = Time.time + _enemy.Info.staggerInterval;
             _enemy.ChangeState(EnemyStateType.Hit);
+        }
+
+        // 계속 맞기만 하다 죽지 않도록 연달아 굳지 않게 한다.
+        private bool CanStagger()
+        {
+            // 스턴 중에 맞아도 스턴이 짧아지지 않게 한다.
+            if (_enemy.CurrentState == EnemyStateType.Stun || _enemy.Info.neverStaggers) return false;
+
+            if (_attack != null && _enemy.CurrentState == EnemyStateType.Attack)
+            {
+                if (_attack.BreaksOnHit) return true;
+                if (_attack.IsCommitted) return false;
+            }
+
+            return Time.time >= _nextStaggerTime;
         }
 
         private void HandleDead() => _enemy.ChangeState(EnemyStateType.Dead);

@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Members/PSW/03.Scene/LumenScene.unity
     guid: 41c48e354011902438496889fe5c91d5
+  - enabled: 1
+    path: Assets/Members/PSW/03.Scene/EndingScene.unity
+    guid: b64de68075a016147a0d82c4b0288e14
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

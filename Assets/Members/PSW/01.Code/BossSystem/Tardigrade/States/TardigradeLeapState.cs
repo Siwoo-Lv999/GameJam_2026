@@ -6,7 +6,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
     /// <summary>플레이어 위치를 조준한 뒤 높이 뛰어올라 그 자리를 덮친다. 떨어질 자리는 바닥에 표시된다.</summary>
     public class TardigradeLeapState : TardigradeState
     {
-        private enum Phase { Aim, Air, Recover }
+        private enum Phase { Aim, Up, Down, Recover }
 
         private readonly TardigradeLeapStateSO _data;
 
@@ -25,7 +25,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             _phase = Phase.Aim;
             _phaseEndTime = Time.time + _data.aimTime;
             _landingX = _body.Position.x;
-            _body.SetCrouch(1f);
+            _body.Play(TardigradeClip.LeapReady, _data.aimTime);
             _body.Warn(_data.warningColor, _data.aimTime);
         }
 
@@ -37,7 +37,11 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
                     Aim();
                     if (Time.time >= _phaseEndTime && _body.IsGrounded) Jump();
                     break;
-                case Phase.Air:
+                case Phase.Up:
+                    if (_body.IsGrounded) Land();
+                    else if (_body.IsFalling) Fall();
+                    break;
+                case Phase.Down:
                     if (_body.IsGrounded) Land();
                     break;
                 case Phase.Recover:
@@ -55,10 +59,15 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
 
         private void Jump()
         {
-            _phase = Phase.Air;
-            _body.SetCrouch(0f);
-            _body.SetTilt(10f);
+            _phase = Phase.Up;
+            _body.Play(TardigradeClip.LeapUp);
             _body.LeapTo(_landingX, _data.airTime);
+        }
+
+        private void Fall()
+        {
+            _phase = Phase.Down;
+            _body.Play(TardigradeClip.LeapDown);
         }
 
         private void Land()
@@ -66,8 +75,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             _phase = Phase.Recover;
             _phaseEndTime = Time.time + _data.recoverTime;
             _body.HideMark();
-            _body.SetTilt(0f);
-            _body.SetCrouch(1f);
+            _body.Play(TardigradeClip.Land);
+            _body.PlayNext(TardigradeClip.Idle);
 
             // 맞은 쪽 바깥으로 밀어낸다
             float side = _boss.Target != null && _boss.Target.position.x < _body.Position.x ? -1f : 1f;

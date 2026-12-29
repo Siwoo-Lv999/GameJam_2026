@@ -1,4 +1,7 @@
+using System;
 using _LumenLib.ModuleSystem;
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.PlayerSystem.Modules
@@ -16,8 +19,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         [Header("Jump")]
         [SerializeField] private float jumpPower = 17f;
+        [Tooltip("공중에서 더 뛸 수 있는 횟수")]
         [SerializeField] private int airJumpCount = 1;
-        [SerializeField] private float airJumpMultiplier = 0.88f;
+        [Tooltip("기본 점프에 곱하는 이단 점프 속도. 높이는 이 값의 제곱만큼 달라진다")]
+        [SerializeField] private float airJumpMultiplier = 1.08f;
         [Tooltip("발판에서 떨어진 뒤에도 점프할 수 있는 시간")]
         [SerializeField] private float coyoteTime = 0.09f;
         [Tooltip("착지 직전에 누른 점프를 기억하는 시간")]
@@ -34,7 +39,13 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [Tooltip("빠르게 떨어지다 물에 들어왔을 때 줄어드는 정도")]
         [SerializeField] private float waterFallDrag = 220f;
 
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO jumpSound;
+        [SerializeField] private SoundClipSO airJumpSound;
+
         private const float SnapMinDistance = 0.02f;
+
+        public event Action OnAirJumped;
 
         public float MoveDirX { get; private set; }
         public float MoveSpeed => IsInWater ? moveSpeed * waterMoveMultiplier : moveSpeed;
@@ -177,17 +188,25 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             if (Time.time < _coyoteEnd)
             {
                 velocity.y = jumpPower;
+                PlaySound(jumpSound);
             }
             else if (_airJumpLeft > 0)
             {
                 _airJumpLeft--;
                 velocity.y = jumpPower * airJumpMultiplier;
+                PlaySound(airJumpSound);
+                OnAirJumped?.Invoke();
             }
             else return false;
 
             _jumpBufferEnd = 0f;
             _coyoteEnd = 0f;
             return true;
+        }
+
+        private static void PlaySound(SoundClipSO data)
+        {
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.Play(data);
         }
     }
 }

@@ -75,7 +75,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         {
             Vector2 center = (Vector2)transform.position + Vector2.up * (columnSize.y * 0.5f);
 
-            foreach (Collider2D hit in Physics2D.OverlapBoxAll(center, columnSize, 0f, whatIsTarget))
+            using var _ = OverlapQuery.Box(center, columnSize, 0f, whatIsTarget, out List<Collider2D> hits);
+            foreach (Collider2D hit in hits)
             {
                 if (!hit.TryGetComponent(out HealthModule health) || health.IsDead || !_hits.Add(health)) continue;
 

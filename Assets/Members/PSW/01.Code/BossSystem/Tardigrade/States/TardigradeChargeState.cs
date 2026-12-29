@@ -27,7 +27,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             _phaseEndTime = Time.time + _data.readyTime;
             _hasHit = false;
             FaceTarget();
-            _body.SetCrouch(1f);
+            _body.Play(TardigradeClip.ChargeReady, _data.readyTime);
             _body.Warn(_data.warningColor, _data.readyTime);
         }
 
@@ -53,8 +53,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             _startX = _body.Position.x;
             // 기포에 막혀 제자리에 뜨더라도 언젠가는 끝난다
             _phaseEndTime = Time.time + _data.distance / _data.speed * 2f;
-            _body.SetCrouch(0.6f);
-            _body.SetTilt(-5f);
+            _body.Play(TardigradeClip.Charge);
             _body.Walk(_data.speed * _body.Facing);
         }
 
@@ -75,7 +74,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             _phase = Phase.Recover;
             _phaseEndTime = Time.time + _data.recoverTime;
             _body.Stop();
-            _body.ResetPose();
+            _body.Play(TardigradeClip.Idle);
         }
     }
 }

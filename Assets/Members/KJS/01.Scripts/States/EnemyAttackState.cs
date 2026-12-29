@@ -7,7 +7,10 @@ namespace Members.KJS._01.Scripts.States
 {
     public class EnemyAttackState : EnemyState
     {
-        private bool _executed;
+        // 준비 동작이 이만큼 지나면 맞아도 끊기지 않는다.
+        private const float CommitRate = 0.5f;
+
+        private float _commitTime;
         private bool _recovering;
         private float _nextTime;
         private float _hopAt;
@@ -22,10 +25,11 @@ namespace Members.KJS._01.Scripts.States
             _movement.Stop();
             _movement.LookAt(target);
 
+            _attack.HasExecuted = false;
             _attack.Begin(target);
-            _executed = false;
             _recovering = false;
             _nextTime = Time.time + _attack.Data.windup;
+            _commitTime = Time.time + _attack.Data.windup * CommitRate;
             _hopAt = float.PositiveInfinity;
             if (_movement is not EnemyGroundMovementModule ground) return;
 
@@ -58,6 +62,7 @@ namespace Members.KJS._01.Scripts.States
                 ground.AttackHop(_attack is EnemyDashAttackModule ? .55f : .42f);
             }
 
+            _attack.IsCommitted = !_recovering && Time.time >= _commitTime;
             if (Time.time < _nextTime) return;
 
             if (_recovering)
@@ -66,9 +71,9 @@ namespace Members.KJS._01.Scripts.States
                 return;
             }
 
-            if (!_executed)
+            if (!_attack.HasExecuted)
             {
-                _executed = true;
+                _attack.HasExecuted = true;
                 _attack.Execute();
             }
             else
@@ -78,6 +83,7 @@ namespace Members.KJS._01.Scripts.States
 
             if (!_attack.IsFinished) return;
             _recovering = true;
+            _attack.IsCommitted = false;
             _nextTime = Time.time + _attack.Data.recovery;
         }
 
