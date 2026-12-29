@@ -61,7 +61,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         public override void Execute()
         {
-            EnemySfx.Play(EnemySfx.Cue.Dash, Origin);
+            EnemySfx.Play(EnemySfx.Cue.Stretch, Origin);
             if (_bellTop)
             {
                 CombatParticles.Instance.Pulse(Origin,Lilac,1.38f);

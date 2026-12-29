@@ -62,6 +62,7 @@ namespace Members.KJS._01.Scripts.Modules
         {
             _charging = false;
             _spinning = true;
+            EnemySfx.PlayLoop(EnemySfx.Cue.Spin, _enemy.transform.position, this);
             _started = Time.time;
             FireRing(0);
             Tick();
@@ -161,6 +162,7 @@ namespace Members.KJS._01.Scripts.Modules
         private void ResetVisual()
         {
             _charging = _spinning = false;
+            EnemySfx.StopLoop(EnemySfx.Cue.Spin, this);
             area.enabled = false;
             foreach (var seed in _seeds) seed.enabled = false;
             foreach (var echo in _echo) echo.enabled = false;

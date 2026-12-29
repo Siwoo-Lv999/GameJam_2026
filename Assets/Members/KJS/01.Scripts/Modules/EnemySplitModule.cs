@@ -42,6 +42,7 @@ namespace Members.KJS._01.Scripts.Modules
         private void Split()
         {
             _enemy.Motion?.FinishSplit();
+            EnemySfx.Play(EnemySfx.Cue.Split, _enemy.transform.position);
             SpawnHalf(-1f);
             SpawnHalf(1f);
         }

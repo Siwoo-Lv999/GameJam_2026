@@ -17,6 +17,12 @@ namespace _LumenLib.SoundSystem.Runtime
 
         private SoundPlayer _currentBgm;
 
+        public float BgmTime
+        {
+            get => _currentBgm ? _currentBgm.PlaybackTime : 0f;
+            set { if (_currentBgm) _currentBgm.PlaybackTime = value; }
+        }
+
         private void Awake() => ServiceLocator.Register(this);
 
         private void OnDestroy() => ServiceLocator.Unregister(this);

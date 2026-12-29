@@ -41,6 +41,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         [Tooltip("월드 좌표. 보스방이 넣어 준다. 크기가 0이면 주변에서 찾는다")]
         [SerializeField] private Rect moveArea;
 
+        internal HydraArena Arena { get; private set; }
+
         private const int PointCount = 14;
 
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
@@ -91,9 +93,19 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         }
 
         // 보스방이 방 크기를 넣어 준 뒤에 불린다
-        private void Start() => Land();
+        private void Start()
+        {
+            Land();
+            Arena = new HydraArena(this);
+        }
 
-        private void OnDestroy() => Destroy(_material);
+        private void OnDisable() => CancelAll();
+
+        private void OnDestroy()
+        {
+            Arena?.Dispose();
+            Destroy(_material);
+        }
 
         // 공중에 놓여도 아래 바닥에 붙는다. 보스방 안이면 발판을 지나 방 바닥까지 내려간다
         private void Land()
@@ -146,6 +158,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         public void CancelAll()
         {
+            Arena?.Cancel();
             foreach (HydraTentacle tentacle in tentacles)
                 tentacle.Cancel();
         }
@@ -167,6 +180,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         private void Update()
         {
+            Arena?.Tick();
             float side = _boss.Target == null ? 0f : Mathf.Clamp((_boss.Target.position.x - FootPosition.x) / 6f, -1f, 1f);
             Vector2 offset = _isLimp
                 ? new Vector2(side * lean * 2f, height * 0.45f)

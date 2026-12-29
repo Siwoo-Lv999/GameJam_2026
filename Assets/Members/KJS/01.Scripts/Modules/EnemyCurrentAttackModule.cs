@@ -54,7 +54,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         public override void Execute()
         {
-            EnemySfx.Play(EnemySfx.Cue.Dash, Origin);
+            EnemySfx.PlayLoop(EnemySfx.Cue.Water, Origin, this);
             _releaseAt = Time.time;
             _endTime = _releaseAt + _data.duration;
             Tick();
@@ -68,6 +68,7 @@ namespace Members.KJS._01.Scripts.Modules
             MoveDrops();
             if (Time.time < _endTime) return;
             Finish();
+            EnemySfx.StopLoop(EnemySfx.Cue.Water, this);
             foreach (var drop in drops) drop.enabled = false;
         }
 
@@ -148,6 +149,7 @@ namespace Members.KJS._01.Scripts.Modules
         private void ResetVisual()
         {
             _isSpinning = false;
+            EnemySfx.StopLoop(EnemySfx.Cue.Water, this);
             _water?.Hide();
             area.color = _waterColor;
             cilia.localRotation = Quaternion.identity;
