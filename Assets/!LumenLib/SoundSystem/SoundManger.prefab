@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6301046882961635482}
   - component: {fileID: 7845465119781023461}
   - component: {fileID: -5674425758281156211}
+  - component: {fileID: 4695541686592561685}
   m_Layer: 0
   m_Name: SoundManger
   m_TagString: Untagged
@@ -287,3 +288,30 @@ MonoBehaviour:
     clips:
     - {fileID: 11400000, guid: 871e5fe7af392a14ebe894a0a4fd7059, type: 2}
   playerHurt: {fileID: 11400000, guid: a547adec682a0a04580f09c28675af34, type: 2}
+--- !u!114 &4695541686592561685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8472231222146243095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b7c0fd064b546798e79d09d6643a8d8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.GameplayMusic
+  exploration:
+  - {fileID: 11400000, guid: 3f698d00e21a4ad5b20f68816a3847f3, type: 2}
+  - {fileID: 11400000, guid: 5773b6da115e4ebabca82ed16e66f569, type: 2}
+  bosses:
+  - prefab: {fileID: 1034810053180025005, guid: bd3e3fb4e05263c479727a5ce63822f2, type: 3}
+    track: {fileID: 11400000, guid: b0e06391030f4885a5ca554d53319d43, type: 2}
+  - prefab: {fileID: 1643454846587448465, guid: 15bd7b161ac847f43bd71ff3eaa9094e, type: 3}
+    track: {fileID: 11400000, guid: 3fdb242fd631449aa54ab7ba04fd853a, type: 2}
+  - prefab: {fileID: 2492111097522250869, guid: 24a88089f42839a45bfeff27ac37262e, type: 3}
+    track: {fileID: 11400000, guid: 2cf580e822104ea582f4f6465a87c7df, type: 2}
+  - prefab: {fileID: 5908239672996645911, guid: 3d7d414bc0ebc8f4e81705c64ea07262, type: 3}
+    track: {fileID: 11400000, guid: 28d6ee9abec149ef9c0ca4ecb30aee2c, type: 2}
+  - prefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
+    track: {fileID: 11400000, guid: 607522c5c1c04e8787b5b492729c2d2f, type: 2}
+  transition: 0.75

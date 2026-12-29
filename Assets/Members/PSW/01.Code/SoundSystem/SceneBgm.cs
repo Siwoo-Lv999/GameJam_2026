@@ -1,5 +1,6 @@
 using _LumenLib.ServiceLocatorSystem;
 using _LumenLib.SoundSystem.Runtime;
+using Members.KJS._01.Scripts;
 using Members.PSW._01.Code.BossSystem;
 using UnityEngine;
 
@@ -27,7 +28,9 @@ namespace Members.PSW._01.Code.SoundSystem
         // 그사이 다른 보스전이 시작됐으면 그 브금을 그대로 둔다
         private void Play()
         {
-            if (ServiceLocator.TryGet(out SoundManager sound) && sound.CurrentBgm == null) sound.Play(bgm);
+            if (!ServiceLocator.TryGet(out SoundManager sound) || sound.CurrentBgm != null) return;
+            if (sound.TryGetComponent<GameplayMusic>(out var music) && music.TryPlayExploration()) return;
+            sound.Play(bgm);
         }
     }
 }

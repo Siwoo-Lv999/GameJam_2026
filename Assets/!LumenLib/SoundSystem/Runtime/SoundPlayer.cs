@@ -16,6 +16,12 @@ namespace _LumenLib.SoundSystem.Runtime
 
         public SoundClipSO Data { get; private set; }
 
+        internal float PlaybackTime
+        {
+            get => _source.time;
+            set => _source.time = Mathf.Clamp(value, _startTime, _endTime);
+        }
+
         private static event Action StopAllRequested;
         private static event Action<SoundClipSO, float> StopRequested;
 

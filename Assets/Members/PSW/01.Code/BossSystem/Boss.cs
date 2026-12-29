@@ -71,6 +71,8 @@ namespace Members.PSW._01.Code.BossSystem
             _health.OnDamage -= PlayHitSound;
         }
 
+        internal void SetBattleMusic(SoundClipSO track) => bgm = track;
+
         private void PlayBgm()
         {
             if (bgm == null || !ServiceLocator.TryGet(out SoundManager sound) || sound.CurrentBgm == bgm) return;

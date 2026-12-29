@@ -13,6 +13,7 @@ namespace Members.PSW._01.Code.MapSystem
         // 방 가운데에서 이만큼 앞까지 오면 가운데에 온 것으로 친다
         private const float CenterDistance = 1.5f;
 
+        public event Action<GameObject, Boss> OnSummoned;
         public event Action OnCleared;
 
         public bool IsCleared { get; private set; }
@@ -114,6 +115,7 @@ namespace Members.PSW._01.Code.MapSystem
             boss.ScaleHealth(HealthScale);
             _bossGroup = boss.Group;
             _bossGroup.OnDefeated += Clear;
+            OnSummoned?.Invoke(bossPrefab, boss);
 
             if (IntroPrefab != null) Instantiate(IntroPrefab, transform).Play(boss);
         }
