@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 8.5
   windup: 0.66
-  recovery: 0.64
+  recovery: 0.512
   canBeParried: 0
   style: 3
   tint: {r: 1, g: 0.18, b: 0.55, a: 1}
@@ -23,7 +23,7 @@ MonoBehaviour:
   rays: 3
   spacing: 120
   step: 19
-  interval: 0.18
+  interval: 0.153
   speed: 5.8
   lifetime: 2.9
   distance: 5

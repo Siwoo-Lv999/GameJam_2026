@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.ProjectileAttackDataSo
   attackRange: 7.7
   windup: 0.34
-  recovery: 0.16
+  recovery: 0.128
   canBeParried: 0
   projectilePrefab: {fileID: 148775930921192195, guid: 27a32b43d29d1c84eae71e65db029004, type: 3}
   projectileSpeed: 4.4

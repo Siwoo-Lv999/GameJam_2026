@@ -1,55 +1,7 @@
 fileFormatVersion: 2
-guid: 3cd191c5420b09b45ba0f90ae9d949a7
+guid: d98e4108da87cae438cf431c69faace5
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 6051392084344460232
-    second: Bacteriophage_Move_0
-  - first:
-      213: 3926682871812311480
-    second: Bacteriophage_Move_1
-  - first:
-      213: 1909617622827904518
-    second: Bacteriophage_Move_2
-  - first:
-      213: 1268687563945249419
-    second: Bacteriophage_Move_3
-  - first:
-      213: 3990562005437532580
-    second: Bacteriophage_Move_4
-  - first:
-      213: -8288795524683130233
-    second: Bacteriophage_Move_5
-  - first:
-      213: -47854433129983462
-    second: Bacteriophage_Move_6
-  - first:
-      213: -184731202651557998
-    second: Bacteriophage_Move_7
-  - first:
-      213: 701847682276402481
-    second: Bacteriophage_Move_8
-  - first:
-      213: -4083268900579907649
-    second: Bacteriophage_Move_9
-  - first:
-      213: -8201099207503462300
-    second: Bacteriophage_Move_10
-  - first:
-      213: -2554053627516525467
-    second: Bacteriophage_Move_11
-  - first:
-      213: 8084730440637277088
-    second: Bacteriophage_Move_12
-  - first:
-      213: -2128549208308930629
-    second: Bacteriophage_Move_13
-  - first:
-      213: -6755772171449571895
-    second: Bacteriophage_Move_14
-  - first:
-      213: 6790582922480088808
-    second: Bacteriophage_Move_15
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -93,12 +45,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 288
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -117,10 +69,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -154,357 +106,370 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bacteriophage_Move_0
+      name: Move_00
       rect:
         serializedVersion: 2
-        x: 146
-        y: 2341
-        width: 392
-        height: 688
+        x: 0
+        y: 2304
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c356fff90ddaf350800000000000000
-      internalID: 6051392084344460232
+      spriteID: 46d33a5a7a9c02244a73a3a1cad68479
+      internalID: -77907525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_1
+      name: Move_01
       rect:
         serializedVersion: 2
-        x: 711
-        y: 2341
-        width: 524
-        height: 677
+        x: 640
+        y: 2304
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b9cbf774416e7630800000000000000
-      internalID: 3926682871812311480
+      spriteID: 746c19e836fedf24f8410be6c57f689c
+      internalID: 440351863
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_2
+      name: Move_02
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 2356
-        width: 532
-        height: 655
+        x: 1280
+        y: 2304
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 60eab714c13508a10800000000000000
-      internalID: 1909617622827904518
+      spriteID: 75e9e860bff67c04e832a3ef51b4e93c
+      internalID: 2098583251
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_3
+      name: Move_03
       rect:
         serializedVersion: 2
-        x: 1946
-        y: 2377
-        width: 547
-        height: 636
+        x: 1920
+        y: 2304
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8a89eb1e984b9110800000000000000
-      internalID: 1268687563945249419
+      spriteID: 7b395e5242a03514ca43612018aa2b79
+      internalID: 424720322
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_4
+      name: Move_04
       rect:
         serializedVersion: 2
-        x: 36
-        y: 1609
-        width: 570
-        height: 647
+        x: 0
+        y: 1536
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4a946444003516730800000000000000
-      internalID: 3990562005437532580
+      spriteID: 13bd853ae8294f24689fdedb038a8b4a
+      internalID: 661189421
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_5
+      name: Move_05
       rect:
         serializedVersion: 2
-        x: 696
-        y: 1597
-        width: 540
-        height: 668
+        x: 640
+        y: 1536
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 78a1a6fd26848fc80800000000000000
-      internalID: -8288795524683130233
+      spriteID: 58a92faa7f68d5541a7270212b9c9326
+      internalID: 822939681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_6
+      name: Move_06
       rect:
         serializedVersion: 2
-        x: 1359
-        y: 1587
-        width: 517
-        height: 684
+        x: 1280
+        y: 1536
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a121c5885acf55ff0800000000000000
-      internalID: -47854433129983462
+      spriteID: 5a8de5ec54e979549aa9f40c6ec56680
+      internalID: -681909825
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_7
+      name: Move_07
       rect:
         serializedVersion: 2
-        x: 2022
-        y: 1579
-        width: 486
-        height: 691
+        x: 1920
+        y: 1536
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 29fe50f23f3bf6df0800000000000000
-      internalID: -184731202651557998
+      spriteID: 8763de5f5f186334ab900be3254bcecb
+      internalID: -710837179
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_8
+      name: Move_08
       rect:
         serializedVersion: 2
-        x: 125
-        y: 805
-        width: 434
-        height: 688
+        x: 0
+        y: 768
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 135248c9fb67db900800000000000000
-      internalID: 701847682276402481
+      spriteID: 2718aa81440791542b2253854d802d76
+      internalID: 1381306208
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_9
+      name: Move_09
       rect:
         serializedVersion: 2
-        x: 732
-        y: 805
-        width: 455
-        height: 679
+        x: 640
+        y: 768
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fb7e88aa1905557c0800000000000000
-      internalID: -4083268900579907649
+      spriteID: 58bc98b5d93014d4b986d16e91c96a0a
+      internalID: -2021609774
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_10
+      name: Move_10
       rect:
         serializedVersion: 2
-        x: 1269
-        y: 820
-        width: 567
-        height: 659
+        x: 1280
+        y: 768
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 460c409d8b7df2e80800000000000000
-      internalID: -8201099207503462300
+      spriteID: 58397c0a5607bdb45b34de5e90ee6ecb
+      internalID: 368061284
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_11
+      name: Move_11
       rect:
         serializedVersion: 2
-        x: 1967
-        y: 841
-        width: 551
-        height: 641
+        x: 1920
+        y: 768
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 564649af1cd2e8cd0800000000000000
-      internalID: -2554053627516525467
+      spriteID: 8718352c4fc465a4cb3192cd5ce1d29a
+      internalID: -1630922619
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_12
+      name: Move_12
       rect:
         serializedVersion: 2
-        x: 57
-        y: 73
-        width: 510
-        height: 651
+        x: 0
+        y: 0
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0a3e8f2408bb23070800000000000000
-      internalID: 8084730440637277088
+      spriteID: 19df1ad3ec8c13a4bac862c9a8a4732c
+      internalID: -273417818
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_13
+      name: Move_13
       rect:
         serializedVersion: 2
-        x: 717
-        y: 61
-        width: 545
-        height: 665
+        x: 640
+        y: 0
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bb7aec7c5cfd572e0800000000000000
-      internalID: -2128549208308930629
+      spriteID: 8b7d6cea5e07fe441bd4281e1eeb6635
+      internalID: -1088320919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_14
+      name: Move_14
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 51
-        width: 475
-        height: 687
+        x: 1280
+        y: 0
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9c56741f00dae32a0800000000000000
-      internalID: -6755772171449571895
+      spriteID: caa266f9ed7d01b43a9a3e9258d2e39e
+      internalID: 1420644480
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Move_15
+      name: Move_15
       rect:
         serializedVersion: 2
-        x: 2043
-        y: 43
-        width: 444
-        height: 692
+        x: 1920
+        y: 0
+        width: 640
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8e67240a03ffc3e50800000000000000
-      internalID: 6790582922480088808
+      spriteID: d391e934eb049724ba133b0f7bbf0949
+      internalID: 1352562471
       vertices: []
       indices: 
       edges: []
@@ -513,7 +478,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9a5d59dadc04c544f8c1d37919d6a273
     internalID: 0
     vertices: []
     indices: 
@@ -523,22 +488,22 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Bacteriophage_Move_0: 6051392084344460232
-      Bacteriophage_Move_1: 3926682871812311480
-      Bacteriophage_Move_10: -8201099207503462300
-      Bacteriophage_Move_11: -2554053627516525467
-      Bacteriophage_Move_12: 8084730440637277088
-      Bacteriophage_Move_13: -2128549208308930629
-      Bacteriophage_Move_14: -6755772171449571895
-      Bacteriophage_Move_15: 6790582922480088808
-      Bacteriophage_Move_2: 1909617622827904518
-      Bacteriophage_Move_3: 1268687563945249419
-      Bacteriophage_Move_4: 3990562005437532580
-      Bacteriophage_Move_5: -8288795524683130233
-      Bacteriophage_Move_6: -47854433129983462
-      Bacteriophage_Move_7: -184731202651557998
-      Bacteriophage_Move_8: 701847682276402481
-      Bacteriophage_Move_9: -4083268900579907649
+      Move_00: -77907525
+      Move_01: 440351863
+      Move_02: 2098583251
+      Move_03: 424720322
+      Move_04: 661189421
+      Move_05: 822939681
+      Move_06: -681909825
+      Move_07: -710837179
+      Move_08: 1381306208
+      Move_09: -2021609774
+      Move_10: 368061284
+      Move_11: -1630922619
+      Move_12: -273417818
+      Move_13: -1088320919
+      Move_14: 1420644480
+      Move_15: 1352562471
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

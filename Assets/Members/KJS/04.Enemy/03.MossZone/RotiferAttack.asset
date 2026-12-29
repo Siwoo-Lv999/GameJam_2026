@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.CurrentAttackDataSo
   attackRange: 4.4
   windup: 0.68
-  recovery: 0.64
+  recovery: 0.512
   canBeParried: 0
   size: {x: 5.5, y: 3.3}
   duration: 0.5

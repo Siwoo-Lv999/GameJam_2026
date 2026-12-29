@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.DashAttackDataSo
   attackRange: 3.74
   windup: 0.34
-  recovery: 0.96
+  recovery: 0.768
   canBeParried: 1
   dashSpeed: 13.44
   dashDistance: 3.85

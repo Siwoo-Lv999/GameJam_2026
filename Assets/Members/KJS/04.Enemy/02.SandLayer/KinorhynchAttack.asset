@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.BurstAttackDataSo
   attackRange: 1.54
   windup: 0.425
-  recovery: 1.2
+  recovery: 0.96
   canBeParried: 0
   size: {x: 1.76, y: 1.76}
   launchSpeed: 15
