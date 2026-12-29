@@ -47,6 +47,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
             _rigid.position += Vector2.up * LiftHeight;
             tentacle.Latch(target.transform);
+            BossSfx.Play(BossSound.CoPull);
         }
 
         public void Release()
@@ -55,6 +56,12 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
             _tentacle.Cancel();
             _tentacle = null;
+            BossSfx.Stop(BossSound.CoPull);
+        }
+
+        private void OnDisable()
+        {
+            if (IsGrabbing) BossSfx.Stop(BossSound.CoPull);
         }
 
         private void FixedUpdate()

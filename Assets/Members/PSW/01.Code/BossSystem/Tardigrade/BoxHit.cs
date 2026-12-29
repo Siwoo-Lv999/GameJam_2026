@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -11,7 +12,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         {
             bool isHit = false;
 
-            foreach (Collider2D hit in Physics2D.OverlapBoxAll(center, size, 0f, whatIsTarget))
+            using var _ = OverlapQuery.Box(center, size, 0f, whatIsTarget, out List<Collider2D> hits);
+            foreach (Collider2D hit in hits)
             {
                 if (!hit.TryGetComponent(out HealthModule health) || health.IsDead) continue;
 

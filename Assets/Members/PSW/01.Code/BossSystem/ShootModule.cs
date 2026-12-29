@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem
 {
-    /// <summary>입에서 방울을 부채꼴로 쏘거나 포물선으로 던진다.</summary>
+    /// <summary>입에서 방울을 부채꼴이나 사방으로 쏘거나 포물선으로 던진다.</summary>
     public class ShootModule : MonoModule
     {
         [SerializeField] private AcidProjectile projectilePrefab;
@@ -17,6 +17,18 @@ namespace Members.PSW._01.Code.BossSystem
             {
                 float offset = count > 1 ? Mathf.Lerp(-0.5f, 0.5f, (float)i / (count - 1)) * spreadAngle : 0f;
                 Quaternion rotation = Quaternion.Euler(0f, 0f, mouth.eulerAngles.z + offset);
+
+                AcidProjectile projectile = PoolManager.Spawn(projectilePrefab, mouth.position, rotation);
+                projectile.Shoot(rotation * Vector3.right * speed, damage, isAcid: true);
+            }
+        }
+
+        /// <summary>사방으로 고르게 쏜다.</summary>
+        public void ShootAround(int count, float speed, int damage)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Quaternion rotation = Quaternion.Euler(0f, 0f, 360f * i / count);
 
                 AcidProjectile projectile = PoolManager.Spawn(projectilePrefab, mouth.position, rotation);
                 projectile.Shoot(rotation * Vector3.right * speed, damage);

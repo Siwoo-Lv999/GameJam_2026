@@ -8,9 +8,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
     public class TardigradeHealthModule : HealthModule
     {
         [Tooltip("이만큼 맞으면 뒤집힌다")]
-        [SerializeField, Min(1)] private int hitsToFlip = 8;
-        [Tooltip("이끼 기포에 맞으면 몇 대 맞은 것으로 치는지")]
-        [SerializeField, Min(1)] private int bubbleHits = 3;
+        [SerializeField, Min(1)] private int hitsToFlip = 16;
         [Tooltip("몸을 끝까지 부풀렸을 때 받는 피해 배율")]
         [SerializeField, Range(0f, 1f)] private float inflatedDamageRate = 0.3f;
 
@@ -30,21 +28,12 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
 
             if (!IsOpen)
             {
-                Block(1);
+                Block();
                 return;
             }
 
             float rate = Mathf.Lerp(1f, inflatedDamageRate, Inflation);
             base.CastDamage(Mathf.Max(Mathf.RoundToInt(value * rate), 1));
-        }
-
-        /// <summary>이끼 기포에 맞았다. 뒤집힌 동안에는 그냥 피해를 받는다.</summary>
-        public void HitByBubble(int damage)
-        {
-            if (IsDead) return;
-
-            if (IsOpen) CastDamage(damage);
-            else Block(bubbleHits);
         }
 
         public void Open()
@@ -60,9 +49,10 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
             _hitCount = 0;
         }
 
-        private void Block(int hits)
+        private void Block()
         {
-            _hitCount += hits;
+            _hitCount++;
+            BossSfx.Play(BossSound.TdArmor);
             OnBlocked?.Invoke(Mathf.Clamp01((float)_hitCount / hitsToFlip));
 
             if (_hitCount >= hitsToFlip)

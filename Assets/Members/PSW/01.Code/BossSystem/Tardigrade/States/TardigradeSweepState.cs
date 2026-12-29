@@ -8,12 +8,6 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
     {
         private enum Phase { FrontReady, FrontSwing, BackReady, BackSwing, Recover }
 
-        private const int FrontPair = 3;
-        private const int BackPair = 0;
-        // 앞발 기준. 뒷발은 부호를 뒤집어 쓴다
-        private const float ReadyAngle = -35f;
-        private const float EndAngle = 115f;
-
         private readonly TardigradeSweepStateSO _data;
 
         private Phase _phase;
@@ -29,7 +23,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
         public override void Enter()
         {
             FaceTarget();
-            Ready(Phase.FrontReady, _data.frontReadyTime);
+            Ready(Phase.FrontReady, TardigradeClip.SweepFrontReady, _data.frontReadyTime);
         }
 
         protected override void OnUpdate()
@@ -39,16 +33,14 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             switch (_phase)
             {
                 case Phase.FrontReady:
-                    Pose(1f, 0f);
-                    if (isEnd) Swing(Phase.FrontSwing);
+                    if (isEnd) Swing(Phase.FrontSwing, TardigradeClip.SweepFront);
                     break;
                 case Phase.FrontSwing:
                     UpdateSwing(1f);
-                    if (isEnd) Ready(Phase.BackReady, _data.backReadyTime);
+                    if (isEnd) Ready(Phase.BackReady, TardigradeClip.SweepBackReady, _data.backReadyTime);
                     break;
                 case Phase.BackReady:
-                    Pose(-1f, 0f);
-                    if (isEnd) Swing(Phase.BackSwing);
+                    if (isEnd) Swing(Phase.BackSwing, TardigradeClip.SweepBack);
                     break;
                 case Phase.BackSwing:
                     UpdateSwing(-1f);
@@ -60,22 +52,24 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             }
         }
 
-        private void Ready(Phase phase, float duration)
+        private void Ready(Phase phase, TardigradeClip clip, float duration)
         {
             SetPhase(phase, duration);
+            _body.Play(clip, duration);
             _body.Warn(_data.warningColor, duration);
         }
 
-        private void Swing(Phase phase)
+        private void Swing(Phase phase, TardigradeClip clip)
         {
             SetPhase(phase, _data.swingTime);
+            _body.Play(clip, _data.swingTime);
+            BossSfx.Play(BossSound.TdSwipe);
             _hasHit = false;
         }
 
         // side가 1이면 앞, -1이면 뒤
         private void UpdateSwing(float side)
         {
-            Pose(side, 1f - (_phaseEndTime - Time.time) / _data.swingTime);
             if (_hasHit) return;
 
             float direction = side * _body.Facing;
@@ -84,18 +78,10 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
                 new Vector2(_data.knockback.x * direction, _data.knockback.y));
         }
 
-        private void Pose(float side, float progress)
-        {
-            float angle = Mathf.Lerp(ReadyAngle, EndAngle, progress) * side;
-            float stretch = progress > 0f ? _data.legStretch : 1f;
-            _body.SwingLegs(side > 0f ? FrontPair : BackPair, angle, stretch);
-            _body.SetTilt((progress > 0f ? 10f : -4f) * side);
-        }
-
         private void Recover()
         {
             SetPhase(Phase.Recover, _data.recoverTime);
-            _body.ResetPose();
+            _body.Play(TardigradeClip.Idle);
         }
 
         private void SetPhase(Phase phase, float duration)

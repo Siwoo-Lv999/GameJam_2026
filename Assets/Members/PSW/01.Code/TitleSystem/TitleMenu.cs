@@ -1,3 +1,5 @@
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
 using Members.PSW._01.Code.ScreenSystem;
 using Members.PSW._01.Code.SettingSystem;
 using UnityEngine;
@@ -20,6 +22,9 @@ namespace Members.PSW._01.Code.TitleSystem
         [Tooltip("시작을 누르면 열 씬 이름. Build Settings에 들어 있어야 한다")]
         [SerializeField] private string gameSceneName = "LumenScene";
         [SerializeField] private SettingsMenu settingsMenu;
+        [SerializeField] private SoundClipSO clickSound;
+        [Tooltip("타이틀에 있는 동안 반복해서 나온다")]
+        [SerializeField] private SoundClipSO bgm;
 
         private VisualElement _screen;
         private VisualElement _menu;
@@ -41,10 +46,19 @@ namespace Members.PSW._01.Code.TitleSystem
             settingsMenu.OnOpened += HandleSettingsOpened;
             settingsMenu.OnClosed += HandleSettingsClosed;
 
-            root.Query<Button>().ForEach(button => button.FocusOnHover());
+            root.Query<Button>().ForEach(button =>
+            {
+                button.FocusOnHover();
+                button.PlayOnClick(clickSound);
+            });
             root.KeepFocusOnEmptyClick();
 
             startButton.schedule.Execute(() => startButton.Focus());
+        }
+
+        private void Start()
+        {
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.Play(bgm);
         }
 
         private void OnDisable()

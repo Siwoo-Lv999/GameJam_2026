@@ -1,0 +1,403 @@
+fileFormatVersion: 2
+guid: 00c88759799a2dd4c8148b02659472d6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 292601636393469409
+    second: PlayerDashTrail_0
+  - first:
+      213: -3742896861306082214
+    second: PlayerDashTrail_1
+  - first:
+      213: 5819528878321089879
+    second: PlayerDashTrail_2
+  - first:
+      213: 478818011742503447
+    second: PlayerDashTrail_3
+  - first:
+      213: -3450026650047997284
+    second: PlayerDashTrail_4
+  - first:
+      213: 6093639924119348258
+    second: PlayerDashTrail_5
+  - first:
+      213: 7731822877893975079
+    second: PlayerDashTrail_6
+  - first:
+      213: -5415102109841276436
+    second: PlayerDashTrail_7
+  - first:
+      213: 5787374342219127944
+    second: PlayerDashTrail_8
+  - first:
+      213: 1548455755595056551
+    second: PlayerDashTrail_9
+  - first:
+      213: 8031132468506334575
+    second: PlayerDashTrail_10
+  - first:
+      213: -8769387460804802520
+    second: PlayerDashTrail_11
+  - first:
+      213: -4535543467922861553
+    second: PlayerDashTrail_12
+  - first:
+      213: -7976161031522065726
+    second: PlayerDashTrail_13
+  - first:
+      213: -8269783616690025415
+    second: PlayerDashTrail_14
+  - first:
+      213: -6272096757483671059
+    second: PlayerDashTrail_15
+  - first:
+      213: 6277144514498491600
+    second: PlayerDashTrail_16
+  - first:
+      213: -2660050440957772758
+    second: PlayerDashTrail_17
+  - first:
+      213: -1936315088604018114
+    second: PlayerDashTrail_18
+  - first:
+      213: -6126566424324316127
+    second: PlayerDashTrail_19
+  - first:
+      213: -5913136581751143460
+    second: PlayerDashTrail_20
+  - first:
+      213: -4927306418420448106
+    second: PlayerDashTrail_21
+  - first:
+      213: 4407222195241847546
+    second: PlayerDashTrail_22
+  - first:
+      213: -3265903046522517154
+    second: PlayerDashTrail_23
+  - first:
+      213: 4249924077517418796
+    second: PlayerDashTrail_24
+  - first:
+      213: 426392753387413135
+    second: PlayerDashTrail_25
+  - first:
+      213: -2479227492539278491
+    second: PlayerDashTrail_26
+  - first:
+      213: 3519573174347521832
+    second: PlayerDashTrail_27
+  - first:
+      213: 1910894973646365104
+    second: PlayerDashTrail_28
+  - first:
+      213: -4751008345670314528
+    second: PlayerDashTrail_29
+  - first:
+      213: -3554802154925629532
+    second: PlayerDashTrail_30
+  - first:
+      213: 3339277552790160968
+    second: PlayerDashTrail_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlayerDashTrail_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1600
+        width: 1152
+        height: 320
+      alignment: 9
+      pivot: {x: 0.9809028, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e54ee553a78f0400800000000000000
+      internalID: 292601636393469409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDashTrail_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 1152
+        height: 320
+      alignment: 9
+      pivot: {x: 0.9809028, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c2de6a22f8e0cc0800000000000000
+      internalID: -3742896861306082214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDashTrail_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 1152
+        height: 320
+      alignment: 9
+      pivot: {x: 0.9809028, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75db4708eae13c050800000000000000
+      internalID: 5819528878321089879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDashTrail_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 1152
+        height: 320
+      alignment: 9
+      pivot: {x: 0.9809028, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71288fdd17a15a600800000000000000
+      internalID: 478818011742503447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDashTrail_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 1152
+        height: 320
+      alignment: 9
+      pivot: {x: 0.9809028, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a12427a0b0f10d0800000000000000
+      internalID: -3450026650047997284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerDashTrail_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1152
+        height: 320
+      alignment: 9
+      pivot: {x: 0.9809028, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224a54ab935f09450800000000000000
+      internalID: 6093639924119348258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PlayerDashTrail_0: 292601636393469409
+      PlayerDashTrail_1: -3742896861306082214
+      PlayerDashTrail_10: 8031132468506334575
+      PlayerDashTrail_11: -8769387460804802520
+      PlayerDashTrail_12: -4535543467922861553
+      PlayerDashTrail_13: -7976161031522065726
+      PlayerDashTrail_14: -8269783616690025415
+      PlayerDashTrail_15: -6272096757483671059
+      PlayerDashTrail_16: 6277144514498491600
+      PlayerDashTrail_17: -2660050440957772758
+      PlayerDashTrail_18: -1936315088604018114
+      PlayerDashTrail_19: -6126566424324316127
+      PlayerDashTrail_2: 5819528878321089879
+      PlayerDashTrail_20: -5913136581751143460
+      PlayerDashTrail_21: -4927306418420448106
+      PlayerDashTrail_22: 4407222195241847546
+      PlayerDashTrail_23: -3265903046522517154
+      PlayerDashTrail_24: 4249924077517418796
+      PlayerDashTrail_25: 426392753387413135
+      PlayerDashTrail_26: -2479227492539278491
+      PlayerDashTrail_27: 3519573174347521832
+      PlayerDashTrail_28: 1910894973646365104
+      PlayerDashTrail_29: -4751008345670314528
+      PlayerDashTrail_3: 478818011742503447
+      PlayerDashTrail_30: -3554802154925629532
+      PlayerDashTrail_31: 3339277552790160968
+      PlayerDashTrail_4: -3450026650047997284
+      PlayerDashTrail_5: 6093639924119348258
+      PlayerDashTrail_6: 7731822877893975079
+      PlayerDashTrail_7: -5415102109841276436
+      PlayerDashTrail_8: 5787374342219127944
+      PlayerDashTrail_9: 1548455755595056551
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

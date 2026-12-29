@@ -19,7 +19,7 @@ MonoBehaviour:
   animHash: {fileID: 0}
   joinTime: 0.25
   shakeTime: 1.2
-  shakeColor: {r: 0.75, g: 0.5, b: 1, a: 1}
+  shakeColor: {r: 1, g: 0.4, b: 0.36, a: 1}
   meltTime: 1.4
   cornerTime: 0.4
   endTime: 1

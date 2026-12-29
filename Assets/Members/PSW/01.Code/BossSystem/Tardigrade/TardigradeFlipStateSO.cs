@@ -13,6 +13,14 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         [Tooltip("무방비로 버둥거리는 시간")]
         public float openTime = 4f;
 
+        [Header("Shoot")]
+        [Tooltip("뒤집혀 떨어지는 순간 사방으로 쏘는 투사체 수")]
+        public int shootCount = 12;
+        public float shootSpeed = 9f;
+        public int shootDamage = 1;
+        [Tooltip("튀어 오른 동안 깜빡이며 발사를 예고하는 색")]
+        public Color shootWarningColor = new(1f, 0.45f, 0.4f);
+
         [Header("Inflate")]
         [Tooltip("서서히 부풀며 피해를 덜 받는 시간")]
         public float inflateTime = 3f;

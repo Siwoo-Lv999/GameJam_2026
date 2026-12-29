@@ -72,6 +72,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 
             _warning.Stop();
             _body.Play(TrumpetClip.Slam);
+            BossSfx.Play(BossSound.StSlam);
             _body.SetStretch(Mathf.Clamp(distance / reach, 0.8f, _data.maxStretch), _data.strikeSpeed);
             _body.TurnMultiplier = 0f;
             SetPhase(Phase.Strike, _data.strikeTime);

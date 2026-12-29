@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Members.PSW._01.Code.MapSystem;
 using UnityEngine;
 
-/// <summary>대화에 상점 선택지가 있는 NPC. 보스를 하나라도 잡아야 물건을 판다. 씬을 옮기지 않고 창만 연다.</summary>
+/// <summary>대화에 상점 선택지가 있는 NPC. 보스를 잡을 때마다 물건이 하나씩 늘어난다. 씬을 옮기지 않고 창만 연다.</summary>
 public class ShopNpc : Npc
 {
     [Header("Shop")]
@@ -37,6 +37,7 @@ public class ShopNpc : Npc
         }
 
         shop.SetCustomer(wallet, upgrades);
+        shop.SetStock(_map.BossesCleared);
         Dialogue.Close();
         screen.Open(shop, Player.Input, NpcName, shopLine);
     }

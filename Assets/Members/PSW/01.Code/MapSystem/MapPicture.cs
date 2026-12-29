@@ -5,8 +5,11 @@ using UnityEngine.Tilemaps;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>씬에 깔린 타일을 보고 맵 화면에 쓸 그림을 그린다. 동굴을 구역 색으로 염색한 세포처럼 칠하고 굵은 먹선을 두른다.</summary>
-    public static class MapPicture
+    /// <summary>
+    /// 씬에 깔린 타일을 보고 맵 화면에 쓸 그림을 그린다. 동굴을 구역 색으로 염색한 세포처럼 칠하고 굵은 먹선을 두른다.
+    /// 처음에는 비어 있고 Reveal로 드러낸 곳만 보인다.
+    /// </summary>
+    public class MapPicture
     {
         // 타일 한 칸을 그리는 픽셀 수
         private const int Scale = 2;
@@ -21,15 +24,75 @@ namespace Members.PSW._01.Code.MapSystem
         private const float Wobble = 1.1f;
         private const float WobbleSize = 5f;
 
+        // 드러낸 범위 바깥으로 이만큼은 또렷하고(벽 두께), 그다음부터 흐려져 사라진다 (칸)
+        private const float RevealMargin = 1.2f;
+        private const float RevealFade = 2.5f;
+
         private static readonly Color Ink = new(0.04f, 0.04f, 0.07f);
 
-        /// <summary>world는 그림이 담은 월드 범위</summary>
-        public static Texture2D Create(Tilemap tilemap, IReadOnlyList<MapArea> areas, IReadOnlyList<MapZone> zones, out Rect world)
+        public Texture2D Texture { get; }
+        /// <summary>그림이 담은 월드 범위</summary>
+        public Rect World { get; }
+
+        // 다 드러났을 때의 그림
+        private readonly Color32[] _full;
+        private readonly Color32[] _shown;
+        private bool _isChanged = true;
+
+        public MapPicture(Tilemap tilemap, IReadOnlyList<MapArea> areas, IReadOnlyList<MapZone> zones)
         {
             RectInt cells = GetCells(tilemap, areas);
             Vector3 corner = tilemap.CellToWorld(new Vector3Int(cells.x, cells.y));
-            world = new Rect(corner.x, corner.y, cells.width, cells.height);
+            World = new Rect(corner.x, corner.y, cells.width, cells.height);
+            Texture = new Texture2D(cells.width * Scale, cells.height * Scale, TextureFormat.RGBA32, false)
+            {
+                name = "Map Picture",
+                wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.DontSave
+            };
+            _full = Draw(tilemap, areas, zones, cells, World);
+            _shown = new Color32[_full.Length];
+        }
 
+        /// <summary>월드 범위 area를 드러낸다. Apply를 불러야 화면에 나온다.</summary>
+        public void Reveal(Rect area)
+        {
+            const float reach = RevealMargin + RevealFade;
+            int xMin = Mathf.Max(Mathf.FloorToInt((area.xMin - reach - World.x) * Scale), 0);
+            int yMin = Mathf.Max(Mathf.FloorToInt((area.yMin - reach - World.y) * Scale), 0);
+            int xMax = Mathf.Min(Mathf.CeilToInt((area.xMax + reach - World.x) * Scale), Texture.width);
+            int yMax = Mathf.Min(Mathf.CeilToInt((area.yMax + reach - World.y) * Scale), Texture.height);
+
+            for (int y = yMin; y < yMax; y++)
+            {
+                float worldY = World.y + (y + 0.5f) / Scale;
+                float distanceY = Mathf.Max(area.yMin - worldY, worldY - area.yMax, 0f);
+                for (int x = xMin; x < xMax; x++)
+                {
+                    float worldX = World.x + (x + 0.5f) / Scale;
+                    float distanceX = Mathf.Max(area.xMin - worldX, worldX - area.xMax, 0f);
+                    float distance = Mathf.Sqrt(distanceX * distanceX + distanceY * distanceY);
+
+                    int pixel = y * Texture.width + x;
+                    Color32 color = _full[pixel];
+                    color.a = (byte)(color.a * Mathf.Clamp01((reach - distance) / RevealFade));
+                    if (color.a > _shown[pixel].a) _shown[pixel] = color;
+                }
+            }
+            _isChanged = true;
+        }
+
+        /// <summary>새로 드러낸 곳을 텍스처에 옮긴다.</summary>
+        public void Apply()
+        {
+            if (!_isChanged) return;
+            _isChanged = false;
+            Texture.SetPixels32(_shown);
+            Texture.Apply(false);
+        }
+
+        private static Color32[] Draw(Tilemap tilemap, IReadOnlyList<MapArea> areas, IReadOnlyList<MapZone> zones, RectInt cells, Rect world)
+        {
             bool[] isOpen = FindOpenCells(tilemap, areas, cells);
             FillSmallRocks(isOpen, cells.width);
             float[] open = Blur(isOpen.Select(value => value ? 1f : 0f).ToArray(), cells.width, cells.height);
@@ -67,15 +130,7 @@ namespace Members.PSW._01.Code.MapSystem
                 }
             }
 
-            Texture2D texture = new(width, height, TextureFormat.RGBA32, false)
-            {
-                name = "Map Picture",
-                wrapMode = TextureWrapMode.Clamp,
-                hideFlags = HideFlags.DontSave
-            };
-            texture.SetPixels32(pixels);
-            texture.Apply(false, true);
-            return texture;
+            return pixels;
         }
 
         private static RectInt GetCells(Tilemap tilemap, IReadOnlyList<MapArea> areas)

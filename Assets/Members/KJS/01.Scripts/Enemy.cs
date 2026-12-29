@@ -21,6 +21,8 @@ namespace Members.KJS._01.Scripts
         public EnemyStateType CurrentState { get; private set; }
         public bool IsDead => CurrentState == EnemyStateType.Dead;
         public event Action<Enemy> OnEnemyDead;
+        /// <summary>어떤 적이든 죽으면 불린다. 나뉘어 나온 조각도 포함한다.</summary>
+        public static event Action<Enemy> OnAnyEnemyDead;
 
         protected override void Awake()
         {
@@ -49,8 +51,9 @@ namespace Members.KJS._01.Scripts
             CurrentState = next;
             _stateMachine.ChangeState((int)next);
 
-            if (next == EnemyStateType.Dead)
-                OnEnemyDead?.Invoke(this);
+            if (next != EnemyStateType.Dead) return;
+            OnEnemyDead?.Invoke(this);
+            OnAnyEnemyDead?.Invoke(this);
         }
 
         // 풀에서 꺼낼 때마다 새로 태어난 것처럼 되돌린다.

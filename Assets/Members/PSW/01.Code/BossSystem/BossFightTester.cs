@@ -38,6 +38,8 @@ namespace Members.PSW._01.Code.BossSystem
         [Tooltip("숫자 키 순서. 새 보스는 여기에 추가한다")]
         [SerializeField] private BossEntry[] bosses;
         [SerializeField] private Arena[] arenas;
+        [Tooltip("보스가 나올 때 보여 주는 연출. 비워두면 바로 싸운다")]
+        [SerializeField] private BossIntro introPrefab;
 
         [Header("Player")]
         [SerializeField] private PlayerHealthModule player;
@@ -49,6 +51,7 @@ namespace Members.PSW._01.Code.BossSystem
         private static int _bossIndex = -1;
         private static int _arenaIndex;
         private static bool _isInvincible;
+        private static bool _isIntroOn = true;
 
         private BossGroup _group;
         private bool _isDefeated;
@@ -60,6 +63,7 @@ namespace Members.PSW._01.Code.BossSystem
             _bossIndex = -1;
             _arenaIndex = 0;
             _isInvincible = false;
+            _isIntroOn = true;
         }
 
         // 카메라가 자리를 잡기 전에 옮긴다
@@ -98,6 +102,8 @@ namespace Members.PSW._01.Code.BossSystem
 
             _group = boss.GetComponent<Boss>().Group;
             _group.OnDefeated += HandleDefeated;
+
+            if (_isIntroOn && introPrefab != null) Instantiate(introPrefab).Play(boss.GetComponent<Boss>());
         }
 
         private void HandleDefeated() => _isDefeated = true;
@@ -117,6 +123,7 @@ namespace Members.PSW._01.Code.BossSystem
             if (keyboard.tabKey.wasPressedThisFrame) Fight(_bossIndex, (_arenaIndex + 1) % arenas.Length);
             else if (keyboard.rKey.wasPressedThisFrame) Fight(_bossIndex, _arenaIndex);
             else if (keyboard.tKey.wasPressedThisFrame) _isInvincible = !_isInvincible;
+            else if (keyboard.iKey.wasPressedThisFrame) _isIntroOn = !_isIntroOn;
         }
 
         private static void Fight(int boss, int arena)
@@ -150,6 +157,7 @@ namespace Members.PSW._01.Code.BossSystem
             Label($"[Tab] 방: {arenas[_arenaIndex].name}");
             Label("[R] 다시 시작");
             Label($"[T] 무적: {(_isInvincible ? "<color=#7CFF8A>켜짐</color>" : "꺼짐")}");
+            Label($"[I] 등장 연출: {(_isIntroOn ? "<color=#7CFF8A>켜짐</color>" : "꺼짐")}");
 
             GUILayout.Space(6f);
             Label(player.IsDead ? "<color=#FF6B6B>플레이어 사망</color>" : $"플레이어 {player.Health} / {player.MaxHealth}");

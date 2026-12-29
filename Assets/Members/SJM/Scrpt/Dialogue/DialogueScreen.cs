@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _LumenLib.SoundSystem.Runtime;
 using Members.PSW._01.Code.PlayerSystem;
 using Members.PSW._01.Code.SettingSystem;
 using UnityEngine;
@@ -21,7 +22,7 @@ public class DialogueChoice
 
 /// <summary>
 /// 화면 아래의 대화창. 글자가 앞에서부터 나타나고, 스페이스바나 대화창 클릭으로 전체 표시, 다음 대화 순서로 넘어간다.
-/// 마지막 대화까지 넘기면 오른쪽에 선택지가 뜬다. 열려 있는 동안 플레이어 입력을 막고 Esc로도 닫을 수 있다.
+/// 마지막 대화까지 넘기면 오른쪽에 선택지가 뜨고, 클릭이나 F로 고른다. 열려 있는 동안 플레이어 입력을 막고 Esc로도 닫을 수 있다.
 /// </summary>
 // Esc로 닫는 프레임에 설정 창이 같이 열리지 않도록 설정 창보다 나중에 처리한다
 [DefaultExecutionOrder(10)]
@@ -36,6 +37,8 @@ public class DialogueScreen : MonoBehaviour
 
     [Tooltip("1초에 나타나는 글자 수")]
     [SerializeField, Min(1f)] private float lettersPerSecond = 22f;
+    [Tooltip("선택지를 고를 때 난다")]
+    [SerializeField] private SoundClipSO clickSound;
 
     public static bool IsOpen { get; private set; }
 
@@ -82,6 +85,7 @@ public class DialogueScreen : MonoBehaviour
         }
 
         if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame) Advance();
+        if (_isChoosing && keyboard != null && keyboard.fKey.wasPressedThisFrame) _choiceBox.SubmitFocused();
         if (_isTyping) Type();
     }
 
@@ -199,6 +203,7 @@ public class DialogueScreen : MonoBehaviour
         button.AddToClassList("menu-button");
         button.clicked += () => Select(choice);
         button.FocusOnHover();
+        button.PlayOnClick(clickSound);
 
         Label label = new(choice.text) { pickingMode = PickingMode.Ignore };
         label.AddToClassList("menu-button__text");

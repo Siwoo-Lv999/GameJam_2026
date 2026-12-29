@@ -16,15 +16,18 @@ MonoBehaviour:
   enemySprite: {fileID: 21300000, guid: 2c45165034634475bf3460928a3fd978, type: 3}
   spriteFacesLeft: 1
   enemySpeed: 3.6
-  health: 27
+  health: 56
   damage: 1
   damageCooldown: 1.35
-  maxHealth: 27
+  maxHealth: 56
   maxDamage: 1
+  gold: 40
   detectRange: 10
   loseRange: 13
   patrolRange: 1.5
   attackData: {fileID: 11400000, guid: 484b3c6a46c24a5fbb3dba51082a87ec, type: 2}
   hitStunTime: 0.2
+  staggerInterval: 1
+  neverStaggers: 1
   parryStunTime: 1
   deadDelay: 0.3

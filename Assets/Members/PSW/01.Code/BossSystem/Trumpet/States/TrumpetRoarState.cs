@@ -57,6 +57,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
             _warning.Stop();
             _body.Play(TrumpetClip.Roar);
             _roar.Play(_data.damage);
+            BossSfx.Play(BossSound.StRoar);
             _body.TurnMultiplier = 0f;
             SetPhase(Phase.Roar, _data.roarTime);
         }
@@ -65,6 +66,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         {
             _body.Play(TrumpetClip.RoarEnd, _data.closeTime);
             _body.PlayNext(TrumpetClip.Stun);
+            BossSfx.Play(BossSound.StStagger);
             SetPhase(Phase.Tired, _data.tiredTime);
         }
 

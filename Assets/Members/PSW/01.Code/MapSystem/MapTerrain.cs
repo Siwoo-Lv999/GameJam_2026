@@ -24,7 +24,7 @@ namespace Members.PSW._01.Code.MapSystem
         private const int HoleWidth = 8;
         private const int LeftHole = 3;
         private const int RightHole = 15;
-        // 이단 점프로 오를 수 있는 간격
+        // 이단 점프나 갈고리로 오를 수 있는 간격
         private const int StepHeight = 4;
         private const int StepWidth = 3;
         private const int MaxHill = 4;
@@ -62,6 +62,9 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>지상 휴식 지점의 바닥. 둘레는 항상 평평하다.</summary>
         public Vector2 SurfaceRest => new(SurfaceRestX, SurfaceY + SurfaceOffset);
         private int SurfaceRestX => StartHole.xMin - 19;
+        /// <summary>지상 포탈의 바닥. 둘레는 항상 평평하다. 휴식 지점과 구멍 옆 상점 사이다.</summary>
+        public Vector2 SurfacePortal => new(SurfacePortalX, SurfaceY + SurfaceOffset);
+        private int SurfacePortalX => StartHole.xMin - 10;
         /// <summary>물이 찬 웅덩이. y는 물가 땅의 점, 폭은 파낸 점의 수다.</summary>
         public IReadOnlyList<RectInt> Pools => _pools;
 
@@ -130,6 +133,8 @@ namespace Members.PSW._01.Code.MapSystem
             AddPools(layout);
 
             for (int x = SurfaceRestX - 2; x <= SurfaceRestX + 3; x++)
+                Keep(x, SurfaceY + 1);
+            for (int x = SurfacePortalX - 1; x <= SurfacePortalX + 1; x++)
                 Keep(x, SurfaceY + 1);
             RaiseGround(SkyArea.xMin, SkyArea.xMax, SurfaceY);
             RaiseRoomGrounds(layout);

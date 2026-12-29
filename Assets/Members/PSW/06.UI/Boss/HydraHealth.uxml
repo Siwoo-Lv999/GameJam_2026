@@ -11,6 +11,5 @@
         <ui:VisualElement name="fill" picking-mode="Ignore" class="bar__fill">
             <ui:VisualElement picking-mode="Ignore" class="bar__liquid" />
         </ui:VisualElement>
-        <ui:VisualElement picking-mode="Ignore" class="bar__crown" />
     </ui:VisualElement>
 </ui:UXML>

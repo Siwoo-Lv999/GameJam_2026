@@ -12,7 +12,8 @@ namespace Members.PSW._01.Code.BossSystem
         {
             results.Clear();
 
-            foreach (Collider2D hit in Physics2D.OverlapCircleAll(origin, length, whatIsTarget))
+            using var _ = OverlapQuery.Circle(origin, length, whatIsTarget, out List<Collider2D> hits);
+            foreach (Collider2D hit in hits)
             {
                 if (!hit.TryGetComponent(out HealthModule health) || health.IsDead || results.Contains(health))
                     continue;

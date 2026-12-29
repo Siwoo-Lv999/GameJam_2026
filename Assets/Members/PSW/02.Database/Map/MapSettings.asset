@@ -19,4 +19,10 @@ MonoBehaviour:
   finalBossRoomSize: {x: 3, y: 1}
   bigRoomChance: 0.35
   enemiesPerCell: {x: 1, y: 2}
+  flyingChance: 0.16666667
+  enemySpacing: 3
+  flyingHeight: 1.15
+  enemyHealthPerBoss: 0.08
+  bossHealthPerBoss: 0.06
+  bossIntroPrefab: {fileID: 999430468508596667, guid: 4e54037d9ccfe194c959fcfdfaf074f5, type: 3}
   altarPrefab: {fileID: 2115445047715811179, guid: 251032f5fc49cf540a0cfdfd4185ce96, type: 3}

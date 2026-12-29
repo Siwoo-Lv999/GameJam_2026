@@ -9,7 +9,7 @@
                 <ui:Label name="npc-name" text="상인" class="npc-name" />
                 <ui:Label name="line" text="어서 와." class="line" />
             </ui:VisualElement>
-            <ui:Label name="gold" text="0 G" class="gold" />
+            <ui:Label name="gold" text="0 C" class="gold" />
         </ui:VisualElement>
 
         <ui:VisualElement name="items" class="items" />

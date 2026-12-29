@@ -19,7 +19,7 @@ MonoBehaviour:
   warningTime: 0.595
   warningSpeed: 0.3
   warningColor: {r: 1, g: 0.85, b: 0.2, a: 1}
-  summonCount: 3
+  summonCount: 5
   summonInterval: 0.24
   summonSpeed: 0.5
   recoverTime: 0.4

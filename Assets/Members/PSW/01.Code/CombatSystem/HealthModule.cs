@@ -52,6 +52,14 @@ namespace Members.PSW._01.Code.CombatSystem
             OnMaxHealthChanged?.Invoke();
         }
 
+        /// <summary>최대 체력을 value로 바꾸고 체력을 가득 채운다. 막 나온 적과 보스에 쓴다.</summary>
+        public void SetMaxHealth(int value)
+        {
+            MaxHealth = Mathf.Max(value, 1);
+            Health = MaxHealth;
+            OnMaxHealthChanged?.Invoke();
+        }
+
         /// <summary>풀에서 다시 꺼낼 때 처음 상태로 되돌린다. 이벤트는 부르지 않는다.</summary>
         public void Revive()
         {

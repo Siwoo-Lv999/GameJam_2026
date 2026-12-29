@@ -1,3 +1,5 @@
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -6,7 +8,7 @@ namespace Members.PSW._01.Code.ScreenSystem
 {
     /// <summary>
     /// 씬이 시작되면 검은 화면에서 서서히 밝아진다. ScreenFader 프리팹을 씬에 놓기만 하면 된다.
-    /// LoadScene으로 씬을 옮기면 어두워진 뒤에 넘어간다.
+    /// LoadScene으로 씬을 옮기면 화면이 어두워지고 BGM이 줄어든 뒤에 넘어간다.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class ScreenFader : MonoBehaviour
@@ -39,6 +41,7 @@ namespace Members.PSW._01.Code.ScreenSystem
             _current._nextScene = sceneName;
             // 어두워지는 동안 다른 버튼을 누르지 못하게 막는다
             _current._cover.pickingMode = PickingMode.Position;
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.FadeOutBGM(_current.fadeOutTime);
         }
 
         private void OnEnable()

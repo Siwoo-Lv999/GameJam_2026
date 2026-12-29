@@ -69,7 +69,7 @@ namespace Members.PSW._01.Code.BossSystem
 
             Chase();
 
-            if (Time.time >= _nextAttackTime && _attack.TryAttack(_move.HeadPosition, damage))
+            if (Time.time >= _nextAttackTime && _attack.TryAttack(_move.HeadPosition, damage, PlayBite))
                 _nextAttackTime = Time.time + attackInterval;
         }
 
@@ -88,8 +88,11 @@ namespace Members.PSW._01.Code.BossSystem
             _isPassing = distance <= PassDistance;
         }
 
+        private static void PlayBite(HealthModule target, Vector2 point) => BossSfx.PlayHit(BossSound.TaMiniAttack);
+
         private void Die()
         {
+            BossSfx.Play(BossSound.TaMiniDeath);
             OnDied?.Invoke(this);
             _poolObject.ReturnToPool();
         }

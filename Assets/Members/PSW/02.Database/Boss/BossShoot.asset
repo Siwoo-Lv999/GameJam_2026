@@ -17,7 +17,7 @@ MonoBehaviour:
   assetIndex: 6
   animHash: {fileID: 0}
   warningTime: 0.6
-  warningColor: {r: 0.4, g: 1, b: 0.2, a: 1}
+  warningColor: {r: 1, g: 0.4, b: 0.3, a: 1}
   volleyCount: 3
   volleyInterval: 0.45
   projectileCount: 3

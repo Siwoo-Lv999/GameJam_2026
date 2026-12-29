@@ -71,7 +71,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 
         private void Bite()
         {
-            _suction.Bitten.CastDamage(_data.biteDamage);
+            BossSfx.Hit(_suction.Bitten, _data.biteDamage, BossSound.StSuctionHit);
             ConeArea.Knockback(_suction.Bitten, _body.MouthDirection * _data.spitOutSpeed + Vector2.up * 6f);
             StartClose();
         }

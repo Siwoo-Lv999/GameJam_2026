@@ -41,7 +41,7 @@ namespace Members.PSW._01.Code.MapSystem
         // 숨 쉬듯 부풀었다 줄어든다
         private void Update()
         {
-            if (_health.IsDead) return;
+            if (_health.IsDead || !body.isVisible) return;
             float breath = Mathf.Sin(Time.time * BreatheSpeed + _phase) * BreatheAmount;
             body.transform.localScale = new Vector3(1f + breath, 1f - breath, 1f);
         }

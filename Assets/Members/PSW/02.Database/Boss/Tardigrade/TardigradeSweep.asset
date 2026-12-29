@@ -20,7 +20,7 @@ MonoBehaviour:
   frontReadyTime: 0.5
   backReadyTime: 0.35
   swingTime: 0.22
-  recoverTime: 0.6
+  recoverTime: 0.4
   damage: 1
   hitOffset: 3.2
   hitSize: {x: 3, y: 3}

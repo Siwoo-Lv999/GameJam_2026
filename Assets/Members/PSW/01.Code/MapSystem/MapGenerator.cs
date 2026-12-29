@@ -47,8 +47,9 @@ namespace Members.PSW._01.Code.MapSystem
         [SerializeField] private GameObject restPrefab;
         [Tooltip("막다른 곁길 끝에 놓는다. 비우면 놓지 않는다")]
         [SerializeField] private SporePod podPrefab;
-        [Tooltip("구역마다 방 하나에 놓는다. 비우면 놓지 않는다")]
+        [Tooltip("구역마다 방 하나와 지상에 놓는다. 비우면 놓지 않는다")]
         [SerializeField] private QuantumPortal portalPrefab;
+        [SerializeField] private Color surfacePortalColor = new(0.8f, 0.95f, 1f);
 
         // 만들어진 맵. 버튼을 누르면 채워지고 씬에 저장된다
         [SerializeField, HideInInspector] private Transform map;
@@ -65,17 +66,25 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>보스를 잡을 때마다 남은 보스 수를 알린다 (최종 보스 제외)</summary>
         public event Action<int> OnBossCleared;
         public event Action OnGameCleared;
+        /// <summary>방에 처음 들어갔을 때 그 방의 Areas 번호를 알린다</summary>
+        public event Action<int> OnExplored;
 
         public bool HasMap => map != null;
         public IReadOnlyList<MapArea> Areas => areas;
+        /// <summary>한 번이라도 들어간 방의 Areas 번호</summary>
+        public IReadOnlyList<int> ExploredAreas => _save.exploredAreas;
         public IReadOnlyList<MapZone> Zones => zones;
-        /// <summary>구역마다 하나씩 있는 양자 포탈</summary>
+        /// <summary>마지막으로 죽어서 그림자가 남아 있는 자리. 그림자를 잡았거나 죽은 적이 없으면 null</summary>
+        public Vector2? DeathPosition => _save.hasShadow ? _save.shadowPosition : null;
+        /// <summary>구역마다 하나씩 있는 양자 포탈. 맨 뒤는 지상의 포탈이다.</summary>
         public IReadOnlyList<QuantumPortal> Portals => portals;
         /// <summary>충돌을 맡는 바탕 타일맵. 모든 구역의 땅이 들어 있다.</summary>
         public Tilemap Ground => tilemap;
         public Transform Player => player;
         /// <summary>지하 휴식 지점에서 이어 하면 처음부터 true다. 이때 OnGameStarted는 불리지 않는다.</summary>
         public bool IsStarted { get; private set; }
+        /// <summary>최종 보스까지 잡은 저장인지. 불러온 저장이면 Start에서 이미 정해져 있다.</summary>
+        public bool IsGameCleared => _save != null && _save.isFinalBossCleared;
         public int BossesLeft { get; private set; }
         /// <summary>지금까지 잡은 보스 수 (최종 보스 제외)</summary>
         public int BossesCleared => bossRooms.Count - BossesLeft;
@@ -83,13 +92,19 @@ namespace Members.PSW._01.Code.MapSystem
         private MapLayout _layout;
         private MapTerrain _terrain;
         private MapSaveData _save;
+        // 봉인 목표와 그에 딸린 물건이 놓인 자리. 포탈과 포자 주머니가 피한다
+        private readonly List<Vector2> _sealSpots = new();
         private RestPoint[] _restPoints;
+        private EnemySpawner _enemySpawner;
 
         private void Awake()
         {
             LoadOrGenerate();
             PlaceEnemies();
             RestoreProgress();
+            UpdateHealthScale();
+            foreach (BossRoom room in bossRooms.Append(finalRoom))
+                room.IntroPrefab = settings.bossIntroPrefab;
 
             startTrigger.OnEntered += StartGame;
             finalRoom.OnCleared += HandleGameCleared;
@@ -106,6 +121,22 @@ namespace Members.PSW._01.Code.MapSystem
                 int index = i;
                 _restPoints[i].OnRested += () => HandleRested(index);
             }
+        }
+
+        private void Update()
+        {
+            if (!TryExplore(player.position, out int area)) return;
+            saveManager.Save(_save);
+            OnExplored?.Invoke(area);
+        }
+
+        /// <summary>position이 있는 방을 들른 것으로 친다. 방이 아니거나 이미 들렀으면 false</summary>
+        private bool TryExplore(Vector2 position, out int area)
+        {
+            area = areas.FindIndex(other => other.inside.Contains(position));
+            if (area < 0 || _save.exploredAreas.Contains(area)) return false;
+            _save.exploredAreas.Add(area);
+            return true;
         }
 
         private void LoadOrGenerate()
@@ -153,6 +184,7 @@ namespace Members.PSW._01.Code.MapSystem
             bool isRespawning = PlayerRespawn.TryConsume(out Vector2 deathPosition);
             if (isRespawning) SaveShadow(deathPosition);
             RestoreShadow();
+            RestoreExplored();
             if (_save.restIndex < 0 || _save.restIndex >= _restPoints.Length) return;
 
             if (isRespawning && player.TryGetComponent(out PlayerController controller))
@@ -162,6 +194,23 @@ namespace Members.PSW._01.Code.MapSystem
             player.position = new Vector3(rest.x, rest.y + 1f, player.position.z);
             // 지상에서 쉬었다면 아직 구멍으로 떨어지기 전이다
             IsStarted = rest.y < MapTerrain.UndergroundTop;
+        }
+
+        // 들른 방을 저장하지 않던 때의 저장이라도, 진행한 흔적이 있는 방은 맵에 보이게 한다
+        private void RestoreExplored()
+        {
+            _save.exploredAreas.RemoveAll(area => area < 0 || area >= areas.Count);
+
+            IEnumerable<Vector2> known = portals.Where(portal => _save.visitedPortals.Contains(portals.IndexOf(portal)))
+                .Select(portal => (Vector2)portal.transform.position)
+                .Concat(seals.SelectMany(seal => seal.Targets).Where(target => target.IsBroken)
+                    .Select(target => (Vector2)target.transform.position))
+                .Concat(bossRooms.Where(room => room.IsCleared).Select(room => room.Inside.center));
+            if (_save.restIndex >= 0 && _save.restIndex < _restPoints.Length)
+                known = known.Append(_restPoints[_save.restIndex].transform.position);
+
+            foreach (Vector2 position in known.ToList())
+                TryExplore(position + Vector2.up, out _);
         }
 
         // 죽어서 씬을 다시 열어도 골드와 산 강화가 남는다
@@ -250,6 +299,7 @@ namespace Members.PSW._01.Code.MapSystem
             surfaceTilemap.ClearAllTiles();
             bossRooms.Clear();
             seals.Clear();
+            _sealSpots.Clear();
             portals.Clear();
             areas.Clear();
             if (HasMap)
@@ -396,9 +446,14 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>보스방과 서로에게서 먼 방을 골라 하나씩 놓는다. 막다른 방을 먼저 쓴다.</summary>
         private SealTarget[] CreateSealTargets(MapRoom bossRoom, int count, Transform parent)
         {
+            // 방 사이의 거리보다 늘 크다
+            const float poolScore = 100f;
+
             // 봉인을 바꿔도 적과 장식 위치가 달라지지 않게 난수를 따로 쓴다
             System.Random random = new(zones[bossRoom.Zone].seed / 2 + 1);
-            List<MapRoom> rooms = _layout.Rooms.Where(room => room.Zone == bossRoom.Zone && room.Type == RoomType.Normal).ToList();
+            List<RectInt> usedPools = new();
+            List<MapRoom> rooms = _layout.Rooms.Where(room => room.Zone == bossRoom.Zone && CanHoldSeal(room)).ToList();
+            MapZone zone = zones[bossRoom.Zone];
             List<Vector2> used = new() { bossRoom.Cells.center };
             List<SealTarget> targets = new();
 
@@ -411,13 +466,55 @@ namespace Members.PSW._01.Code.MapSystem
                 if (!_terrain.TryPickFloor(random, cell, 2, out Vector2 floor)) continue;
 
                 used.Add(room.Cells.center);
-                targets.Add(Spawn(zones[room.Zone].sealTargetPrefab.gameObject, floor, parent).GetComponent<SealTarget>());
+                SealTarget target = Spawn(zone.sealTargetPrefab.gameObject, floor, parent).GetComponent<SealTarget>();
+                _sealSpots.Add(floor);
+                usedPools.AddRange(GetPools(room));
+                target.Connect(map, MapTerrain.GetInside(room));
+                targets.Add(target);
+                if (zone.sealHelperPrefab != null) CreateSealHelper(room, floor, zone.sealHelperPrefab, random, parent);
             }
 
             return targets.ToArray();
 
             float GetScore(MapRoom room) =>
-                used.Min(center => Vector2.Distance(center, room.Cells.center)) + (room.Links.Count == 1 ? 1.5f : 0f);
+                used.Min(center => Vector2.Distance(center, room.Cells.center)) + (room.Links.Count == 1 ? 1.5f : 0f)
+                + (zone.sealTargetPrefab.PrefersPool && GetPools(room).Any(pool => !usedPools.Contains(pool)) ? poolScore : 0f);
+
+            IEnumerable<RectInt> GetPools(MapRoom room)
+            {
+                Rect inside = MapTerrain.GetInside(room);
+                return _terrain.Pools.Where(pool => new Rect(pool.xMin, pool.y - 1f, pool.width, 3f).Overlaps(inside));
+            }
+        }
+
+        // 포탈 방은 비워 둔다
+        private bool CanHoldSeal(MapRoom room) => room.Type == RoomType.Normal
+            && !portals.Any(portal => MapTerrain.GetInside(room).Contains(portal.transform.position));
+
+        /// <summary>목표가 있는 방에서 가장 적은 방을 지나 갈 수 있는 일반 방에 놓는다. 놓을 데가 없으면 같은 방에 놓는다.</summary>
+        private void CreateSealHelper(MapRoom targetRoom, Vector2 target, GameObject prefab, System.Random random, Transform parent)
+        {
+            // 목표와 겹치지 않게 떨어뜨리는 거리
+            const float minDistance = 6f;
+
+            // 가까운 방부터 나온다. 보스방은 막다른 방이라 지나갈 일이 없다
+            List<MapRoom> reached = new() { targetRoom };
+            for (int i = 0; i < reached.Count; i++)
+                reached.AddRange(reached[i].Links
+                    .Select(link => link.A == reached[i] ? link.B : link.A)
+                    .Where(room => room.Zone == targetRoom.Zone && !reached.Contains(room))
+                    .OrderBy(_ => random.Next()).ToList());
+
+            foreach (MapRoom room in reached.Skip(1).Where(CanHoldSeal).Append(targetRoom))
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector2Int cell = room.Cells.position + new Vector2Int(random.Next(room.Cells.width), random.Next(room.Cells.height));
+                    if (!_terrain.TryPickFloor(random, cell, 2, out Vector2 floor) || Vector2.Distance(floor, target) < minDistance) continue;
+
+                    Spawn(prefab, floor, parent);
+                    _sealSpots.Add(floor);
+                    return;
+                }
         }
 
         private void HandleSealProgress()
@@ -441,11 +538,10 @@ namespace Members.PSW._01.Code.MapSystem
 
             Transform parent = new GameObject("Quantum Portals").transform;
             parent.SetParent(map, false);
-            List<Vector2> targets = seals.SelectMany(seal => seal.Targets).Select(target => (Vector2)target.transform.position).ToList();
 
             for (int zone = 0; zone < zones.Length; zone++)
             {
-                if (!TryPickPortalRoom(zone, targets, out Rect inside, out Vector2 floor))
+                if (!TryPickPortalRoom(zone, out Rect inside, out Vector2 floor))
                 {
                     Debug.LogWarning($"'{zones[zone].name}' 구역에 포탈을 놓을 방이 없다.", this);
                     continue;
@@ -456,9 +552,21 @@ namespace Members.PSW._01.Code.MapSystem
                 portal.Setup(zones[zone].glowColor, inside);
                 portals.Add(portal);
             }
+
+            // 저장된 포탈 번호가 밀리지 않게 맨 뒤에 둔다
+            CreateSurfacePortal(parent);
         }
 
-        private bool TryPickPortalRoom(int zone, List<Vector2> targets, out Rect inside, out Vector2 floor)
+        private void CreateSurfacePortal(Transform parent)
+        {
+            Vector2 floor = _terrain.SurfacePortal;
+            ClearDecorations(floor);
+            QuantumPortal portal = Spawn(portalPrefab.gameObject, floor, parent).GetComponent<QuantumPortal>();
+            portal.Setup(surfacePortalColor);
+            portals.Add(portal);
+        }
+
+        private bool TryPickPortalRoom(int zone, out Rect inside, out Vector2 floor)
         {
             // 포탈을 바꿔도 적과 봉인 위치가 달라지지 않게 난수를 따로 쓴다
             System.Random random = new(zones[zone].seed / 5 + 11);
@@ -470,7 +578,7 @@ namespace Members.PSW._01.Code.MapSystem
             foreach (MapRoom room in rooms)
             {
                 Rect area = MapTerrain.GetInside(room);
-                if (targets.Any(target => area.Contains(target))) continue;
+                if (_sealSpots.Any(spot => area.Contains(spot))) continue;
 
                 inside = area;
                 foreach (Vector2Int cell in room.Cells.allPositionsWithin)
@@ -486,7 +594,7 @@ namespace Members.PSW._01.Code.MapSystem
         private void ClearDecorations(Vector2 floor)
         {
             Rect area = new(floor.x - 2.6f, floor.y - 0.5f, 5.2f, 1.5f);
-            foreach (string group in new[] { "Decorations", "Glows" })
+            foreach (string group in new[] { "Decorations", "Glows", "SurfaceDecorations" })
             {
                 Transform parent = map.Find(group);
                 for (int i = parent != null ? parent.childCount - 1 : -1; i >= 0; i--)
@@ -515,15 +623,14 @@ namespace Members.PSW._01.Code.MapSystem
             parent.SetParent(map, false);
             // 주머니를 바꿔도 적과 봉인 위치가 달라지지 않게 난수를 따로 쓴다
             System.Random[] randoms = zones.Select(zone => new System.Random(zone.seed / 3 + 7)).ToArray();
-            List<Vector2> targets = seals.SelectMany(seal => seal.Targets).Select(target => (Vector2)target.transform.position).ToList();
 
             foreach (MapRoom room in _layout.Rooms)
                 if (room.Type == RoomType.Normal && room.Links.Count == 1
-                    && TryPickPodFloor(room, randoms[room.Zone], targets, out Vector2 floor))
+                    && TryPickPodFloor(room, randoms[room.Zone], out Vector2 floor))
                     Spawn(podPrefab.gameObject, floor, parent);
         }
 
-        private bool TryPickPodFloor(MapRoom room, System.Random random, List<Vector2> targets, out Vector2 best)
+        private bool TryPickPodFloor(MapRoom room, System.Random random, out Vector2 best)
         {
             MapLink link = room.Links[0];
             Vector2 entry = link.IsVertical
@@ -539,7 +646,7 @@ namespace Members.PSW._01.Code.MapSystem
                     if (!_terrain.TryPickFloor(random, cell, 1, out Vector2 floor)) break;
                     // 물웅덩이 바닥과 봉인 목표 옆은 피한다
                     if (floor.y < MapTerrain.GetCellFloor(cell).y - 0.1f) continue;
-                    if (targets.Any(target => Vector2.Distance(target, floor) < 5f)) continue;
+                    if (_sealSpots.Any(spot => Vector2.Distance(spot, floor) < 5f)) continue;
 
                     float distance = Vector2.Distance(entry, floor);
                     if (distance <= bestDistance) continue;
@@ -564,8 +671,18 @@ namespace Members.PSW._01.Code.MapSystem
                 altar.AddOrb(i);
             }
             saveManager.Save(_save);
+            UpdateHealthScale();
 
             OnBossCleared?.Invoke(BossesLeft);
+        }
+
+        // 이미 나와 있는 적은 그대로 두고, 다음에 나오는 적과 보스부터 바뀐다
+        private void UpdateHealthScale()
+        {
+            if (_enemySpawner != null) _enemySpawner.HealthScale = 1f + settings.enemyHealthPerBoss * BossesCleared;
+
+            foreach (BossRoom room in bossRooms.Append(finalRoom))
+                room.HealthScale = 1f + settings.bossHealthPerBoss * BossesCleared;
         }
 
         private void HandleGameCleared()
@@ -613,6 +730,7 @@ namespace Members.PSW._01.Code.MapSystem
 
             EnemySpawner spawner = map.GetComponentInChildren<EnemySpawner>();
             if (spawner == null) spawner = CreateEnemySpawner();
+            _enemySpawner = spawner;
 
             // 씬에 저장된 맵에는 지형 정보가 없어 실제 땅 콜라이더로 바닥을 찾는다
             Physics2D.SyncTransforms();

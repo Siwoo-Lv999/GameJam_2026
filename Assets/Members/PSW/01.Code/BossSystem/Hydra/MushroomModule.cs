@@ -75,6 +75,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         {
             mushroom.OnBroken -= HandleBroken;
             _mushrooms.Remove(mushroom);
+            BossSfx.Play(BossSound.HyWeed);
+            if (!HasMushroom) BossSfx.Play(BossSound.HyStop);
             _nextGrowTime = Time.time + growInterval;
         }
 

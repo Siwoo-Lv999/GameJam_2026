@@ -13,6 +13,8 @@ namespace _LumenLib.SoundSystem.Runtime
         [field: SerializeField, Range(0f, 1f)] public float RandomPitchRange { get; private set; } = 0.1f;
         [field: SerializeField, Min(0f)] public float StartTime { get; private set; }
         [field: SerializeField, Min(0f)] public float EndTime { get; private set; }
+        [field: Tooltip("멈출 때까지 반복한다. BGM은 켜지 않아도 반복한다")]
+        [field: SerializeField] public bool Loop { get; private set; }
 
         public float GetPitch()
         {

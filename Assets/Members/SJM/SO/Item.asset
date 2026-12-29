@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Item
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   itemId: hook_range
-  itemName: "\uc9c8\uae34 \uaf2c\ub9ac\uc2e4"
-  description: "\uac08\uace0\ub9ac\uac00 \ub354 \uba40\ub9ac \ub2ff\ub294\ub2e4"
-  price: 100
+  itemName: "\uAC08\uACE0\uB9AC \uC0AC\uAC70\uB9AC \uC99D\uAC00"
+  description: "\uAC08\uACE0\uB9AC\uAC00 \uB354 \uBA40\uB9AC \uB2FF\uB294\uB2E4"
+  price: 250
   icon: {fileID: 21300000, guid: be71f99cb8d947268eadd8320f43073e, type: 3}
   effectType: 0
-  effectValue: 2
-  maxCount: 3
+  effectValue: 5
+  maxCount: 1

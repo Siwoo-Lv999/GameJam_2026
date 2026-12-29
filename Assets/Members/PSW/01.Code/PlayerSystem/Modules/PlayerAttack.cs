@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using _LumenLib.AnimatorSystem;
 using _LumenLib.ModuleSystem;
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
 using Members.KJS._01.Scripts.Modules;
+using Members.PSW._01.Code.BossSystem;
 using Members.PSW._01.Code.CombatSystem;
 using Members.PSW._01.Code.PlayerSystem.States;
 using UnityEngine;
@@ -24,6 +27,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float hitTime = 0.08f;
         [SerializeField] private float slashTime = 0.17f;
         [SerializeField] private float attackBufferTime = 0.13f;
+
+        [Header("Critical")]
+        [Tooltip("크리티컬이 나올 확률. 상점의 크리티컬 물약이 늘린다")]
+        [SerializeField, Range(0f, 1f)] private float criticalChance;
+        [SerializeField, Min(1)] private int criticalMultiplier = 2;
 
         [Header("On Hit")]
         [Tooltip("옆으로 벴을 때 뒤로 밀리는 속도")]
@@ -49,6 +57,12 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float effectTime = 0.22f;
         [Tooltip("베기 시작할 때 켜는 애니메이터 트리거")]
         [SerializeField] private AnimationHashSO attackHash;
+
+        [Header("Sound")]
+        [Tooltip("벨 때마다 난다. 맞히지 못해도 난다")]
+        [SerializeField] private SoundClipSO slashSound;
+        [Tooltip("갈고리로 적 뒤에 멈춰 있는 동안 베면 slashSound와 같이 난다")]
+        [SerializeField] private SoundClipSO ambushSound;
 
         // 세로로 조금 더 기울어야 위아래 베기가 나간다
         private const float VerticalAimRatio = 1.15f;
@@ -84,6 +98,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private float _dashUntil = -1f, _hookUntil = -1f;
         private float _power;
         private bool _killedEnemy;
+        private bool _isCritical;
         private int _slashDamage;
         private float _slashReach;
         private Vector3 _slashScale;
@@ -100,7 +115,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 _killedEnemy |= target.IsDead;
             }
             else
+            {
                 CombatParticles.Instance.Splash(point, _direction, Color.cyan, 8);
+                // 보스는 맞는 소리를 스스로 낸다
+                if (target.GetComponentInParent<Boss>() == null) BossSfx.Play(BossSound.PlHit);
+            }
 
             if (_power > 1f) CombatParticles.Instance.Ripple(point, 1.25f * _power);
         }
@@ -138,6 +157,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         }
 
         private void HandleAttack() => _bufferEnd = Time.time + attackBufferTime;
+
+        public void AddDamage(int amount) => damage += amount;
+
+        public void AddCriticalChance(float amount) => criticalChance += amount;
 
         /// <summary>피격처럼 밖에서 베기를 끊어야 할 때 쓴다.</summary>
         public void Cancel()
@@ -182,6 +205,9 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             float momentum = dash ? 1f : 1f + Mathf.InverseLerp(17f, 24f, speed);
             _power = Mathf.Max(momentum, hook ? 1.5f : dash ? 1.3f : 1f);
             _slashDamage = Mathf.FloorToInt(damage * _power + 0.5f);
+            // 한 번 벨 때 한 번만 정해서 같이 맞은 적에게 똑같이 들어간다
+            _isCritical = Random.value < criticalChance;
+            if (_isCritical) _slashDamage *= criticalMultiplier;
             _dashUntil = _hookUntil = -1f;
             slashEffect.transform.localScale = _slashScale * (dash ? 1.25f : 1f);
             _slashReach = reach * (dash ? 1.25f : 1f);
@@ -198,6 +224,15 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _flip.LockFacing(_direction.x);
             _animator.SetTrigger(attackHash);
             StartEffect();
+            PlaySound();
+        }
+
+        private void PlaySound()
+        {
+            if (!ServiceLocator.TryGet(out SoundManager sound)) return;
+
+            sound.Play(slashSound);
+            if (_hook.IsHovering) sound.Play(ambushSound);
         }
 
         private Vector2 GetDirection()
@@ -275,7 +310,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private void FindHitPoints(Vector2 center)
         {
             _hitPoints.Clear();
-            foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, _slashReach, whatIsEnemy))
+            using var _ = OverlapQuery.Circle(center, _slashReach, whatIsEnemy, out List<Collider2D> hits);
+            foreach (Collider2D hit in hits)
             {
                 if (!hit.TryGetComponent(out HealthModule health) || health.IsDead) continue;
 
@@ -287,7 +323,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private void PlayFeedback(bool isAmbush)
         {
             foreach (Vector2 point in _hitPoints)
+            {
                 _feedback.PlaySplash(point, _direction, isAmbush);
+                if (_isCritical) _feedback.PlayCritical(point);
+            }
 
             if (isAmbush)
             {

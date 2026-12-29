@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tupan.States
 {
-    /// <summary>녹아내리는 아메바 속에서 커지며 나온다. 다 나올 때까지는 맞지 않는다.</summary>
+    /// <summary>감싸인 아메바가 풀리면서 드러나고, 이어서 꼬리가 나온다. 다 나올 때까지는 맞지 않는다.</summary>
     public class TupanAppearState : TupanState
     {
         private readonly TupanAppearStateSO _data;
@@ -24,7 +24,6 @@ namespace Members.PSW._01.Code.BossSystem.Tupan.States
         {
             _startTime = Time.time;
             _isBorn = false;
-            _body.SetShake(_data.shake);
         }
 
         protected override void OnUpdate()
@@ -34,24 +33,26 @@ namespace Members.PSW._01.Code.BossSystem.Tupan.States
             if (!_isBorn)
             {
                 float progress = Mathf.Clamp01(time / Mathf.Max(_data.meltTime, 0.01f));
-                _infect.MeltCore(progress);
-                _body.SetScale(Mathf.SmoothStep(0f, 1f, progress));
+                _infect.UnwrapCore(progress);
 
                 if (progress >= 1f)
                 {
                     _isBorn = true;
+                    _body.SetHeadScale(1f);
                     _infect.MoveToCorners();
-                    _body.SetShake(0f);
                 }
+                return;
             }
-            else if (time >= _data.meltTime + _data.readyTime)
+
+            _body.SetTailScale(Mathf.SmoothStep(0f, 1f, (time - _data.meltTime) / Mathf.Max(_data.tailTime, 0.01f)));
+            if (time >= _data.meltTime + _data.readyTime)
                 _boss.ChangeState(BossStateType.Idle);
         }
 
         public override void Exit()
         {
             base.Exit();
-            _body.SetShake(0f);
+            _body.SetScale(1f);
             _body.SetHittable(true);
         }
     }

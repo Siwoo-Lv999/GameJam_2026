@@ -54,6 +54,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         public override void Execute()
         {
+            EnemySfx.Play(EnemySfx.Cue.Dash, Origin);
             _releaseAt = Time.time;
             _endTime = _releaseAt + _data.duration;
             Tick();

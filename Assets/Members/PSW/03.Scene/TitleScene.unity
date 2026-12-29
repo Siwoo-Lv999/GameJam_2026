@@ -8647,6 +8647,8 @@ MonoBehaviour:
   titleWordSpacing: -15
   gameSceneName: LumenScene
   settingsMenu: {fileID: 2662184964448102383}
+  clickSound: {fileID: 11400000, guid: 741f032159c3e2141b7d6c63e6e116b8, type: 2}
+  bgm: {fileID: 11400000, guid: 00801dcc99c8f5e4ab487c1d5a0956c0, type: 2}
 --- !u!114 &1370365649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9017,6 +9019,63 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1001 &1634103513
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158162992243022858, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5376962218212026631, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
+      propertyPath: m_Name
+      value: --- Pool & Sound Setting ---
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0a946c7b74e1e9f4ebc64a019dfb51e9, type: 3}
 --- !u!1 &1739382695
 GameObject:
   m_ObjectHideFlags: 0
@@ -9477,3 +9536,4 @@ SceneRoots:
   - {fileID: 459570967}
   - {fileID: 2662184964448102382}
   - {fileID: 910805053}
+  - {fileID: 1634103513}

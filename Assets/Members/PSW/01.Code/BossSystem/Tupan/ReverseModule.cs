@@ -7,10 +7,12 @@ using UnityEngine;
 namespace Members.PSW._01.Code.BossSystem.Tupan
 {
     /// <summary>플레이어의 이동 방향을 잠시 뒤집고, 그동안 머리 위에 표시를 띄운다.</summary>
-    public class ReverseModule : MonoModule
+    public class ReverseModule : MonoModule, IBodyMark
     {
         [SerializeField] private SpriteRenderer mark;
         [SerializeField] private float markHeight = 1.7f;
+
+        public Renderer Mark => mark;
 
         private PlayerMover _mover;
 
@@ -26,6 +28,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
 
             _mover = player.GetModule<PlayerMover>();
             _mover.ReverseMove(duration);
+            BossSfx.Play(BossSound.ViReverseOn);
         }
 
         public void Clear()
@@ -37,7 +40,9 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         // 보스의 자식이지만 플레이어를 따라다닌다
         private void LateUpdate()
         {
+            bool wasReversed = mark.enabled;
             mark.enabled = _mover != null && _mover.IsMoveReversed;
+            if (wasReversed && !mark.enabled) BossSfx.Play(BossSound.ViReverseOff);
             if (!mark.enabled) return;
 
             mark.transform.SetPositionAndRotation(_mover.transform.position + Vector3.up * markHeight, Quaternion.identity);

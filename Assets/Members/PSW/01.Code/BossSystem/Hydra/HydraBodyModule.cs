@@ -16,13 +16,18 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         [SerializeField] private AnimationCurve hitWidth = AnimationCurve.Constant(0f, 1f, 0.6f);
         [Tooltip("위쪽(+Y)이 줄기가 뻗는 방향")]
         [SerializeField] private Transform crown;
-        [SerializeField] private SpriteRenderer crownRenderer;
         [SerializeField] private HydraTentacle[] tentacles;
         [SerializeField] private float height = 4.6f;
         [Tooltip("높이보다 길수록 줄기가 더 휜다")]
         [SerializeField] private float length = 5f;
         [SerializeField, Range(0f, 120f)] private float maxBend = 35f;
         [SerializeField] private float crownRadius = 0.9f;
+
+        [Header("Animation")]
+        [Tooltip("반복해서 보여 줄 몸 그림. 왼쪽이 발, 오른쪽이 입")]
+        [SerializeField] private Texture2D[] idleFrames;
+        [SerializeField, Min(0.01f)] private float frameTime = 0.15f;
+        [SerializeField] private Texture2D deadFrame;
 
         [Header("Move")]
         [Tooltip("플레이어 쪽으로 기우는 거리")]
@@ -57,13 +62,14 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private readonly PhysicsShapeGroup2D _shapes = new();
         private readonly Vector3[] _linePoints = new Vector3[PointCount];
 
+        private Material _material;
+        private Texture2D _frame;
         private Boss _boss;
         private CustomCollider2D _collider;
         private IkChain _chain;
         private Vector2 _offset;
         private Color _color;
         private float _lineWidth;
-        private float _widthScale = 1f;
         private bool _isLimp;
 
         public override void Initialize(ModuleOwner owner)
@@ -72,6 +78,9 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
             _boss = owner as Boss;
             _collider = GetComponent<CustomCollider2D>();
+            // 2D 셰이더는 선에 MaterialPropertyBlock을 쓰면 안 그려져서 머티리얼을 복사해 쓴다
+            _material = new Material(line.sharedMaterial);
+            line.sharedMaterial = _material;
             _color = line.startColor;
             _lineWidth = line.widthMultiplier;
             _chain = new IkChain(PointCount, maxBend);
@@ -83,6 +92,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         // 보스방이 방 크기를 넣어 준 뒤에 불린다
         private void Start() => Land();
+
+        private void OnDestroy() => Destroy(_material);
 
         // 공중에 놓여도 아래 바닥에 붙는다. 보스방 안이면 발판을 지나 방 바닥까지 내려간다
         private void Land()
@@ -142,7 +153,6 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         public void SetTint(Color tint)
         {
             line.startColor = line.endColor = _color * tint;
-            crownRenderer.color = tint;
             foreach (HydraTentacle tentacle in tentacles)
                 tentacle.SetTint(tint);
         }
@@ -153,14 +163,6 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _isLimp = true;
             foreach (HydraTentacle tentacle in tentacles)
                 tentacle.GoLimp();
-        }
-
-        /// <summary>사라질 때 쓴다. 1이면 원래 굵기, 0이면 안 보인다.</summary>
-        public void SetVanish(float scale)
-        {
-            _widthScale = Mathf.Clamp01(scale);
-            foreach (HydraTentacle tentacle in tentacles)
-                tentacle.SetWidthScale(_widthScale);
         }
 
         private void Update()
@@ -174,6 +176,17 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _chain.Wave(Time.deltaTime * 0.5f, Time.time * swaySpeed);
             _chain.Solve(FootPosition, FootPosition + _offset, length);
             UpdateShape();
+            UpdateFrame();
+        }
+
+        // 줄기는 IK로 휘어야 해서 스프라이트를 바꾸지 않고 선에 입힌 그림만 바꾼다
+        private void UpdateFrame()
+        {
+            Texture2D frame = _isLimp ? deadFrame : idleFrames[(int)(Time.time / frameTime) % idleFrames.Length];
+            if (frame == _frame) return;
+
+            _frame = frame;
+            _material.mainTexture = frame;
         }
 
         private void FixedUpdate()
@@ -181,12 +194,12 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _shapes.Clear();
             for (int i = 1; i < PointCount - 1; i++)
                 _shapes.AddCircle(transform.InverseTransformPoint(_chain.Points[i]), Mathf.Max(GetWidth(i) * 0.5f, 0.05f));
-            _shapes.AddCircle(transform.InverseTransformPoint(CrownPosition), Mathf.Max(crownRadius * _widthScale, 0.05f));
+            _shapes.AddCircle(transform.InverseTransformPoint(CrownPosition), crownRadius);
 
             _collider.SetCustomShapes(_shapes);
         }
 
-        private float GetWidth(int index) => hitWidth.Evaluate(index / (PointCount - 1f)) * _lineWidth * _widthScale;
+        private float GetWidth(int index) => hitWidth.Evaluate(index / (PointCount - 1f)) * _lineWidth;
 
         private void UpdateShape()
         {
@@ -194,12 +207,11 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 _linePoints[i] = new Vector3(_chain.Points[i].x, _chain.Points[i].y, transform.position.z);
 
             line.SetPositions(_linePoints);
-            line.widthMultiplier = _lineWidth * _widthScale;
+            line.widthMultiplier = _lineWidth;
 
             Vector2 direction = _chain.TipDirection;
             crown.SetPositionAndRotation(_linePoints[^1],
                 Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f));
-            crownRenderer.transform.localScale = new Vector3(_widthScale, _widthScale, 1f);
         }
     }
 }

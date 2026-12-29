@@ -8,7 +8,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
     /// 히드라의 촉수 하나. 끝이 갈 곳만 정하면 나머지 마디는 IK가 따라온다.
     /// 공격 상태는 Stab이나 Sweep을 부르기만 하고, 예고부터 돌아오기까지는 촉수가 알아서 한다.
     /// </summary>
-    public class HydraTentacle : MonoBehaviour
+    public class HydraTentacle : MonoBehaviour, IBodyMark
     {
         private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, SwingReady, Swing, Retract, Limp, Latch }
 
@@ -44,6 +44,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         public event Action<HealthModule> OnHit;
 
         public bool IsIdle => _phase == Phase.Idle;
+        public Renderer Mark => aimLine;
         public float MaxLength => maxLength;
         public Vector2 TipPosition => _tipPosition;
         public Vector2 RestDirection => GetDirection(restAngle);
@@ -199,7 +200,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 case Phase.SweepReady:
                     Follow(GetSweepPoint(0f), 8f);
                     if (Time.time >= _phaseEndTime)
+                    {
                         SetPhase(Phase.Sweep, _sweep.sweepTime);
+                        BossSfx.Play(_sweep.sound);
+                    }
                     break;
                 case Phase.Sweep:
                     float progress = Mathf.Clamp01(1f - (_phaseEndTime - Time.time) / _sweep.sweepTime);
@@ -210,7 +214,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 case Phase.SwingReady:
                     Follow(GetSwingPoint(0f), 8f);
                     if (Time.time >= _phaseEndTime)
+                    {
                         SetPhase(Phase.Swing, _swing.swingTime);
+                        BossSfx.Play(_swing.sound);
+                    }
                     break;
                 case Phase.Swing:
                     float swung = Mathf.Clamp01(1f - (_phaseEndTime - Time.time) / _swing.swingTime);
@@ -257,6 +264,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _target = null;
             aimLine.enabled = false;
             _phase = Phase.Strike;
+            BossSfx.Play(_stab.sound);
         }
 
         // 노린 곳을 지나서 땅에 닿으면 거기에 박힌다
@@ -334,15 +342,15 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private void FixedUpdate()
         {
             if (_phase is Phase.Strike or Phase.Hold)
-                Hit(1, _stab.damage);
+                Hit(1, _stab.damage, _stab.hitSound);
             else if (_phase == Phase.Sweep)
-                Hit(Mathf.Max(1, Mathf.RoundToInt(_sweep.hitFrom * (PointCount - 1))), _sweep.damage);
+                Hit(Mathf.Max(1, Mathf.RoundToInt(_sweep.hitFrom * (PointCount - 1))), _sweep.damage, _sweep.hitSound);
             else if (_phase == Phase.Swing)
-                Hit(1, _swing.damage);
+                Hit(1, _swing.damage, _swing.hitSound);
         }
 
         // 계속 닿아 있어도 플레이어의 피격 무적 시간이 연속으로 맞는 것을 막는다
-        private void Hit(int from, int damage)
+        private void Hit(int from, int damage, BossSound hitSound)
         {
             for (int i = from; i < PointCount; i++)
             {
@@ -355,7 +363,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 int before = health.Health;
                 health.CastDamage(damage);
                 if (health.Health < before)
+                {
+                    BossSfx.PlayHit(hitSound);
                     OnHit?.Invoke(health);
+                }
                 return;
             }
         }

@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
+using Members.KJS._01.Scripts;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -24,8 +27,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [Tooltip("고리와 적에게 적용하는 조준 보정 반지름")]
         [SerializeField] private float aimRadius = 0.35f;
         [SerializeField] private float fireBufferTime = 0.13f;
-        [Tooltip("게이지가 가득 찼을 때 쏠 수 있는 횟수. 쏠 때마다 한 칸 줄고 일반 공격을 맞히면 한 칸 찬다")]
+        [Tooltip("게이지가 가득 찼을 때 쏠 수 있는 횟수. 쏠 때마다 한 칸 줄고, 일반 공격을 맞히거나 땅에 서 있으면 찬다")]
         [SerializeField, Min(1)] private int maxCharge = 5;
+        [Tooltip("땅에 서 있을 때 게이지 한 칸이 차는 데 걸리는 시간")]
+        [SerializeField, Min(0.1f)] private float groundChargeTime = 2f;
 
         [Header("Swing")]
         [SerializeField] private float pullAcceleration = 85f;
@@ -55,8 +60,17 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private Transform hookHead;
         [SerializeField] private float ropeBend = 0.8f;
 
+        [Header("Sound")]
+        [Tooltip("갈고리를 쏠 때 난다")]
+        [SerializeField] private SoundClipSO fireSound;
+
         private const float MinPointDistance = 1f;
-        private const float MinEnemyDistance = 0.8f;
+        // 이보다 가까이에서 맞히면 맞은 곳이 옆이나 아래일 수 있어 조준한 쪽으로 뚫는다
+        private const float CloseEnemyDistance = 0.8f;
+        // 적의 그림이 콜라이더 밖으로 나온 길이보다 크게 둔다
+        private const float BodyMargin = 1.5f;
+        // 보스의 촉수는 콜라이더에서 이만큼까지 뻗는다
+        private const float BossReach = 16f;
         private const float SearchStep = 0.1f;
         private const int LinePointCount = 12;
 
@@ -83,6 +97,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private PlayerMover _mover;
         private PlayerFlip _flip;
         private PlayerDash _dash;
+        private GroundChecker _ground;
         private BoxCollider2D _body;
         private PlayerHealthModule _health;
         private PlayerFeedback _feedback;
@@ -91,10 +106,12 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private HookPhase _phase;
         private Vector2 _hookPoint;
+        private Vector2 _aimDirection;
         private bool _hasHit;
         private bool _isHeld;
         private float _fireBufferEnd;
         private int _charge;
+        private float _groundChargeTimer;
         private float _phaseTime;
         private float _flyTime;
         private float _ropeLength;
@@ -105,6 +122,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private ContactFilter2D _filter;
         private readonly List<RaycastHit2D> _hits = new();
+        private readonly List<RaycastHit2D> _wallHits = new();
         private readonly List<Collider2D> _overlaps = new();
 
         public override void Initialize(ModuleOwner owner)
@@ -115,6 +133,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _mover = owner.GetModule<PlayerMover>();
             _flip = owner.GetModule<PlayerFlip>();
             _dash = owner.GetModule<PlayerDash>();
+            _ground = owner.GetModule<GroundChecker>();
             _body = _player.GetComponent<BoxCollider2D>();
             _health = _player.GetComponent<PlayerHealthModule>();
             _feedback = owner.GetModule<PlayerFeedback>();
@@ -191,6 +210,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 Fire();
             }
 
+            ChargeOnGround();
+
             _phaseTime += Time.fixedDeltaTime;
 
             switch (_phase)
@@ -199,6 +220,23 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 case HookPhase.Swing: Swing(); break;
                 case HookPhase.Hover: Hover(); break;
             }
+        }
+
+        // 적이 없는 곳에서 게이지가 바닥나도 다시 올라갈 수 있게 한다
+        private void ChargeOnGround()
+        {
+            if (IsLocked || _charge >= maxCharge)
+            {
+                _groundChargeTimer = 0f;
+                return;
+            }
+            if (_phase != HookPhase.None || !_ground.IsGround) return;
+
+            _groundChargeTimer += Time.fixedDeltaTime;
+            if (_groundChargeTimer < groundChargeTime) return;
+
+            _groundChargeTimer = 0f;
+            AddCharge();
         }
 
         #region Fire
@@ -213,6 +251,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             if (direction.sqrMagnitude < 0.0001f) return;
             direction.Normalize();
 
+            _aimDirection = direction;
             FindTarget(origin, direction);
 
             _flyTime = Vector2.Distance(origin, _hookPoint) / hookSpeed;
@@ -220,6 +259,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             SetPhase(HookPhase.Flying);
             SetVisual(true);
             SetCharge(_charge - 1);
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.Play(fireSound);
         }
 
         private void FindTarget(Vector2 origin, Vector2 direction)
@@ -247,7 +287,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
                 if (IsEnemy(hit.collider))
                 {
-                    if (hit.distance < MinEnemyDistance) continue;
+                    // 이미 몸이 겹쳐 있으면 등지고 쏠 때는 걸리지 않는다
+                    if (hit.distance <= 0f && !IsAhead(hit.collider, origin, direction)) continue;
                     Enemy = hit.collider;
                     _hookPoint = hit.point;
                 }
@@ -262,6 +303,69 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 nearest = hit.distance;
                 _hasHit = true;
             }
+
+            FindEnemyBody(origin, direction, ref nearest);
+            FindBossBody(origin, direction, nearest);
+        }
+
+        // 팔이나 꼬리처럼 콜라이더 밖으로 나온 그림에 닿아도 걸린다
+        private void FindEnemyBody(Vector2 origin, Vector2 direction, ref float nearest)
+        {
+            Physics2D.CircleCast(origin, aimRadius + BodyMargin, direction, _filter, _hits, range);
+            foreach (RaycastHit2D hit in _hits)
+            {
+                if (IsMine(hit) || !IsEnemy(hit.collider) || !hit.collider.TryGetComponent(out Enemy enemy)) continue;
+
+                Bounds bounds = hit.collider.bounds;
+                float center = Vector2.Dot((Vector2)bounds.center - origin, direction);
+                float reach = bounds.extents.magnitude + BodyMargin;
+                if (!EnemyBodyShape.TryHit(enemy, origin, direction, aimRadius, Mathf.Max(center - reach, 0f),
+                        Mathf.Min(center + reach, nearest), out float distance, out Vector2 point)) continue;
+                TryHookBody(hit.collider, origin, direction, distance, point, ref nearest);
+            }
+        }
+
+        // 보스와 소환물은 콜라이더와 그림의 차이가 커서, 근처에 있으면 그림을 모두 살핀다
+        private void FindBossBody(Vector2 origin, Vector2 direction, float nearest)
+        {
+            Physics2D.OverlapCircle(origin, range + BossReach, _filter, _overlaps);
+            foreach (Collider2D target in _overlaps)
+            {
+                if (target.attachedRigidbody == _player.Rb || !target.TryGetComponent(out HealthModule health)
+                    || health.IsDead || target.TryGetComponent(out Enemy _)) continue;
+                if (!EnemyBodyShape.TryHit(target, origin, direction, aimRadius, nearest,
+                        out float distance, out Vector2 point)) continue;
+
+                TryHookBody(target, origin, direction, distance, point, ref nearest);
+            }
+        }
+
+        private void TryHookBody(Collider2D target, Vector2 origin, Vector2 direction, float distance, Vector2 point,
+            ref float nearest)
+        {
+            if (distance >= nearest || (distance <= 0f && !IsAhead(target, origin, direction))) return;
+            // 벽 너머에 있는 적의 그림이 벽을 뚫고 나왔을 수 있다
+            Vector2 center = origin + direction * distance;
+            if (IsWallBetween(center, target.ClosestPoint(center))) return;
+
+            Enemy = target;
+            _hookPoint = point;
+            _hasHit = true;
+            nearest = distance;
+        }
+
+        private static bool IsAhead(Collider2D target, Vector2 origin, Vector2 direction) =>
+            Vector2.Dot((Vector2)target.bounds.center - origin, direction) > 0f;
+
+        private bool IsWallBetween(Vector2 start, Vector2 end)
+        {
+            Physics2D.Linecast(start, end, _filter, _wallHits);
+            foreach (RaycastHit2D hit in _wallHits)
+            {
+                if (!hit.collider.isTrigger && !IsMine(hit) && !IsEnemy(hit.collider)) return true;
+            }
+
+            return false;
         }
 
         private bool IsMine(RaycastHit2D hit) => hit.rigidbody == _player.Rb;
@@ -350,7 +454,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _player.Rb.linearVelocity = Vector2.zero;
 
             _pierceStart = _player.Rb.position;
-            _feedback.PlayLatch(_hookPoint, (_hookPoint - _pierceStart).normalized);
+            _feedback.PlayLatch(_hookPoint, GetPierceDirection());
 
             if (!TryFindBehind(out _pierceEnd))
             {
@@ -418,7 +522,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         // 뒤가 벽이나 바닥으로 막혀 있으면 다른 뒤쪽, 위, 앞 순서로 빈자리를 찾는다
         private bool TryFindBehind(out Vector2 position)
         {
-            Vector2 direction = (_hookPoint - _player.Rb.position).normalized;
+            Vector2 direction = GetPierceDirection();
             Vector2 side = direction.x < 0f ? Vector2.left : Vector2.right;
             bool isVertical = Mathf.Abs(direction.y) > Mathf.Abs(direction.x);
 
@@ -426,6 +530,12 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                    || TryFindSpace(isVertical ? side : direction, out position)
                    || TryFindSpace(Vector2.up, out position)
                    || TryFindSpace(-direction, out position);
+        }
+
+        private Vector2 GetPierceDirection()
+        {
+            Vector2 toHook = _hookPoint - _player.Rb.position;
+            return toHook.magnitude < CloseEnemyDistance ? _aimDirection : toHook.normalized;
         }
 
         // 맞은 곳에서 direction으로 나아가며 적의 몸을 벗어난 첫 자리를 찾는다
@@ -468,13 +578,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             }
 
             // 벽 너머로는 넘어가지 않는다
-            Physics2D.Linecast(_hookPoint, position, _filter, _hits);
-            foreach (RaycastHit2D hit in _hits)
-            {
-                if (!hit.collider.isTrigger && !IsMine(hit) && !IsEnemy(hit.collider)) return false;
-            }
-
-            return true;
+            return !IsWallBetween(_hookPoint, position);
         }
 
         private void Hover()

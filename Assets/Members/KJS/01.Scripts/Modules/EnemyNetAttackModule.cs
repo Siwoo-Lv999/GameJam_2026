@@ -20,6 +20,7 @@ namespace Members.KJS._01.Scripts.Modules
         private static readonly Color Amber = new Color32(255,189,86,255);
 
         public override bool IsFinished => !net.enabled;
+        public override bool BreaksOnHit => net.enabled;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -46,6 +47,7 @@ namespace Members.KJS._01.Scripts.Modules
             net.transform.position = _center;
             net.transform.localScale = _size;
             _nextBead = Time.time;
+            EnemySfx.Play(EnemySfx.Cue.Landing, foot);
             _enemy.Motion?.Strike(foot);
             CombatParticles.Instance.Pulse(foot, Amber, 1.7f);
         }

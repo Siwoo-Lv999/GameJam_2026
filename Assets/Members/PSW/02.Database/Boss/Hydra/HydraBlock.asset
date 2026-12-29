@@ -23,7 +23,10 @@ MonoBehaviour:
     strikeSpeed: 60
     holdTime: 3
     overshoot: 4
+    isBlockedByGround: 0
     damage: 1
+    sound: 36
+    hitSound: 43
   attackDelay: 1.1
   attackCount: 3
   attackInterval: 0.7
@@ -33,5 +36,8 @@ MonoBehaviour:
     strikeSpeed: 60
     holdTime: 0.25
     overshoot: 2
+    isBlockedByGround: 0
     damage: 1
+    sound: 42
+    hitSound: 43
   recoverTime: 0.5

@@ -35,6 +35,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
 
             AcidProjectile projectile = PoolManager.Spawn(projectilePrefab, origin, Quaternion.identity);
             projectile.Shoot(direction * speed, damage);
+            BossSfx.Play(BossSound.ViShot);
             SetCharge(index, 0f);
         }
     }

@@ -68,7 +68,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
             {
                 if (!_hitTargets.Add(target)) continue;
 
-                target.CastDamage(_damage);
+                BossSfx.Hit(target, _damage, BossSound.StRoarHit);
                 Vector2 direction = ((Vector2)target.transform.position - _origin).normalized;
                 ConeArea.Knockback(target, direction * knockbackSpeed + Vector2.up * knockbackUpSpeed);
             }

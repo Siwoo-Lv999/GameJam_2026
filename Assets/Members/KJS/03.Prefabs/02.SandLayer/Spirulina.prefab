@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 888649527722482705}
   - component: {fileID: 475594107232125666}
   - component: {fileID: 278640408633990592}
-  - component: {fileID: 971270873611449594}
   - component: {fileID: 30373513768118394}
   - component: {fileID: 157352321692616163}
   - component: {fileID: 459378798674174922}
@@ -63,21 +62,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemySpinAttackModule
   area: {fileID: 926533610283371111}
---- !u!114 &971270873611449594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 865573657288677656}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9b810c8fd2aa536571d051774193d8f, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyCurlModule
-  curlScale: {x: 0.8, y: 0.5}
-  curlTime: 0.15
-  target: {fileID: 0}
 --- !u!114 &30373513768118394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,7 +187,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.04, y: 2.34}
+  m_Size: {x: 2.4, y: 0.8}
   m_EdgeRadius: 0
 --- !u!50 &761900759935915890
 Rigidbody2D:
@@ -256,7 +240,6 @@ GameObject:
   m_Component:
   - component: {fileID: 954700995716704058}
   - component: {fileID: 404484475531541922}
-  - component: {fileID: 638496689620566543}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -328,7 +311,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3066471398902019337, guid: 7827e370bb487f1d1f3bfb1ab5bf7fb5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a93589b078c64c1c838b904b7d1d3b7a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -429,28 +412,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &638496689620566543
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 197427677439934932}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 9c3f95ab502c9e3166f640a8bbddacbb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage:
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 1
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &459378798674174922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -460,10 +421,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 865573657288677656}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ba1eaddd24c06ee8c251038945bce5b, type: 3}
+  m_Script: {fileID: 11500000, guid: 47a48082507945389a35eee202615c66, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyAnimationModule
-  animator: {fileID: 638496689620566543}
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyFrameModule
+  visual: {fileID: 404484475531541922}
+  idleFrameRate: 8
+  idle:
+  - {fileID: 21300000, guid: a93589b078c64c1c838b904b7d1d3b7a, type: 3}
+  - {fileID: 21300000, guid: 6bcfcbcd823340b19425e135d838e983, type: 3}
+  - {fileID: 21300000, guid: 4b6b714efc404191bf5a76e3d752ca0a, type: 3}
+  - {fileID: 21300000, guid: 8bbc78ae05ac40b38f200ae963775f4d, type: 3}
+  - {fileID: 21300000, guid: 80fbd30bd0a94e92b611c52ffc6c7799, type: 3}
+  windup:
+  - {fileID: 21300000, guid: 36057dd98ea44ac2b40c23dc0c93bdbf, type: 3}
+  - {fileID: 21300000, guid: 0025e5741c5a4917875183dc02cb024a, type: 3}
+  - {fileID: 21300000, guid: 7ca0a46b53984003b0f32a9846bc9f40, type: 3}
+  - {fileID: 21300000, guid: f215b4407c9e48ab86adba698b610949, type: 3}
+  - {fileID: 21300000, guid: 38ee6454d7db42c39318a944a5281a5b, type: 3}
+  strike:
+  - {fileID: 21300000, guid: 4558f8bfbcf94266bbecf79ada6544cd, type: 3}
+  - {fileID: 21300000, guid: d29c368b8c5d42c3a72f9312f87d0b6e, type: 3}
+  - {fileID: 21300000, guid: ccdf2d79834745649ee223e9458150f8, type: 3}
+  strikeTime: 0.15
+  loopStrike: 1
+  recover:
+  - {fileID: 21300000, guid: 606a1a73dab64095a7bf6fa3c3c28adc, type: 3}
+  - {fileID: 21300000, guid: 30416a38a55b4aeca177002e06927382, type: 3}
+  - {fileID: 21300000, guid: fea852f2f53f468e9bed1bcabd4823d5, type: 3}
+  dead: {fileID: 21300000, guid: 87ed3a4b925f4187ba2ebbcab4f8c32f, type: 3}
 --- !u!114 &4484089587042228022
 MonoBehaviour:
   m_ObjectHideFlags: 0

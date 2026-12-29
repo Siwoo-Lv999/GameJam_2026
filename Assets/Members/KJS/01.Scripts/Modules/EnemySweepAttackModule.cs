@@ -38,7 +38,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         public override void Execute()
         {
-            EnemySfx.Play(EnemySfx.Cue.Whip, Origin);
+            EnemySfx.Play(EnemySfx.Cue.Dash, Origin);
             Tick();
         }
 
