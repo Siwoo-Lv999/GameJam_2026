@@ -60,9 +60,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
         }
         private void StabAll()
         {
-            float step = 360f / _body.TentacleCount;
+            int count = _body.TentacleCount;
+            float step = 360f / count;
 
-            for (int i = 0; i < _body.TentacleCount; i++)
+            for (int i = 0; i < count; i++)
             {
                 Vector2 direction = Quaternion.Euler(0f, 0f, _angle + step * i) * Vector2.right;
                 HydraTentacle tentacle = _body.FindTentacle(_body.CrownPosition + direction);

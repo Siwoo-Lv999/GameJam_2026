@@ -26,7 +26,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
             _remaining = _data.attackCount;
             _next = Time.time + _data.attackDelay;
             _plantTime = Time.time + _data.block.aimTime + _data.block.lockTime;
-            if (_boss.Target) _body.Arena.Enclose(_boss.Target.position.x, _data);
+            if (_boss.Target) _body.Arena.Enclose(_boss.Target, _data);
         }
 
         protected override void OnUpdate()

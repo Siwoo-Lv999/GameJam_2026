@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
 using UnityEngine;
 
@@ -50,7 +51,19 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public Vector2 FootPosition => transform.position;
         public Vector2 CrownPosition => crown.position;
-        public int TentacleCount => tentacles.Length;
+        public IReadOnlyList<HydraTentacle> Tentacles => tentacles;
+
+        /// <summary>잘리지 않아서 공격할 수 있는 촉수 수</summary>
+        public int TentacleCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (HydraTentacle tentacle in tentacles)
+                    if (!tentacle.IsCut) count++;
+                return count;
+            }
+        }
 
         /// <summary>공격 중인 촉수가 하나도 없는지</summary>
         public bool IsAllIdle
@@ -58,7 +71,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             get
             {
                 foreach (HydraTentacle tentacle in tentacles)
-                    if (!tentacle.IsIdle) return false;
+                    if (!tentacle.IsIdle && !tentacle.IsCut) return false;
                 return true;
             }
         }
@@ -157,6 +170,12 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             }
 
             return best;
+        }
+
+        public void AddTentacle(HydraTentacle tentacle)
+        {
+            System.Array.Resize(ref tentacles, tentacles.Length + 1);
+            tentacles[^1] = tentacle;
         }
 
         public void CancelAll()

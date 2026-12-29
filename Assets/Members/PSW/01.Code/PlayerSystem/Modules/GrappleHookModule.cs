@@ -5,6 +5,7 @@ using _LumenLib.ServiceLocatorSystem;
 using _LumenLib.SoundSystem.Runtime;
 using Members.KJS._01.Scripts;
 using Members.PSW._01.Code.BossSystem;
+using Members.PSW._01.Code.BossSystem.Hydra;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -332,7 +333,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             Physics2D.OverlapCircle(origin, range + BossReach, _filter, _overlaps);
             foreach (Collider2D target in _overlaps)
             {
-                if (target.attachedRigidbody == _player.Rb || !target.TryGetComponent(out HealthModule health)
+                if (target.attachedRigidbody == _player.Rb || IsCutTarget(target) || !target.TryGetComponent(out HealthModule health)
                     || health.IsDead || target.TryGetComponent(out Enemy _)) continue;
                 if (!EnemyBodyShape.TryHit(target, origin, direction, aimRadius, nearest,
                         out float distance, out Vector2 point)) continue;
@@ -369,7 +370,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             return false;
         }
 
-        private bool IsMine(RaycastHit2D hit) => hit.rigidbody == _player.Rb;
+        private bool IsMine(RaycastHit2D hit) => hit.rigidbody == _player.Rb || IsCutTarget(hit.collider);
+
+        // 히드라가 땅에 박은 촉수는 베기만 할 수 있고, 갈고리는 지나가서 몸에 걸린다
+        private static bool IsCutTarget(Collider2D target) => target.GetComponentInParent<HydraTentacle>() != null;
 
         private static bool IsEnemy(Collider2D target)
         {

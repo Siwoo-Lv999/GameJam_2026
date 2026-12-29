@@ -10,6 +10,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
     {
         private readonly HydraBodyModule _body;
         private readonly HealthModule _health;
+        private readonly ArmCutModule _armCut;
         private readonly GameObject[] _anchors = new GameObject[2];
         private readonly HydraTentacle[] _walls = new HydraTentacle[3];
         private readonly EdgeCollider2D _barrier;
@@ -18,7 +19,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private bool _mirror;
         private bool _rising;
 
-        private readonly HydraTentacle[] _tideArms;
+        private HydraTentacle[] _tideArms;
         private readonly Behaviour[] _pausedControls = new Behaviour[4];
         private PlayerController _caught;
         private HealthModule _victim;
@@ -36,6 +37,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _body = body;
             _tideArms = new HydraTentacle[body.TentacleCount];
             _health = body.GetComponent<HealthModule>();
+            _armCut = body.GetComponent<ArmCutModule>();
             // A single open-bottom edge seals the corners, without blocking other enemies.
             var fence = new GameObject("Hydra enclosure") { layer = LayerMask.NameToLayer("Ignore Raycast") };
             fence.transform.SetParent(body.transform.parent, true);
@@ -78,6 +80,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             float warning = data.block.aimTime + data.block.lockTime;
             float floor = _body.FootPosition.y;
             float top = Mathf.Min(floor + 10f, room.yMax);
+            int cuttable = _armCut.CuttableCount;
             _captive = target;
             _mirror = !_mirror;
             _cage = Rect.MinMaxRect(center - gap, floor, center + gap, top);
@@ -90,7 +93,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 Vector2 foot = new(center + (i == 0 ? -gap : gap), floor);
                 _walls[i] = _body.FindTentacle(foot);
                 _walls[i]?.Plant(foot, new Vector2(foot.x, top),
-                    warning, data.block.holdTime, data.block.damage, i == 0 ? data.block.sound : BossSound.None, data.block.hitSound);
+                    warning, data.block.holdTime, data.block.damage, i == 0 ? data.block.sound : BossSound.None, data.block.hitSound,
+                    cutHealth: i < cuttable ? _armCut.CutHealth : 0);
             }
 
             // Overlap the corners slightly so the moving IK tips leave no opening.
@@ -180,8 +184,11 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 }
             }
             // Each arm sweeps one overlapping section of the floor.
-            float span = room.width / _body.TentacleCount;
-            for (int i = 0; i < _body.TentacleCount; i++)
+            int count = _body.TentacleCount;
+            // 촉수는 두 갈래로 자라면서 늘어난다
+            if (_tideArms.Length < count) System.Array.Resize(ref _tideArms, count);
+            float span = room.width / count;
+            for (int i = 0; i < count; i++)
             {
                 float left = room.xMin + span * i;
                 Vector2 start = new(left, _body.FootPosition.y + .1f);
