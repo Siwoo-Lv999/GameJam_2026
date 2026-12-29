@@ -33,6 +33,9 @@ namespace Members.PSW._01.Code.BossSystem
         /// <summary>전투의 마지막 보스가 죽으면 그 몸의 위치를 넘긴다. 분열한 보스는 전부 죽어야 불린다.</summary>
         public static event Action<Vector2> OnAnyDefeated;
 
+        /// <summary>지금 상태로 바뀌기 직전의 상태</summary>
+        public BossStateType PreviousState { get; private set; }
+
         private StateMachine _stateMachine;
         private HealthModule _health;
         private BossStateType _state;
@@ -87,6 +90,7 @@ namespace Members.PSW._01.Code.BossSystem
 
         public void ChangeState(BossStateType state)
         {
+            PreviousState = _state;
             _state = state;
             _stateMachine.ChangeState((int)state);
         }

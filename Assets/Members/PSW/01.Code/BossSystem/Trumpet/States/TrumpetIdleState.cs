@@ -3,13 +3,14 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 {
-    /// <summary>플레이어를 바라보며 흔들리다가 거리에 맞는 다음 공격을 고른다.</summary>
+    /// <summary>플레이어를 바라보며 흔들리다가 자리를 옮기거나 거리에 맞는 다음 공격을 고른다.</summary>
     public class TrumpetIdleState : TrumpetState
     {
         private readonly TrumpetIdleStateSO _data;
         private readonly PatternModule _pattern;
 
         private float _endTime;
+        private bool _hasMoved = true;
 
         public TrumpetIdleState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
@@ -35,12 +36,20 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
             // 분열한 짝이 빨아들이는 동안에는 뱉어서 압박한다
             if (_boss.Group.Suctioner != null)
             {
+                _hasMoved = false;
                 _boss.ChangeState(BossStateType.Spit);
                 return;
             }
 
             float distance = Vector2.Distance(_boss.Target.position, _body.FootPosition);
-            _boss.ChangeState(_pattern.PickNext(distance).state);
+            BossStateType next = !_hasMoved && Random.value < _data.moveChance
+                ? BossStateType.Move
+                : _pattern.PickNext(distance).state;
+
+            _hasMoved = next == BossStateType.Move;
+            if (_hasMoved)
+                _pattern.MarkUsed(BossStateType.Move);
+            _boss.ChangeState(next);
         }
     }
 }

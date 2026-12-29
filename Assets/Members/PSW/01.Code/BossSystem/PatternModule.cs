@@ -54,6 +54,13 @@ namespace Members.PSW._01.Code.BossSystem
             return patterns[picked];
         }
 
+        /// <summary>고르지 않고 바로 이어서 쓴 공격도 직전 공격으로 친다.</summary>
+        public void MarkUsed(BossStateType state)
+        {
+            int index = Array.FindIndex(patterns, pattern => pattern.state == state);
+            if (index >= 0) _lastIndex = index;
+        }
+
         private float GetWeight(int index, float? distance)
         {
             BossPattern pattern = patterns[index];

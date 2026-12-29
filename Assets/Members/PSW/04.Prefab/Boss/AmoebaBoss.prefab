@@ -512,8 +512,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a4d6c34e52ed2a49bd4502d91662ce9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.HealthModule
-  <MaxHealth>k__BackingField: 250
-  <Health>k__BackingField: 250
+  <MaxHealth>k__BackingField: 240
+  <Health>k__BackingField: 240
 --- !u!114 &6948121428858869521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -547,7 +547,6 @@ MonoBehaviour:
     y: 0
     width: 0
     height: 0
-  phaseShiftRatio: 0.1
   nextPhasePrefab: {fileID: 7180173274590022846, guid: 3304b8ce8614ab840ad8d264a56d4202, type: 3}
 --- !u!114 &2389146760005076861
 MonoBehaviour:
@@ -656,9 +655,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01d198a061207f34c82257e0aaee7131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Amoeba.AmoebaHealthModule
-  <MaxHealth>k__BackingField: 250
-  <Health>k__BackingField: 250
-  colony: {fileID: 6948121428858869521}
+  <MaxHealth>k__BackingField: 60
+  <Health>k__BackingField: 60
 --- !u!114 &5118454656497316899
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1373,9 +1371,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01d198a061207f34c82257e0aaee7131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Amoeba.AmoebaHealthModule
-  <MaxHealth>k__BackingField: 250
-  <Health>k__BackingField: 250
-  colony: {fileID: 6948121428858869521}
+  <MaxHealth>k__BackingField: 60
+  <Health>k__BackingField: 60
 --- !u!114 &6457791748993225810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3647,9 +3644,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01d198a061207f34c82257e0aaee7131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Amoeba.AmoebaHealthModule
-  <MaxHealth>k__BackingField: 250
-  <Health>k__BackingField: 250
-  colony: {fileID: 6948121428858869521}
+  <MaxHealth>k__BackingField: 60
+  <Health>k__BackingField: 60
 --- !u!114 &1701195524242018003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3784,9 +3780,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01d198a061207f34c82257e0aaee7131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Amoeba.AmoebaHealthModule
-  <MaxHealth>k__BackingField: 250
-  <Health>k__BackingField: 250
-  colony: {fileID: 6948121428858869521}
+  <MaxHealth>k__BackingField: 60
+  <Health>k__BackingField: 60
 --- !u!114 &8796375465498339462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4263,7 +4258,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Amoeba.AmoebaHealthModule
   <MaxHealth>k__BackingField: 250
   <Health>k__BackingField: 250
-  colony: {fileID: 6948121428858869521}
 --- !u!114 &2086814759220826876
 MonoBehaviour:
   m_ObjectHideFlags: 0

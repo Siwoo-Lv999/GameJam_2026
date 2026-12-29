@@ -190,7 +190,7 @@ namespace Members.PSW._01.Code.MapSystem
             foreach (MapRoom room in layout.Rooms)
             {
                 if (room.Type != RoomType.Rest) continue;
-                Vector2 offset = new Vector2(x, y) - MapTerrain.GetCellFloor(room.Cells.position);
+                Vector2 offset = new Vector2(x, y) - MapTerrain.GetRestSpot(room);
                 if (Mathf.Abs(offset.x) < 4f && Mathf.Abs(offset.y) < 2f) return true;
             }
 

@@ -42,7 +42,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
                         StartRoar();
                     break;
                 case Phase.Roar:
-                    if (Time.time >= _phaseEndTime)
+                    if (Time.time >= _phaseEndTime && !TryCombo())
                         StartTired();
                     break;
                 case Phase.Tired:

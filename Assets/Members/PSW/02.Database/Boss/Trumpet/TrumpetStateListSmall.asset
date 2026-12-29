@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f72609441d21146947955d78de057d, type: 3}
+  m_Name: TrumpetStateListSmall
+  m_EditorClassIdentifier: LumenLib.FsmSystem.Runtime::_LumenLib.FsmSystem.Runtime.StateListSO
+  generatePath: 
+  enumName: BossStateType
+  states:
+  - {fileID: 11400000, guid: b132b1e60e6d6244facbf47fbe20402c, type: 2}
+  - {fileID: 11400000, guid: a70298c84bfa140458af32354de191c4, type: 2}
+  - {fileID: 11400000, guid: 3b87863fa6416af4cbe7950a8c305d28, type: 2}
+  - {fileID: 11400000, guid: 1cd321424fe7ab7409f78fedfd6c98b9, type: 2}
+  - {fileID: 11400000, guid: 5d62f31021abeb947916dfa8fcb2929e, type: 2}
+  - {fileID: 11400000, guid: cbd67beb3ac5cdc4bb2786efe155e8f5, type: 2}
+  - {fileID: 11400000, guid: 1469aee70365b474fa2c67d3e5e50e2d, type: 2}
+  - {fileID: 11400000, guid: 9f05398377465df458ee32bbd44903c1, type: 2}

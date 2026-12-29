@@ -52,7 +52,7 @@ namespace Members.PSW._01.Code.BossSystem
         private float _delayLeft;
         private float _sideOffset;
 
-        private float Ratio => _health.MaxHealth > 0 ? (float)_health.Health / _health.MaxHealth : 0f;
+        protected virtual float Ratio => _health.MaxHealth > 0 ? (float)_health.Health / _health.MaxHealth : 0f;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -121,7 +121,7 @@ namespace Members.PSW._01.Code.BossSystem
 
         private void Update() => UpdateTrail(Time.deltaTime);
 
-        private void HandleDamage()
+        protected void HandleDamage()
         {
             _delayLeft = trailDelay;
             Refresh();

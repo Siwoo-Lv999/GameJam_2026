@@ -47,6 +47,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private const float MaxTilt = 85f;
         private const float LeanSpeed = 8f;
         private const float StemRadius = 0.25f;
+        private const float FadedAlpha = 0.45f;
 
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public float Length => length * size;
@@ -129,6 +130,14 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
 
         /// <summary>켜면 입이 아니라 발에서부터 대상을 겨눈다. 몸을 통째로 뻗을 때 쓴다.</summary>
         public void SetStraight(bool isStraight) => _isStraight = isStraight;
+
+        /// <summary>무적인 동안 몸을 흐리게 보여 준다.</summary>
+        public void SetFaded(bool isFaded)
+        {
+            Color color = visual.color;
+            color.a = isFaded ? FadedAlpha : 1f;
+            visual.color = color;
+        }
 
         /// <summary>이 점을 바라보게 서서히 휜다.</summary>
         public void AimAt(Vector2 point) => Aim(point - (_isStraight ? FootPosition : MouthPosition));

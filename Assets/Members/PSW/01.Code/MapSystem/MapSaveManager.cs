@@ -5,15 +5,6 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>해낸 봉인 목표 하나</summary>
-    [Serializable]
-    public struct SealProgress
-    {
-        public int zone;
-        /// <summary>그 구역에서 몇 번째 목표인지</summary>
-        public int index;
-    }
-
     /// <summary>파일에 저장되는 맵 데이터</summary>
     [Serializable]
     public class MapSaveData
@@ -26,8 +17,9 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>잡은 보스방 번호 (최종 보스 제외)</summary>
         public List<int> clearedBosses = new();
         public bool isFinalBossCleared;
-        public List<SealProgress> brokenSeals = new();
-        /// <summary>한 번이라도 들른 포탈 방 번호</summary>
+        /// <summary>등장 연출을 본 보스 (프리팹 이름). 다시 도전하면 연출 없이 바로 싸운다</summary>
+        public List<string> seenBosses = new();
+        /// <summary>한 번이라도 들른 포탈 번호</summary>
         public List<int> visitedPortals = new();
         /// <summary>한 번이라도 들어간 방 번호 (MapGenerator.Areas의 순서). 맵 화면에 이 방만 그린다</summary>
         public List<int> exploredAreas = new();
@@ -84,7 +76,7 @@ namespace Members.PSW._01.Code.MapSystem
             return data != null;
         }
 
-        /// <summary>맵은 두고 보스, 봉인, 포탈, 들른 방, 휴식 지점, 그림자, 골드, 강화를 지운다. 지우지 못했으면 false</summary>
+        /// <summary>맵은 두고 보스, 본 연출, 포탈, 들른 방, 휴식 지점, 그림자, 골드, 강화를 지운다. 지우지 못했으면 false</summary>
         public bool ResetProgress()
         {
             // 읽을 수 없는 저장은 게임도 버리고 처음부터 시작한다

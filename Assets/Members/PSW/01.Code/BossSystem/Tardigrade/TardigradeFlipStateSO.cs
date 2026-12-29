@@ -29,8 +29,12 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         public float burstTime = 0.35f;
         public float burstScale = 1.55f;
         public float pushRadius = 7f;
-        [Tooltip("밀어내는 속도 (옆, 위)")]
-        public Vector2 pushSpeed = new(18f, 10f);
+        [Tooltip("밀어내는 속도 (옆, 위). 옆 속도는 벽에 닿을 때까지 줄지 않는다")]
+        public Vector2 pushSpeed = new(32f, 14f);
+        [Tooltip("밀어낸 직후 사방으로 쏘는 투사체 수")]
+        public int burstShootCount = 16;
+        public float burstShootSpeed = 11f;
+        public int burstShootDamage = 1;
         [Tooltip("다시 일어나는 시간")]
         public float riseTime = 0.6f;
         public Color warningColor = new(0.75f, 1f, 0.6f);

@@ -23,6 +23,15 @@ namespace Members.PSW._01.Code.BossSystem
             }
         }
 
+        /// <summary>입이 아닌 position에서 산성 방울 하나를 쏜다.</summary>
+        public void ShootFrom(Vector2 position, Vector2 velocity, int damage)
+        {
+            Quaternion rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg);
+
+            AcidProjectile projectile = PoolManager.Spawn(projectilePrefab, position, rotation);
+            projectile.Shoot(velocity, damage, isAcid: true);
+        }
+
         /// <summary>사방으로 고르게 쏜다.</summary>
         public void ShootAround(int count, float speed, int damage)
         {
@@ -35,8 +44,12 @@ namespace Members.PSW._01.Code.BossSystem
             }
         }
 
-        /// <summary>목표를 가운데로 두고 옆으로 나란히 떨어지게 던진다.</summary>
-        public void Lob(Vector2 target, int count, float spacing, float flightTime, float gravity, int damage)
+        // 포물선으로 던진 방울이 나뉘는 때. 0.5면 날아가는 시간의 절반
+        private const float SplitMoment = 0.5f;
+
+        /// <summary>목표를 가운데로 두고 옆으로 나란히 떨어지게 던진다. splitCount가 2 이상이면 날아가는 도중에 나뉜다.</summary>
+        public void Lob(Vector2 target, int count, float spacing, float flightTime, float gravity, int damage,
+            int splitCount = 1, float splitSpacing = 0f)
         {
             for (int i = 0; i < count; i++)
             {
@@ -44,6 +57,12 @@ namespace Members.PSW._01.Code.BossSystem
 
                 AcidProjectile projectile = PoolManager.Spawn(projectilePrefab, mouth.position, Quaternion.identity);
                 projectile.Shoot(GetLobVelocity(mouth.position, point, flightTime, gravity), damage, gravity);
+
+                if (splitCount > 1)
+                {
+                    float splitSpeed = splitSpacing / (flightTime * (1f - SplitMoment));
+                    projectile.SplitAfter(flightTime * SplitMoment, splitCount, splitSpeed, projectilePrefab);
+                }
             }
         }
 

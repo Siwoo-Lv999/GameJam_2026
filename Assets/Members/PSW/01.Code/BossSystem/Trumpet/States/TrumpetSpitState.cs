@@ -51,7 +51,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
                     SpitVolley();
                     break;
                 case Phase.Recover:
-                    _boss.ChangeState(BossStateType.Idle);
+                    if (!TryCombo())
+                        _boss.ChangeState(BossStateType.Idle);
                     break;
             }
         }
@@ -81,7 +82,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
             if (_boss.Target != null)
             {
                 _shoot.Lob(_boss.Target.position, _data.projectileCount, _data.spacing, GetFlightTime(), _data.gravity,
-                    _data.damage);
+                    _data.damage, _data.splitCount, _data.splitSpacing);
             }
 
             if (isDone)

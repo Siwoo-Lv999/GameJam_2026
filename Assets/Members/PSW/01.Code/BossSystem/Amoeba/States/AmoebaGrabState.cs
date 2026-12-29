@@ -38,7 +38,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
                 return;
             }
 
-            if (_remainCount > 0 && _boss.Target != null)
+            if (_remainCount > 0 && _boss.Target != null && _colony.AliveCount > 0)
                 Shoot();
             else if (Time.time >= _endTime)
                 _boss.ChangeState(BossStateType.Idle);
@@ -77,13 +77,14 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
             {
                 AmoebaCell petal = _colony.GetPetal(i);
                 float distance = Vector2.Distance(petal.Position, point);
-                if (petal == _lastCell || distance >= minDistance) continue;
+                if (!petal.IsAlive || petal == _lastCell || distance >= minDistance) continue;
 
                 nearest = petal;
                 minDistance = distance;
             }
 
-            return nearest;
+            // 혼자 남았으면 같은 아메바가 다시 뻗는다
+            return nearest != null ? nearest : _lastCell;
         }
 
         private void Unsubscribe()

@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 6480125825281440173}
   - component: {fileID: 1835917653479737213}
   - component: {fileID: 114227721771001706}
+  - component: {fileID: 1739327128229822340}
   m_Layer: 8
   m_Name: TrumpetBoss
   m_TagString: Untagged
@@ -138,9 +139,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1643454846587448465}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a4d6c34e52ed2a49bd4502d91662ce9, type: 3}
+  m_Script: {fileID: 11500000, guid: 10d085049b12df14b9f80faf213ccea3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.HealthModule
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.TrumpetHealthModule
   <MaxHealth>k__BackingField: 120
   <Health>k__BackingField: 0
 --- !u!114 &2194943353166358963
@@ -344,6 +345,19 @@ MonoBehaviour:
   spacing: 0.8
   countPerPoint: 3
   burstSpeed: {x: 4, y: 13}
+--- !u!114 &1739327128229822340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643454846587448465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8859b83635cadee4c98be89119f33fc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.ComboModule
+  chance: 0.5
 --- !u!1 &2639992169177114703
 GameObject:
   m_ObjectHideFlags: 0
@@ -5336,9 +5350,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5070328451362890182}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22ad45199bfb28543bdd47898778d509, type: 3}
+  m_Script: {fileID: 11500000, guid: c8600d3afb17f3e4190121a180fd2c14, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossHealthUI
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.TrumpetHealthUI
   bossName: "\uB098\uD314\uBC8C\uB808"
   position: {x: 0, y: 14}
   size: 1

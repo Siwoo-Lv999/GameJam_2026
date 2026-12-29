@@ -18,9 +18,9 @@ MonoBehaviour:
   assetIndex: 22
   animHash: {fileID: 0}
   count: 4
-  raiseTime: 0.28
+  raiseTime: 0.18
   raiseAngle: 14
-  downTime: 0.18
+  downTime: 0.12
   walkSpeed: 4
   recoverTime: 0.4
   warningColor: {r: 1, g: 0.75, b: 0.45, a: 1}

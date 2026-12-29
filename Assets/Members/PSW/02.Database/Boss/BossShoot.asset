@@ -27,3 +27,4 @@ MonoBehaviour:
   aimSpeed: 0.2
   aimTurn: 2.5
   recoverTime: 0.6
+  chargeChance: 0.5

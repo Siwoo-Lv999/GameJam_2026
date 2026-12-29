@@ -1,13 +1,15 @@
 using System.Collections.Generic;
 using _LumenLib.FsmSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
+using Members.PSW._01.Code.PlayerSystem;
+using Members.PSW._01.Code.PlayerSystem.Modules;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
 {
     /// <summary>
     /// 뒤집히며 사방으로 투사체를 쏘고, 뒤집힌 동안 피해를 받는다. 잠시 버둥거리다가 서서히 부풀며 피해를 덜 받고,
-    /// 마지막에 크게 부풀어 플레이어를 밀어낸 뒤 다시 일어난다.
+    /// 마지막에 크게 부풀어 플레이어를 방 끝까지 밀어내고, 곧바로 사방으로 투사체를 쏘며 다시 일어난다.
     /// </summary>
     public class TardigradeFlipState : TardigradeState
     {
@@ -79,7 +81,9 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
                     if (isEnd) Burst();
                     break;
                 case Phase.Burst:
-                    if (isEnd) Rise();
+                    if (!isEnd) break;
+                    _shoot.ShootAround(_data.burstShootCount, _data.burstShootSpeed, _data.burstShootDamage);
+                    Rise();
                     break;
                 case Phase.Rise:
                     if (isEnd) _boss.ChangeState(BossStateType.Idle);
@@ -114,7 +118,12 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             foreach (HealthModule target in _targets)
             {
                 float side = target.transform.position.x < _body.Position.x ? -1f : 1f;
-                ConeArea.Knockback(target, new Vector2(_data.pushSpeed.x * side, _data.pushSpeed.y));
+                Vector2 velocity = new(_data.pushSpeed.x * side, _data.pushSpeed.y);
+
+                if (target.TryGetComponent(out PlayerController player))
+                    player.GetModule<PlayerMover>().PushToWall(velocity);
+                else
+                    ConeArea.Knockback(target, velocity);
             }
         }
 

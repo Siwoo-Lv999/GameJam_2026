@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
 {
-    /// <summary>몸을 낮췄다가 플레이어 쪽으로 돌진한다. 벽에 부딪히면 멈춘다.</summary>
+    /// <summary>몸을 낮췄다가 플레이어 쪽으로 돌진한다. 벽에 부딪히면 멈춘다. 내려찍기에서 이어지면 더 빨리 출발한다.</summary>
     public class TardigradeChargeState : TardigradeState
     {
         private enum Phase { Ready, Dash, Recover }
@@ -23,12 +23,14 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
 
         public override void Enter()
         {
+            float readyTime = _boss.PreviousState == BossStateType.Stomp ? _data.comboReadyTime : _data.readyTime;
+
             _phase = Phase.Ready;
-            _phaseEndTime = Time.time + _data.readyTime;
+            _phaseEndTime = Time.time + readyTime;
             _hasHit = false;
             FaceTarget();
-            _body.Play(TardigradeClip.ChargeReady, _data.readyTime);
-            _body.Warn(_data.warningColor, _data.readyTime);
+            _body.Play(TardigradeClip.ChargeReady, readyTime);
+            _body.Warn(_data.warningColor, readyTime);
         }
 
         protected override void OnUpdate()

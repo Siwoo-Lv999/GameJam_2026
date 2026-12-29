@@ -10,7 +10,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         public float meltTime = 1f;
         [Tooltip("드러난 뒤 꼬리가 나오는 시간")]
         public float tailTime = 0.6f;
-        [Tooltip("다 나온 뒤 첫 공격까지의 시간. 이 동안 아메바들이 모서리로 간다")]
+        [Tooltip("다 나온 뒤 첫 공격까지의 시간. 이 동안 부하들이 생겨난다")]
         public float readyTime = 1.4f;
     }
 }

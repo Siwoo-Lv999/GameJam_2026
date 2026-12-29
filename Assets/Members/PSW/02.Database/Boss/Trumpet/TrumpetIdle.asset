@@ -16,4 +16,5 @@ MonoBehaviour:
   className: Members.PSW._01.Code.BossSystem.Trumpet.States.TrumpetIdleState, Assembly-CSharp
   assetIndex: 0
   animHash: {fileID: 0}
-  idleTime: {x: 0.7, y: 1.3}
+  idleTime: {x: 0.5, y: 1}
+  moveChance: 0.65

@@ -22,6 +22,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         public override void Enter()
         {
             _endTime = Time.time + _data.splitTime;
+            // 갈라지기 전에 맞아 죽지 않게 한다
+            SetInvincible(true);
             _body.StopSwim();
             _body.Play(TrumpetClip.Stun);
             _body.AimUp();

@@ -10,7 +10,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan.States
 
         private readonly BossDeadStateSO _data;
         private readonly BossBurstModule _burst;
-        private readonly InfectModule _infect;
+        private readonly MinionModule _minion;
         private readonly ReverseModule _reverse;
 
         private float _burstTime;
@@ -21,7 +21,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan.States
             Debug.Assert(_data != null, "Dead 상태에는 BossDeadStateSO를 넣어야 한다.");
 
             _burst = _boss.GetModule<BossBurstModule>();
-            _infect = _boss.GetModule<InfectModule>();
+            _minion = _boss.GetModule<MinionModule>();
             _reverse = _boss.GetModule<ReverseModule>();
         }
 
@@ -32,7 +32,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan.States
             _body.ShowDead();
             _body.SetShake(ShakeAmount);
             _body.Tail.GoLimp();
-            _infect.MeltAll();
+            _minion.MeltAll();
             _reverse.Clear();
             _burstTime = Time.time + _data.stopTime;
         }

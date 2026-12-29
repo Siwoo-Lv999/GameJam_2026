@@ -48,6 +48,8 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
             for (int i = 0; i < _colony.PetalCount; i++)
             {
                 AmoebaCell petal = _colony.GetPetal(i);
+                if (!petal.IsAlive) continue;
+
                 for (int j = 0; j < petal.TentacleCount; j++)
                 {
                     float angle = (j - (petal.TentacleCount - 1) * 0.5f) * gap + shift;

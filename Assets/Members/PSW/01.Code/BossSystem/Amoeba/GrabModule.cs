@@ -68,7 +68,8 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         {
             if (!IsGrabbing) return;
 
-            if (_target == null || _target.IsDead || Time.time >= _endTime)
+            // 붙잡고 있던 아메바가 죽으면 놓친다
+            if (!_tentacle.isActiveAndEnabled || _target == null || _target.IsDead || Time.time >= _endTime)
             {
                 Release();
                 return;

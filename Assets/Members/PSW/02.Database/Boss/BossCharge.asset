@@ -21,7 +21,9 @@ MonoBehaviour:
   warningSpeed: 0.15
   warningTurn: 2.5
   chargeTime: 0.45
-  chargeSpeed: 4.4
+  chargeSpeed: 3.42
   damage: 1
+  firePrefab: {fileID: 977171217901172661, guid: ff109b9ad791d5a4cb3273f10a584215, type: 3}
+  fireDamage: 1
   recoverTime: 0.48
   recoverSpeed: 0.3

@@ -29,3 +29,4 @@ MonoBehaviour:
   damageInterval: 0.255
   recoverTime: 0.48
   recoverSpeed: 0.3
+  chargeChance: 0.5

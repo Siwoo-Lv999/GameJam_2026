@@ -76,8 +76,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.WormMoveModule
   head: {fileID: 1795992176721441844}
-  moveSpeed: 7
-  turnSpeed: 150
+  moveSpeed: 9
+  turnSpeed: 195
   wiggleAngle: 20
   wiggleSpeed: 5
   moveArea:
@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3926254070a018d4c902a5bbb2ae3c3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.PatternModule
-  <AttackInterval>k__BackingField: 1.5
+  <AttackInterval>k__BackingField: 0.85
   patterns:
   - state: 2
     weight: 1
@@ -172,6 +172,10 @@ MonoBehaviour:
     weight: 1
     minDistance: 6
     maxDistance: 22
+  - state: 25
+    weight: 1
+    minDistance: 0
+    maxDistance: 30
 --- !u!114 &3143358757538349896
 MonoBehaviour:
   m_ObjectHideFlags: 0

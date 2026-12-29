@@ -17,4 +17,3 @@ MonoBehaviour:
   assetIndex: 0
   animHash: {fileID: 0}
   idleTime: {x: 0.8, y: 1.4}
-  infectInterval: 11

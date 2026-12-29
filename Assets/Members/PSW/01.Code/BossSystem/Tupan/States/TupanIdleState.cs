@@ -3,15 +3,14 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tupan.States
 {
-    /// <summary>플레이어 둘레를 떠다니며 다음 공격을 고른다. 때가 되면 공격 대신 모서리의 아메바를 깨우러 간다.</summary>
+    /// <summary>플레이어 둘레를 떠다니며 다음 공격을 고른다. 부하가 전부 터지면 다시 만들어 화면을 가린다.</summary>
     public class TupanIdleState : TupanState
     {
         private readonly TupanIdleStateSO _data;
         private readonly PatternModule _pattern;
-        private readonly InfectModule _infect;
+        private readonly MinionModule _minion;
 
         private float _endTime;
-        private float _nextInfectTime;
 
         public TupanIdleState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
@@ -19,7 +18,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan.States
             Debug.Assert(_data != null, "Idle 상태에는 TupanIdleStateSO를 넣어야 한다.");
 
             _pattern = _boss.GetModule<PatternModule>();
-            _infect = _boss.GetModule<InfectModule>();
+            _minion = _boss.GetModule<MinionModule>();
         }
 
         public override void Enter() => _endTime = Time.time + Random.Range(_data.idleTime.x, _data.idleTime.y);
@@ -33,10 +32,9 @@ namespace Members.PSW._01.Code.BossSystem.Tupan.States
 
             if (Time.time < _endTime) return;
 
-            if (Time.time >= _nextInfectTime && _infect.HasDormant)
+            if (_minion.IsAllPopped)
             {
-                _nextInfectTime = Time.time + _data.infectInterval;
-                _boss.ChangeState(BossStateType.Infect);
+                _boss.ChangeState(BossStateType.Blind);
                 return;
             }
 

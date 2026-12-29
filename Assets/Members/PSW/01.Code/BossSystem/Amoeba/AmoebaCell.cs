@@ -28,16 +28,24 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         [SerializeField] private float wobbleAmount = 0.05f;
         [SerializeField] private float wobbleSpeed = 2.2f;
 
+        [Header("Damage")]
+        [Tooltip("체력이 줄수록 이 색에 가까워진다")]
+        [SerializeField] private Color hurtTint = new(0.85f, 0.35f, 0.32f);
+
         /// <summary>2페이즈로 바뀌는 과정에서 몸이 다 감싸인 때</summary>
         public const float WrapProgress = 2f / 3f;
 
         private const float BlinkInterval = 0.08f;
         // 바로 위아래를 볼 때 좌우로 계속 뒤집히지 않게 한다
         private const float FlipDistance = 0.4f;
+        private const float SwellSharpness = 9f;
 
         public Vector2 Position => transform.position;
         public int TentacleCount => tentacles.Length;
         public bool IsFacingRight => body.flipX;
+        /// <summary>죽거나 터져서 사라지지 않았는지</summary>
+        public bool IsAlive => gameObject.activeSelf;
+        public AmoebaHealthModule Health => _health != null ? _health : _health = GetComponent<AmoebaHealthModule>();
 
         /// <summary>위족이 전부 몸 안으로 돌아왔는지</summary>
         public bool IsIdle
@@ -52,6 +60,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
         private Collider2D _collider;
         private AttackModule _attack;
+        private AmoebaHealthModule _health;
         private Vector2 _velocity;
         private Vector2 _lookPoint;
         private Color _tint = Color.white;
@@ -60,6 +69,9 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         private float _seed;
         private float _squash;
         private float _melt;
+        private float _swell = 1f;
+        private float _swellGoal = 1f;
+        private int _sortingOrder;
         private float _splitStartTime = float.NegativeInfinity;
         private float _shift = -1f;
 
@@ -68,6 +80,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
             _collider = GetComponent<Collider2D>();
             _attack = GetComponent<AttackModule>();
             _lookPoint = Position;
+            _sortingOrder = body.sortingOrder;
             _seed = transform.GetSiblingIndex() * 1.7f;
         }
 
@@ -92,6 +105,53 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
         /// <summary>몸에 닿은 대상을 때린다.</summary>
         public void HitBody(int damage) => _attack.TryAttack(Position, damage);
+
+        /// <summary>둘레의 대상을 한 번 때린다. 몸보다 넓게 터질 때 쓴다.</summary>
+        public void HitAround(float radius, int damage)
+        {
+            _attack.ChangeHitRange(radius);
+            _attack.TryAttack(Position, damage);
+        }
+
+        /// <summary>사라졌던 아메바가 새 체력을 가지고 position에서 자라난다.</summary>
+        public void Appear(Vector2 position, int maxHealth)
+        {
+            transform.position = position;
+            gameObject.SetActive(true);
+            Health.SetMaxHealth(maxHealth);
+            Health.Revive();
+
+            _velocity = Vector2.zero;
+            _warningEndTime = 0f;
+            _swell = 0f;
+            _swellGoal = 1f;
+            _tint = Color.white;
+            SetMelt(0f);
+            SetCovering(false);
+
+            foreach (HydraTentacle tentacle in tentacles)
+                tentacle.ResetPose();
+        }
+
+        /// <summary>다시 Appear를 부를 때까지 없는 것으로 친다.</summary>
+        public void Vanish()
+        {
+            CancelAttack();
+            gameObject.SetActive(false);
+        }
+
+        /// <summary>몸을 서서히 부풀린다. 1이 원래 크기</summary>
+        public void SetSwell(float scale) => _swellGoal = scale;
+
+        /// <summary>화면을 가리는 동안에는 맨 앞에 그리고, 맞지 않으며, 위족을 숨긴다.</summary>
+        public void SetCovering(bool isCovering, int sortingOrder = 0)
+        {
+            body.sortingOrder = isCovering ? sortingOrder : _sortingOrder;
+            _collider.enabled = !isCovering;
+
+            foreach (HydraTentacle tentacle in tentacles)
+                tentacle.SetWidthScale(isCovering ? 0f : 1f);
+        }
 
         /// <summary>납작해졌다가 출렁이며 돌아온다.</summary>
         public void Squash(float amount) => _squash = amount;
@@ -135,7 +195,8 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
             float wobble = Mathf.Sin(Time.time * wobbleSpeed + _seed) * wobbleAmount
                            + Mathf.Cos(Time.time * 22f) * _squash;
-            visual.localScale = new Vector3((1f + wobble) * (1f + _melt * 0.6f), (1f - wobble) * (1f - _melt * 0.85f), 1f);
+            _swell = Mathf.Lerp(_swell, _swellGoal, 1f - Mathf.Exp(-SwellSharpness * Time.deltaTime));
+            visual.localScale = new Vector3((1f + wobble) * (1f + _melt * 0.6f) * _swell, (1f - wobble) * (1f - _melt * 0.85f) * _swell, 1f);
 
             visual.rotation = Quaternion.identity;
 
@@ -170,8 +231,8 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         private void UpdateColor()
         {
             bool isBlinkOn = Time.time < _warningEndTime && (int)(Time.time / BlinkInterval) % 2 == 0;
-            Color color = isBlinkOn ? _warningColor : _tint;
-            color.a = 1f - _melt;
+            Color color = isBlinkOn ? _warningColor : _tint * Color.Lerp(hurtTint, Color.white, Health.Ratio);
+            color.a = _tint.a * (1f - _melt);
 
             body.color = color;
         }

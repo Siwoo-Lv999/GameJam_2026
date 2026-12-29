@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.States
 {
-    /// <summary>예고하며 조준 → 산성 불을 뿜으며 추적 → 후딜.</summary>
+    /// <summary>예고하며 조준 → 산성 불을 뿜으며 추적 → 후딜. 후딜 대신 바로 돌진하기도 한다.</summary>
     public class BossBreathState : BossState
     {
         private enum Phase { Warning, Breath, Recover }
@@ -46,7 +46,7 @@ namespace Members.PSW._01.Code.BossSystem.States
                 case Phase.Breath:
                     ChaseTarget();
                     UpdateDamage();
-                    if (Time.time >= _phaseEndTime)
+                    if (Time.time >= _phaseEndTime && !TryFollowCharge(_data.chargeChance))
                         StartRecover();
                     break;
                 case Phase.Recover:

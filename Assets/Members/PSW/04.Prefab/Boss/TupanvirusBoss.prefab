@@ -434,6 +434,7 @@ GameObject:
   - component: {fileID: 2141819445831836321}
   - component: {fileID: 5499373366584248787}
   - component: {fileID: 6762310187506725660}
+  - component: {fileID: 4471820936152207731}
   m_Layer: 8
   m_Name: TupanvirusBoss
   m_TagString: Untagged
@@ -627,17 +628,28 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0528a8b0bb4142641aa9d838215d932a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tupan.InfectModule
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tupan.MinionModule
+  minionHealth: 25
+  gatherDistance: 2.6
+  meltTime: 1
+  wakeTime: 0.8
+  chaseSpeed: 6
+  chaseTime: 5
+  chaseTimeGap: 0.9
+  chaseSpread: 1
+  fuseTime: 0.9
+  explosionRadius: 2.6
+  damage: 1
+  coverScale: 2.7
+  coverDistance: 0.5
+  coverSpin: 25
+  coverFollowTime: 0.18
+  coverSortingOrder: 50
   cellMargin: 1.8
   cornerTime: 0.4
   dormantTint: {r: 0.5, g: 0.55, b: 0.6, a: 1}
-  wakeTime: 0.8
-  chaseSpeed: 4.5
-  chaseTime: 8
-  meltWarningTime: 1.5
-  meltTime: 1
-  damage: 1
   activeTint: {r: 1, g: 0.52, b: 0.48, a: 1}
+  coverTint: {r: 1, g: 0.7, b: 0.66, a: 0.93}
   warningColor: {r: 1, g: 0.3, b: 0.25, a: 1}
 --- !u!114 &2141819445831836321
 MonoBehaviour:
@@ -670,6 +682,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tupan.ReverseModule
   mark: {fileID: 325960965884303849}
   markHeight: 1.7
+--- !u!114 &4471820936152207731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6173735458008974231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e243e4ae13d9b48c8dc16a57a4f29901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tupan.FloorStabModule
+  height: 9
+  headroom: 2
+  hideTime: 0.25
+  sortingOrder: 60
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &6762310187506725660
 MonoBehaviour:
   m_ObjectHideFlags: 0
