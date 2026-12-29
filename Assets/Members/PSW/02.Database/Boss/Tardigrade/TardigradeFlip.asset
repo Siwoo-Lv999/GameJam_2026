@@ -29,6 +29,9 @@ MonoBehaviour:
   burstTime: 0.35
   burstScale: 1.55
   pushRadius: 7
-  pushSpeed: {x: 18, y: 10}
+  pushSpeed: {x: 32, y: 14}
+  burstShootCount: 16
+  burstShootSpeed: 11
+  burstShootDamage: 1
   riseTime: 0.6
   warningColor: {r: 0.75, g: 1, b: 0.6, a: 1}

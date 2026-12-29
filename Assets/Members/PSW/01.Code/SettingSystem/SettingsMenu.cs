@@ -268,7 +268,7 @@ namespace Members.PSW._01.Code.SettingSystem
         {
             _dataMessage.text = isAsking
                 ? "정말 초기화할까요?\n지운 데이터는 되돌릴 수 없습니다."
-                : "보스, 봉인, 재화, 강화 등 모든 진행 상황을 지웁니다.\n사운드와 화면 설정은 그대로 남습니다.";
+                : "보스, 재화, 강화 등 모든 진행 상황을 지웁니다.\n사운드와 화면 설정은 그대로 남습니다.";
             _resetButton.EnableInClassList(HiddenClass, isAsking);
             _resetConfirm.EnableInClassList(HiddenClass, !isAsking);
         }

@@ -95,6 +95,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         /// <summary>몸이 순간이동했을 때 촉수가 옛 자리에서 끌려오지 않게 한다.</summary>
         public void ResetPose()
         {
+            _length = restLength;
             _tipPosition = GetRestPoint();
             _chain.Reset(Root, _tipPosition);
         }

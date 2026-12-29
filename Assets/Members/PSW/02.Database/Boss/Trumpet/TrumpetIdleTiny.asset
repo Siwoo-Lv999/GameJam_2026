@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2af9380cafb71d34696d4ce7d9025fa9, type: 3}
+  m_Name: TrumpetIdleTiny
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.TrumpetIdleStateSO
+  stateName: Idle
+  className: Members.PSW._01.Code.BossSystem.Trumpet.States.TrumpetIdleState, Assembly-CSharp
+  assetIndex: 0
+  animHash: {fileID: 0}
+  idleTime: {x: 0.6, y: 1.6}
+  moveChance: 0.65

@@ -9846,85 +9846,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!1 &3633506252698277937
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7227467557992381714}
-  - component: {fileID: 6306731019783222499}
-  - component: {fileID: 4370623679145085631}
-  m_Layer: 0
-  m_Name: HealthUI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7227467557992381714
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3633506252698277937}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6491417790023406066}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6306731019783222499
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3633506252698277937}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: d2ff0f814377fcb4496a7cab229c1ffc, type: 2}
-  m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 20940fa750ceb9349a7759fd83b9d0d4, type: 3}
-  m_SortingOrder: 0
-  m_Position: 0
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &4370623679145085631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3633506252698277937}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22ad45199bfb28543bdd47898778d509, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossHealthUI
-  bossName: "\uB098\uD314\uBC8C\uB808"
-  position: {x: 0, y: 14}
-  size: 0.65
-  spacing: 560
-  fillImage: {fileID: 21300000, guid: d1454c001f6c8fe4da057373802d7d6c, type: 3}
-  trailImage: {fileID: 21300000, guid: 026e42120d500a944a68b0290bdec6ad, type: 3}
-  emptyImage: {fileID: 21300000, guid: 64474371c19bf5a4984dc8a6ecbcf3cc, type: 3}
-  headImage: {fileID: 21300000, guid: 207cf955e399fed45be25076afd4c404, type: 3}
-  fillRange: {x: 120, y: 608}
-  trailDelay: 0.4
-  trailSpeed: 0.5
 --- !u!1 &4449223361272661611
 GameObject:
   m_ObjectHideFlags: 0
@@ -9951,7 +9872,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 3.3149998, z: 0}
-  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7743844172250678680}
@@ -9985,7 +9906,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6491417790023406066}
@@ -10070,6 +9991,8 @@ GameObject:
   - component: {fileID: 2044035706728224249}
   - component: {fileID: 6286577175863045049}
   - component: {fileID: 354943434009421987}
+  - component: {fileID: 5854552422338095256}
+  - component: {fileID: 7238192727064349020}
   m_Layer: 8
   m_Name: TrumpetBossSmall
   m_TagString: Untagged
@@ -10092,7 +10015,6 @@ Transform:
   m_Children:
   - {fileID: 4042687408110768700}
   - {fileID: 4857269707436072052}
-  - {fileID: 7227467557992381714}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &5602687296519235768
@@ -10172,7 +10094,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9489f1949c5bcd6498639aa530b427ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Boss
-  stateList: {fileID: 11400000, guid: 3a2ee4d4aa9131c4f9152f12286a4435, type: 2}
+  stateList: {fileID: 11400000, guid: dbf241282c9b39e44b480d7ae44e020e, type: 2}
   startState: 11
   target: {fileID: 0}
   hitSound: 1
@@ -10186,10 +10108,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 9146436287640112452}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a4d6c34e52ed2a49bd4502d91662ce9, type: 3}
+  m_Script: {fileID: 11500000, guid: 10d085049b12df14b9f80faf213ccea3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.HealthModule
-  <MaxHealth>k__BackingField: 40
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.TrumpetHealthModule
+  <MaxHealth>k__BackingField: 30
   <Health>k__BackingField: 0
 --- !u!114 &9024140818462393932
 MonoBehaviour:
@@ -10206,7 +10128,7 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 64
-  hitRange: 0.9
+  hitRange: 0.95
 --- !u!114 &550343020262417880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10222,7 +10144,7 @@ MonoBehaviour:
   visual: {fileID: 4224903547405102404}
   mouth: {fileID: 4857269707436072052}
   clips: {fileID: 11400000, guid: e652fe6e45dfdb14aad3c9c4063ea794, type: 2}
-  size: 0.65
+  size: 0.7
   length: 6
   turnSpeed: 140
   turnAroundMultiplier: 4
@@ -10314,7 +10236,7 @@ MonoBehaviour:
   angle: 100
   farSpeed: 3
   nearSpeed: 7
-  biteRange: 1.5
+  biteRange: 1.6
   bubbleSpeed: 14
   holdSoundDelay: 1.55
 --- !u!114 &2044035706728224249
@@ -10376,3 +10298,32 @@ MonoBehaviour:
   spacing: 0.8
   countPerPoint: 3
   burstSpeed: {x: 4, y: 13}
+--- !u!114 &5854552422338095256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9146436287640112452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f8de24376e52bb41b5cfa81ade6c29c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.SplitModule
+  smallPrefab: {fileID: 1488071671509037078, guid: 7dc1fed7f1b6a2444ab9b4df9f36e4ef, type: 3}
+  count: 2
+  healthRatio: 0.5
+  gap: 1.5
+--- !u!114 &7238192727064349020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9146436287640112452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8859b83635cadee4c98be89119f33fc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.ComboModule
+  chance: 0.5

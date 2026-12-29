@@ -1,10 +1,11 @@
 using _LumenLib.FsmSystem.Runtime;
+using _LumenLib.PoolingSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.States
 {
-    /// <summary>예고하며 조준 → 직선 돌진 → 후딜. 돌진 한 번에 한 번만 맞는다.</summary>
+    /// <summary>예고하며 조준 → 직선 돌진 → 후딜. 돌진 한 번에 한 번만 맞는다. 지나간 자리에는 불이 남는다.</summary>
     public class BossChargeState : BossState
     {
         private enum Phase { Warning, Charge, Recover }
@@ -16,6 +17,7 @@ namespace Members.PSW._01.Code.BossSystem.States
         private Phase _phase;
         private float _phaseEndTime;
         private bool _hasHit;
+        private FireTrail _fire;
 
         public BossChargeState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
@@ -67,15 +69,27 @@ namespace Members.PSW._01.Code.BossSystem.States
             SetPhase(Phase.Charge, _data.chargeTime);
             BossSfx.Stop(BossSound.TaDashPrepare, 0.05f);
             BossSfx.Play(BossSound.TaDash);
+            StartFire();
+        }
+
+        private void StartFire()
+        {
+            if (_data.firePrefab == null) return;
+
+            _fire = PoolManager.Spawn(_data.firePrefab, _move.HeadPosition, Quaternion.identity);
+            _fire.Ignite(_move.HeadPosition, _data.fireDamage);
         }
 
         private void UpdateCharge()
         {
+            if (_fire != null) _fire.ExtendTo(_move.HeadPosition);
+
             if (!_hasHit)
                 _hasHit = _attack.TryAttack(_move.HeadPosition, _data.damage, PlayHit);
 
             if (Time.time < _phaseEndTime) return;
 
+            _fire = null;
             _move.SpeedMultiplier = _data.recoverSpeed;
             _move.WiggleMultiplier = 1f;
             SetPhase(Phase.Recover, _data.recoverTime);
@@ -92,6 +106,7 @@ namespace Members.PSW._01.Code.BossSystem.States
         // 그로기나 사망으로 중간에 끊겨도 원래 상태로 돌려놓는다
         public override void Exit()
         {
+            _fire = null;
             _warning.Stop();
             BossSfx.Stop(BossSound.TaDashPrepare);
             _move.SpeedMultiplier = 1f;

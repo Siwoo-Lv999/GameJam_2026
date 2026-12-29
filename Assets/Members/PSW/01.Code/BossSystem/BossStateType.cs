@@ -8,6 +8,8 @@ namespace Members.PSW._01.Code.BossSystem
         Stab = 13, Sweep = 14, Block = 15, Radial = 16,
         Grab = 17, Join = 18, PhaseShift = 19,
         Infect = 20, Appear = 21,
-        Stomp = 22, Leap = 23, Flip = 24
+        Stomp = 22, Leap = 23, Flip = 24,
+        SegmentShoot = 25,
+        Rush = 26, Blind = 27, Rest = 28
     }
 }

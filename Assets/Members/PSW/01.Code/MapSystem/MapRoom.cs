@@ -16,6 +16,8 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>몇 번째 구역의 방인지</summary>
         public int Zone { get; }
         public List<MapLink> Links { get; } = new();
+        /// <summary>양자 포탈도 있는 휴식방인지. 구역마다 하나씩 있다</summary>
+        public bool HasPortal { get; set; }
 
         public bool IsBossRoom => Type is RoomType.Boss or RoomType.FinalBoss;
 

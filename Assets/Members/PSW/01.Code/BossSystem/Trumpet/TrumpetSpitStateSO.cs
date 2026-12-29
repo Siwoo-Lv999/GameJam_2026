@@ -21,6 +21,12 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         public Vector2 flightTime = new(0.8f, 1.5f);
         public int damage = 1;
 
+        [Header("투사체 분열")]
+        [Tooltip("날아가는 도중에 나뉘는 수. 1이면 나뉘지 않는다")]
+        [Min(1)] public int splitCount = 1;
+        [Tooltip("나뉜 방울이 떨어지는 자리 사이의 간격")]
+        public float splitSpacing = 2.3f;
+
         [Header("후딜")]
         public float recoverTime = 0.5f;
     }

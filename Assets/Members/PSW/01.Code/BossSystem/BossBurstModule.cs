@@ -26,6 +26,7 @@ namespace Members.PSW._01.Code.BossSystem
 
         // 살점이 모두 바깥쪽으로만 나가면 고리처럼 보이므로 방향을 이만큼 흩는다
         private const float SpreadAngle = 50f;
+        private const float CountPerArea = 8f;
 
         private readonly List<Vector2> _bodyPoints = new();
         private readonly List<Vector2> _points = new();
@@ -78,6 +79,22 @@ namespace Members.PSW._01.Code.BossSystem
                     Emit(point, spread * outward.normalized, burstSpeed);
                 }
             }
+        }
+
+        /// <summary>보스는 그대로 두고 한 곳만 터뜨린다. 딸린 몸이 터질 때 쓴다.</summary>
+        public void BurstAt(Vector2 center, float radius)
+        {
+            BossBurst burst = PoolManager.Spawn(burstPrefab, center, Quaternion.identity);
+            int count = Mathf.CeilToInt(radius * radius * CountPerArea);
+
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 offset = Random.insideUnitCircle;
+                burst.Emit(center + offset * (radius * 0.5f), offset.normalized * Random.Range(burstSpeed.x, burstSpeed.y),
+                    colors[Random.Range(0, colors.Length)]);
+            }
+
+            burst.Finish();
         }
 
         private void Update()

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>플레이어가 들어오면 문을 닫고, 방 가운데까지 오면 보스를 부른다. 보스가 죽으면 문을 연다. 최종 보스방은 재단에서 불러야 보스가 나온다.</summary>
+    /// <summary>플레이어가 들어오면 문을 닫고, 방 가운데까지 오면 보스를 부른다. 이미 본 보스는 바로 부른다. 보스가 죽으면 문을 연다. 최종 보스방은 재단에서 불러야 보스가 나온다.</summary>
     public class BossRoom : MonoBehaviour
     {
         // 문이 플레이어 몸 위에서 닫히지 않도록 이만큼 들어온 뒤에 시작한다
@@ -14,13 +14,17 @@ namespace Members.PSW._01.Code.MapSystem
         private const float CenterDistance = 1.5f;
 
         public event Action OnCleared;
+        /// <summary>보스 등장 연출이 시작될 때 이 방을 알린다</summary>
+        public event Action<BossRoom> OnIntroPlayed;
 
         public bool IsCleared { get; private set; }
         public Rect Inside => inside;
         /// <summary>여기서 나오는 보스의 체력에 곱하는 값</summary>
         public float HealthScale { get; set; } = 1f;
-        /// <summary>보스가 나올 때 보여 줄 연출. 없으면 바로 싸운다</summary>
+        /// <summary>보스가 나올 때 보여 줄 연출. 없으면 들어오자마자 바로 싸운다</summary>
         public BossIntro IntroPrefab { get; set; }
+        /// <summary>여기서 나오는 보스의 프리팹 이름</summary>
+        public string BossName => bossPrefab != null ? bossPrefab.name : string.Empty;
         /// <summary>문 바깥쪽 바로 앞</summary>
         public Vector2 Entrance
         {
@@ -83,7 +87,8 @@ namespace Members.PSW._01.Code.MapSystem
         {
             bool isFromLeft = player.position.x < inside.center.x;
             float side = isFromLeft ? 1f : -1f;
-            while ((inside.center.x - player.position.x) * side > CenterDistance)
+            // 가운데까지 기다리는 것도 연출이라, 연출이 없으면 기다리지 않는다
+            while (IntroPrefab != null && (inside.center.x - player.position.x) * side > CenterDistance)
                 yield return null;
 
             // 들어온 쪽의 반대편 위쪽에서 나온다
@@ -115,7 +120,9 @@ namespace Members.PSW._01.Code.MapSystem
             _bossGroup = boss.Group;
             _bossGroup.OnDefeated += Clear;
 
-            if (IntroPrefab != null) Instantiate(IntroPrefab, transform).Play(boss);
+            if (IntroPrefab == null) return;
+            Instantiate(IntroPrefab, transform).Play(boss);
+            OnIntroPlayed?.Invoke(this);
         }
 
         private void Clear()

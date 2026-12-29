@@ -20,9 +20,11 @@ MonoBehaviour:
   warningColor: {r: 0.4, g: 1, b: 0.2, a: 1}
   volleyCount: 2
   volleyInterval: 0.6
-  projectileCount: 5
-  spacing: 2.6
+  projectileCount: 3
+  spacing: 7
   gravity: 20
   flightTime: {x: 0.8, y: 1.5}
   damage: 1
+  splitCount: 3
+  splitSpacing: 2.3
   recoverTime: 0.5

@@ -18,6 +18,11 @@ namespace Members.PSW._01.Code.BossSystem
         public float chargeSpeed = 4f;
         public int damage = 1;
 
+        [Header("남는 불")]
+        [Tooltip("돌진한 자리에 남는 불. 비워두면 남기지 않는다")]
+        public FireTrail firePrefab;
+        public int fireDamage = 1;
+
         [Header("후딜")]
         public float recoverTime = 0.6f;
         public float recoverSpeed = 0.3f;

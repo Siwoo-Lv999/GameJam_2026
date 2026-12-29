@@ -27,7 +27,7 @@ namespace Members.PSW._01.Code.MapSystem
     public class MapGenerator : MonoBehaviour
     {
         /// <summary>같은 시드에서 다른 맵이 나오게 생성 코드나 설정을 바꾸면 올린다. 예전 저장은 버려진다.</summary>
-        public const int Version = 3;
+        public const int Version = 4;
 
         [SerializeField] private MapSettingsSO settings;
         [Tooltip("첫 구역에 입구와 최종 보스방이 있고, 나머지 구역에는 보스방이 하나씩 있다")]
@@ -47,7 +47,7 @@ namespace Members.PSW._01.Code.MapSystem
         [SerializeField] private GameObject restPrefab;
         [Tooltip("막다른 곁길 끝에 놓는다. 비우면 놓지 않는다")]
         [SerializeField] private SporePod podPrefab;
-        [Tooltip("구역마다 방 하나와 지상에 놓는다. 비우면 놓지 않는다")]
+        [Tooltip("구역마다 휴식방 하나와 지상에 놓는다. 비우면 놓지 않는다")]
         [SerializeField] private QuantumPortal portalPrefab;
         [SerializeField] private Color surfacePortalColor = new(0.8f, 0.95f, 1f);
 
@@ -57,7 +57,6 @@ namespace Members.PSW._01.Code.MapSystem
         [SerializeField, HideInInspector] private List<BossRoom> bossRooms = new();
         [SerializeField, HideInInspector] private BossRoom finalRoom;
         [SerializeField, HideInInspector] private OrbAltar altar;
-        [SerializeField, HideInInspector] private List<BossSeal> seals = new();
         [SerializeField, HideInInspector] private List<QuantumPortal> portals = new();
         [SerializeField, HideInInspector] private List<MapArea> areas = new();
 
@@ -92,8 +91,6 @@ namespace Members.PSW._01.Code.MapSystem
         private MapLayout _layout;
         private MapTerrain _terrain;
         private MapSaveData _save;
-        // 봉인 목표와 그에 딸린 물건이 놓인 자리. 포탈과 포자 주머니가 피한다
-        private readonly List<Vector2> _sealSpots = new();
         private RestPoint[] _restPoints;
         private EnemySpawner _enemySpawner;
 
@@ -103,8 +100,9 @@ namespace Members.PSW._01.Code.MapSystem
             PlaceEnemies();
             RestoreProgress();
             UpdateHealthScale();
+            SetupIntros();
             foreach (BossRoom room in bossRooms.Append(finalRoom))
-                room.IntroPrefab = settings.bossIntroPrefab;
+                room.OnIntroPlayed += HandleIntroPlayed;
 
             startTrigger.OnEntered += StartGame;
             finalRoom.OnCleared += HandleGameCleared;
@@ -112,8 +110,6 @@ namespace Members.PSW._01.Code.MapSystem
             altar.OnSummoned += finalRoom.Summon;
             foreach (BossRoom room in bossRooms)
                 room.OnCleared += HandleBossCleared;
-            foreach (BossSeal seal in seals)
-                seal.OnProgress += HandleSealProgress;
             foreach (QuantumPortal portal in portals)
                 portal.OnVisited += HandlePortalVisited;
             for (int i = 0; i < _restPoints.Length; i++)
@@ -121,6 +117,20 @@ namespace Members.PSW._01.Code.MapSystem
                 int index = i;
                 _restPoints[i].OnRested += () => HandleRested(index);
             }
+        }
+
+        // 이미 본 보스는 연출 없이 바로 싸운다
+        private void SetupIntros()
+        {
+            foreach (BossRoom room in bossRooms.Append(finalRoom))
+                room.IntroPrefab = _save.seenBosses.Contains(room.BossName) ? null : settings.bossIntroPrefab;
+        }
+
+        private void HandleIntroPlayed(BossRoom room)
+        {
+            _save.seenBosses.Add(room.BossName);
+            saveManager.Save(_save);
+            SetupIntros();
         }
 
         private void Update()
@@ -174,9 +184,6 @@ namespace Members.PSW._01.Code.MapSystem
                 if (!_save.isFinalBossCleared) altar.RestoreOrb(index);
             }
 
-            foreach (BossSeal seal in seals)
-                seal.Restore(_save.brokenSeals.Where(broken => broken.zone == seal.Zone).Select(broken => broken.index).ToList());
-
             foreach (int index in _save.visitedPortals)
                 if (index >= 0 && index < portals.Count) portals[index].RestoreVisited();
 
@@ -203,8 +210,6 @@ namespace Members.PSW._01.Code.MapSystem
 
             IEnumerable<Vector2> known = portals.Where(portal => _save.visitedPortals.Contains(portals.IndexOf(portal)))
                 .Select(portal => (Vector2)portal.transform.position)
-                .Concat(seals.SelectMany(seal => seal.Targets).Where(target => target.IsBroken)
-                    .Select(target => (Vector2)target.transform.position))
                 .Concat(bossRooms.Where(room => room.IsCleared).Select(room => room.Inside.center));
             if (_save.restIndex >= 0 && _save.restIndex < _restPoints.Length)
                 known = known.Append(_restPoints[_save.restIndex].transform.position);
@@ -298,8 +303,6 @@ namespace Members.PSW._01.Code.MapSystem
             tilemap.ClearAllTiles();
             surfaceTilemap.ClearAllTiles();
             bossRooms.Clear();
-            seals.Clear();
-            _sealSpots.Clear();
             portals.Clear();
             areas.Clear();
             if (HasMap)
@@ -329,8 +332,7 @@ namespace Members.PSW._01.Code.MapSystem
             CreateEnemySpawner();
             foreach (MapRoom room in _layout.Rooms)
                 CreateContents(room);
-            CreateSeals();
-            CreatePortals();
+            CreateSurfacePortal();
             CreatePods();
             // 저장된 휴식 지점 번호가 밀리지 않게 맨 뒤에 둔다
             Spawn(restPrefab, _terrain.SurfaceRest, map);
@@ -392,7 +394,8 @@ namespace Members.PSW._01.Code.MapSystem
             switch (room.Type)
             {
                 case RoomType.Rest:
-                    Spawn(restPrefab, MapTerrain.GetCellFloor(room.Cells.position), parent);
+                    Spawn(restPrefab, MapTerrain.GetRestSpot(room), parent);
+                    if (room.HasPortal) CreatePortal(room, parent);
                     break;
                 case RoomType.Boss:
                     bossRooms.Add(CreateBossRoom(room, parent));
@@ -422,172 +425,27 @@ namespace Members.PSW._01.Code.MapSystem
                 .GetComponent<OrbAltar>();
         }
 
-        #region Seal
-
-        // 보스방은 막다른 방이라 그 구역의 일반 방은 모두 보스방을 지나지 않고 갈 수 있다
-        private void CreateSeals()
-        {
-            foreach (MapRoom room in _layout.Rooms)
-            {
-                MapZone zone = zones[room.Zone];
-                if (room.Type != RoomType.Boss || zone.sealPrefab == null) continue;
-
-                Transform parent = new GameObject($"{zone.name} Seal").transform;
-                parent.SetParent(map, false);
-
-                Rect door = MapTerrain.GetDoor(room.Links[0]);
-                BossSeal seal = Spawn(zone.sealPrefab.gameObject, new Vector2(door.center.x, door.yMin), parent).GetComponent<BossSeal>();
-                BossRoom bossRoom = bossRooms.Find(other => other.Inside == MapTerrain.GetInside(room));
-                seal.Setup(room.Zone, bossRoom, CreateSealTargets(room, seal.TargetCount, parent));
-                seals.Add(seal);
-            }
-        }
-
-        /// <summary>보스방과 서로에게서 먼 방을 골라 하나씩 놓는다. 막다른 방을 먼저 쓴다.</summary>
-        private SealTarget[] CreateSealTargets(MapRoom bossRoom, int count, Transform parent)
-        {
-            // 방 사이의 거리보다 늘 크다
-            const float poolScore = 100f;
-
-            // 봉인을 바꿔도 적과 장식 위치가 달라지지 않게 난수를 따로 쓴다
-            System.Random random = new(zones[bossRoom.Zone].seed / 2 + 1);
-            List<RectInt> usedPools = new();
-            List<MapRoom> rooms = _layout.Rooms.Where(room => room.Zone == bossRoom.Zone && CanHoldSeal(room)).ToList();
-            MapZone zone = zones[bossRoom.Zone];
-            List<Vector2> used = new() { bossRoom.Cells.center };
-            List<SealTarget> targets = new();
-
-            while (targets.Count < count && rooms.Count > 0)
-            {
-                MapRoom room = rooms.OrderByDescending(GetScore).First();
-                rooms.Remove(room);
-
-                Vector2Int cell = room.Cells.position + new Vector2Int(random.Next(room.Cells.width), random.Next(room.Cells.height));
-                if (!_terrain.TryPickFloor(random, cell, 2, out Vector2 floor)) continue;
-
-                used.Add(room.Cells.center);
-                SealTarget target = Spawn(zone.sealTargetPrefab.gameObject, floor, parent).GetComponent<SealTarget>();
-                _sealSpots.Add(floor);
-                usedPools.AddRange(GetPools(room));
-                target.Connect(map, MapTerrain.GetInside(room));
-                targets.Add(target);
-                if (zone.sealHelperPrefab != null) CreateSealHelper(room, floor, zone.sealHelperPrefab, random, parent);
-            }
-
-            return targets.ToArray();
-
-            float GetScore(MapRoom room) =>
-                used.Min(center => Vector2.Distance(center, room.Cells.center)) + (room.Links.Count == 1 ? 1.5f : 0f)
-                + (zone.sealTargetPrefab.PrefersPool && GetPools(room).Any(pool => !usedPools.Contains(pool)) ? poolScore : 0f);
-
-            IEnumerable<RectInt> GetPools(MapRoom room)
-            {
-                Rect inside = MapTerrain.GetInside(room);
-                return _terrain.Pools.Where(pool => new Rect(pool.xMin, pool.y - 1f, pool.width, 3f).Overlaps(inside));
-            }
-        }
-
-        // 포탈 방은 비워 둔다
-        private bool CanHoldSeal(MapRoom room) => room.Type == RoomType.Normal
-            && !portals.Any(portal => MapTerrain.GetInside(room).Contains(portal.transform.position));
-
-        /// <summary>목표가 있는 방에서 가장 적은 방을 지나 갈 수 있는 일반 방에 놓는다. 놓을 데가 없으면 같은 방에 놓는다.</summary>
-        private void CreateSealHelper(MapRoom targetRoom, Vector2 target, GameObject prefab, System.Random random, Transform parent)
-        {
-            // 목표와 겹치지 않게 떨어뜨리는 거리
-            const float minDistance = 6f;
-
-            // 가까운 방부터 나온다. 보스방은 막다른 방이라 지나갈 일이 없다
-            List<MapRoom> reached = new() { targetRoom };
-            for (int i = 0; i < reached.Count; i++)
-                reached.AddRange(reached[i].Links
-                    .Select(link => link.A == reached[i] ? link.B : link.A)
-                    .Where(room => room.Zone == targetRoom.Zone && !reached.Contains(room))
-                    .OrderBy(_ => random.Next()).ToList());
-
-            foreach (MapRoom room in reached.Skip(1).Where(CanHoldSeal).Append(targetRoom))
-                for (int i = 0; i < 8; i++)
-                {
-                    Vector2Int cell = room.Cells.position + new Vector2Int(random.Next(room.Cells.width), random.Next(room.Cells.height));
-                    if (!_terrain.TryPickFloor(random, cell, 2, out Vector2 floor) || Vector2.Distance(floor, target) < minDistance) continue;
-
-                    Spawn(prefab, floor, parent);
-                    _sealSpots.Add(floor);
-                    return;
-                }
-        }
-
-        private void HandleSealProgress()
-        {
-            _save.brokenSeals.Clear();
-            foreach (BossSeal seal in seals)
-                for (int i = 0; i < seal.Targets.Count; i++)
-                    if (seal.Targets[i].IsBroken)
-                        _save.brokenSeals.Add(new SealProgress { zone = seal.Zone, index = i });
-            saveManager.Save(_save);
-        }
-
-        #endregion
-
         #region Portal
 
-        /// <summary>구역마다 지나가는 길에 있는 방 하나를 포탈 방으로 바꾼다. 그 방에는 적이 나오지 않는다.</summary>
-        private void CreatePortals()
+        private void CreatePortal(MapRoom room, Transform parent)
         {
             if (portalPrefab == null) return;
-
-            Transform parent = new GameObject("Quantum Portals").transform;
-            parent.SetParent(map, false);
-
-            for (int zone = 0; zone < zones.Length; zone++)
-            {
-                if (!TryPickPortalRoom(zone, out Rect inside, out Vector2 floor))
-                {
-                    Debug.LogWarning($"'{zones[zone].name}' 구역에 포탈을 놓을 방이 없다.", this);
-                    continue;
-                }
-
-                ClearDecorations(floor);
-                QuantumPortal portal = Spawn(portalPrefab.gameObject, floor, parent).GetComponent<QuantumPortal>();
-                portal.Setup(zones[zone].glowColor, inside);
-                portals.Add(portal);
-            }
-
-            // 저장된 포탈 번호가 밀리지 않게 맨 뒤에 둔다
-            CreateSurfacePortal(parent);
+            SpawnPortal(MapTerrain.GetPortalSpot(room), parent).Setup(zones[room.Zone].glowColor, MapTerrain.GetInside(room));
         }
 
-        private void CreateSurfacePortal(Transform parent)
+        // 저장된 포탈 번호가 밀리지 않게 구역의 포탈을 모두 만든 뒤에 부른다
+        private void CreateSurfacePortal()
         {
-            Vector2 floor = _terrain.SurfacePortal;
+            if (portalPrefab == null) return;
+            SpawnPortal(_terrain.SurfacePortal, map).Setup(surfacePortalColor);
+        }
+
+        private QuantumPortal SpawnPortal(Vector2 floor, Transform parent)
+        {
             ClearDecorations(floor);
             QuantumPortal portal = Spawn(portalPrefab.gameObject, floor, parent).GetComponent<QuantumPortal>();
-            portal.Setup(surfacePortalColor);
             portals.Add(portal);
-        }
-
-        private bool TryPickPortalRoom(int zone, out Rect inside, out Vector2 floor)
-        {
-            // 포탈을 바꿔도 적과 봉인 위치가 달라지지 않게 난수를 따로 쓴다
-            System.Random random = new(zones[zone].seed / 5 + 11);
-            // 막다른 방에는 포자 주머니가 있다. 한 칸짜리 방이 포탈 방으로 알아보기 쉽다
-            IEnumerable<MapRoom> rooms = _layout.Rooms
-                .Where(room => room.Zone == zone && room.Type == RoomType.Normal && room.Links.Count > 1)
-                .OrderBy(room => room.Cells.width * room.Cells.height).ThenBy(_ => random.Next());
-
-            foreach (MapRoom room in rooms)
-            {
-                Rect area = MapTerrain.GetInside(room);
-                if (_sealSpots.Any(spot => area.Contains(spot))) continue;
-
-                inside = area;
-                foreach (Vector2Int cell in room.Cells.allPositionsWithin)
-                    if (_terrain.TryFindOpenFloor(cell, 2, 6, out floor)) return true;
-            }
-
-            inside = default;
-            floor = default;
-            return false;
+            return portal;
         }
 
         // 바닥 장식이 포탈을 가리지 않게 치운다
@@ -621,7 +479,7 @@ namespace Members.PSW._01.Code.MapSystem
 
             Transform parent = new GameObject("Spore Pods").transform;
             parent.SetParent(map, false);
-            // 주머니를 바꿔도 적과 봉인 위치가 달라지지 않게 난수를 따로 쓴다
+            // 주머니를 바꿔도 다른 것의 위치가 달라지지 않게 난수를 따로 쓴다
             System.Random[] randoms = zones.Select(zone => new System.Random(zone.seed / 3 + 7)).ToArray();
 
             foreach (MapRoom room in _layout.Rooms)
@@ -644,9 +502,8 @@ namespace Members.PSW._01.Code.MapSystem
                 for (int i = 0; i < 6; i++)
                 {
                     if (!_terrain.TryPickFloor(random, cell, 1, out Vector2 floor)) break;
-                    // 물웅덩이 바닥과 봉인 목표 옆은 피한다
+                    // 물웅덩이 바닥은 피한다
                     if (floor.y < MapTerrain.GetCellFloor(cell).y - 0.1f) continue;
-                    if (_sealSpots.Any(spot => Vector2.Distance(spot, floor) < 5f)) continue;
 
                     float distance = Vector2.Distance(entry, floor);
                     if (distance <= bestDistance) continue;
@@ -737,7 +594,7 @@ namespace Members.PSW._01.Code.MapSystem
             System.Random random = new();
             foreach (MapArea area in areas)
             {
-                if (area.type != RoomType.Normal || portals.Any(portal => area.inside.Contains(portal.transform.position))) continue;
+                if (area.type != RoomType.Normal) continue;
 
                 foreach (Vector2Int cell in MapTerrain.GetCells(area.inside).allPositionsWithin)
                     PlaceEnemies(spawner, cell, zones[area.zone], random);

@@ -18,6 +18,7 @@ MonoBehaviour:
   assetIndex: 2
   animHash: {fileID: 0}
   readyTime: 0.75
+  comboReadyTime: 0.35
   speed: 18
   distance: 18
   recoverTime: 0.45

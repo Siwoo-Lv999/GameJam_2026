@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Amoeba.States
 {
-    /// <summary>체력이 바닥나면 공격을 멈추고 강제로 모인다. 가운데 아메바의 몸이 다 감싸이면 2페이즈 보스에게 넘긴다.</summary>
+    /// <summary>주변 아메바가 전부 죽으면 공격을 멈춘다. 가운데 아메바의 몸이 다 감싸이면 2페이즈 보스에게 넘긴다.</summary>
     public class AmoebaPhaseShiftState : AmoebaState
     {
         private readonly AmoebaPhaseShiftStateSO _data;

@@ -44,6 +44,12 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
         private void TryStab()
         {
             AmoebaCell petal = _colony.GetPetal(_index);
+            if (!petal.IsAlive)
+            {
+                _index = (_index + 1) % _colony.PetalCount;
+                return;
+            }
+
             if (Time.time < _nextTime || !petal.IsIdle) return;
 
             petal.GetTentacle(0).Stab(_data.stab, _boss.Target);

@@ -32,6 +32,11 @@ namespace Members.PSW._01.Code.BossSystem
         private BossSound _wallSound;
         private Action<HealthModule, Vector2> _onHit;
 
+        private AcidProjectile _splitPrefab;
+        private float _splitTime;
+        private int _splitCount;
+        private float _splitSpeed;
+
         private void Awake()
         {
             _rigid = GetComponent<Rigidbody2D>();
@@ -44,6 +49,7 @@ namespace Members.PSW._01.Code.BossSystem
         {
             _isBurst = false;
             _hasLeftGround = false;
+            _splitPrefab = null;
             visual.enabled = true;
             glow.intensity = _glowIntensity;
             splash.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -60,6 +66,28 @@ namespace Members.PSW._01.Code.BossSystem
             _rigid.linearVelocity = velocity;
         }
 
+        /// <summary>delay 뒤에 count개로 나뉜다. 나뉜 방울은 옆으로 speed씩 차이 나게 벌어진다. Shoot 다음에 부른다.</summary>
+        public void SplitAfter(float delay, int count, float speed, AcidProjectile prefab)
+        {
+            _splitTime = Time.time + delay;
+            _splitCount = count;
+            _splitSpeed = speed;
+            _splitPrefab = prefab;
+        }
+
+        private void Split()
+        {
+            for (int i = 0; i < _splitCount; i++)
+            {
+                Vector2 side = Vector2.right * ((i - (_splitCount - 1) * 0.5f) * _splitSpeed);
+
+                AcidProjectile projectile = PoolManager.Spawn(_splitPrefab, _rigid.position, transform.rotation);
+                projectile.Shoot(_rigid.linearVelocity + side, _damage, _gravity);
+            }
+
+            ReturnToPool();
+        }
+
         private void FixedUpdate()
         {
             if (_isBurst) return;
@@ -74,6 +102,10 @@ namespace Members.PSW._01.Code.BossSystem
             {
                 BossSfx.Play(_wallSound);
                 Burst();
+            }
+            else if (_splitPrefab != null && Time.time >= _splitTime)
+            {
+                Split();
             }
             else if (Time.time >= _endTime)
             {

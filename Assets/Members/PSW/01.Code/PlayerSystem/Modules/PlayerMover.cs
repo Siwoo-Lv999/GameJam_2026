@@ -2,6 +2,7 @@ using System;
 using _LumenLib.ModuleSystem;
 using _LumenLib.ServiceLocatorSystem;
 using _LumenLib.SoundSystem.Runtime;
+using Members.PSW._01.Code.PlayerSystem.States;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.PlayerSystem.Modules
@@ -44,6 +45,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private SoundClipSO airJumpSound;
 
         private const float SnapMinDistance = 0.02f;
+        // 벽을 못 만나도 이 시간이 지나면 풀린다
+        private const float MaxPushTime = 3f;
+        private const float PushLift = 0.1f;
+        private const float PushMinStep = 0.02f;
+        private const int PushStuckSteps = 3;
 
         public event Action OnAirJumped;
 
@@ -67,6 +73,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private float _reverseEnd;
         private float _airMoveLockEnd;
 
+        private float _pushSpeed;
+        private float _pushEnd;
+        private float _pushLastX;
+        private int _pushStuckCount;
+
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
@@ -88,6 +99,26 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         /// <summary>지금부터 duration초 동안 공중에서 좌우 속도를 그대로 둔다. 착지하면 바로 움직일 수 있다.</summary>
         public void LockAirMove(float duration) => _airMoveLockEnd = Time.time + duration;
+
+        /// <summary>
+        /// 벽에 막힐 때까지 옆 속도를 그대로 두고 날려 보낸다. 대시와 갈고리는 끊긴다.
+        /// 밀리는 동안 좌우 입력은 듣지 않지만, 대시나 갈고리를 새로 쓰면 풀린다.
+        /// </summary>
+        public void PushToWall(Vector2 velocity)
+        {
+            if (_player.CurrentState == PlayerState.Dead) return;
+
+            _player.ChangeState(PlayerState.Air);
+            // 걷던 중이면 바닥에 다시 붙어 버린다
+            _ground.SetWalking(false);
+            _player.Rb.position += Vector2.up * PushLift;
+            _player.Rb.linearVelocity = velocity;
+
+            _pushSpeed = velocity.x;
+            _pushEnd = Time.time + MaxPushTime;
+            _pushLastX = _player.Rb.position.x - velocity.x;
+            _pushStuckCount = 0;
+        }
 
         public void SetXMove(float dir) => MoveDirX = Mathf.Abs(dir) < 0.01f ? 0f : Mathf.Sign(dir);
 
@@ -112,6 +143,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private void OnDisable()
         {
             _wasInAir = false;
+            _pushSpeed = 0f;
             if (_ground != null) _ground.SetWalking(false);
         }
 
@@ -119,6 +151,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         {
             Vector2 velocity = _player.Rb.linearVelocity;
             bool isGround = _ground.IsGround;
+            UpdatePush();
 
             if (isGround)
             {
@@ -144,6 +177,20 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _airVelocityX = velocity.x;
 
             _player.Rb.linearVelocity = velocity;
+        }
+
+        // 몇 스텝 동안 나아가지 못하면 벽에 닿은 것이다
+        private void UpdatePush()
+        {
+            if (_pushSpeed == 0f) return;
+
+            float x = _player.Rb.position.x;
+            bool isMoved = (x - _pushLastX) * Mathf.Sign(_pushSpeed) > PushMinStep;
+            _pushStuckCount = isMoved ? 0 : _pushStuckCount + 1;
+            _pushLastX = x;
+
+            if (_pushStuckCount >= PushStuckSteps || Time.time >= _pushEnd)
+                _pushSpeed = 0f;
         }
 
         // 경사를 따라 움직인다. 중력을 주지 않아서 가만히 있어도 미끄러지지 않는다
@@ -174,6 +221,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private float GetMoveVelocity(float x)
         {
+            if (_pushSpeed != 0f) return _pushSpeed;
+
             bool isGround = _ground.IsGround;
             bool isOverspeed = Mathf.Abs(x) > MoveSpeed + 0.2f;
             bool keepMomentum = MoveDirX == Mathf.Sign(x) || (!isGround && MoveDirX == 0f);

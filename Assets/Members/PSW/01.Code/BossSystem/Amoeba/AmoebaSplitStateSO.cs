@@ -15,6 +15,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         [Tooltip("튀어나가는 동안 몸에 닿으면 맞는 시간")]
         public float hitTime = 0.4f;
         public int damage = 1;
+        [Tooltip("다 튀어나간 뒤 돌진을 시작하기까지의 시간")]
         public float recoverTime = 0.5f;
         public Color warningColor = new(1f, 0.45f, 0.4f);
     }

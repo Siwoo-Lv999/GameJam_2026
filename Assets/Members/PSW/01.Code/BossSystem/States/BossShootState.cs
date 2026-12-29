@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.States
 {
-    /// <summary>예고하며 조준 → 산성 방울을 여러 번 발사 → 후딜.</summary>
+    /// <summary>예고하며 조준 → 산성 방울을 여러 번 발사 → 후딜. 후딜 대신 바로 돌진하기도 한다.</summary>
     public class BossShootState : BossState
     {
         private enum Phase { Warning, Shoot, Recover }
@@ -65,6 +65,8 @@ namespace Members.PSW._01.Code.BossSystem.States
             _remainCount--;
 
             bool isDone = _remainCount <= 0;
+            if (isDone && TryFollowCharge(_data.chargeChance)) return;
+
             _nextTime = Time.time + (isDone ? _data.recoverTime : _data.volleyInterval);
             if (isDone)
                 _phase = Phase.Recover;

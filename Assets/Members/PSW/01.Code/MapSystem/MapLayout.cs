@@ -8,11 +8,13 @@ namespace Members.PSW._01.Code.MapSystem
     /// 어떤 방이 어디에 놓이고 어떻게 이어지는지 정한다.
     /// 첫 구역이 가운데에 있고 나머지 구역은 들어오는 구역(entryZone)의 방 하나와만 이어진다.
     /// 구역마다 입구에서 보스까지 큰길을 하나 내고, 남는 방은 곁길로 붙인다.
+    /// 휴식방은 구역마다 둘이다. 하나는 보스방 앞에 있고, 포탈이 있는 하나는 큰길 가운데의 막다른 옆방이다.
     /// 최종 보스방은 맵 입구 옆 휴식방 너머에 있다. 재단에 구슬이 모두 모여야 보스를 부를 수 있어서, 보스를 모두 잡은 뒤 왔던 길을 되돌아와야 한다.
     /// </summary>
     public class MapLayout
     {
-        private const int MaxAttempts = 500;
+        // 방이 적으면 가운데 구역이 다른 구역에 모두 닿는 배치가 드물어 넉넉히 다시 한다
+        private const int MaxAttempts = 20000;
         private const int MaxFillTries = 300;
 
         public IReadOnlyList<MapRoom> Rooms => _rooms;
@@ -88,7 +90,10 @@ namespace Members.PSW._01.Code.MapSystem
             }
 
             if (_zone != 0 && !TryAddBoss(room, RoomType.Boss)) return false;
-            if (Grow(path[path.Count / 2], RoomType.Rest, false, true) == null) return false;
+            // 병과 포탈을 나란히 놓을 자리가 있게 구멍이 뚫리지 않는 옆방으로만 둔다
+            MapRoom portalRoom = Grow(path[path.Count / 2], RoomType.Rest, false, true);
+            if (portalRoom == null) return false;
+            portalRoom.HasPortal = true;
             if (!TryFill(firstRoom + target)) return false;
 
             AddLoops(firstRoom);

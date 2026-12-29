@@ -13,5 +13,15 @@ namespace Members.PSW._01.Code.BossSystem.States
             _boss = owner.GetComponent<Boss>();
             _move = _boss.GetModule<WormMoveModule>();
         }
+
+        /// <summary>chance 확률로 바로 돌진한다. 돌진하면 true.</summary>
+        protected bool TryFollowCharge(float chance)
+        {
+            if (_boss.Target == null || Random.value >= chance) return false;
+
+            _boss.GetModule<PatternModule>().MarkUsed(BossStateType.Charge);
+            _boss.ChangeState(BossStateType.Charge);
+            return true;
+        }
     }
 }

@@ -52,7 +52,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
                 case Phase.Strike:
                     if (!_hasHit)
                         TryHit();
-                    if (Time.time >= _phaseEndTime)
+                    if (Time.time >= _phaseEndTime && !TryCombo())
                         StartRecover();
                     break;
                 case Phase.Recover:

@@ -9,7 +9,7 @@ namespace Members.PSW._01.Code.MapSystem
     {
         [Header("Rooms")]
         [Tooltip("구역 하나의 방 수. 보스방과 휴식방도 센다")]
-        public Vector2Int roomsPerZone = new(24, 26);
+        public Vector2Int roomsPerZone = new(16, 20);
         [Tooltip("구역 입구에서 보스 앞 휴식방까지의 일반 방 수. 남는 방은 곁길이 된다")]
         public Vector2Int mainPathRooms = new(7, 9);
         [Tooltip("맞닿은 일반 방끼리 지름길을 뚫을 확률")]

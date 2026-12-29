@@ -8,6 +8,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
     {
         [Tooltip("몸을 낮추고 예고하는 시간")]
         public float readyTime = 0.75f;
+        [Tooltip("내려찍기에서 바로 이어질 때 예고하는 시간")]
+        public float comboReadyTime = 0.35f;
         public float speed = 18f;
         [Tooltip("이만큼 달리거나 벽에 부딪히면 멈춘다")]
         public float distance = 18f;

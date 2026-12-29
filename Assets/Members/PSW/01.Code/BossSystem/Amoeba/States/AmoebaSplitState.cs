@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Amoeba.States
 {
-    /// <summary>움츠렸다가 주변 아메바들이 상하좌우로 튀어나간다. 튀어나가는 몸에 닿으면 맞는다.</summary>
+    /// <summary>움츠렸다가 주변 아메바들이 상하좌우로 튀어나간다. 튀어나가는 몸에 닿으면 맞고, 이어서 플레이어에게 돌진한다.</summary>
     public class AmoebaSplitState : AmoebaState
     {
         private readonly AmoebaSplitStateSO _data;
@@ -41,10 +41,10 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
             if (time < _data.hitTime)
             {
                 for (int i = 0; i < _colony.PetalCount; i++)
-                    _colony.GetPetal(i).HitBody(_data.damage);
+                    if (_colony.GetPetal(i).IsAlive) _colony.GetPetal(i).HitBody(_data.damage);
             }
             else if (time >= _data.hitTime + _data.recoverTime)
-                _boss.ChangeState(BossStateType.Idle);
+                _boss.ChangeState(BossStateType.Rush);
         }
 
         public override void Exit()

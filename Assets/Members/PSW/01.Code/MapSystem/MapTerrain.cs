@@ -30,6 +30,9 @@ namespace Members.PSW._01.Code.MapSystem
         private const int MaxHill = 4;
         private const int Headroom = 4;
 
+        // 병과 포탈이 방 가운데에서 양옆으로 떨어지는 거리. 둘 다 같은 키를 쓰므로 상호작용 범위가 겹치지 않아야 한다
+        private const float PortalRoomOffset = 4f;
+
         private const int MaxPoolDepth = 3;
         private const int MinPoolWidth = 18;
         // 물과 구멍, 물 없는 방 사이에 남기는 디딜 곳
@@ -219,9 +222,17 @@ namespace Members.PSW._01.Code.MapSystem
 
         public bool Contains(int x, int y) => Bounds.Contains(new Vector2Int(x, y));
 
-        /// <summary>휴식방 가운데 바닥. 이 둘레는 항상 평평하다.</summary>
+        /// <summary>칸 가운데의 바닥</summary>
         public static Vector2 GetCellFloor(Vector2Int cell) => new(
             cell.x * CellWidth + (CellWidth - 1) * 0.5f, GetFloor(cell) + SurfaceOffset);
+
+        /// <summary>휴식방에서 병이 놓이는 바닥. 이 둘레는 항상 평평하다. 포탈이 있으면 왼쪽으로 비켜 놓는다.</summary>
+        public static Vector2 GetRestSpot(MapRoom room) =>
+            GetCellFloor(room.Cells.position) + (room.HasPortal ? Vector2.left * PortalRoomOffset : Vector2.zero);
+
+        /// <summary>포탈이 있는 휴식방에서 포탈이 놓이는 바닥. 이 둘레는 항상 평평하다.</summary>
+        public static Vector2 GetPortalSpot(MapRoom room) =>
+            GetCellFloor(room.Cells.position) + Vector2.right * PortalRoomOffset;
 
         /// <summary>지상의 땅 표면 높이</summary>
         public float GetSurfaceHeight(int x)
@@ -250,35 +261,6 @@ namespace Members.PSW._01.Code.MapSystem
 
             position = default;
             return false;
-        }
-
-        /// <summary>칸 가운데에서 가장 가까운, 평평하고 위가 height만큼 빈 마른 땅을 찾는다.</summary>
-        public bool TryFindOpenFloor(Vector2Int cell, int halfWidth, int height, out Vector2 position)
-        {
-            int floor = GetFloor(cell);
-            int center = cell.x * CellWidth + CellWidth / 2;
-            // 옆방으로 이어지는 통로에 걸치지 않게 가운데만 본다
-            for (int i = 0; i < CellWidth - 10; i++)
-            {
-                int x = center + ((i & 1) == 0 ? i / 2 : -(i + 1) / 2);
-                int y = floor;
-                while (y < floor + MaxHill && IsSolid(x, y + 1)) y++;
-                if (!IsFlat(x, y, halfWidth) || !IsOpen(x, y, halfWidth, height)) continue;
-
-                position = new Vector2(x, y + SurfaceOffset);
-                return true;
-            }
-
-            position = default;
-            return false;
-        }
-
-        private bool IsOpen(int centerX, int y, int halfWidth, int height)
-        {
-            for (int x = centerX - halfWidth; x <= centerX + halfWidth; x++)
-                for (int up = 1; up <= height; up++)
-                    if (IsSolid(x, y + up)) return false;
-            return true;
         }
 
         private bool IsPool(int x, int floor) =>
@@ -369,7 +351,7 @@ namespace Members.PSW._01.Code.MapSystem
             foreach (Vector2Int cell in room.Cells.allPositionsWithin)
                 CarveCenter(cell);
             if (room.Type == RoomType.Rest)
-                KeepRestSpot(room.Cells.position);
+                KeepRestSpot(room);
 
             if (isBoss) return;
 
@@ -405,12 +387,14 @@ namespace Members.PSW._01.Code.MapSystem
                 Fill(new RectInt(x, GetFloor(cell) + 1, 1, 6 + Mathf.RoundToInt(Noise(x, cell.y) * 4f)), false);
         }
 
-        private void KeepRestSpot(Vector2Int cell)
+        private void KeepRestSpot(MapRoom room)
         {
-            int center = cell.x * CellWidth + CellWidth / 2;
-            int floor = GetFloor(cell);
-            for (int x = center - 4; x < center + 4; x++)
-                for (int y = floor + 1; y <= floor + 5; y++)
+            int center = room.Cells.x * CellWidth + CellWidth / 2;
+            int floor = GetFloor(room.Cells.position);
+            int halfWidth = room.HasPortal ? 8 : 4;
+            int height = room.HasPortal ? 6 : 5;
+            for (int x = center - halfWidth; x < center + halfWidth; x++)
+                for (int y = floor + 1; y <= floor + height; y++)
                     Keep(x, y);
         }
 

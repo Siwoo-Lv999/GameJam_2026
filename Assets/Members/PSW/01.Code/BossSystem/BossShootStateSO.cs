@@ -28,5 +28,9 @@ namespace Members.PSW._01.Code.BossSystem
 
         [Header("후딜")]
         public float recoverTime = 0.6f;
+
+        [Header("연계")]
+        [Tooltip("끝난 직후 후딜 없이 바로 돌진할 확률")]
+        [Range(0f, 1f)] public float chargeChance = 0.5f;
     }
 }
