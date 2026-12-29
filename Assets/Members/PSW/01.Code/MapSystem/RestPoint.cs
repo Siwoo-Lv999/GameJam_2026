@@ -57,10 +57,11 @@ namespace Members.PSW._01.Code.MapSystem
             if (!_player.TryGetComponent(out HealthModule health) || health.IsDead) return;
 
             _isResting = true;
-            _player.ChangeState(PlayerState.Rest);
-            // 나올 때 병 앞에 서 있도록 가로 위치만 맞춘다
+            // 나올 때 병 앞 바닥에 서 있도록 옮긴다. 비탈에서 눌러도 땅에 파묻히지 않는다
             Vector3 position = _player.transform.position;
-            _player.transform.position = new Vector3(transform.position.x, position.y, position.z);
+            float footOffset = position.y - _player.GetComponent<Collider2D>().bounds.min.y;
+            _player.transform.position = new Vector3(transform.position.x, transform.position.y + footOffset, position.z);
+            _player.ChangeState(PlayerState.Rest);
             ShowSleeping(true);
 
             health.Heal(health.MaxHealth);

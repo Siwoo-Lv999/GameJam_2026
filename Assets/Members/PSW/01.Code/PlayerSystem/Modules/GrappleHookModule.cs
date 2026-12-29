@@ -24,7 +24,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [Tooltip("고리와 적에게 적용하는 조준 보정 반지름")]
         [SerializeField] private float aimRadius = 0.35f;
         [SerializeField] private float fireBufferTime = 0.13f;
-        [Tooltip("쏜 뒤 버튼을 뗀 순간부터 다시 쏠 수 있을 때까지의 시간. 기습에 성공하면 바로 풀린다")]
+        [Tooltip("쏜 뒤 버튼을 뗀 순간부터 다시 쏠 수 있을 때까지의 시간. 기습에 성공하거나 적을 처치하면 바로 풀린다")]
         [SerializeField] private float cooldown = 1f;
 
         [Header("Swing")]

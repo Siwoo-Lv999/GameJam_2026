@@ -1,0 +1,116 @@
+using System.Collections.Generic;
+using _LumenLib.ModuleSystem;
+using Members.PSW._01.Code.CombatSystem;
+using UnityEngine;
+
+namespace Members.PSW._01.Code.BossSystem.Hydra
+{
+    /// <summary>방 안 바닥과 발판에 발광 버섯을 키운다. 전부 부서지면 잠시 뒤에 다시 자란다.</summary>
+    public class MushroomModule : MonoModule
+    {
+        [SerializeField] private GlowMushroom mushroomPrefab;
+        [SerializeField, Min(1)] private int count = 3;
+        [Tooltip("버섯이 전부 부서진 뒤 다시 자라기까지의 시간. 이 동안 히드라가 재생하지 못한다")]
+        [SerializeField] private float growInterval = 12f;
+
+        [Header("Place")]
+        [Tooltip("버섯끼리, 그리고 히드라와의 최소 거리")]
+        [SerializeField] private float minDistance = 3.5f;
+        [Tooltip("방 크기를 모를 때 히드라 양옆으로 찾는 범위")]
+        [SerializeField] private Vector2 searchSize = new(12f, 10f);
+        [SerializeField] private LayerMask whatIsGround;
+
+        private const int SearchCount = 60;
+
+        /// <summary>버섯이 하나라도 살아 있는지</summary>
+        public bool HasMushroom => _mushrooms.Count > 0;
+
+        private readonly List<GlowMushroom> _mushrooms = new();
+        private HydraBodyModule _body;
+        private HealthModule _health;
+        private float _nextGrowTime;
+
+        public override void Initialize(ModuleOwner owner)
+        {
+            base.Initialize(owner);
+
+            _body = owner.GetModule<HydraBodyModule>();
+            _health = owner.GetComponent<HealthModule>();
+            _health.OnDead += WitherAll;
+        }
+
+        private void OnDestroy()
+        {
+            if (_health != null)
+                _health.OnDead -= WitherAll;
+            foreach (GlowMushroom mushroom in _mushrooms)
+                if (mushroom != null) mushroom.OnBroken -= HandleBroken;
+        }
+
+        private void Update()
+        {
+            if (!_health.IsDead && !HasMushroom && Time.time >= _nextGrowTime)
+                Grow();
+        }
+
+        private void Grow()
+        {
+            _nextGrowTime = Time.time + growInterval;
+
+            for (int i = 0; i < SearchCount && _mushrooms.Count < count; i++)
+            {
+                if (!TryFindGround(out Vector2 point)) continue;
+
+                GlowMushroom mushroom = Instantiate(mushroomPrefab, point, Quaternion.identity, transform.parent);
+                mushroom.OnBroken += HandleBroken;
+                _mushrooms.Add(mushroom);
+            }
+        }
+
+        private void HandleBroken(GlowMushroom mushroom)
+        {
+            mushroom.OnBroken -= HandleBroken;
+            _mushrooms.Remove(mushroom);
+            _nextGrowTime = Time.time + growInterval;
+        }
+
+        private void WitherAll()
+        {
+            foreach (GlowMushroom mushroom in _mushrooms)
+            {
+                mushroom.OnBroken -= HandleBroken;
+                mushroom.Wither();
+            }
+
+            _mushrooms.Clear();
+        }
+
+        private bool TryFindGround(out Vector2 point)
+        {
+            Rect area = GetArea();
+            Vector2 origin = new(Random.Range(area.xMin + 1f, area.xMax - 1f), Random.Range(area.yMin + 1f, area.yMax));
+            RaycastHit2D hit = Physics2D.Raycast(origin, Vector2.down, area.height + 1f, whatIsGround);
+            point = hit.point;
+
+            // 거리가 0이면 땅속에서 쏜 것이다. 비탈에는 심지 않는다
+            if (!hit || hit.distance < 0.1f || hit.normal.y < 0.95f) return false;
+            if (Vector2.Distance(point, _body.FootPosition) < minDistance) return false;
+
+            foreach (GlowMushroom mushroom in _mushrooms)
+                if (Vector2.Distance(point, mushroom.transform.position) < minDistance) return false;
+
+            return true;
+        }
+
+        private Rect GetArea()
+        {
+            Rect area = _body.MoveArea;
+            if (area.width > 0f && area.height > 0f) return area;
+
+            // 벽 너머에 심지 않게 벽까지만 찾는다
+            float bottom = _body.FootPosition.y;
+            return Rect.MinMaxRect(_body.GetSidePoint(-1f, searchSize.x).x, bottom,
+                _body.GetSidePoint(1f, searchSize.x).x, bottom + searchSize.y);
+        }
+    }
+}
