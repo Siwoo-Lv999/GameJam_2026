@@ -11,6 +11,7 @@ namespace Members.PSW._01.Code.MapSystem
         public string name;
         public TileBase tile;
         public GameObject bossPrefab;
+        public GameObject[] flyingElites;
         [Tooltip("보스방 입구를 막는 봉인. 비우면 처음부터 열려 있다. 첫 구역에는 쓰지 않는다")]
         public BossSeal sealPrefab;
         [Tooltip("봉인을 푸는 목표. 구역 곳곳에 흩어 놓는다")]

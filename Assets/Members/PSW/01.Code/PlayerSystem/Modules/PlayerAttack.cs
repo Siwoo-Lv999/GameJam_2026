@@ -75,6 +75,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private readonly List<Vector2> _hitPoints = new();
         private float _dashUntil = -1f, _hookUntil = -1f;
         private float _power;
+        private bool _killedEnemy;
         private int _slashDamage;
         private float _slashReach;
         private Vector3 _slashScale;
@@ -86,7 +87,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private void Impact(HealthModule target, Vector2 point)
         {
             if (target.TryGetComponent(out EnemyFeedbackModule enemy))
+            {
                 enemy.Impact(point, _direction, _power);
+                _killedEnemy |= target.IsDead;
+            }
             else
                 CombatParticles.Instance.Splash(point, _direction, Color.cyan, 8);
 
@@ -220,6 +224,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             // 맞고 죽으면 콜라이더가 꺼지므로 때리기 전에 찾아 둔다
             FindHitPoints(center);
+            _killedEnemy = false;
             _hasHit = _attack.TryAttack(center, _slashDamage, _onHit);
             if (!_hasHit) return;
 
@@ -267,16 +272,16 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             foreach (Vector2 point in _hitPoints)
                 _feedback.PlaySplash(point, _direction, isAmbush);
 
-            if (!isAmbush)
+            if (isAmbush)
             {
-                _feedback.PlayHit(_direction, _power);
-                return;
+                // 게임이 멈춘 동안 가장 큰 그림이 보이게 한다
+                _effectAge = Mathf.Max(_effectAge, effectTime * PeakProgress);
+                UpdateEffect();
             }
 
-            // 게임이 멈춘 동안 가장 큰 그림이 보이게 한다
-            _effectAge = Mathf.Max(_effectAge, effectTime * PeakProgress);
-            UpdateEffect();
-            _feedback.PlayAmbush(_direction);
+            if (_killedEnemy) _feedback.PlayKill(_direction, _power, isAmbush);
+            else if (isAmbush) _feedback.PlayAmbush(_direction);
+            else _feedback.PlayHit(_direction, _power);
         }
 
         private void StartEffect()
