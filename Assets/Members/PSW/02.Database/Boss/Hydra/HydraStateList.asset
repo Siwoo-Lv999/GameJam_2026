@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f72609441d21146947955d78de057d, type: 3}
+  m_Name: HydraStateList
+  m_EditorClassIdentifier: LumenLib.FsmSystem.Runtime::_LumenLib.FsmSystem.Runtime.StateListSO
+  generatePath: 
+  enumName: BossStateType
+  states:
+  - {fileID: 11400000, guid: 7dcf977519bf6f74d9f3f41e1b9d39d2, type: 2}
+  - {fileID: 11400000, guid: d1b62eebd1d303d46bd731a0faaff72f, type: 2}
+  - {fileID: 11400000, guid: fc6183faef6426445b970e29ec376d5b, type: 2}
+  - {fileID: 11400000, guid: d218fc51042769e4b805ceff38bf0dff, type: 2}
+  - {fileID: 11400000, guid: d901a400cd4f5934787e710fa4f1ca3c, type: 2}
+  - {fileID: 11400000, guid: 70c86014290eeb14296ed1ed9e56db61, type: 2}

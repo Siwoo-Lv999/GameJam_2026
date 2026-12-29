@@ -13,6 +13,7 @@ namespace Members.PSW._01.Code.MapSystem
         public event Action OnCleared;
 
         public bool IsCleared { get; private set; }
+        public Rect Inside => inside;
 
         // 맵을 만들 때 채워져 씬에 저장된다
         [SerializeField] private GameObject bossPrefab;

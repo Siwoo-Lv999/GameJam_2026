@@ -1,0 +1,310 @@
+using Members.PSW._01.Code.CombatSystem;
+using UnityEngine;
+
+namespace Members.PSW._01.Code.BossSystem.Hydra
+{
+    /// <summary>
+    /// 히드라의 촉수 하나. 끝이 갈 곳만 정하면 나머지 마디는 IK가 따라온다.
+    /// 공격 상태는 Stab이나 Sweep을 부르기만 하고, 예고부터 돌아오기까지는 촉수가 알아서 한다.
+    /// </summary>
+    public class HydraTentacle : MonoBehaviour
+    {
+        private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, Retract, Limp }
+
+        [Header("Shape")]
+        [Tooltip("촉수 그림을 마디를 따라 입히는 선. 그림의 왼쪽이 뿌리, 오른쪽이 끝")]
+        [SerializeField] private LineRenderer line;
+        [Tooltip("찌를 곳을 미리 보여 주는 선")]
+        [SerializeField] private LineRenderer aimLine;
+        [SerializeField, Range(0f, 120f)] private float maxBend = 40f;
+
+        [Header("Idle")]
+        [Tooltip("쉴 때 뻗는 방향. 0은 위, 양수는 왼쪽")]
+        [SerializeField] private float restAngle;
+        [SerializeField] private float restLength = 4f;
+        [SerializeField] private float swayAngle = 14f;
+        [SerializeField] private float swaySpeed = 1.3f;
+        [SerializeField] private float waveAmount = 1.2f;
+
+        [Header("Attack")]
+        [SerializeField] private float maxLength = 16f;
+        [SerializeField] private float hitRadius = 0.25f;
+        [SerializeField] private Color warningColor = new(1f, 0.35f, 0.3f);
+        [SerializeField] private LayerMask whatIsTarget;
+        [SerializeField] private LayerMask whatIsGround;
+
+        private const int PointCount = 24;
+        private const float AimLength = 1.8f;
+        // 죽으면 몸이 주저앉으므로 바닥을 뚫지 않게 오그라든다
+        private const float LimpLength = 2.4f;
+        private const float BlinkInterval = 0.08f;
+
+        public bool IsIdle => _phase == Phase.Idle;
+        public float MaxLength => maxLength;
+        public Vector2 RestDirection => GetDirection(restAngle);
+
+        private readonly Vector3[] _linePoints = new Vector3[PointCount];
+
+        private IkChain _chain;
+        private Phase _phase;
+        private float _phaseEndTime;
+        private float _length;
+        private float _seed;
+        private float _lineWidth;
+        private float _widthScale = 1f;
+        private Color _color;
+        private Color _tint = Color.white;
+
+        private Vector2 _tipPosition;
+        private Vector2 _aimPoint;
+        private Vector2 _strikePoint;
+        private Transform _target;
+        private TentacleStab _stab;
+
+        private TentacleSweep _sweep;
+        private Vector2 _sweepStart;
+        private Vector2 _sweepEnd;
+
+        private Vector2 Root => transform.position;
+
+        private void Awake()
+        {
+            _chain = new IkChain(PointCount, maxBend);
+            _color = line.startColor;
+            _lineWidth = line.widthMultiplier;
+            _seed = restAngle * 0.1f;
+            _length = restLength;
+            ResetPose();
+            line.positionCount = PointCount;
+            aimLine.positionCount = 2;
+            aimLine.enabled = false;
+        }
+
+        #region Command
+
+        /// <summary>몸이 순간이동했을 때 촉수가 옛 자리에서 끌려오지 않게 한다.</summary>
+        public void ResetPose()
+        {
+            _tipPosition = GetRestPoint();
+            _chain.Reset(Root, _tipPosition);
+        }
+
+        /// <summary>대상을 따라가며 조준하다가 찌른다.</summary>
+        public void Stab(TentacleStab stab, Transform target)
+        {
+            _target = target;
+            Stab(stab, target.position);
+        }
+
+        /// <summary>정해진 곳을 찌른다.</summary>
+        public void Stab(TentacleStab stab, Vector2 point)
+        {
+            _stab = stab;
+            _aimPoint = point;
+            SetPhase(Phase.Aim, stab.aimTime);
+        }
+
+        /// <summary>start에서 바닥을 스치며 end까지 휩쓴다. 두 점은 바닥 높이로 넣는다.</summary>
+        public void Sweep(TentacleSweep sweep, Vector2 start, Vector2 end)
+        {
+            _sweep = sweep;
+            _sweepStart = start;
+            _sweepEnd = end;
+            SetPhase(Phase.SweepReady, sweep.readyTime);
+        }
+
+        /// <summary>하던 공격을 그만두고 돌아간다.</summary>
+        public void Cancel()
+        {
+            _target = null;
+            aimLine.enabled = false;
+            if (_phase != Phase.Idle && _phase != Phase.Limp)
+                _phase = Phase.Retract;
+        }
+
+        /// <summary>힘이 빠져 축 늘어진다. 죽을 때 쓴다.</summary>
+        public void GoLimp()
+        {
+            Cancel();
+            _phase = Phase.Limp;
+        }
+
+        public void SetTint(Color tint) => _tint = tint;
+
+        public void SetWidthScale(float scale) => _widthScale = scale;
+
+        #endregion
+
+        // 몸이 이번 프레임에 뿌리를 옮긴 뒤에 풀어야 촉수가 몸에서 떨어져 보이지 않는다
+        private void LateUpdate()
+        {
+            UpdatePhase();
+            UpdateChain();
+            Draw();
+        }
+
+        private void UpdatePhase()
+        {
+            switch (_phase)
+            {
+                case Phase.Idle:
+                    Follow(GetRestPoint(), 5f);
+                    break;
+                case Phase.Aim:
+                    if (_target != null)
+                        _aimPoint = _target.position;
+                    Aim();
+                    if (Time.time >= _phaseEndTime)
+                        SetPhase(Phase.Lock, _stab.lockTime);
+                    break;
+                case Phase.Lock:
+                    Aim();
+                    if (Time.time >= _phaseEndTime)
+                        StartStrike();
+                    break;
+                case Phase.Strike:
+                    _tipPosition = Vector2.MoveTowards(_tipPosition, _strikePoint, _stab.strikeSpeed * Time.deltaTime);
+                    if (_tipPosition == _strikePoint)
+                        SetPhase(Phase.Hold, _stab.holdTime);
+                    break;
+                case Phase.Hold:
+                    if (Time.time >= _phaseEndTime)
+                        Cancel();
+                    break;
+                case Phase.SweepReady:
+                    Follow(GetSweepPoint(0f), 8f);
+                    if (Time.time >= _phaseEndTime)
+                        SetPhase(Phase.Sweep, _sweep.sweepTime);
+                    break;
+                case Phase.Sweep:
+                    float progress = Mathf.Clamp01(1f - (_phaseEndTime - Time.time) / _sweep.sweepTime);
+                    _tipPosition = GetSweepPoint(progress);
+                    if (progress >= 1f)
+                        Cancel();
+                    break;
+                case Phase.Retract:
+                    Follow(GetRestPoint(), 7f);
+                    if (Vector2.Distance(_tipPosition, GetRestPoint()) < 0.6f)
+                        _phase = Phase.Idle;
+                    break;
+                case Phase.Limp:
+                    Follow(Root + new Vector2(RestDirection.x * 1.8f, -LimpLength * 0.7f), 2.5f);
+                    break;
+            }
+        }
+
+        private void SetPhase(Phase phase, float duration)
+        {
+            _phase = phase;
+            _phaseEndTime = Time.time + duration;
+        }
+
+        // 노린 쪽으로 짧게 움츠려서 어디를 찌를지 보여 준다
+        private void Aim()
+        {
+            _strikePoint = GetStrikePoint();
+            Follow(Root + (_strikePoint - Root).normalized * AimLength, 12f);
+
+            aimLine.enabled = true;
+            aimLine.SetPosition(0, Root);
+            aimLine.SetPosition(1, _strikePoint);
+        }
+
+        private void StartStrike()
+        {
+            _target = null;
+            aimLine.enabled = false;
+            _phase = Phase.Strike;
+        }
+
+        // 노린 곳을 지나서 땅에 닿으면 거기에 박힌다
+        private Vector2 GetStrikePoint()
+        {
+            Vector2 toAim = _aimPoint - Root;
+            Vector2 direction = toAim.normalized;
+            float distance = Mathf.Min(toAim.magnitude + _stab.overshoot, maxLength);
+            float freeDistance = _stab.isBlockedByGround ? 0f : Mathf.Min(toAim.magnitude, distance);
+            RaycastHit2D hit = Physics2D.Raycast(Root + direction * freeDistance, direction, distance - freeDistance, whatIsGround);
+
+            return Root + direction * (hit ? freeDistance + hit.distance : distance);
+        }
+
+        private Vector2 GetSweepPoint(float progress)
+        {
+            Vector2 point = Vector2.Lerp(_sweepStart, _sweepEnd, Mathf.SmoothStep(0f, 1f, progress));
+            float edge = Mathf.Abs(progress * 2f - 1f);
+            point.y += _sweep.groundGap + _sweep.lift * edge * edge * edge * edge;
+            return point;
+        }
+
+        private Vector2 GetRestPoint()
+        {
+            float time = Time.time * swaySpeed + _seed;
+            float reach = restLength * (0.85f + Mathf.Sin(time * 0.7f) * 0.08f);
+            return Root + GetDirection(restAngle + Mathf.Sin(time) * swayAngle) * reach;
+        }
+
+        // 뿌리가 달린 갓이 기울면 촉수 방향도 같이 기운다
+        private Vector2 GetDirection(float angle) => Quaternion.Euler(0f, 0f, angle) * transform.up;
+
+        private void Follow(Vector2 point, float sharpness) =>
+            _tipPosition = Vector2.Lerp(_tipPosition, point, 1f - Mathf.Exp(-sharpness * Time.deltaTime));
+
+        private void UpdateChain()
+        {
+            // 쉴 때는 느슨하게 늘어뜨리고, 찌를 때는 팽팽하게 당긴다
+            bool isTense = _phase is Phase.Strike or Phase.Hold;
+            float distance = Vector2.Distance(Root, _tipPosition);
+            _length = Mathf.MoveTowards(_length, isTense ? 0f : GetSlackLength(), 25f * Time.deltaTime);
+            _length = Mathf.Max(_length, distance * 1.02f);
+
+            if (!isTense)
+                _chain.Wave(waveAmount * Time.deltaTime, Time.time * swaySpeed * 2f + _seed);
+            _chain.Solve(Root, _tipPosition, _length);
+        }
+
+        private float GetSlackLength() => _phase switch
+        {
+            Phase.Aim or Phase.Lock => AimLength * 1.3f,
+            Phase.Limp => LimpLength,
+            _ => restLength
+        };
+
+        private void Draw()
+        {
+            for (int i = 0; i < PointCount; i++)
+                _linePoints[i] = new Vector3(_chain.Points[i].x, _chain.Points[i].y, transform.position.z);
+
+            line.SetPositions(_linePoints);
+            line.widthMultiplier = _lineWidth * _widthScale;
+
+            bool isWarning = _phase is Phase.Aim or Phase.Lock or Phase.SweepReady;
+            bool isBlinkOn = (int)(Time.time / BlinkInterval) % 2 == 0;
+            line.startColor = line.endColor = isWarning && isBlinkOn ? warningColor : _color * _tint;
+        }
+
+        private void FixedUpdate()
+        {
+            if (_phase is Phase.Strike or Phase.Hold)
+                Hit(1, _stab.damage);
+            else if (_phase == Phase.Sweep)
+                Hit(Mathf.Max(1, Mathf.RoundToInt(_sweep.hitFrom * (PointCount - 1))), _sweep.damage);
+        }
+
+        // 계속 닿아 있어도 플레이어의 피격 무적 시간이 연속으로 맞는 것을 막는다
+        private void Hit(int from, int damage)
+        {
+            for (int i = from; i < PointCount; i++)
+            {
+                Vector2 start = _chain.Points[i - 1];
+                Vector2 segment = _chain.Points[i] - start;
+                RaycastHit2D hit = Physics2D.CircleCast(start, hitRadius, segment.normalized, segment.magnitude, whatIsTarget);
+
+                if (!hit || !hit.collider.TryGetComponent(out HealthModule health)) continue;
+
+                health.CastDamage(damage);
+                return;
+            }
+        }
+    }
+}

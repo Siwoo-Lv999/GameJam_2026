@@ -49,6 +49,7 @@ namespace Members.PSW._01.Code.MapSystem
         [SerializeField, HideInInspector] private PlayerTrigger startTrigger;
         [SerializeField, HideInInspector] private List<BossRoom> bossRooms = new();
         [SerializeField, HideInInspector] private BossRoom finalRoom;
+        [SerializeField, HideInInspector] private List<BossSeal> seals = new();
         [SerializeField, HideInInspector] private List<MapArea> areas = new();
 
         /// <summary>플레이어가 지상의 구멍으로 떨어졌을 때 한 번</summary>
@@ -79,6 +80,8 @@ namespace Members.PSW._01.Code.MapSystem
             finalRoom.OnCleared += HandleGameCleared;
             foreach (BossRoom room in bossRooms)
                 room.OnCleared += HandleBossCleared;
+            foreach (BossSeal seal in seals)
+                seal.OnProgress += HandleSealProgress;
             for (int i = 0; i < _restPoints.Length; i++)
             {
                 int index = i;
@@ -123,6 +126,9 @@ namespace Members.PSW._01.Code.MapSystem
             else if (BossesLeft == 0)
                 finalRoom.Unlock();
 
+            foreach (BossSeal seal in seals)
+                seal.Restore(_save.brokenSeals.Where(broken => broken.zone == seal.Zone).Select(broken => broken.index).ToList());
+
             _restPoints = map.GetComponentsInChildren<RestPoint>(true);
             if (_save.restIndex < 0 || _save.restIndex >= _restPoints.Length) return;
 
@@ -156,6 +162,7 @@ namespace Members.PSW._01.Code.MapSystem
             tilemap.ClearAllTiles();
             surfaceTilemap.ClearAllTiles();
             bossRooms.Clear();
+            seals.Clear();
             areas.Clear();
             if (HasMap)
                 DestroyImmediate(map.gameObject);
@@ -184,6 +191,7 @@ namespace Members.PSW._01.Code.MapSystem
             CreateSurface();
             foreach (MapRoom room in _layout.Rooms)
                 CreateContents(room);
+            CreateSeals();
             // 저장된 휴식 지점 번호가 밀리지 않게 맨 뒤에 둔다
             Spawn(restPrefab, _terrain.SurfaceRest, map);
 
@@ -261,13 +269,72 @@ namespace Members.PSW._01.Code.MapSystem
         {
             // 보스방의 통로는 하나뿐이다
             Rect door = MapTerrain.GetDoor(room.Links[0]);
-            GameObject gate = Spawn(gatePrefab, door.center, parent);
-            gate.transform.localScale = new Vector3(1f, door.height, 1f);
+            GameObject gate = Spawn(gatePrefab, new Vector2(door.center.x, door.yMin), parent);
 
             BossRoom bossRoom = parent.gameObject.AddComponent<BossRoom>();
             bossRoom.Setup(zones[room.Zone].bossPrefab, gate, MapTerrain.GetInside(room), isLocked);
             return bossRoom;
         }
+
+        #region Seal
+
+        // 보스방은 막다른 방이라 그 구역의 일반 방은 모두 보스방을 지나지 않고 갈 수 있다
+        private void CreateSeals()
+        {
+            foreach (MapRoom room in _layout.Rooms)
+            {
+                MapZone zone = zones[room.Zone];
+                if (room.Type != RoomType.Boss || zone.sealPrefab == null) continue;
+
+                Transform parent = new GameObject($"{zone.name} Seal").transform;
+                parent.SetParent(map, false);
+
+                Rect door = MapTerrain.GetDoor(room.Links[0]);
+                BossSeal seal = Spawn(zone.sealPrefab.gameObject, new Vector2(door.center.x, door.yMin), parent).GetComponent<BossSeal>();
+                BossRoom bossRoom = bossRooms.Find(other => other.Inside == MapTerrain.GetInside(room));
+                seal.Setup(room.Zone, bossRoom, CreateSealTargets(room, seal.TargetCount, parent));
+                seals.Add(seal);
+            }
+        }
+
+        /// <summary>보스방과 서로에게서 먼 방을 골라 하나씩 놓는다. 막다른 방을 먼저 쓴다.</summary>
+        private SealTarget[] CreateSealTargets(MapRoom bossRoom, int count, Transform parent)
+        {
+            // 봉인을 바꿔도 적과 장식 위치가 달라지지 않게 난수를 따로 쓴다
+            System.Random random = new(zones[bossRoom.Zone].seed / 2 + 1);
+            List<MapRoom> rooms = _layout.Rooms.Where(room => room.Zone == bossRoom.Zone && room.Type == RoomType.Normal).ToList();
+            List<Vector2> used = new() { bossRoom.Cells.center };
+            List<SealTarget> targets = new();
+
+            while (targets.Count < count && rooms.Count > 0)
+            {
+                MapRoom room = rooms.OrderByDescending(GetScore).First();
+                rooms.Remove(room);
+
+                Vector2Int cell = room.Cells.position + new Vector2Int(random.Next(room.Cells.width), random.Next(room.Cells.height));
+                if (!_terrain.TryPickFloor(random, cell, 2, out Vector2 floor)) continue;
+
+                used.Add(room.Cells.center);
+                targets.Add(Spawn(zones[room.Zone].sealTargetPrefab.gameObject, floor, parent).GetComponent<SealTarget>());
+            }
+
+            return targets.ToArray();
+
+            float GetScore(MapRoom room) =>
+                used.Min(center => Vector2.Distance(center, room.Cells.center)) + (room.Links.Count == 1 ? 1.5f : 0f);
+        }
+
+        private void HandleSealProgress()
+        {
+            _save.brokenSeals.Clear();
+            foreach (BossSeal seal in seals)
+                for (int i = 0; i < seal.Targets.Count; i++)
+                    if (seal.Targets[i].IsBroken)
+                        _save.brokenSeals.Add(new SealProgress { zone = seal.Zone, index = i });
+            saveManager.Save(_save);
+        }
+
+        #endregion
 
         private void HandleBossCleared()
         {
