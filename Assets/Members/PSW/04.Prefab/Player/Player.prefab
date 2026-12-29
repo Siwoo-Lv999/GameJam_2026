@@ -5865,8 +5865,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.PlayerFeedback
   hit:
-    stopTime: 0
-    shakePower: 0.07
+    stopTime: 0.04
+    shakePower: 0.12
     shakeTime: 0.1
   latch:
     stopTime: 0.06
