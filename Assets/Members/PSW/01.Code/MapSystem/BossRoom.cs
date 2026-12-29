@@ -10,6 +10,7 @@ namespace Members.PSW._01.Code.MapSystem
         // 문이 플레이어 몸 위에서 닫히지 않도록 이만큼 들어온 뒤에 시작한다
         private const float EnterDistance = 4f;
 
+        public event Action<GameObject> OnSummoned;
         public event Action OnCleared;
 
         public bool IsCleared { get; private set; }
@@ -95,6 +96,7 @@ namespace Members.PSW._01.Code.MapSystem
             // 보스가 분열하면 전부 죽어야 끝난다
             _bossGroup = boss.GetComponent<Boss>().Group;
             _bossGroup.OnDefeated += Clear;
+            OnSummoned?.Invoke(bossPrefab);
         }
 
         private void Clear()
