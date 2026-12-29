@@ -74,6 +74,8 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>한 번이라도 들어간 방의 Areas 번호</summary>
         public IReadOnlyList<int> ExploredAreas => _save.exploredAreas;
         public IReadOnlyList<MapZone> Zones => zones;
+        /// <summary>마지막으로 죽어서 그림자가 남아 있는 자리. 그림자를 잡았거나 죽은 적이 없으면 null</summary>
+        public Vector2? DeathPosition => _save.hasShadow ? _save.shadowPosition : null;
         /// <summary>구역마다 하나씩 있는 양자 포탈. 맨 뒤는 지상의 포탈이다.</summary>
         public IReadOnlyList<QuantumPortal> Portals => portals;
         /// <summary>충돌을 맡는 바탕 타일맵. 모든 구역의 땅이 들어 있다.</summary>
