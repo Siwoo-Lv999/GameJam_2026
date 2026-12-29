@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ea88873ae16f23d1d0dc84326cd0005, type: 3}
   m_Name: LacrymariaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.StretchAttackDataSo
-  attackRange: 7.7
+  attackRange: 8.6
   windup: 0.595
-  recovery: 0.192
+  recovery: 0.163
   canBeParried: 1
-  reach: 8.8
-  extendSpeed: 24.64
-  retractSpeed: 11.2
-  neckWidth: 0.385
+  reach: 9.8
+  extendSpeed: 29
+  retractSpeed: 13.5
+  neckWidth: 0.49

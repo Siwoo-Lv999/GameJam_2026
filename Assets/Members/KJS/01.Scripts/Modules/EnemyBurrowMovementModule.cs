@@ -13,6 +13,7 @@ namespace Members.KJS._01.Scripts.Modules
         [Tooltip("땅속에서 이만큼 길이 막혀 있으면 밖으로 나온다.")]
         [SerializeField] private float giveUpTime = 1.5f;
 
+        private Vector3 _moundScale, _moundPosition;
         private Vector2 _halfSize;
         private float _footHeight;
         private float _blockedTime;
@@ -26,6 +27,8 @@ namespace Members.KJS._01.Scripts.Modules
             Bounds bounds = owner.GetComponent<Collider2D>().bounds;
             _halfSize = bounds.extents;
             _footHeight = bounds.min.y - owner.transform.position.y;
+            _moundScale = mound.transform.localScale;
+            _moundPosition = mound.transform.localPosition;
             mound.enabled = false;
         }
 
@@ -94,8 +97,17 @@ namespace Members.KJS._01.Scripts.Modules
             return GroundPath.GetReach(edge, direction, ProbeDistance, _halfSize.y * 2f, SolidFilter) >= ProbeDistance;
         }
 
+        internal void ShakeMound(float charge)
+        {
+            float shake = Mathf.Sin(Time.time*68)*charge;
+            mound.transform.localScale = Vector3.Scale(_moundScale,
+                new Vector3(1+.24f*charge,1+.64f*charge+.16f*shake,1));
+            mound.transform.localPosition = _moundPosition + new Vector3(.075f*shake,.12f*charge,0);
+        }
+
         private void SetBurrowed(bool isBurrowed)
         {
+            ShakeMound(0);
             IsBurrowed = isBurrowed;
             _blockedTime = 0f;
             _rigidbody.simulated = !isBurrowed;

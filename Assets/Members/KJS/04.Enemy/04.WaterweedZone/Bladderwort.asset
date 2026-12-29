@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b340a673df4ae1924a60c81f85a200, type: 3}
   m_Name: Bladderwort
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
-  enemyName: "\ud1b5\ubc1c"
-  enemySprite: {fileID: -7402003568063342464, guid: da7866fc5d411f0a6163f34eb5338346, type: 3}
+  enemyName: "\uD761\uAD00\uCDA9"
+  enemySprite: {fileID: 21300000, guid: 449268d766784fc9bde0b88960c0a837, type: 3}
   enemySpeed: 0
   health: 10
   damage: 1

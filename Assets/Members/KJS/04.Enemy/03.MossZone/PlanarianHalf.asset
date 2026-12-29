@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b340a673df4ae1924a60c81f85a200, type: 3}
   m_Name: PlanarianHalf
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
-  enemyName: "\ud50c\ub77c\ub098\ub9ac\uc544 \uc870\uac01"
-  enemySprite: {fileID: -4993268535077124286, guid: 3513ef2743ae4ac6657d9acbb825fa88, type: 3}
-  enemySpeed: 5
+  enemyName: "\uC2A4\uD2F8\uB85C\uB2C8\uD0A4\uC544\u0020\uBD84\uC5F4\uCCB4"
+  enemySprite: {fileID: 21300000, guid: e2ab418cdff0410e94281ff18a9c367b, type: 3}
+  enemySpeed: 6.2
   health: 8
   damage: 1
-  damageCooldown: 0.6
+  damageCooldown: 0.49
   maxHealth: 8
   maxDamage: 1
   detectRange: 9

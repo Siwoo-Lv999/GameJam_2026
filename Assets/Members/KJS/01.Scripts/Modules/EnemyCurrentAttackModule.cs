@@ -22,6 +22,10 @@ namespace Members.KJS._01.Scripts.Modules
         private float _facing;
         private float _endTime;
         private bool _isSpinning;
+        private CellRibbon _water;
+        private Color _waterColor;
+        private float _releaseAt, _spinStart;
+        private const float Spread = .17f, Fade = .22f;
 
         private Vector2 Origin => _enemy.transform.position;
         private Vector2 Center => Origin + Vector2.right * (_facing * _data.size.x * 0.5f);
@@ -31,6 +35,8 @@ namespace Members.KJS._01.Scripts.Modules
             base.Initialize(owner);
             _data = GetData<CurrentAttackDataSo>();
             area.enabled = false;
+            _waterColor = area.color;
+            _water = new CellRibbon(area);
             _visual = owner.GetComponentInChildren<SpriteRenderer>();
             _ciliaPosition = cilia.localPosition;
         }
@@ -40,15 +46,16 @@ namespace Members.KJS._01.Scripts.Modules
             base.Begin(target);
             _facing = target.x < Origin.x ? -1f : 1f;
             _isSpinning = true;
+            _spinStart = Time.time;
+            _releaseAt = _spinStart + _data.windup;
+            _endTime = _releaseAt + _data.duration;
+            area.flipX = _facing < 0f;
         }
 
         public override void Execute()
         {
-            _endTime = Time.time + _data.duration;
-            area.enabled = true;
-            area.flipX = _facing < 0f;
-            area.transform.position = Center;
-            area.transform.localScale = new Vector3(_data.size.x, _data.size.y, 1f) / area.transform.parent.lossyScale.x;
+            _releaseAt = Time.time;
+            _endTime = _releaseAt + _data.duration;
             Tick();
         }
 
@@ -60,7 +67,7 @@ namespace Members.KJS._01.Scripts.Modules
             MoveDrops();
             if (Time.time < _endTime) return;
             Finish();
-            ResetVisual();
+            foreach (var drop in drops) drop.enabled = false;
         }
 
         public override void End()
@@ -81,8 +88,38 @@ namespace Members.KJS._01.Scripts.Modules
             // 그림이 뒤집히면 섬모도 같은 쪽으로 옮긴다.
             float side = _visual.flipX ? -1f : 1f;
             cilia.localPosition = new Vector3(_ciliaPosition.x * side, _ciliaPosition.y, _ciliaPosition.z);
-            if (_isSpinning) cilia.Rotate(0f, 0f, CiliaSpinSpeed * Time.deltaTime);
+            if (!_isSpinning) return;
+            float tail = Mathf.Clamp01((Time.time-_endTime)/Fade);
+            if (tail >= 1) { ResetVisual(); return; }
+            float angle = CiliaSpinSpeed * (Mathf.Min(Time.time,_endTime)-_spinStart);
+            // Coast forward to a whole turn instead of snapping back to zero.
+            float rest = Mathf.Ceil(angle/360f)*360f;
+            cilia.localRotation = Quaternion.Euler(0,0,Mathf.Lerp(angle,rest,tail*(2-tail)));
         }
+
+        private void LateUpdate()
+        {
+            if (!_isSpinning) return;
+            float age = Time.time - _releaseAt;
+            float rise = Mathf.SmoothStep(0,1,1 + age/Spread);
+            if (rise <= 0) return;
+            float tail = Mathf.SmoothStep(0,1,(Time.time-_endTime)/Fade);
+            // Anchor the leading swell at the mouth, then let the trailing edge drift away.
+            float length = rise * (1-.34f*tail);
+            float center = .5f*length + .44f*tail;
+            area.enabled = true;
+            area.transform.position = Origin + Vector2.right * (_facing*_data.size.x*center);
+            float height = (.32f+.68f*rise)*(1-.47f*tail)*(1+.055f*Mathf.Sin(age*19));
+            area.transform.localScale = new Vector3(_data.size.x*length, _data.size.y*height, 1f)
+                / area.transform.parent.lossyScale.x;
+            Color tint = _waterColor;
+            tint.a *= rise*(1-tail);
+            area.color = tint;
+            _water.Hide();
+            _water.Draw(age*15, 10, .055f*rise);
+        }
+
+        private void OnDestroy() => _water?.Dispose();
 
         private void OnDisable() => ResetVisual();
 
@@ -110,6 +147,8 @@ namespace Members.KJS._01.Scripts.Modules
         private void ResetVisual()
         {
             _isSpinning = false;
+            _water?.Hide();
+            area.color = _waterColor;
             cilia.localRotation = Quaternion.identity;
             area.enabled = false;
             foreach (SpriteRenderer drop in drops) drop.enabled = false;

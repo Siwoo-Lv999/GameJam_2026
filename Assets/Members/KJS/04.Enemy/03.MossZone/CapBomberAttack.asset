@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cddcb45262d4764b342f0ef9be73306, type: 3}
+  m_Name: CapBomberAttack
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
+  attackRange: 8
+  windup: 0.6
+  recovery: 0.38
+  canBeParried: 0
+  style: 9
+  tint: {r: 0.25, g: 1, b: 0.46, a: 1}
+  shot: {fileID: 148775930921192195, guid: 27a32b43d29d1c84eae71e65db029004, type: 3}
+  waves: 3
+  rays: 11
+  spacing: 32.73
+  step: 14
+  interval: 0.44
+  speed: 8
+  lifetime: 2.7
+  distance: 5
+  dashDuration: 0.37

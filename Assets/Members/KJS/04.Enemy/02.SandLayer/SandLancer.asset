@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b340a673df4ae1924a60c81f85a200, type: 3}
   m_Name: SandLancer
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
-  enemyName: "\uBAA8\uB798\uCC3D\uCDA9"
-  enemySprite: {fileID: 7640128963801111001, guid: 38201b8e5b0b4b1a86a6a02280a76d16, type: 3}
+  enemyName: "\uD574\uBCC0\uCDA9"
+  enemySprite: {fileID: 21300000, guid: f418162f0a7b45bd9d57a0c49210d6ab, type: 3}
   spriteFacesLeft: 1
   enemySpeed: 7.2
   health: 23

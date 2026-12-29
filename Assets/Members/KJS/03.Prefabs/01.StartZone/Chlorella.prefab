@@ -89,6 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6723b7489d1b7b642c6022ee85680ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyFloatMovementModule
+  groundClearance: 0.2
 --- !u!114 &161728613369422940
 MonoBehaviour:
   m_ObjectHideFlags: 0

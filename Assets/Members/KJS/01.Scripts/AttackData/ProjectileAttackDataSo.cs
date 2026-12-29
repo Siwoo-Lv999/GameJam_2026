@@ -12,5 +12,7 @@ namespace Members.KJS._01.Scripts
         [Tooltip("2 이상이면 360도로 고르게 나눠 쏜다.")]
         public int projectileCount = 1;
         public bool standStill;
+        [Tooltip("Total spread in degrees. Zero keeps the full radial pattern.")]
+        [Range(0f, 360f)] public float fanAngle;
     }
 }

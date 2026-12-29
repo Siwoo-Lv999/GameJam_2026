@@ -11,6 +11,7 @@ namespace Members.KJS._01.Scripts.Modules
         private Collider2D _body;
 
         public bool HasTarget => _target != null && !_target.IsDead && _target.gameObject.activeInHierarchy;
+        internal HealthModule TargetHealth => _target;
         public Vector2 TargetPosition => _target.transform.position;
 
         public override void Initialize(ModuleOwner owner)

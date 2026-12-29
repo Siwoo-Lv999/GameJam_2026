@@ -106,9 +106,16 @@ namespace Members.KJS._01.Scripts.Modules
             if (_kind == "Paramecium") CombatParticles.Instance.Ripple(p, 1.6f);
         }
 
+        public void Spit(float facing)
+        {
+            _dir = Vector2.right*facing;
+            _at = Time.time;
+        }
+
         public void Strike(Vector2 foot)
         {
             _at = Time.time;
+            _dir = Vector2.zero;
             CombatParticles.Instance.Splash(foot,Vector2.up,_tint,_kind == "Tardigrade" ? 14 : 8);
         }
 
@@ -201,7 +208,10 @@ namespace Members.KJS._01.Scripts.Modules
                         Vector2.down * (_view.bounds.extents.y * jelly));
                     break;
                 case "Tardigrade":
-                    Pose(1+.31f*kick,1-.32f*kick,0,Vector2.down*(_view.bounds.extents.y*.32f*kick));
+                    if (_dir.x != 0)
+                        Pose(1-.17f*kick,1+.08f*kick,9*_dir.x*kick,-_dir*(.14f*kick));
+                    else
+                        Pose(1+.31f*kick,1-.32f*kick,0,Vector2.down*(_view.bounds.extents.y*.32f*kick));
                     break;
                 case "Foraminifera":
                     Pose(1+.18f*kick,1-.16f*kick,18*kick,Vector2.down*(.09f*kick));
