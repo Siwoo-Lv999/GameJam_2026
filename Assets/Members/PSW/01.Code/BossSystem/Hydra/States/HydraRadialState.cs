@@ -3,14 +3,15 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Hydra.States
 {
-    /// <summary>모든 촉수를 사방으로 동시에 뻗는다. 촉수 사이의 빈틈에서 피한다.</summary>
+    /// <summary>A radial volley leads into a diagonal cut and a low-health tide.</summary>
     public class HydraRadialState : HydraState
     {
         private readonly HydraRadialStateSO _data;
 
-        private int _remainCount;
+        private int _remaining;
         private float _angle;
         private float _endTime;
+        private bool _cut, _tide;
 
         public HydraRadialState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
@@ -20,21 +21,40 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
 
         public override void Enter()
         {
-            _remainCount = _data.volleyCount;
+            _remaining = _data.volleyCount;
             _angle = Random.Range(0f, 360f);
+            _cut = _tide = false;
             _endTime = Time.time;
         }
 
         protected override void OnUpdate()
         {
-            if (!_body.IsAllIdle)
-                _endTime = Time.time + _data.recoverTime;
-            else if (_remainCount > 0)
-                StabAll();
-            else if (Time.time >= _endTime)
+            if (!_boss.Target)
+            {
                 _boss.ChangeState(BossStateType.Idle);
-        }
+                return;
+            }
 
+            var arena = _body.Arena;
+            if (arena.Busy)
+            {
+                _endTime = Time.time + _data.recoverTime;
+                return;
+            }
+            if (_remaining > 0) StabAll();
+            else if (!_cut)
+            {
+                _cut = true;
+                _tide = arena.Critical;
+                arena.Cut(_boss.Target.position, _data.cutWarning, _data.stab.damage, arena.Enraged);
+            }
+            else if (_tide)
+            {
+                _tide = false;
+                arena.Tide(_boss.Target, _data.tideWarning, _data.stab.damage);
+            }
+            else if (Time.time >= _endTime) _boss.ChangeState(BossStateType.Idle);
+        }
         private void StabAll()
         {
             float step = 360f / _body.TentacleCount;
@@ -48,7 +68,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
 
             // 다음번에는 방금 비었던 사이를 찌른다
             _angle += step * 0.5f;
-            _remainCount--;
+            _remaining--;
         }
     }
 }

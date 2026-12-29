@@ -47,7 +47,7 @@ namespace Members.KJS._01.Scripts.Modules
             net.transform.position = _center;
             net.transform.localScale = _size;
             _nextBead = Time.time;
-            EnemySfx.Play(EnemySfx.Cue.Landing, foot);
+            EnemySfx.Play(EnemySfx.Cue.Web, foot);
             _enemy.Motion?.Strike(foot);
             CombatParticles.Instance.Pulse(foot, Amber, 1.7f);
         }

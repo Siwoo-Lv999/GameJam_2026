@@ -21,20 +21,20 @@ MonoBehaviour:
     aimTime: 0.6
     lockTime: 0.25
     strikeSpeed: 60
-    holdTime: 3
+    holdTime: 5.1
     overshoot: 4
     isBlockedByGround: 0
     damage: 1
     sound: 36
     hitSound: 43
   attackDelay: 1.1
-  attackCount: 3
-  attackInterval: 0.7
+  attackCount: 5
+  attackInterval: 0.88
   attack:
-    aimTime: 0.5
+    aimTime: 0.25
     lockTime: 0.2
     strikeSpeed: 60
-    holdTime: 0.25
+    holdTime: 0.22
     overshoot: 2
     isBlockedByGround: 0
     damage: 1

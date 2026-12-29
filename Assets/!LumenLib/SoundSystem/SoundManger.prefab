@@ -75,6 +75,14 @@ MonoBehaviour:
   shot: {fileID: 11400000, guid: fd49b46751e840608820309e1af00199, type: 2}
   pop: {fileID: 11400000, guid: 0e76c741b94a4b9aba692b7a8b806a45, type: 2}
   parry: {fileID: 11400000, guid: 14b36012b025478395a2ed6b85a821f4, type: 2}
+  suction: {fileID: 11400000, guid: 308f5bfb0f414872a1378afd5c8eb92e, type: 2}
+  stretch: {fileID: 11400000, guid: 99128f346ed849b5b02b897fde594892, type: 2}
+  water: {fileID: 11400000, guid: d4d60a6650004670b065d7778af88c6e, type: 2}
+  burst: {fileID: 11400000, guid: 36c0535720164a5ea11056e4cb35a3ab, type: 2}
+  web: {fileID: 11400000, guid: b4477be5396844ce9f5dbd0a5cd8c916, type: 2}
+  spin: {fileID: 11400000, guid: 80cb333b5af248cb940e571c0e091fe6, type: 2}
+  block: {fileID: 11400000, guid: 7d173756250f4e6bb8a51bbf110aae81, type: 2}
+  split: {fileID: 11400000, guid: 9945233b32bf41b5b7b306c2abd76c91, type: 2}
 --- !u!114 &-5674425758281156211
 MonoBehaviour:
   m_ObjectHideFlags: 0

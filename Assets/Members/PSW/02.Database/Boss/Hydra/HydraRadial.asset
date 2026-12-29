@@ -16,7 +16,9 @@ MonoBehaviour:
   className: Members.PSW._01.Code.BossSystem.Hydra.States.HydraRadialState, Assembly-CSharp
   assetIndex: 16
   animHash: {fileID: 0}
-  volleyCount: 2
+  volleyCount: 1
+  cutWarning: 0.85
+  tideWarning: 1.25
   stab:
     aimTime: 0.7
     lockTime: 0.1

@@ -67,8 +67,8 @@
 /* 재생 버섯은 코드에서 넣고 위치도 코드에서 정한다 */
 .bar__mushrooms {
     position: absolute;
-    left: 584px;
-    top: 9px;
+    right: 66px;
+    top: -38px;
 }
 
 .mushroom {

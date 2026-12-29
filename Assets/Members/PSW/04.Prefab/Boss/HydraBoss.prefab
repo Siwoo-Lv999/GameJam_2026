@@ -1856,11 +1856,11 @@ MonoBehaviour:
   - state: 14
     weight: 1
     minDistance: 0
-    maxDistance: 13
+    maxDistance: 100
   - state: 15
     weight: 1
     minDistance: 0
-    maxDistance: 16
+    maxDistance: 100
   - state: 16
     weight: 0.9
     minDistance: 0
@@ -1893,8 +1893,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Hydra.MushroomModule
   mushroomPrefab: {fileID: 1019364772766420517, guid: 7556b34765f4ff44c83eed08f06756d8, type: 3}
-  count: 3
-  growInterval: 12
+  count: 5
+  growInterval: 11
   minDistance: 3.5
   searchSize: {x: 12, y: 10}
   whatIsGround:

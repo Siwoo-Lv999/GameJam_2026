@@ -50,11 +50,10 @@ namespace Members.KJS._01.Scripts.Modules
         public override void Execute()
         {
             _endTime = Time.time + _data.duration;
-            EnemySfx.Play(EnemySfx.Cue.Suction, Mouth);
+            EnemySfx.PlayLoop(EnemySfx.Cue.Suction, Mouth, this);
             area.enabled = true;
             area.flipX = _facing < 0f;
             _nextStream = 0;
-            EnemySfx.Play(EnemySfx.Cue.Dash, Mouth);
             CombatParticles.Instance.Pulse(Mouth, Mint, 1.35f);
             DrawSuction();
         }
@@ -134,6 +133,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void HideSuction()
         {
+            EnemySfx.StopLoop(EnemySfx.Cue.Suction, this);
             _vortex?.Hide();
             area.enabled = false;
             area.color = _baseTint;

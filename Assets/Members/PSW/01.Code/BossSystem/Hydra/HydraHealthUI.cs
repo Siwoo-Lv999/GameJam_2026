@@ -19,11 +19,11 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         private const float MushroomSpacing = 46f;
         // 몸통이 발 쪽으로 가늘어지는 만큼 내린다
-        private const float MushroomDrop = 3f;
+        private const float MushroomDrop = 1.5f;
         private const string MushroomClass = "mushroom";
         private const string MushroomOffClass = "mushroom--off";
 
-        private static readonly float[] MushroomAngles = { -9f, 3f, 10f };
+        private static readonly float[] MushroomAngles = { -9f, -4f, 0f, 5f, 10f };
 
         [SerializeField] private string bossName = "히드라";
         [Tooltip("기준 해상도 1920x1080. X는 화면 가운데에서 오른쪽으로, Y는 화면 아래에서 위로 떨어진 거리")]
@@ -144,6 +144,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         private void CreateMushrooms()
         {
+            _mushrooms.style.width = 42f + (_mushroom.MaxCount - 1) * MushroomSpacing;
             for (int i = 0; i < _mushroom.MaxCount; i++)
             {
                 VisualElement icon = new() { pickingMode = PickingMode.Ignore };

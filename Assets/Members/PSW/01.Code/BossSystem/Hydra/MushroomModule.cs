@@ -10,9 +10,9 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
     public class MushroomModule : MonoModule
     {
         [SerializeField] private GlowMushroom mushroomPrefab;
-        [SerializeField, Min(1)] private int count = 3;
+        [SerializeField, Min(1)] private int count = 5;
         [Tooltip("버섯이 전부 부서진 뒤 다시 자라기까지의 시간. 이 동안 히드라가 재생하지 못한다")]
-        [SerializeField] private float growInterval = 12f;
+        [SerializeField] private float growInterval = 11f;
 
         [Header("Place")]
         [Tooltip("버섯끼리, 그리고 히드라와의 최소 거리")]
@@ -61,9 +61,11 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         {
             _nextGrowTime = Time.time + growInterval;
 
-            for (int i = 0; i < SearchCount && _mushrooms.Count < count; i++)
+            Rect area = GetArea();
+            // Scan the floor if random samples left gaps in a small room.
+            for (int i = 0; i < SearchCount * 2 && _mushrooms.Count < count; i++)
             {
-                if (!TryFindGround(out Vector2 point)) continue;
+                if (!TryFindGround(area, i, out Vector2 point)) continue;
 
                 GlowMushroom mushroom = PoolManager.Spawn(mushroomPrefab, point, Quaternion.identity);
                 mushroom.OnBroken += HandleBroken;
@@ -91,10 +93,12 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _mushrooms.Clear();
         }
 
-        private bool TryFindGround(out Vector2 point)
+        private bool TryFindGround(Rect area, int attempt, out Vector2 point)
         {
-            Rect area = GetArea();
-            Vector2 origin = new(Random.Range(area.xMin + 1f, area.xMax - 1f), Random.Range(area.yMin + 1f, area.yMax));
+            bool scan = attempt >= SearchCount;
+            float x = scan ? Mathf.Lerp(area.xMin + 1f, area.xMax - 1f, (attempt - SearchCount) / (SearchCount - 1f))
+                : Random.Range(area.xMin + 1f, area.xMax - 1f);
+            Vector2 origin = new(x, scan ? _body.FootPosition.y + 1f : Random.Range(area.yMin + 1f, area.yMax));
             RaycastHit2D hit = Physics2D.Raycast(origin, Vector2.down, area.height + 1f, whatIsGround);
             point = hit.point;
 
@@ -103,7 +107,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             if (Vector2.Distance(point, _body.FootPosition) < minDistance) return false;
 
             foreach (GlowMushroom mushroom in _mushrooms)
-                if (Vector2.Distance(point, mushroom.transform.position) < minDistance) return false;
+                if (Vector2.Distance(point, mushroom.transform.position) < (scan ? minDistance * .6f : minDistance)) return false;
 
             return true;
         }

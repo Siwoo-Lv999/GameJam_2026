@@ -16,4 +16,4 @@ MonoBehaviour:
   className: Members.PSW._01.Code.BossSystem.Hydra.States.HydraIdleState, Assembly-CSharp
   assetIndex: 0
   animHash: {fileID: 0}
-  idleTime: {x: 0.8, y: 1.4}
+  idleTime: {x: 0.55, y: 0.95}

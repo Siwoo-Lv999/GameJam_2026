@@ -3,11 +3,12 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Hydra.States
 {
-    /// <summary>긴 촉수 하나를 치켜들었다가 바닥 전체를 휩쓴다. 끝부분을 점프로 넘어 피한다.</summary>
+    /// <summary>Sweep the floor, then force the player above the tide.</summary>
     public class HydraSweepState : HydraState
     {
         private readonly HydraSweepStateSO _data;
 
+        private bool _tide;
         private float _endTime;
 
         public HydraSweepState(GameObject owner, StateSO stateData) : base(owner, stateData)
@@ -18,10 +19,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
 
         public override void Enter()
         {
-            _endTime = Time.time + _data.recoverTime;
-
-            // 플레이어가 있는 쪽에서 시작해 반대쪽까지 바닥을 쓴다
-            float side = _boss.Target != null && _boss.Target.position.x < _body.FootPosition.x ? -1f : 1f;
+            _tide = false;
+            float side = _boss.Target && _boss.Target.position.x < _body.FootPosition.x ? -1f : 1f;
             Vector2 start = _body.GetSidePoint(side, _data.sweep.range);
             Vector2 end = _body.GetSidePoint(-side, _data.sweep.range);
             _body.FindTentacle(start)?.Sweep(_data.sweep, start, end);
@@ -29,10 +28,20 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
 
         protected override void OnUpdate()
         {
-            if (!_body.IsAllIdle)
-                _endTime = Time.time + _data.recoverTime;
-            else if (Time.time >= _endTime)
+            if (!_boss.Target)
+            {
                 _boss.ChangeState(BossStateType.Idle);
+                return;
+            }
+            if (!_tide && !_body.IsAllIdle) return;
+            if (!_tide)
+            {
+                _tide = true;
+                _body.Arena.Tide(_boss.Target, _data.tideWarning, _data.sweep.damage);
+                _endTime = Time.time + _data.recoverTime;
+            }
+            else if (_body.Arena.Busy) _endTime = Time.time + _data.recoverTime;
+            else if (Time.time >= _endTime) _boss.ChangeState(BossStateType.Idle);
         }
     }
 }

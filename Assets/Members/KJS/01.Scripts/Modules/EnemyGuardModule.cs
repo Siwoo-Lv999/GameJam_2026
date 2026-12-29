@@ -29,6 +29,7 @@ namespace Members.KJS._01.Scripts.Modules
             if (IsGuarding)
             {
                 _blocked = Time.time;
+                EnemySfx.Play(EnemySfx.Cue.Block, shell.bounds.center);
                 CombatParticles.Instance.Pulse(shell.bounds.center,new Color32(255,211,93,255),2.15f);
             }
             return IsGuarding ? Mathf.Max(1, Mathf.RoundToInt(damage * (1f - damageReduction))) : damage;

@@ -10,7 +10,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
     /// </summary>
     public class HydraTentacle : MonoBehaviour, IBodyMark
     {
-        private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, SwingReady, Swing, Retract, Limp, Latch }
+        private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, SwingReady, Swing, Retract, Limp, Latch, PlantReady, Extend, Sustain, Withdraw }
 
         [Header("Shape")]
         [Tooltip("촉수 그림을 마디를 따라 입히는 선. 그림의 왼쪽이 뿌리, 오른쪽이 끝")]
@@ -75,6 +75,16 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private float _swingStartAngle;
         private float _swingArc;
 
+        // A planted joint splits this arm into a harmless reach and a striking tip.
+        private IkChain _extension;
+        private Vector3[] _extendedPoints;
+        private Vector2 _plant, _end, _origin;
+        private float _warning, _travel, _hold, _lift, _reach;
+        private int _damage;
+        private BossSound _sound, _hitSound;
+        private bool _returningFromPlant;
+        private bool Extended => _phase is Phase.Extend or Phase.Sustain or Phase.Withdraw;
+
         private Vector2 Root => transform.position;
 
         private void Awake()
@@ -133,6 +143,60 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         }
 
         /// <summary>대상에 들러붙는다. Cancel을 부를 때까지 촉수 끝이 대상을 따라다닌다.</summary>
+        internal void Plant(Vector2 start, Vector2 end, float warning, float hold, int damage,
+            BossSound sound, BossSound hitSound, float lift = 0f)
+        {
+            _extension ??= new IkChain(PointCount, maxBend);
+            _extendedPoints ??= new Vector3[PointCount * 2 - 1];
+            _origin = _tipPosition;
+            _plant = start;
+            _end = end;
+            _lift = lift;
+            _warning = Mathf.Max(.01f, warning);
+            _travel = Mathf.Clamp(Vector2.Distance(start, end) / 60f, .08f, .18f);
+            _hold = Mathf.Max(.01f, hold);
+            _damage = damage;
+            _sound = sound;
+            _hitSound = hitSound;
+            aimLine.enabled = true;
+            SetPhase(Phase.PlantReady, _warning);
+        }
+
+        private float Progress(float duration) => Mathf.Clamp01(1f - (_phaseEndTime - Time.time) / duration);
+
+        private void UpdatePlant()
+        {
+            switch (_phase)
+            {
+                case Phase.PlantReady:
+                    float ready = Mathf.SmoothStep(0f, 1f, Progress(_warning));
+                    _tipPosition = Vector2.Lerp(_origin, _plant, ready);
+                    Vector2 offset = Vector2.up * (_lift * ready);
+                    aimLine.SetPosition(0, _plant + offset);
+                    aimLine.SetPosition(1, _end + offset);
+                    if (Time.time < _phaseEndTime) return;
+                    aimLine.enabled = false;
+                    _reach = 0f;
+                    _extension.Reset(_plant, _plant);
+                    SetPhase(Phase.Extend, _travel);
+                    BossSfx.Play(_sound);
+                    break;
+                case Phase.Extend:
+                    _reach = Progress(_travel);
+                    if (_reach >= 1f) SetPhase(Phase.Sustain, _hold);
+                    break;
+                case Phase.Sustain:
+                    float t = Progress(_hold);
+                    _tipPosition = _plant + Vector2.up * (_lift * Mathf.Sin(Mathf.PI * t));
+                    if (t >= 1f) SetPhase(Phase.Withdraw, _travel);
+                    break;
+                case Phase.Withdraw:
+                    _reach = 1f - Mathf.SmoothStep(0f, 1f, Progress(_travel));
+                    if (_reach <= 0f) Cancel();
+                    break;
+            }
+        }
+
         public void Latch(Transform target)
         {
             _target = target;
@@ -144,6 +208,11 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         {
             _target = null;
             aimLine.enabled = false;
+            if (Extended || _phase == Phase.PlantReady)
+            {
+                line.positionCount = PointCount;
+                _returningFromPlant = true;
+            }
             if (_phase != Phase.Idle && _phase != Phase.Limp)
                 _phase = Phase.Retract;
         }
@@ -173,6 +242,12 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         {
             switch (_phase)
             {
+                case Phase.PlantReady:
+                case Phase.Extend:
+                case Phase.Sustain:
+                case Phase.Withdraw:
+                    UpdatePlant();
+                    break;
                 case Phase.Idle:
                     Follow(GetRestPoint(), 5f);
                     break;
@@ -228,7 +303,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 case Phase.Retract:
                     Follow(GetRestPoint(), 7f);
                     if (Vector2.Distance(_tipPosition, GetRestPoint()) < 0.6f)
+                    {
+                        _returningFromPlant = false;
                         _phase = Phase.Idle;
+                    }
                     break;
                 case Phase.Latch:
                     if (_target == null)
@@ -316,7 +394,22 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
             if (!isTense)
                 _chain.Wave(waveAmount * Time.deltaTime, Time.time * swaySpeed * 2f + _seed);
+            if (Extended || _phase == Phase.PlantReady)
+                _length = distance * 1.01f;
+            else if (_returningFromPlant)
+                _length = Mathf.Max(restLength, distance * 1.02f);
             _chain.Solve(Root, _tipPosition, _length);
+            if (!Extended) return;
+
+            Vector2 joint = _chain.Tip;
+            Vector2 tip = _tipPosition + (_end - _plant) * _reach;
+            float reach = Vector2.Distance(joint, tip);
+            // Carry the joints with the moving base during the floor sweep.
+            Vector2 shift = joint - _extension.Points[0];
+            for (int i = 0; i < PointCount; i++)
+                _extension.Points[i] += shift;
+            _extension.Wave(waveAmount * Time.deltaTime, Time.time * swaySpeed * 2f + _seed);
+            _extension.Solve(joint, tip, reach + Mathf.Min(.015f, reach * .002f));
         }
 
         private float GetSlackLength() => _phase switch
@@ -328,20 +421,27 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         private void Draw()
         {
-            for (int i = 0; i < PointCount; i++)
-                _linePoints[i] = new Vector3(_chain.Points[i].x, _chain.Points[i].y, transform.position.z);
-
-            line.SetPositions(_linePoints);
+            Vector3[] points = Extended ? _extendedPoints : _linePoints;
+            float z = transform.position.z;
+            for (int i = 0; i < points.Length; i++)
+            {
+                Vector2 point = i < PointCount ? _chain.Points[i] : _extension.Points[i - PointCount + 1];
+                points[i] = new Vector3(point.x, point.y, z);
+            }
+            if (line.positionCount != points.Length) line.positionCount = points.Length;
+            line.SetPositions(points);
             line.widthMultiplier = _lineWidth * _widthScale;
 
-            bool isWarning = _phase is Phase.Aim or Phase.Lock or Phase.SweepReady or Phase.SwingReady;
+            bool isWarning = _phase is Phase.Aim or Phase.Lock or Phase.SweepReady or Phase.SwingReady or Phase.PlantReady;
             bool isBlinkOn = (int)(Time.time / BlinkInterval) % 2 == 0;
             line.startColor = line.endColor = isWarning && isBlinkOn ? warningColor : _color * _tint;
         }
 
         private void FixedUpdate()
         {
-            if (_phase is Phase.Strike or Phase.Hold)
+            if ((_phase is Phase.Extend or Phase.Sustain) && _reach > 0f)
+                Hit(1, _damage, _hitSound, _extension.Points);
+            else if (_phase is Phase.Strike or Phase.Hold)
                 Hit(1, _stab.damage, _stab.hitSound);
             else if (_phase == Phase.Sweep)
                 Hit(Mathf.Max(1, Mathf.RoundToInt(_sweep.hitFrom * (PointCount - 1))), _sweep.damage, _sweep.hitSound);
@@ -350,12 +450,13 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         }
 
         // 계속 닿아 있어도 플레이어의 피격 무적 시간이 연속으로 맞는 것을 막는다
-        private void Hit(int from, int damage, BossSound hitSound)
+        private void Hit(int from, int damage, BossSound hitSound, Vector2[] points = null)
         {
-            for (int i = from; i < PointCount; i++)
+            points ??= _chain.Points;
+            for (int i = from; i < points.Length; i++)
             {
-                Vector2 start = _chain.Points[i - 1];
-                Vector2 segment = _chain.Points[i] - start;
+                Vector2 start = points[i - 1];
+                Vector2 segment = points[i] - start;
                 RaycastHit2D hit = Physics2D.CircleCast(start, hitRadius, segment.normalized, segment.magnitude, whatIsTarget);
 
                 if (!hit || !hit.collider.TryGetComponent(out HealthModule health)) continue;
