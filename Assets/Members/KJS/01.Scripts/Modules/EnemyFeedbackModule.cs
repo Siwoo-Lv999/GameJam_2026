@@ -68,7 +68,7 @@ namespace Members.KJS._01.Scripts.Modules
             if (!_view) return;
             Restore();
             _hitAt = -10;
-            _popped = _charging = false;
+            _popped = _charging = _slashed = false;
             foreach (SpriteRenderer part in _parts) part.enabled = true;
             _enemy.Motion?.Respawn();
         }
