@@ -313,7 +313,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5773b6da115e4ebabca82ed16e66f569, type: 2}
   bosses:
   - prefab: {fileID: 1034810053180025005, guid: bd3e3fb4e05263c479727a5ce63822f2, type: 3}
-    track: {fileID: 11400000, guid: b0e06391030f4885a5ca554d53319d43, type: 2}
+    track: {fileID: 11400000, guid: 945a5049c6a14821a44f6d673ccf4f95, type: 2}
   - prefab: {fileID: 1643454846587448465, guid: 15bd7b161ac847f43bd71ff3eaa9094e, type: 3}
     track: {fileID: 11400000, guid: 3fdb242fd631449aa54ab7ba04fd853a, type: 2}
   - prefab: {fileID: 2492111097522250869, guid: 24a88089f42839a45bfeff27ac37262e, type: 3}

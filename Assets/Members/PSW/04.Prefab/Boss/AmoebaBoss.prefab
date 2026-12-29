@@ -499,7 +499,7 @@ MonoBehaviour:
   startState: 0
   target: {fileID: 0}
   hitSound: 1
-  bgm: {fileID: 11400000, guid: 28bf0a1f8aefcc34db43b3ea1b4c036f, type: 2}
+  bgm: {fileID: 11400000, guid: 945a5049c6a14821a44f6d673ccf4f95, type: 2}
 --- !u!114 &5130221581403239203
 MonoBehaviour:
   m_ObjectHideFlags: 0
