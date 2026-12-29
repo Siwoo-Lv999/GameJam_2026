@@ -1,4 +1,5 @@
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 
 namespace Members.KJS._01.Scripts.Modules
@@ -41,7 +42,7 @@ namespace Members.KJS._01.Scripts.Modules
                     ? (i / (float)(_data.projectileCount - 1) - .5f) * _data.fanAngle
                     : 360f / _data.projectileCount * i;
                 Vector2 shot = Quaternion.Euler(0f, 0f, angle) * direction;
-                EnemyProjectile projectile = Instantiate(_data.projectilePrefab, position, Quaternion.identity);
+                EnemyProjectile projectile = PoolManager.Spawn(_data.projectilePrefab, position, Quaternion.identity);
                 if (_data.projectileCount > 1) projectile.transform.right = shot;
                 if (_enemy.Info.name == "Volvox") projectile.EnableColony();
                 else if (_enemy.Info.name == "Radiolarian") projectile.EnableSpine(shot);

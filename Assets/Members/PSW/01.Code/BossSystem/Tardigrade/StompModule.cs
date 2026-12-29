@@ -1,4 +1,5 @@
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tardigrade
@@ -27,7 +28,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         private void Spawn(float direction)
         {
             Vector2 position = _body.Position + Vector2.right * (direction * startOffset);
-            GroundWave wave = Instantiate(wavePrefab, position, Quaternion.identity);
+            GroundWave wave = PoolManager.Spawn(wavePrefab, position, Quaternion.identity);
             wave.Play(direction, _body.MoveArea, _body.GroundMask, _body.TargetMask);
         }
     }

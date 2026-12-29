@@ -1,3 +1,4 @@
+using _LumenLib.PoolingSystem.Runtime;
 using Members.KJS._01.Scripts.Modules;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
@@ -60,7 +61,7 @@ namespace Members.PSW._01.Code.MapSystem
             {
                 // 부채꼴로 고르게 퍼뜨린다
                 float side = dropCount == 1 ? 0f : Mathf.Lerp(-1f, 1f, i / (dropCount - 1f));
-                HealthDrop drop = Instantiate(dropPrefab, center, Quaternion.identity, transform);
+                HealthDrop drop = PoolManager.Spawn(dropPrefab, center, Quaternion.identity);
                 drop.Launch(new Vector2(side * 2.6f, 4f));
             }
         }

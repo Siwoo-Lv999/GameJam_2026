@@ -1,3 +1,4 @@
+using _LumenLib.PoolingSystem.Runtime;
 using Members.KJS._01.Scripts.Modules;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine;
 namespace Members.KJS._01.Scripts
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public sealed class TardigradeSeeker : MonoBehaviour
+    public sealed class TardigradeSeeker : PoolingObject
     {
         [SerializeField] private LayerMask whatIsTarget;
         private static readonly Color Violet = new Color32(193,103,255,255);
@@ -13,20 +14,34 @@ namespace Members.KJS._01.Scripts
         private Rigidbody2D _body;
         private SpriteRenderer _view;
         private Vector3 _scale;
+        private Color _color;
         private HealthModule _target;
         private StompAttackDataSo _data;
         private float _age, _nextTrace;
         private int _damage;
         private bool _boosted, _done;
 
+        private void Awake()
+        {
+            _body = GetComponent<Rigidbody2D>();
+            _view = GetComponentInChildren<SpriteRenderer>();
+            _scale = _view.transform.localScale;
+            _color = _view.color;
+        }
+
+        public override void Init()
+        {
+            _age = _nextTrace = 0f;
+            _boosted = _done = false;
+            _view.color = _color;
+            _view.transform.localScale = _scale;
+        }
+
         internal void Launch(HealthModule target, StompAttackDataSo data, int damage)
         {
             _target = target;
             _data = data;
             _damage = damage;
-            _body = GetComponent<Rigidbody2D>();
-            _view = GetComponentInChildren<SpriteRenderer>();
-            _scale = _view.transform.localScale;
             _body.linearVelocity = transform.right * data.launchSpeed;
         }
 
@@ -95,7 +110,7 @@ namespace Members.KJS._01.Scripts
             Color tint = _boosted ? Pink : Violet;
             CombatParticles.Instance.Splash(transform.position,-transform.right,tint,7);
             CombatParticles.Instance.Pulse(transform.position,tint,1.18f);
-            Destroy(gameObject);
+            ReturnToPool();
         }
     }
 }

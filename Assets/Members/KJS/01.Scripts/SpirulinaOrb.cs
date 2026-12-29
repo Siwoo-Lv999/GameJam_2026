@@ -1,11 +1,12 @@
 using System.Collections.Generic;
+using _LumenLib.PoolingSystem.Runtime;
 using Members.KJS._01.Scripts.Modules;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
 namespace Members.KJS._01.Scripts
 {
-    public sealed class SpirulinaOrb : MonoBehaviour
+    public sealed class SpirulinaOrb : PoolingObject
     {
         [SerializeField] private LayerMask whatIsTarget;
         [SerializeField] private Transform visual;
@@ -15,6 +16,8 @@ namespace Members.KJS._01.Scripts
         private float _rotation, _expire, _nextBubble;
         private bool _spent;
         private static readonly Color Mint = new Color32(40, 236, 199, 255);
+
+        public override void Init() => _spent = false;
 
         public void Launch(Vector2 velocity, int damage, float life, HashSet<HealthModule> wave, float rotation)
         {
@@ -55,7 +58,7 @@ namespace Members.KJS._01.Scripts
         {
             _spent = true;
             CombatParticles.Instance.Splash(transform.position, Vector2.zero, Mint, 3);
-            Destroy(gameObject);
+            ReturnToPool();
         }
     }
 }

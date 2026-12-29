@@ -1,4 +1,5 @@
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tupan
@@ -32,7 +33,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
             Vector2 origin = charges[index].position;
             Vector2 direction = (target - origin).normalized;
 
-            AcidProjectile projectile = Instantiate(projectilePrefab, origin, Quaternion.identity);
+            AcidProjectile projectile = PoolManager.Spawn(projectilePrefab, origin, Quaternion.identity);
             projectile.Shoot(direction * speed, damage);
             SetCharge(index, 0f);
         }

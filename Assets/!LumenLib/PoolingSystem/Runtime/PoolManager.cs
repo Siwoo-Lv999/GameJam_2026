@@ -17,8 +17,15 @@ namespace _LumenLib.PoolingSystem.Runtime
     {
         [SerializeField] private List<PoolSetting> poolList = new();
 
-        private readonly Dictionary<int, Stack<PoolingObject>> _poolDict = new();
-        private readonly Dictionary<int, PoolSetting> _settingDict = new();
+        private readonly Dictionary<int, Pool> _pools = new();
+        private readonly Dictionary<PoolingObject, int> _prefabIds = new();
+
+        private class Pool
+        {
+            public PoolingObject prefab;
+            public Transform parent;
+            public readonly Stack<PoolingObject> items = new();
+        }
 
         private void Awake()
         {
@@ -27,11 +34,11 @@ namespace _LumenLib.PoolingSystem.Runtime
             foreach (PoolSetting setting in poolList)
             {
                 int id = setting.data.ID;
-                _settingDict[id] = setting;
-                _poolDict[id] = new Stack<PoolingObject>();
+                Transform parent = setting.parent != null ? setting.parent : transform;
+                Pool pool = AddPool(id, setting.data.Prefab, parent);
 
                 for (int i = 0; i < setting.data.InitialCount; i++)
-                    Push(CreateItem(setting));
+                    Push(CreateItem(id, pool, parent.position, Quaternion.identity));
             }
         }
 
@@ -53,41 +60,66 @@ namespace _LumenLib.PoolingSystem.Runtime
             }
         }
 
-        private PoolingObject CreateItem(PoolSetting setting)
+        private Pool AddPool(int id, PoolingObject prefab, Transform parent)
         {
-            Transform parent = setting.parent != null ? setting.parent : transform;
-            PoolingObject item = Instantiate(setting.data.Prefab, parent);
-            item.Init(this, setting.data.ID);
+            Pool pool = new() { prefab = prefab, parent = parent };
+            _pools[id] = pool;
+            _prefabIds[prefab] = id;
+            return pool;
+        }
+
+        private PoolingObject CreateItem(int id, Pool pool, Vector3 position, Quaternion rotation)
+        {
+            PoolingObject item = Instantiate(pool.prefab, position, rotation, pool.parent);
+            item.Init(this, id);
             return item;
         }
 
         public void Push(PoolingObject item)
         {
+            if (item.IsInPool) return;
+
+            item.IsInPool = true;
             item.OnPush();
             item.gameObject.SetActive(false);
-            _poolDict[item.Id].Push(item);
+            _pools[item.Id].items.Push(item);
         }
 
-        public PoolingObject Pop(int id, Vector3 position)
-        {
-            Stack<PoolingObject> stack = _poolDict[id];
-            PoolingObject item = stack.Count > 0 ? stack.Pop() : CreateItem(_settingDict[id]);
-
-            item.transform.SetPositionAndRotation(position, Quaternion.identity);
-            item.gameObject.SetActive(true);
-            item.Init();
-            return item;
-        }
+        public PoolingObject Pop(int id, Vector3 position) => Pop(id, position, Quaternion.identity);
 
         public PoolingObject Pop(int id, Vector3 position, Quaternion rotation)
         {
-            Stack<PoolingObject> stack = _poolDict[id];
-            PoolingObject item = stack.Count > 0 ? stack.Pop() : CreateItem(_settingDict[id]);
+            Pool pool = _pools[id];
+            PoolingObject item = pool.items.Count > 0 ? pool.items.Pop() : CreateItem(id, pool, position, rotation);
 
+            item.IsInPool = false;
             item.transform.SetPositionAndRotation(position, rotation);
             item.gameObject.SetActive(true);
             item.Init();
             return item;
+        }
+
+        // poolList에 없는 프리팹은 처음 꺼낼 때 풀을 만든다.
+        public T Pop<T>(T prefab, Vector3 position, Quaternion rotation) where T : PoolingObject
+        {
+            if (!_prefabIds.TryGetValue(prefab, out int id))
+            {
+                id = Animator.StringToHash(prefab.name);
+                // 이름이 같은 다른 프리팹과 섞이지 않게 한다.
+                while (_pools.ContainsKey(id)) id++;
+                AddPool(id, prefab, transform);
+            }
+
+            return (T)Pop(id, position, rotation);
+        }
+
+        // Instantiate 대신 쓴다. PoolManager가 없는 테스트 씬에서는 새로 만든다.
+        public static T Spawn<T>(T prefab, Vector3 position, Quaternion rotation) where T : PoolingObject
+        {
+            if (!ServiceLocator.TryGet(out PoolManager manager))
+                manager = new GameObject(nameof(PoolManager)).AddComponent<PoolManager>();
+
+            return manager.Pop(prefab, position, rotation);
         }
     }
 }

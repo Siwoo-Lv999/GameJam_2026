@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
 using _LumenLib.PoolingSystem.Runtime;
-using _LumenLib.ServiceLocatorSystem;
 using UnityEngine;
 
 namespace Members.KJS._01.Scripts.Modules
@@ -54,9 +53,7 @@ namespace Members.KJS._01.Scripts.Modules
             Vector2 position = center + Vector2.right * (side * spread);
             // 옆이 막혔거나 땅이 없으면 원래 몸이 있던 자리에서 나온다.
             if (!IsFree(center, position, size)) position = center;
-            // 풀이 없는 테스트 씬에서는 그냥 만든다.
-            if (ServiceLocator.TryGet(out PoolManager pool)) pool.Pop(half.ID, position);
-            else Instantiate(half.Prefab, position, Quaternion.identity, _enemy.transform.parent);
+            PoolManager.Spawn(half.Prefab, position, Quaternion.identity);
         }
 
         private bool IsFree(Vector2 center, Vector2 position, Vector2 size) =>

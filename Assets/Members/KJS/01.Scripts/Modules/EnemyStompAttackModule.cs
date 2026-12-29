@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -94,7 +95,7 @@ namespace Members.KJS._01.Scripts.Modules
             float elevation = Mathf.Lerp(62,6,spread);
             if (_detection.TargetPosition.y > origin.y+2f) elevation += 22;
             float angle = Facing > 0 ? elevation : 180f-elevation;
-            var shot = Instantiate(_data.seeker,origin,Quaternion.Euler(0,0,angle));
+            var shot = PoolManager.Spawn(_data.seeker,origin,Quaternion.Euler(0,0,angle));
             shot.Launch(_detection.TargetHealth,_data,_enemy.Info.damage);
             _lastShot = Time.time;
             _nextShot = Time.time + _data.shotInterval;

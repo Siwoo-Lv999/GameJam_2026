@@ -1,3 +1,4 @@
+using _LumenLib.PoolingSystem.Runtime;
 using Members.KJS._01.Scripts.Modules;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine;
 namespace Members.PSW._01.Code.MapSystem
 {
     /// <summary>다친 플레이어가 다가오면 끌려가서 체력을 채운다. 체력이 가득하면 그 자리에 떠서 기다린다.</summary>
-    public class HealthDrop : MonoBehaviour
+    public class HealthDrop : PoolingObject
     {
         private const float Drag = 5f;
         private const float HoverSpeed = 3f;
@@ -25,6 +26,13 @@ namespace Members.PSW._01.Code.MapSystem
         private Vector2 _velocity;
         private float _pullSpeed;
         private float _age;
+
+        public override void Init()
+        {
+            _velocity = Vector2.zero;
+            _pullSpeed = 0f;
+            _age = 0f;
+        }
 
         public void Launch(Vector2 velocity) => _velocity = velocity;
 
@@ -68,7 +76,7 @@ namespace Members.PSW._01.Code.MapSystem
             _player.Heal(healAmount);
             CombatParticles.Instance.Pulse(target, pickupColor, 1.6f);
             CombatParticles.Instance.Splash(target, Vector2.up, pickupColor, 8);
-            Destroy(gameObject);
+            ReturnToPool();
         }
     }
 }

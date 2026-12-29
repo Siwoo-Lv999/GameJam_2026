@@ -172,6 +172,7 @@ GameObject:
   - component: {fileID: 2872695959162996706}
   - component: {fileID: 3479974030420906339}
   - component: {fileID: 3434130703071611629}
+  - component: {fileID: 6120473895517302846}
   m_Layer: 8
   m_Name: MiniTapeworm
   m_TagString: Untagged
@@ -346,3 +347,15 @@ MonoBehaviour:
   damage: 1
   attackInterval: 0.8
   speedVariation: 0.2
+--- !u!114 &6120473895517302846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2898827529616702139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b1f0a87d3e4e529a6f25d0b81e73ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.MiniTapewormPoolObject

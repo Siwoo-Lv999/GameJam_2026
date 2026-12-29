@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 
 namespace Members.KJS._01.Scripts.Modules
@@ -26,19 +27,28 @@ namespace Members.KJS._01.Scripts.Modules
 
         public override void Execute()
         {
-            _bubbles.RemoveAll(bubble => bubble == null);
-            if (_bubbles.Count >= _data.maxBubbles)
-            {
-                Destroy(_bubbles[0].gameObject);
-                _bubbles.RemoveAt(0);
-            }
+            // 풀로 돌아가면 HandleReturned가 목록에서 뺀다.
+            if (_bubbles.Count > 0 && _bubbles.Count >= _data.maxBubbles) _bubbles[0].ReturnToPool();
 
             Vector2 position = _enemy.transform.position;
             float side = _target.x < position.x ? -1f : 1f;
-            EnemyBubble bubble = Instantiate(_data.bubblePrefab, position, Quaternion.identity);
+            EnemyBubble bubble = PoolManager.Spawn(_data.bubblePrefab, position, Quaternion.identity);
             bubble.Release(new Vector2(_data.bubbleSpeed.x * side, _data.bubbleSpeed.y), _data.liftSpeed, _data.bubbleLifetime);
+            bubble.OnReturned += HandleReturned;
             _bubbles.Add(bubble);
             _enemy.Motion?.Fire(new Vector2(side, .45f).normalized);
+        }
+
+        private void HandleReturned(EnemyBubble bubble)
+        {
+            bubble.OnReturned -= HandleReturned;
+            _bubbles.Remove(bubble);
+        }
+
+        private void OnDestroy()
+        {
+            foreach (EnemyBubble bubble in _bubbles)
+                if (bubble != null) bubble.OnReturned -= HandleReturned;
         }
     }
 }
