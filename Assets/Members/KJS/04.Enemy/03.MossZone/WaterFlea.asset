@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b340a673df4ae1924a60c81f85a200, type: 3}
   m_Name: WaterFlea
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
-  enemyName: "\ubb3c\ubcbc\ub8e9"
-  enemySprite: {fileID: 5461308683324064089, guid: 2899d786d0e90ea89c415e97a95e9d32, type: 3}
+  enemyName: "\uD560\uD14C\uB9AC\uC544"
+  enemySprite: {fileID: 21300000, guid: 39164754c322406fa086bbef6b19efc5, type: 3}
   spriteFacesLeft: 1
   enemySpeed: 0
   health: 14

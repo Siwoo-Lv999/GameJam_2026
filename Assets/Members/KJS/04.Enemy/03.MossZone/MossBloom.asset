@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b340a673df4ae1924a60c81f85a200, type: 3}
   m_Name: MossBloom
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
-  enemyName: "\uC774\uB07C\uD3EC\uC790\uB0AD"
-  enemySprite: {fileID: 7640128963801111002, guid: 38201b8e5b0b4b1a86a6a02280a76d16, type: 3}
+  enemyName: "\uB514\uB178\uBE0C\uB9AC\uC628"
+  enemySprite: {fileID: 21300000, guid: 80f2af37f56e40b48f42ec474cfd4539, type: 3}
   spriteFacesLeft: 1
   enemySpeed: 3.6
   health: 26
