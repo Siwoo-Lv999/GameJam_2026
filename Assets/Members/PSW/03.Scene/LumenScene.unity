@@ -1427337,7 +1427337,6 @@ MonoBehaviour:
   gatePrefab: {fileID: 6296133551232249723, guid: 20cd4f479127d5c49a0df38b4c3bcc6c, type: 3}
   restPrefab: {fileID: 5076549123343761361, guid: 6af7ac72ab2736c4bbcfeb248c0ef9ba, type: 3}
   enemyPrefabs:
-  - {fileID: 2650863343387885753, guid: 8f2e8bc1032b8f14bbf4a7256d5305b4, type: 3}
   - {fileID: 698734430494327165, guid: 674e3c3c696e6631a3caed77e409ac5c, type: 3}
   - {fileID: 1119629947403371275, guid: 08247b0cc352e1b23f6d7bd69ed0382e, type: 3}
   - {fileID: 856115841198925758, guid: 3e15502c636a10a0341347607e2538a8, type: 3}
