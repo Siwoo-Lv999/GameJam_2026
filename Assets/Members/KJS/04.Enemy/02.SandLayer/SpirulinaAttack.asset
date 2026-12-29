@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SpinAttackDataSo
   attackRange: 3.08
   windup: 0.51
-  recovery: 0.48
+  recovery: 0.384
   canBeParried: 1
   radius: 2.42
   spinDuration: 0.8

@@ -1,67 +1,7 @@
 fileFormatVersion: 2
-guid: 598516c2a26f3424bbeb4899bb9079ed
+guid: 4d6620909791c6c4bbb2c519da373de8
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 7266065523920007800
-    second: Bacteriophage_Attack_0
-  - first:
-      213: -813740702319569378
-    second: Bacteriophage_Attack_1
-  - first:
-      213: -6141446722400335071
-    second: Bacteriophage_Attack_2
-  - first:
-      213: 1593050238708625749
-    second: Bacteriophage_Attack_3
-  - first:
-      213: 4790240144928021472
-    second: Bacteriophage_Attack_4
-  - first:
-      213: 4357783622321231170
-    second: Bacteriophage_Attack_5
-  - first:
-      213: 607214457358804818
-    second: Bacteriophage_Attack_6
-  - first:
-      213: -5344377975995694342
-    second: Bacteriophage_Attack_7
-  - first:
-      213: 7927024658740368410
-    second: Bacteriophage_Attack_8
-  - first:
-      213: -3382843664579089367
-    second: Bacteriophage_Attack_9
-  - first:
-      213: -3642563743551792924
-    second: Bacteriophage_Attack_10
-  - first:
-      213: -8034361765097384562
-    second: Bacteriophage_Attack_11
-  - first:
-      213: -1515086173823714421
-    second: Bacteriophage_Attack_12
-  - first:
-      213: -8462161383084607819
-    second: Bacteriophage_Attack_13
-  - first:
-      213: 8187425759660209855
-    second: Bacteriophage_Attack_14
-  - first:
-      213: -5942295734585456102
-    second: Bacteriophage_Attack_15
-  - first:
-      213: 8684655855912658712
-    second: Bacteriophage_Attack_16
-  - first:
-      213: -616724806154351480
-    second: Bacteriophage_Attack_17
-  - first:
-      213: -1377731415013183953
-    second: Bacteriophage_Attack_18
-  - first:
-      213: 8489402923885929486
-    second: Bacteriophage_Attack_19
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -105,12 +45,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 288
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -129,10 +69,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -166,445 +106,370 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bacteriophage_Attack_0
+      name: Attack_00
       rect:
         serializedVersion: 2
-        x: 125
-        y: 2450
-        width: 448
-        height: 710
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 2400
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 872f6f3c81046d460800000000000000
-      internalID: 7266065523920007800
+      spriteID: 3cbbbe35054192948a5166af43e70403
+      internalID: 1515044147
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_1
+      name: Attack_01
       rect:
         serializedVersion: 2
-        x: 987
-        y: 2450
-        width: 546
-        height: 709
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 960
+        y: 2400
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e1617f2842305b4f0800000000000000
-      internalID: -813740702319569378
+      spriteID: 638df8637f7c2414f86fd3a57b72ac34
+      internalID: -800458555
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_2
+      name: Attack_02
       rect:
         serializedVersion: 2
-        x: 2045
-        y: 2450
-        width: 448
-        height: 719
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1920
+        y: 2400
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 12b4758aeb235caa0800000000000000
-      internalID: -6141446722400335071
+      spriteID: 930c8fa7e6c147246a079c10a8a9a23b
+      internalID: 198618527
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_3
+      name: Attack_03
       rect:
         serializedVersion: 2
-        x: 3005
-        y: 2450
-        width: 718
-        height: 711
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2880
+        y: 2400
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 551349370c6ab1610800000000000000
-      internalID: 1593050238708625749
+      spriteID: 6c8a8a9ab4154c34f9fc755aebe0453f
+      internalID: -629046856
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_4
+      name: Attack_04
       rect:
         serializedVersion: 2
-        x: 125
-        y: 1644
-        width: 770
-        height: 310
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0eb1043380a5a7240800000000000000
-      internalID: 4790240144928021472
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bacteriophage_Attack_5
-      rect:
-        serializedVersion: 2
-        x: 520
-        y: 1807
-        width: 396
-        height: 554
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 245d870bd15f97c30800000000000000
-      internalID: 4357783622321231170
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bacteriophage_Attack_6
-      rect:
-        serializedVersion: 2
-        x: 1085
+        x: 0
         y: 1600
-        width: 751
-        height: 379
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2576a51f4524d6800800000000000000
-      internalID: 607214457358804818
+      spriteID: 2a2322c0303a3d7439d355b3af08bd15
+      internalID: 1901640836
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_7
+      name: Attack_05
       rect:
         serializedVersion: 2
-        x: 1738
-        y: 1712
-        width: 141
-        height: 476
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 960
+        y: 1600
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: af20b5beb84f4d5b0800000000000000
-      internalID: -5344377975995694342
+      spriteID: d390f138c22546142bc612108276aa44
+      internalID: 1499192975
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_8
+      name: Attack_06
       rect:
         serializedVersion: 2
-        x: 2045
-        y: 1605
-        width: 760
-        height: 373
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1920
+        y: 1600
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a145bfd8de2720e60800000000000000
-      internalID: 7927024658740368410
+      spriteID: 470b488fba20b8247b73fe5c312e2d0e
+      internalID: -838942025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_9
+      name: Attack_07
       rect:
         serializedVersion: 2
-        x: 2777
-        y: 1835
-        width: 30
-        height: 155
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2880
+        y: 1600
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 92c25123c99bd01d0800000000000000
-      internalID: -3382843664579089367
+      spriteID: cf43f31e60ecae64e80cbdcae180823a
+      internalID: 2054384962
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_10
+      name: Attack_08
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 1757
-        width: 35
-        height: 240
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 800
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e8d0e90393037dc0800000000000000
-      internalID: -3642563743551792924
+      spriteID: caf34eb2ef9f38242b21eef55aec1519
+      internalID: 1082802541
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_11
+      name: Attack_09
       rect:
         serializedVersion: 2
-        x: 3005
-        y: 1635
-        width: 781
-        height: 359
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 960
+        y: 800
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e85d362ea86308090800000000000000
-      internalID: -8034361765097384562
+      spriteID: b30d14fe0d182fe458c3fd18075a8dc8
+      internalID: 1635608798
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_12
+      name: Attack_10
       rect:
         serializedVersion: 2
-        x: 125
-        y: 850
-        width: 775
-        height: 374
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1920
+        y: 800
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8bb125f62559fae0800000000000000
-      internalID: -1515086173823714421
+      spriteID: 26be6c761e9830746ac646baac0d481b
+      internalID: -2027885713
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_13
+      name: Attack_11
       rect:
         serializedVersion: 2
-        x: 1085
-        y: 850
-        width: 756
-        height: 439
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2880
+        y: 800
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5b6b6397e0d509a80800000000000000
-      internalID: -8462161383084607819
+      spriteID: 2db2052eee8d9514ea6d92c3c0586f5c
+      internalID: -459264994
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_14
+      name: Attack_12
       rect:
         serializedVersion: 2
-        x: 2045
-        y: 850
-        width: 719
-        height: 580
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fb6fd6d79549f9170800000000000000
-      internalID: 8187425759660209855
+      spriteID: 59105c4bcf5182b4499146cb33e3b42d
+      internalID: -1054829622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_15
+      name: Attack_13
       rect:
         serializedVersion: 2
-        x: 3005
-        y: 850
-        width: 638
-        height: 690
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 960
+        y: 0
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a1a07b55389b88da0800000000000000
-      internalID: -5942295734585456102
+      spriteID: 937d01672c77ecb4984986bb1664f635
+      internalID: -488571733
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_16
+      name: Attack_14
       rect:
         serializedVersion: 2
-        x: 125
-        y: 50
-        width: 448
-        height: 713
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1920
+        y: 0
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 817a038dc78168870800000000000000
-      internalID: 8684655855912658712
+      spriteID: c8b7460a14081ed408f9ee147938b824
+      internalID: 635341426
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Attack_17
+      name: Attack_15
       rect:
         serializedVersion: 2
-        x: 1078
-        y: 50
-        width: 455
-        height: 715
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2880
+        y: 0
+        width: 960
+        height: 800
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 88c8ffc6e04f077f0800000000000000
-      internalID: -616724806154351480
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bacteriophage_Attack_18
-      rect:
-        serializedVersion: 2
-        x: 2027
-        y: 50
-        width: 466
-        height: 717
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f2e2e3cd39051ece0800000000000000
-      internalID: -1377731415013183953
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bacteriophage_Attack_19
-      rect:
-        serializedVersion: 2
-        x: 3005
-        y: 50
-        width: 448
-        height: 719
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e0422610bfa60d570800000000000000
-      internalID: 8489402923885929486
+      spriteID: ca0a96b0baca635409e03279c5b6f240
+      internalID: 1305519395
       vertices: []
       indices: 
       edges: []
@@ -613,7 +478,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2682706e25e4a004cbc11557af6b0f4b
     internalID: 0
     vertices: []
     indices: 
@@ -623,26 +488,22 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Bacteriophage_Attack_0: 7266065523920007800
-      Bacteriophage_Attack_1: -813740702319569378
-      Bacteriophage_Attack_10: -3642563743551792924
-      Bacteriophage_Attack_11: -8034361765097384562
-      Bacteriophage_Attack_12: -1515086173823714421
-      Bacteriophage_Attack_13: -8462161383084607819
-      Bacteriophage_Attack_14: 8187425759660209855
-      Bacteriophage_Attack_15: -5942295734585456102
-      Bacteriophage_Attack_16: 8684655855912658712
-      Bacteriophage_Attack_17: -616724806154351480
-      Bacteriophage_Attack_18: -1377731415013183953
-      Bacteriophage_Attack_19: 8489402923885929486
-      Bacteriophage_Attack_2: -6141446722400335071
-      Bacteriophage_Attack_3: 1593050238708625749
-      Bacteriophage_Attack_4: 4790240144928021472
-      Bacteriophage_Attack_5: 4357783622321231170
-      Bacteriophage_Attack_6: 607214457358804818
-      Bacteriophage_Attack_7: -5344377975995694342
-      Bacteriophage_Attack_8: 7927024658740368410
-      Bacteriophage_Attack_9: -3382843664579089367
+      Attack_00: 1515044147
+      Attack_01: -800458555
+      Attack_02: 198618527
+      Attack_03: -629046856
+      Attack_04: 1901640836
+      Attack_05: 1499192975
+      Attack_06: -838942025
+      Attack_07: 2054384962
+      Attack_08: 1082802541
+      Attack_09: 1635608798
+      Attack_10: -2027885713
+      Attack_11: -459264994
+      Attack_12: -1054829622
+      Attack_13: -488571733
+      Attack_14: 635341426
+      Attack_15: 1305519395
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

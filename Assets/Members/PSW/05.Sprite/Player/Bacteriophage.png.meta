@@ -1,13 +1,7 @@
 fileFormatVersion: 2
-guid: 0c4b9310dca69f74e9b2ce464f5b7955
+guid: 31902556c9554b7dbd373886eb630c94
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -5861751279329815507
-    second: Bacteriophage_0
-  - first:
-      213: -9157523880399376823
-    second: Bacteriophage_1
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,12 +43,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 600
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -114,56 +108,12 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: Bacteriophage_0
-      rect:
-        serializedVersion: 2
-        x: 489
-        y: 1508
-        width: 15
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d24dad1b440e6aea0800000000000000
-      internalID: -5861751279329815507
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bacteriophage_1
-      rect:
-        serializedVersion: 2
-        x: 24
-        y: 31
-        width: 976
-        height: 1472
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 94e63a6ac80f9e080800000000000000
-      internalID: -9157523880399376823
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f5e5e0cd6bec49d6a44b5f9551ed4943
     internalID: 0
     vertices: []
     indices: 
@@ -172,9 +122,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Bacteriophage_0: -5861751279329815507
-      Bacteriophage_1: -9157523880399376823
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

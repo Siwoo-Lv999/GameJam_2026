@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SweepAttackDataSo
   attackRange: 3.74
   windup: 0.51
-  recovery: 0.48
+  recovery: 0.384
   canBeParried: 1
   reach: 3.85
   width: 0.44

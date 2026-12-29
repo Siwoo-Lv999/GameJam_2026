@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.BubbleAttackDataSo
   attackRange: 6.6
   windup: 0.51
-  recovery: 0.24
+  recovery: 0.192
   canBeParried: 0
   bubblePrefab: {fileID: 943297757880850644, guid: 3c69cafdac6c10980e9b8ed77934975e, type: 3}
   bubbleSpeed: {x: 1.65, y: 0.77}

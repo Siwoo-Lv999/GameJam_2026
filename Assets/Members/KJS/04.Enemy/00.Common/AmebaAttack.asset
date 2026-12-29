@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.LeapAttackDataSo
   attackRange: 4.95
   windup: 0.383
-  recovery: 0.24
+  recovery: 0.192
   canBeParried: 1
   leapSpeed: 4.4
   jumpSpeed: 3.5
