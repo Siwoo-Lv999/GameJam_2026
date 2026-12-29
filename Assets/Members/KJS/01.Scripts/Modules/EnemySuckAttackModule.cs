@@ -48,6 +48,7 @@ namespace Members.KJS._01.Scripts.Modules
         public override void Execute()
         {
             _endTime = Time.time + _data.duration;
+            EnemySfx.Play(EnemySfx.Cue.Suction, Mouth);
             area.enabled = true;
             area.flipX = _facing < 0f;
             _nextStream = 0;

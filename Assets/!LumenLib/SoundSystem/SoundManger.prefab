@@ -72,3 +72,6 @@ MonoBehaviour:
   shot: {fileID: 11400000, guid: fd49b46751e840608820309e1af00199, type: 2}
   pop: {fileID: 11400000, guid: 0e76c741b94a4b9aba692b7a8b806a45, type: 2}
   parry: {fileID: 11400000, guid: 14b36012b025478395a2ed6b85a821f4, type: 2}
+  charge: {fileID: 11400000, guid: ed8a9b6cea9a4510bf6c4d2ef08199ae, type: 2}
+  whip: {fileID: 11400000, guid: df3fb248a72146c2a88999bba4441ab8, type: 2}
+  suction: {fileID: 11400000, guid: 4e4d5845724b4a71aab2c7e7c00013b7, type: 2}

@@ -23,6 +23,8 @@ namespace Members.KJS._01.Scripts.States
             _movement.LookAt(target);
 
             _attack.Begin(target);
+            if (_attack.Data.windup > 0f)
+                EnemySfx.Play(EnemySfx.Cue.Charge, _owner.transform.position);
             _executed = false;
             _recovering = false;
             _nextTime = Time.time + _attack.Data.windup;

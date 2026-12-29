@@ -7,10 +7,10 @@ namespace Members.KJS._01.Scripts
     [DisallowMultipleComponent]
     internal sealed class EnemySfx : MonoBehaviour
     {
-        internal enum Cue { LightHit, HeavyHit, Death, Dash, Landing, Shot, Pop, Parry }
+        internal enum Cue { LightHit, HeavyHit, Death, Dash, Landing, Shot, Pop, Parry, Charge, Whip, Suction }
 
         // Limit dense volleys across enemies as well as within a single attack.
-        private static readonly float[] Intervals = { .05f, .05f, .075f, .08f, .1f, .075f, .13f, .05f };
+        private static readonly float[] Intervals = { .05f, .05f, .075f, .08f, .1f, .075f, .13f, .05f, .22f, .09f, .25f };
         private readonly float[] _next = new float[Intervals.Length];
 
         [SerializeField] private SoundClipSO[] lightHits;
@@ -21,6 +21,9 @@ namespace Members.KJS._01.Scripts
         [SerializeField] private SoundClipSO shot;
         [SerializeField] private SoundClipSO pop;
         [SerializeField] private SoundClipSO parry;
+        [SerializeField] private SoundClipSO charge;
+        [SerializeField] private SoundClipSO whip;
+        [SerializeField] private SoundClipSO suction;
 
         private int _lastHit = -1;
 
@@ -46,6 +49,9 @@ namespace Members.KJS._01.Scripts
             Cue.Shot => shot,
             Cue.Pop => pop,
             Cue.Parry => parry,
+            Cue.Charge => charge,
+            Cue.Whip => whip,
+            Cue.Suction => suction,
             _ => null
         };
 
