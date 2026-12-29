@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.JumpAttackDataSo
   attackRange: 13.2
   windup: 0.34
-  recovery: 0.4
+  recovery: 0.32
   canBeParried: 1
   jumpHeight: 4
   maxDistance: 9.9

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.StompAttackDataSo
   attackRange: 5.5
   windup: 0.595
-  recovery: 0.64
+  recovery: 0.512
   canBeParried: 1
   waveSize: {x: 0.66, y: 0.55}
   waveSpeed: 10.08

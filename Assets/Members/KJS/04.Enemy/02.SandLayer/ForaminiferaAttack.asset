@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.NetAttackDataSo
   attackRange: 3.3
   windup: 0.595
-  recovery: 0.64
+  recovery: 0.512
   canBeParried: 0
   reach: 3.85
   height: 0.66
   duration: 4
-  damageInterval: 0.85
+  damageInterval: 0.723
   moveRate: 0.35
   jumpRate: 0.6

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.StretchAttackDataSo
   attackRange: 5.5
   windup: 0.595
-  recovery: 0.32
+  recovery: 0.256
   canBeParried: 1
   reach: 6.6
   extendSpeed: 31.36

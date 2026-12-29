@@ -1,55 +1,7 @@
 fileFormatVersion: 2
-guid: a4088319711eab34e92c3a69e2dfd214
+guid: ae0da436ba1179d4fb289932b7f273bc
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 1129994514393332175
-    second: Bacteriophage_Fall_0
-  - first:
-      213: 955836557819615328
-    second: Bacteriophage_Fall_1
-  - first:
-      213: -6042510713938912749
-    second: Bacteriophage_Fall_2
-  - first:
-      213: 382684025180558203
-    second: Bacteriophage_Fall_3
-  - first:
-      213: 5709456866795012894
-    second: Bacteriophage_Fall_4
-  - first:
-      213: 5094862148093682257
-    second: Bacteriophage_Fall_5
-  - first:
-      213: -1258919932018623208
-    second: Bacteriophage_Fall_6
-  - first:
-      213: -3828553402510762525
-    second: Bacteriophage_Fall_7
-  - first:
-      213: 1595705651232657871
-    second: Bacteriophage_Fall_8
-  - first:
-      213: -6854333285651326114
-    second: Bacteriophage_Fall_9
-  - first:
-      213: -6066918977280992887
-    second: Bacteriophage_Fall_10
-  - first:
-      213: -7531572361528150106
-    second: Bacteriophage_Fall_11
-  - first:
-      213: -6204028915362519588
-    second: Bacteriophage_Fall_12
-  - first:
-      213: 8901225482298550477
-    second: Bacteriophage_Fall_13
-  - first:
-      213: 1519201271449757073
-    second: Bacteriophage_Fall_14
-  - first:
-      213: 7312518757314672161
-    second: Bacteriophage_Fall_15
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -93,12 +45,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 288
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -117,10 +69,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -154,357 +106,370 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bacteriophage_Fall_0
+      name: Fall_00
       rect:
         serializedVersion: 2
-        x: 40
-        y: 2365
-        width: 601
-        height: 688
+        x: 0
+        y: 2304
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fc9fd8c160c8eaf00800000000000000
-      internalID: 1129994514393332175
+      spriteID: e04a30a1bb2d7c646921a789e73c5e8b
+      internalID: -1932167603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_1
+      name: Fall_01
       rect:
         serializedVersion: 2
-        x: 743
-        y: 2352
-        width: 599
-        height: 699
+        x: 704
+        y: 2304
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0689b2cf840d34d00800000000000000
-      internalID: 955836557819615328
+      spriteID: 75501df00d5773542946fd995b1aa25a
+      internalID: 784063804
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_2
+      name: Fall_02
       rect:
         serializedVersion: 2
-        x: 1447
-        y: 2356
-        width: 598
-        height: 695
+        x: 1408
+        y: 2304
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 31add203580b42ca0800000000000000
-      internalID: -6042510713938912749
+      spriteID: aa5f335cb9529c242a146a2d95b6a97c
+      internalID: -543543358
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_3
+      name: Fall_03
       rect:
         serializedVersion: 2
-        x: 2151
-        y: 2359
-        width: 600
-        height: 695
+        x: 2112
+        y: 2304
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b739a16e7119f4500800000000000000
-      internalID: 382684025180558203
+      spriteID: ff157c49f70b2914597f794abca0b12f
+      internalID: -1630950338
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_4
+      name: Fall_04
       rect:
         serializedVersion: 2
-        x: 39
-        y: 1592
-        width: 601
-        height: 696
+        x: 0
+        y: 1536
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e134bb535c01c3f40800000000000000
-      internalID: 5709456866795012894
+      spriteID: 39d1ee98e00d6f04d80a9e19839746e4
+      internalID: -1106783312
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_5
+      name: Fall_05
       rect:
         serializedVersion: 2
-        x: 743
-        y: 1595
-        width: 603
-        height: 694
+        x: 704
+        y: 1536
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 15225b4412694b640800000000000000
-      internalID: 5094862148093682257
+      spriteID: 6ad98a19aa1612e40bf1db61fcd07e7a
+      internalID: 1165544379
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_6
+      name: Fall_06
       rect:
         serializedVersion: 2
-        x: 1447
-        y: 1597
-        width: 605
-        height: 692
+        x: 1408
+        y: 1536
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81dfe5bedfa678ee0800000000000000
-      internalID: -1258919932018623208
+      spriteID: 0eca5c587d2717446b7035d453edc26c
+      internalID: 674766572
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_7
+      name: Fall_07
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 1598
-        width: 605
-        height: 687
+        x: 2112
+        y: 1536
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3ed9bb707fe3edac0800000000000000
-      internalID: -3828553402510762525
+      spriteID: 9439be21f0644604e9a16dc251301c99
+      internalID: 1061968745
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_8
+      name: Fall_08
       rect:
         serializedVersion: 2
-        x: 42
-        y: 829
-        width: 603
-        height: 686
+        x: 0
+        y: 768
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fc15ecbd5d5152610800000000000000
-      internalID: 1595705651232657871
+      spriteID: da754e5128e751c48b45e5df279cf1af
+      internalID: -1781973255
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_9
+      name: Fall_09
       rect:
         serializedVersion: 2
-        x: 749
-        y: 826
-        width: 600
-        height: 690
+        x: 704
+        y: 768
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e5bdd98413480e0a0800000000000000
-      internalID: -6854333285651326114
+      spriteID: 12421930763d2444c82b15ee8d685616
+      internalID: 2114693678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_10
+      name: Fall_10
       rect:
         serializedVersion: 2
-        x: 1457
-        y: 822
-        width: 596
-        height: 696
+        x: 1408
+        y: 768
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 98917168559fdcba0800000000000000
-      internalID: -6066918977280992887
+      spriteID: 95570815dc7ea2e4dbe1440440286536
+      internalID: -894045931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_11
+      name: Fall_11
       rect:
         serializedVersion: 2
-        x: 2162
-        y: 814
-        width: 596
-        height: 708
+        x: 2112
+        y: 768
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6a7f6f657da7a7790800000000000000
-      internalID: -7531572361528150106
+      spriteID: 54648a4b39ca440489f4676c16b79249
+      internalID: 59455531
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_12
+      name: Fall_12
       rect:
         serializedVersion: 2
-        x: 48
-        y: 53
-        width: 600
-        height: 704
+        x: 0
+        y: 0
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd5a093629cd6e9a0800000000000000
-      internalID: -6204028915362519588
+      spriteID: 9ec01dbf1fad17a4ea6278adb36d4b7e
+      internalID: 1926060169
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_13
+      name: Fall_13
       rect:
         serializedVersion: 2
-        x: 749
-        y: 48
-        width: 603
-        height: 710
+        x: 704
+        y: 0
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dc86f0a5a61878b70800000000000000
-      internalID: 8901225482298550477
+      spriteID: a78eb2ae7f4c8d04fb3517c951a71b00
+      internalID: -27208909
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_14
+      name: Fall_14
       rect:
         serializedVersion: 2
-        x: 1450
-        y: 61
-        width: 605
-        height: 696
+        x: 1408
+        y: 0
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 195a51fd189451510800000000000000
-      internalID: 1519201271449757073
+      spriteID: bed6d38882cbe034cbbeaf5168c622f6
+      internalID: 477382269
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bacteriophage_Fall_15
+      name: Fall_15
       rect:
         serializedVersion: 2
-        x: 2153
-        y: 62
-        width: 604
-        height: 690
+        x: 2112
+        y: 0
+        width: 704
+        height: 768
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1263f1ff0194b7560800000000000000
-      internalID: 7312518757314672161
+      spriteID: 5546202c1d89db74785e1dbccd570838
+      internalID: 475548295
       vertices: []
       indices: 
       edges: []
@@ -513,7 +478,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3b880dc67fec8224e91b783601bb5de3
     internalID: 0
     vertices: []
     indices: 
@@ -523,22 +488,22 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Bacteriophage_Fall_0: 1129994514393332175
-      Bacteriophage_Fall_1: 955836557819615328
-      Bacteriophage_Fall_10: -6066918977280992887
-      Bacteriophage_Fall_11: -7531572361528150106
-      Bacteriophage_Fall_12: -6204028915362519588
-      Bacteriophage_Fall_13: 8901225482298550477
-      Bacteriophage_Fall_14: 1519201271449757073
-      Bacteriophage_Fall_15: 7312518757314672161
-      Bacteriophage_Fall_2: -6042510713938912749
-      Bacteriophage_Fall_3: 382684025180558203
-      Bacteriophage_Fall_4: 5709456866795012894
-      Bacteriophage_Fall_5: 5094862148093682257
-      Bacteriophage_Fall_6: -1258919932018623208
-      Bacteriophage_Fall_7: -3828553402510762525
-      Bacteriophage_Fall_8: 1595705651232657871
-      Bacteriophage_Fall_9: -6854333285651326114
+      Fall_00: -1932167603
+      Fall_01: 784063804
+      Fall_02: -543543358
+      Fall_03: -1630950338
+      Fall_04: -1106783312
+      Fall_05: 1165544379
+      Fall_06: 674766572
+      Fall_07: 1061968745
+      Fall_08: -1781973255
+      Fall_09: 2114693678
+      Fall_10: -894045931
+      Fall_11: 59455531
+      Fall_12: 1926060169
+      Fall_13: -27208909
+      Fall_14: 477382269
+      Fall_15: 475548295
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

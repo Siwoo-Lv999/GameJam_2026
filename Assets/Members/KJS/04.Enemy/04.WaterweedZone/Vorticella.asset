@@ -16,10 +16,10 @@ MonoBehaviour:
   enemySprite: {fileID: 8638223991865732471, guid: d00cd88d817566179ec73223aa6c946a, type: 3}
   spriteFacesLeft: 1
   enemySpeed: 0
-  health: 12
+  health: 16
   damage: 2
-  damageCooldown: 1.2
-  maxHealth: 12
+  damageCooldown: 0.9
+  maxHealth: 16
   maxDamage: 2
   detectRange: 6
   loseRange: 8
