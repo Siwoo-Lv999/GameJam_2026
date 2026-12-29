@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: VorticellaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.StretchAttackDataSo
   attackRange: 6.1
-  windup: 0.595
-  recovery: 0.218
+  windup: 0.744
+  recovery: 0.283
   canBeParried: 1
   reach: 7.6
-  extendSpeed: 36
+  extendSpeed: 28.8
   retractSpeed: 13.5
   neckWidth: 0.8
   useLocalUp: 1

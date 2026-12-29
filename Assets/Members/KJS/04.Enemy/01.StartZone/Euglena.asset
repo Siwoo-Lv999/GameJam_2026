@@ -17,11 +17,11 @@ MonoBehaviour:
   spriteFacesLeft: 1
   enemySpeed: 5
   health: 14
-  damage: 2
-  damageCooldown: 0.96
+  damage: 1
+  damageCooldown: 1.344
   maxHealth: 14
-  maxDamage: 2
-  gold: 10
+  maxDamage: 1
+  gold: 15
   detectRange: 8
   loseRange: 11
   patrolRange: 2

@@ -259,7 +259,18 @@ namespace Members.PSW._01.Code.MapSystem
             BossRoom room = bossRooms.Append(finalRoom).FirstOrDefault(other => !other.IsCleared && other.Inside.Contains(position));
             _save.shadowPosition = room != null ? room.Entrance + Vector2.up : position;
             _save.hasShadow = true;
+            MoveGoldToShadow();
             saveManager.Save(_save);
+        }
+
+        // 못 잡은 그림자가 갖고 있던 골드는 다시 죽을 때마다 반으로 줄고, 이번에 잃은 골드가 더해진다
+        private void MoveGoldToShadow()
+        {
+            if (!player.TryGetComponent(out PlayerWallet wallet)) return;
+
+            _save.shadowGold = _save.shadowGold / 2 + wallet.Gold;
+            _save.gold = 0;
+            wallet.Restore(0);
         }
 
         private void RestoreShadow()
@@ -275,7 +286,10 @@ namespace Members.PSW._01.Code.MapSystem
 
         private void HandleShadowDefeated()
         {
+            int gold = _save.shadowGold;
             _save.hasShadow = false;
+            _save.shadowGold = 0;
+            if (player.TryGetComponent(out PlayerWallet wallet)) wallet.AddGold(gold);
             saveManager.Save(_save);
         }
 
@@ -610,6 +624,8 @@ namespace Members.PSW._01.Code.MapSystem
             int count = random.Next(settings.enemiesPerCell.x, settings.enemiesPerCell.y + 1);
             for (int i = 0; i < count; i++)
             {
+                if (random.NextDouble() >= settings.enemySpawnRate) continue;
+
                 bool isFlying = zone.flyingElites.Length > 0
                     && (zone.enemies.Length == 0 || random.NextDouble() < settings.flyingChance);
                 PoolingObjectDataSO[] enemies = isFlying ? zone.flyingElites : zone.enemies;

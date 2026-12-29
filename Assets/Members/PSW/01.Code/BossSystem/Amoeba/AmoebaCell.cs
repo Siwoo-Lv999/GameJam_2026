@@ -43,8 +43,8 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         public Vector2 Position => transform.position;
         public int TentacleCount => tentacles.Length;
         public bool IsFacingRight => body.flipX;
-        /// <summary>죽거나 터져서 사라지지 않았는지</summary>
-        public bool IsAlive => gameObject.activeSelf;
+        /// <summary>체력이 남아 있고 사라지지도 않았는지</summary>
+        public bool IsAlive => gameObject.activeSelf && !Health.IsDead;
         public AmoebaHealthModule Health => _health != null ? _health : _health = GetComponent<AmoebaHealthModule>();
 
         /// <summary>위족이 전부 몸 안으로 돌아왔는지</summary>
@@ -118,8 +118,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         {
             transform.position = position;
             gameObject.SetActive(true);
-            Health.SetMaxHealth(maxHealth);
-            Health.Revive();
+            Restore(maxHealth);
 
             _velocity = Vector2.zero;
             _warningEndTime = 0f;
@@ -131,6 +130,13 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
             foreach (HydraTentacle tentacle in tentacles)
                 tentacle.ResetPose();
+        }
+
+        /// <summary>새 체력을 가득 채운다. 죽었으면 되살아난다.</summary>
+        public void Restore(int maxHealth)
+        {
+            Health.SetMaxHealth(maxHealth);
+            Health.Revive();
         }
 
         /// <summary>다시 Appear를 부를 때까지 없는 것으로 친다.</summary>
@@ -231,7 +237,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         private void UpdateColor()
         {
             bool isBlinkOn = Time.time < _warningEndTime && (int)(Time.time / BlinkInterval) % 2 == 0;
-            Color color = isBlinkOn ? _warningColor : _tint * Color.Lerp(hurtTint, Color.white, Health.Ratio);
+            Color color = isBlinkOn ? _warningColor : _tint * (Health.IsDead ? Color.white : Color.Lerp(hurtTint, Color.white, Health.Ratio));
             color.a = _tint.a * (1f - _melt);
 
             body.color = color;

@@ -28,11 +28,16 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>죽은 자리에 아직 잡지 않은 그림자가 있는지</summary>
         public bool hasShadow;
         public Vector2 shadowPosition;
+        /// <summary>그림자가 갖고 있는 골드. 그림자를 잡으면 돌려받는다</summary>
+        public int shadowGold;
 
         /// <summary>가진 골드. 아직 저장하지 않았으면 -1</summary>
         public int gold = -1;
         /// <summary>상점에서 산 강화</summary>
         public List<PurchasedUpgrade> upgrades = new();
+
+        public bool HasProgress => exploredAreas.Count > 0 || visitedPortals.Count > 0 || clearedBosses.Count > 0
+            || restIndex >= 0 || hasShadow || gold >= 0 || isFinalBossCleared;
     }
 
     /// <summary>맵과 진행 상황을 파일로 저장하고 불러온다.</summary>
@@ -42,6 +47,8 @@ namespace Members.PSW._01.Code.MapSystem
 
         public string FilePath => Path.Combine(Application.persistentDataPath, fileName);
         public bool HasSave => File.Exists(FilePath);
+        /// <summary>이어 할 진행이 있는지. 초기화한 저장은 맵 시드만 남으므로 없는 것으로 친다.</summary>
+        public bool HasProgress => TryLoad(out MapSaveData data) && data.version == MapGenerator.Version && data.HasProgress;
 
         /// <summary>저장하지 못했으면 false</summary>
         public bool Save(MapSaveData data)

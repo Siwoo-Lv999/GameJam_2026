@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AmebaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.LeapAttackDataSo
   attackRange: 5.6
-  windup: 0.383
-  recovery: 0.163
+  windup: 0.479
+  recovery: 0.212
   canBeParried: 1
-  leapSpeed: 6.5
+  leapSpeed: 5.525
   jumpSpeed: 4.35

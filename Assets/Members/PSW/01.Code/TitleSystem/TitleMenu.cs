@@ -1,5 +1,6 @@
 using _LumenLib.ServiceLocatorSystem;
 using _LumenLib.SoundSystem.Runtime;
+using Members.PSW._01.Code.MapSystem;
 using Members.PSW._01.Code.ScreenSystem;
 using Members.PSW._01.Code.SettingSystem;
 using UnityEngine;
@@ -21,6 +22,10 @@ namespace Members.PSW._01.Code.TitleSystem
         [SerializeField, Range(-50f, 200f)] private float titleWordSpacing;
         [Tooltip("시작을 누르면 열 씬 이름. Build Settings에 들어 있어야 한다")]
         [SerializeField] private string gameSceneName = "LumenScene";
+        [Tooltip("저장된 진행이 없을 때 권하는 튜토리얼 씬 이름. Build Settings에 들어 있어야 한다")]
+        [SerializeField] private string tutorialSceneName = "TutorialScene";
+        [Tooltip("파일 이름이 게임 씬의 MapSaveManager와 같아야 한다")]
+        [SerializeField] private MapSaveManager saveManager;
         [SerializeField] private SettingsMenu settingsMenu;
         [SerializeField] private SoundClipSO clickSound;
         [Tooltip("타이틀에 있는 동안 반복해서 나온다")]
@@ -28,6 +33,9 @@ namespace Members.PSW._01.Code.TitleSystem
 
         private VisualElement _screen;
         private VisualElement _menu;
+        private VisualElement _tutorialConfirm;
+        private Button _startButton;
+        private Button _tutorialAccept;
         private Button _settingsButton;
         private bool _isStarting;
 
@@ -37,10 +45,15 @@ namespace Members.PSW._01.Code.TitleSystem
             _screen = root.Q("screen");
             _menu = root.Q("menu");
             _settingsButton = root.Q<Button>("settings-button");
-            Button startButton = root.Q<Button>("start-button");
+            _tutorialConfirm = root.Q("tutorial-confirm");
+            _tutorialAccept = root.Q<Button>("tutorial-accept");
+            _startButton = root.Q<Button>("start-button");
 
             ApplyTitle();
-            startButton.clicked += StartGame;
+            _startButton.clicked += StartGame;
+            _tutorialAccept.clicked += () => LoadScene(tutorialSceneName);
+            root.Q<Button>("tutorial-decline").clicked += () => LoadScene(gameSceneName);
+            _tutorialConfirm.RegisterCallback<NavigationCancelEvent>(_ => ShowTutorialConfirm(false));
             _settingsButton.clicked += settingsMenu.Open;
             root.Q<Button>("quit-button").clicked += Quit;
             settingsMenu.OnOpened += HandleSettingsOpened;
@@ -53,7 +66,7 @@ namespace Members.PSW._01.Code.TitleSystem
             });
             root.KeepFocusOnEmptyClick();
 
-            startButton.schedule.Execute(() => startButton.Focus());
+            _startButton.schedule.Execute(() => _startButton.Focus());
         }
 
         private void Start()
@@ -92,17 +105,34 @@ namespace Members.PSW._01.Code.TitleSystem
 
         private void StartGame()
         {
+            if (saveManager.HasProgress) LoadScene(gameSceneName);
+            else ShowTutorialConfirm(true);
+        }
+
+        private void ShowTutorialConfirm(bool isAsking)
+        {
             if (_isStarting) return;
 
-            if (!Application.CanStreamedLevelBeLoaded(gameSceneName))
+            _menu.EnableInClassList(HiddenClass, isAsking);
+            _tutorialConfirm.EnableInClassList(HiddenClass, !isAsking);
+            Button focused = isAsking ? _tutorialAccept : _startButton;
+            focused.schedule.Execute(() => focused.Focus());
+        }
+
+        private void LoadScene(string sceneName)
+        {
+            if (_isStarting) return;
+
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
             {
-                Debug.LogError($"'{gameSceneName}' 씬이 Build Settings에 없어 시작할 수 없습니다.", this);
+                Debug.LogError($"'{sceneName}' 씬이 Build Settings에 없어 시작할 수 없습니다.", this);
                 return;
             }
 
             _isStarting = true;
             _menu.SetEnabled(false);
-            ScreenFader.LoadScene(gameSceneName);
+            _tutorialConfirm.SetEnabled(false);
+            ScreenFader.LoadScene(sceneName);
         }
 
         private static void Quit()

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: ChlorellaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.BubbleAttackDataSo
   attackRange: 7.4
-  windup: 0.51
-  recovery: 0.163
+  windup: 0.637
+  recovery: 0.212
   canBeParried: 0
   bubblePrefab: {fileID: 943297757880850644, guid: 3c69cafdac6c10980e9b8ed77934975e, type: 3}
-  bubbleSpeed: {x: 2.55, y: 1.05}
+  bubbleSpeed: {x: 2.04, y: 0.84}
   bubbleLifetime: 6
   maxBubbles: 3
   liftSpeed: 17

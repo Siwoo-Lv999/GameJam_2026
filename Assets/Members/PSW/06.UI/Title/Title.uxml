@@ -24,6 +24,21 @@
                     <ui:VisualElement class="marker" picking-mode="Ignore" />
                 </ui:Button>
             </ui:VisualElement>
+
+            <!-- 저장된 진행이 없을 때 시작을 누르면 메뉴 대신 보인다 -->
+            <ui:VisualElement name="tutorial-confirm" class="panel hidden" picking-mode="Ignore">
+                <ui:Label text="튜토리얼을 진행하시겠습니까?" class="question" picking-mode="Ignore" />
+                <ui:Button name="tutorial-accept" class="menu-button">
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                    <ui:Label text="예" class="menu-button__text" picking-mode="Ignore" />
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="tutorial-decline" class="menu-button">
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                    <ui:Label text="아니오" class="menu-button__text" picking-mode="Ignore" />
+                    <ui:VisualElement class="marker" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

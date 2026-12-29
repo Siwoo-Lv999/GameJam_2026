@@ -10613,7 +10613,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.PlayerDash
   dashSpeed: 25
-  dashTime: 0.16
+  dashTime: 0.1
   cooldown: 0.38
   dashBufferTime: 0.13
   trail: {fileID: 6078092725284759049}
@@ -10870,6 +10870,12 @@ MonoBehaviour:
   criticalMultiplier: 2
   recoilSpeed: 5
   pogoJumpMultiplier: 0.8
+  pogoFalloff:
+  - 1
+  - 0.6
+  - 0.3
+  pogoKnockback: {x: 9, y: 5}
+  pogoKnockbackTime: 0.35
   hoverHitUpSpeed: 6
   whatIsEnemy:
     serializedVersion: 2

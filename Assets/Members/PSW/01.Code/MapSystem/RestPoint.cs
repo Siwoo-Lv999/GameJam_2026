@@ -17,6 +17,8 @@ namespace Members.PSW._01.Code.MapSystem
         [SerializeField] private GameObject emptyBottle;
         [Tooltip("병 안에서 자는 애니메이션. 쉬는 동안 빈 병 대신 켠다")]
         [SerializeField] private GameObject sleepingBottle;
+        [Tooltip("쉴 수 있을 때 띄우는 키 안내")]
+        [SerializeField] private GameObject prompt;
         [Tooltip("죽었다가 병 안에서 되살아난 뒤 스스로 나올 때까지의 시간")]
         [SerializeField] private float respawnSleepTime = 2f;
         [Tooltip("병에 들어가 쉬기 시작할 때 나고, 나오면 멈춘다")]
@@ -29,7 +31,15 @@ namespace Members.PSW._01.Code.MapSystem
         private bool _isResting;
         private PlayerController _respawnPlayer;
 
-        private void Awake() => ShowSleeping(false);
+        private bool CanRest => !_isResting && _player.CurrentState is (PlayerState.Idle or PlayerState.Move);
+
+        private void Awake()
+        {
+            ShowSleeping(false);
+            prompt.SetActive(false);
+        }
+
+        private void Update() => prompt.SetActive(_player != null && CanRest);
 
         /// <summary>씬이 시작될 때 player가 이 병 안에서 자다가 깨어나게 한다. Start 전에 불러야 한다.</summary>
         public void SetRespawn(PlayerController player) => _respawnPlayer = player;
@@ -81,7 +91,7 @@ namespace Members.PSW._01.Code.MapSystem
             StopAllCoroutines();
 
             if (_isResting) WakeUp();
-            else if (_player.CurrentState is PlayerState.Idle or PlayerState.Move) Rest();
+            else if (CanRest) Rest();
         }
 
         private void Rest()

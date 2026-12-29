@@ -16,11 +16,11 @@ MonoBehaviour:
   enemySprite: {fileID: -8982109008709486136, guid: 3725b10f51eb3fcc925af79fc94c2297, type: 3}
   enemySpeed: 1.5
   health: 28
-  damage: 2
-  damageCooldown: 0.72
+  damage: 1
+  damageCooldown: 1.008
   maxHealth: 28
-  maxDamage: 2
-  gold: 10
+  maxDamage: 1
+  gold: 15
   detectRange: 12
   loseRange: 15
   patrolRange: 3

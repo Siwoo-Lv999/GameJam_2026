@@ -26,9 +26,10 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         public override void Enter()
         {
             _phase = Phase.Warning;
-            _nextTime = Time.time + _data.warningTime;
+            float warningTime = Hurry(_data.warningTime);
+            _nextTime = Time.time + warningTime;
             _remainCount = _data.volleyCount;
-            _body.Play(TrumpetClip.SpitReady, _data.warningTime);
+            _body.Play(TrumpetClip.SpitReady, warningTime);
             _body.TurnMultiplier = 4f;
             _body.SwayMultiplier = 0f;
             _warning.Play(_data.warningColor);
@@ -72,7 +73,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
             BossSfx.Play(BossSound.StSpit);
 
             bool isDone = _remainCount <= 0;
-            float delay = isDone ? _data.recoverTime : _data.volleyInterval;
+            float delay = Hurry(isDone ? _data.recoverTime : _data.volleyInterval);
             _nextTime = Time.time + delay;
 
             // 입을 벌려 뱉은 뒤, 남은 시간에 다시 부풀거나 입을 다문다

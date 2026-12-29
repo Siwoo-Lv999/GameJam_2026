@@ -69,10 +69,6 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         [SerializeField] private Color coverTint = new(1f, 0.7f, 0.66f, 0.93f);
         [SerializeField] private Color warningColor = new(1f, 0.3f, 0.25f);
 
-        // 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래
-        private static readonly Vector2[] Corners = { new(-1f, 1f), new(1f, 1f), new(1f, -1f), new(-1f, -1f) };
-        private static readonly Vector2 DefaultRoomSize = new(24f, 12f);
-
         // 원래 크기일 때 몸의 반지름
         private const float CellRadius = 1.15f;
         private const float FollowTime = 0.1f;
@@ -85,6 +81,8 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         private AmoebaCell _core;
         private Camera _camera;
         private bool _isChaseSoundOn;
+
+        private int ScaledHealth => Mathf.Max(1, Mathf.RoundToInt(minionHealth * _boss.Group.HealthScale));
 
         /// <summary>부하가 전부 터져서 하나도 남지 않았는지</summary>
         public bool IsAllPopped => _minions.Count > 0 && _minions.TrueForAll(minion => minion.phase == Phase.Hidden);
@@ -112,7 +110,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
 
         #region Command
 
-        /// <summary>군체의 아메바들을 넘겨받는다. 보스가 움직여도 끌려가지 않게 자식으로 두지 않는다.</summary>
+        /// <summary>군체의 아메바들을 넘겨받는다. 주변 아메바는 꼭짓점에 잠든 채로 기다린다. 보스가 움직여도 끌려가지 않게 자식으로 두지 않는다.</summary>
         public void TakeOver(AmoebaCell core, AmoebaCell[] petals)
         {
             _core = core;
@@ -124,9 +122,11 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
                 petal.transform.SetParent(_boss.transform.parent, true);
                 petal.Health.OnDamage += PlayHitSound;
                 petal.Health.OnDead += HandleDead;
-                petal.Vanish();
-                _minions.Add(new Minion { cell = petal, angle = petal.transform.eulerAngles.z });
+                petal.Restore(ScaledHealth);
+                _minions.Add(new Minion { cell = petal, phase = Phase.Corner, angle = petal.transform.eulerAngles.z });
             }
+
+            MoveToCorners();
         }
 
         /// <summary>감싸인 가운데 아메바가 풀리며 보스의 모습이 드러난다. 1이 되면 없앤다.</summary>
@@ -145,14 +145,12 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         /// <summary>터져서 없어진 부하들을 보스 둘레에 다시 만든다.</summary>
         public void Summon()
         {
-            int health = Mathf.Max(1, Mathf.RoundToInt(minionHealth * _boss.Group.HealthScale));
-
             foreach (Minion minion in _minions)
             {
                 if (minion.phase != Phase.Hidden) continue;
 
                 minion.position = _body.Position;
-                minion.cell.Appear(_body.Position, health);
+                minion.cell.Appear(_body.Position, ScaledHealth);
                 SetPhase(minion, Phase.Gather);
             }
 
@@ -194,17 +192,12 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         /// <summary>방의 모서리로 가서 쉰다.</summary>
         public void MoveToCorners()
         {
-            Rect area = _body.MoveArea;
-            if (area.width <= 0f || area.height <= 0f)
-                area = new Rect(_body.Position - DefaultRoomSize * 0.5f, DefaultRoomSize);
-            Vector2 half = area.size * 0.5f - Vector2.one * cellMargin;
-
             for (int i = 0; i < _minions.Count; i++)
             {
                 Minion minion = _minions[i];
                 if (minion.phase == Phase.Hidden) continue;
 
-                minion.position = area.center + Corners[i % Corners.Length] * half;
+                minion.position = RoomCorner.GetPoint(_body.MoveArea, _body.Position, cellMargin, i);
                 SetPhase(minion, Phase.Corner);
                 Uncover(minion);
                 minion.cell.SetTint(dormantTint);
@@ -244,7 +237,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
             switch (minion.phase)
             {
                 case Phase.Gather:
-                    minion.position = _body.Position + Corners[index % Corners.Length].normalized * gatherDistance;
+                    minion.position = _body.Position + RoomCorner.GetDirection(index).normalized * gatherDistance;
                     break;
                 case Phase.Wake:
                     if (Time.time >= minion.endTime)
@@ -285,7 +278,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         {
             if (_boss.Target != null)
             {
-                Vector2 goal = (Vector2)_boss.Target.position + Corners[index % Corners.Length] * chaseSpread;
+                Vector2 goal = (Vector2)_boss.Target.position + RoomCorner.GetDirection(index) * chaseSpread;
                 minion.position = Vector2.MoveTowards(minion.position, goal, chaseSpeed * Time.deltaTime);
             }
 

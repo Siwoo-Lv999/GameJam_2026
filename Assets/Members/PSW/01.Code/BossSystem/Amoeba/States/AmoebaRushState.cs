@@ -3,46 +3,31 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Amoeba.States
 {
-    /// <summary>본체에서 떨어진 아메바들이 차례로 플레이어를 향해 빠르게 돌진했다가 제자리로 돌아간다.</summary>
+    /// <summary>본체에서 떨어진 아메바들이 한 마리씩 순서대로 플레이어에게 돌진한다. 앞 아메바의 돌진이 끝나야 다음 아메바가 나선다.</summary>
     public class AmoebaRushState : AmoebaState
     {
-        private enum Phase { None, Ready, Dash }
-
-        private class Runner
-        {
-            public Phase phase;
-            public Vector2 position;
-            public Vector2 direction;
-            public float readyEndTime;
-            public float remainDistance;
-        }
+        private enum Phase { Wait, Ready, Dash }
 
         private readonly AmoebaRushStateSO _data;
-        private readonly Runner[] _runners;
 
-        private int _remainCount;
+        private Phase _phase;
+        private float _phaseEndTime;
+        private int _turn;
         private int _index;
-        private float _nextTime;
-        private float _endTime;
+        private Vector2 _position;
+        private Vector2 _direction;
+        private float _remainDistance;
 
         public AmoebaRushState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
             _data = stateData as AmoebaRushStateSO;
             Debug.Assert(_data != null, "Rush 상태에는 AmoebaRushStateSO를 넣어야 한다.");
-
-            _runners = new Runner[_colony.PetalCount];
-            for (int i = 0; i < _runners.Length; i++)
-                _runners[i] = new Runner();
         }
 
         public override void Enter()
         {
-            foreach (Runner runner in _runners)
-                runner.phase = Phase.None;
-
-            _remainCount = _colony.AliveCount * _data.countPerPetal;
-            _index = Random.Range(0, _runners.Length);
-            _nextTime = Time.time;
+            _turn = 0;
+            SetPhase(Phase.Wait, 0f);
             _colony.SetFollowTime(_data.returnTime);
         }
 
@@ -54,100 +39,94 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
                 return;
             }
 
-            bool isRushing = false;
-            for (int i = 0; i < _runners.Length; i++)
+            // 돌진하던 아메바가 잡히면 바로 다음 아메바에게 넘긴다
+            if (_phase != Phase.Wait && !_colony.GetPetal(_index).IsAlive)
+                Finish();
+
+            switch (_phase)
             {
-                UpdateRunner(i);
-                isRushing |= _runners[i].phase != Phase.None;
+                case Phase.Wait:
+                    Wait();
+                    break;
+                case Phase.Ready:
+                    Ready(_colony.GetPetal(_index));
+                    break;
+                case Phase.Dash:
+                    Dash(_colony.GetPetal(_index));
+                    break;
             }
-
-            if (_remainCount > 0)
-                TryStart();
-            else if (!isRushing && Time.time >= _endTime)
-                _boss.ChangeState(BossStateType.Idle);
-
-            if (_remainCount > 0 || isRushing)
-                _endTime = Time.time + _data.recoverTime;
         }
 
         public override void Exit()
         {
             base.Exit();
-            for (int i = 0; i < _runners.Length; i++)
-                _colony.StopRush(i);
+            _colony.StopRush(_index);
         }
 
-        private void TryStart()
+        private void Wait()
         {
-            if (Time.time < _nextTime) return;
+            // 잡힌 아메바의 차례는 건너뛴다
+            int turnCount = _colony.PetalCount * _data.countPerPetal;
+            while (_turn < turnCount && !_colony.GetPetal(_turn % _colony.PetalCount).IsAlive)
+                _turn++;
 
-            int index = _index;
-            _index = (_index + 1) % _runners.Length;
-
-            AmoebaCell petal = _colony.GetPetal(index);
-            Runner runner = _runners[index];
-            if (!petal.IsAlive || runner.phase != Phase.None) return;
-
-            _remainCount--;
-            _nextTime = Time.time + _data.interval;
-
-            runner.phase = Phase.Ready;
-            runner.position = petal.Position;
-            runner.readyEndTime = Time.time + _data.readyTime;
-            petal.Warn(_data.warningColor, _data.readyTime);
-        }
-
-        private void UpdateRunner(int index)
-        {
-            Runner runner = _runners[index];
-            if (runner.phase == Phase.None) return;
-
-            AmoebaCell petal = _colony.GetPetal(index);
-            if (!petal.IsAlive)
+            if (_turn >= turnCount)
             {
-                Stop(index);
+                if (Time.time >= _phaseEndTime + _data.recoverTime)
+                    _boss.ChangeState(BossStateType.Idle);
                 return;
             }
 
-            if (runner.phase == Phase.Ready)
-                Ready(index, runner, petal);
-            else
-                Dash(index, runner, petal);
+            if (Time.time < _phaseEndTime) return;
+
+            _index = _turn % _colony.PetalCount;
+            _turn++;
+
+            AmoebaCell petal = _colony.GetPetal(_index);
+            _position = petal.Position;
+            petal.Warn(_data.warningColor, _data.readyTime);
+            SetPhase(Phase.Ready, _data.readyTime);
         }
 
-        private void Ready(int index, Runner runner, AmoebaCell petal)
+        private void Ready(AmoebaCell petal)
         {
-            Vector2 toTarget = (Vector2)_boss.Target.position - runner.position;
-            float progress = 1f - (runner.readyEndTime - Time.time) / Mathf.Max(_data.readyTime, 0.01f);
-            _colony.Rush(index, runner.position - toTarget.normalized * (_data.backDistance * Mathf.Clamp01(progress)));
+            Vector2 toTarget = (Vector2)_boss.Target.position - _position;
+            float progress = 1f - (_phaseEndTime - Time.time) / Mathf.Max(_data.readyTime, 0.01f);
+            _colony.Rush(_index, _position - toTarget.normalized * (_data.backDistance * Mathf.Clamp01(progress)));
             if (progress < 1f) return;
 
-            runner.phase = Phase.Dash;
-            runner.position = petal.Position;
-            toTarget = (Vector2)_boss.Target.position - runner.position;
-            runner.direction = toTarget.normalized;
-            runner.remainDistance = toTarget.magnitude + _data.overshoot;
+            _position = petal.Position;
+            toTarget = (Vector2)_boss.Target.position - _position;
+            _direction = toTarget.normalized;
+            _remainDistance = toTarget.magnitude + _data.overshoot;
+            _phase = Phase.Dash;
             petal.Squash(0.2f);
             BossSfx.Play(BossSound.CoAttachLaunch);
         }
 
-        private void Dash(int index, Runner runner, AmoebaCell petal)
+        private void Dash(AmoebaCell petal)
         {
-            float step = Mathf.Min(_data.speed * Time.deltaTime, runner.remainDistance);
-            runner.position += runner.direction * step;
-            runner.remainDistance -= step;
+            float step = Mathf.Min(_data.speed * Time.deltaTime, _remainDistance);
+            _position += _direction * step;
+            _remainDistance -= step;
 
-            _colony.Rush(index, runner.position);
+            _colony.Rush(_index, _position);
             petal.HitBody(_data.damage);
 
-            if (runner.remainDistance <= 0f)
-                Stop(index);
+            if (_remainDistance <= 0f)
+                Finish();
         }
 
-        private void Stop(int index)
+        private void Finish()
         {
-            _runners[index].phase = Phase.None;
-            _colony.StopRush(index);
+            _colony.StopRush(_index);
+            SetPhase(Phase.Wait, _data.interval);
+        }
+
+        private void SetPhase(Phase phase, float duration)
+        {
+            _phase = phase;
+            _phaseEndTime = Time.time + duration;
         }
     }
 }

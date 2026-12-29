@@ -8646,6 +8646,8 @@ MonoBehaviour:
   titleSize: 195
   titleWordSpacing: -15
   gameSceneName: LumenScene
+  tutorialSceneName: TutorialScene
+  saveManager: {fileID: 2662184964448102384}
   settingsMenu: {fileID: 2662184964448102383}
   clickSound: {fileID: 11400000, guid: 741f032159c3e2141b7d6c63e6e116b8, type: 2}
   bgm: {fileID: 11400000, guid: 00801dcc99c8f5e4ab487c1d5a0956c0, type: 2}
@@ -9525,6 +9527,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5523db9cc6b99d408f3b882e354ce9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.SettingSystem.SettingsMenu
+--- !u!114 &2662184964448102384 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6120394857261039482, guid: 892b75344a1552f4989a7cdfd52f1286, type: 3}
+  m_PrefabInstance: {fileID: 2662184964448102382}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d58937eb435ab6478a431e11d26de46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.MapSystem.MapSaveManager
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

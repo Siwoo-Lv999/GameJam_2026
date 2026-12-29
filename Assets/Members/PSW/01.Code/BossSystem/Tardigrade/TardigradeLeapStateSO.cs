@@ -10,6 +10,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         public float aimTime = 0.8f;
         [Tooltip("공중에 떠 있는 시간. 길수록 높이 뛴다")]
         public float airTime = 1.2f;
+        [Tooltip("착지한 뒤 약점을 드러낸 채 쉬는 시간")]
         public float recoverTime = 0.9f;
         public int damage = 1;
         [Tooltip("착지할 때 맞는 범위")]

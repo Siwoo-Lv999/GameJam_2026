@@ -51,6 +51,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
 
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public float Length => length * size;
+        /// <summary>가장 큰 나팔벌레가 1</summary>
+        public float Size => size;
         public Vector2 FootPosition => transform.position;
         public Vector2 MouthPosition => mouth.position;
         public Vector2 MouthDirection => mouth.right;
@@ -60,6 +62,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
 
         private readonly PhysicsShapeGroup2D _shapes = new();
 
+        private RageModule _rage;
         private Rigidbody2D _rigid;
         private CustomCollider2D _collider;
 
@@ -86,6 +89,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private bool _isFacingRight;
         private bool _isStraight;
 
+        private float RageSpeed => _rage != null ? _rage.Speed : 1f;
+
         private TrumpetAnimationSO.Frame Frame => _clip.frames[_frameIndex];
 
         // 움츠리면 굵어지고 늘어나면 가늘어진다
@@ -95,6 +100,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         {
             base.Initialize(owner);
 
+            _rage = owner.GetModule<RageModule>();
             _rigid = GetComponent<Rigidbody2D>();
             _collider = GetComponent<CustomCollider2D>();
             Play(TrumpetClip.Idle);
@@ -168,7 +174,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
 
         // 반대편으로 넘어간 대상 쪽으로는 빨리 돌아본다
         private float GetTurnSpeed() =>
-            turnSpeed * TurnMultiplier * (_bend * _targetBend < 0f ? turnAroundMultiplier : 1f);
+            turnSpeed * RageSpeed * TurnMultiplier * (_bend * _targetBend < 0f ? turnAroundMultiplier : 1f);
 
         private void FixedUpdate()
         {
@@ -254,7 +260,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
             _swimStartAngle = transform.eulerAngles.z;
             _swimEndAngle = Vector2.SignedAngle(Vector2.up, normal);
             _swimTime = 0f;
-            _swimDuration = Mathf.Max(Vector2.Distance(_swimStart, _swimEnd) / swimSpeed, 0.3f);
+            _swimDuration = Mathf.Max(Vector2.Distance(_swimStart, _swimEnd) / (swimSpeed * RageSpeed), 0.3f);
             IsSwimming = true;
             return true;
         }

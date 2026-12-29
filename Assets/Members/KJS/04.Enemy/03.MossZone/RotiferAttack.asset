@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: RotiferAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.CurrentAttackDataSo
   attackRange: 5.4
-  windup: 0.68
-  recovery: 0.435
+  windup: 0.85
+  recovery: 0.566
   canBeParried: 0
   size: {x: 6.45, y: 3.85}
   duration: 0.62
-  knockback: 15
+  knockback: 11.25

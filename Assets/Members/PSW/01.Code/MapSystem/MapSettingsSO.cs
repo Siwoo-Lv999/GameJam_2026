@@ -23,6 +23,8 @@ namespace Members.PSW._01.Code.MapSystem
         [Header("Enemy")]
         [Tooltip("일반 방 한 칸에 나오는 적 수")]
         public Vector2Int enemiesPerCell = new(1, 2);
+        [Tooltip("뽑은 적을 실제로 놓을 확률. 0.4면 전체 적 수가 평균 40%가 된다")]
+        [Range(0f, 1f)] public float enemySpawnRate = 0.4f;
         [Tooltip("적 하나를 뽑을 때 구역의 비행 적이 나올 확률")]
         [Range(0f, 1f)] public float flyingChance = 1f / 6f;
         [Tooltip("같은 칸에 나오는 적끼리 떨어지는 최소 거리")]

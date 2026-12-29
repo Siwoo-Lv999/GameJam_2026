@@ -14,6 +14,7 @@ namespace Members.PSW._01.Code.BossSystem
         public float HealthScale { get; set; } = 1f;
 
         public bool IsDefeated => _aliveCount <= 0;
+        public bool IsLastOne => _aliveCount == 1;
 
         private int _aliveCount;
 

@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: FernWhorlAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 8
-  windup: 0.5
-  recovery: 0.38
+  windup: 0.625
+  recovery: 0.494
   canBeParried: 0
   style: 8
   tint: {r: 0.65, g: 1, b: 0.1, a: 1}
   shot: {fileID: 148775930921192195, guid: 27a32b43d29d1c84eae71e65db029004, type: 3}
-  waves: 7
-  rays: 3
+  waves: 5
+  rays: 2
   spacing: 16
-  step: 19
-  interval: 0.14
-  speed: 6.8
+  step: 28
+  interval: 0.24
+  speed: 5.44
   lifetime: 2.7
   distance: 5
   dashDuration: 0.37

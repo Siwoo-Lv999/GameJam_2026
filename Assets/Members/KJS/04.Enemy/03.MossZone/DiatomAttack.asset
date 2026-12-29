@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: DiatomAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.DashAttackDataSo
   attackRange: 4.4
-  windup: 0.34
-  recovery: 0.653
+  windup: 0.425
+  recovery: 0.849
   canBeParried: 1
-  dashSpeed: 15.5
-  dashDistance: 4.9
+  dashSpeed: 12.4
+  dashDistance: 4.165
   horizontalOnly: 1
   stopOnHit: 1
   dashCount: 2
-  dashInterval: 0.32
+  dashInterval: 0.416

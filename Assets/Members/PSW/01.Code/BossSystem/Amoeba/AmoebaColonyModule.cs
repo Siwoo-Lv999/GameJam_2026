@@ -7,7 +7,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 {
     /// <summary>
     /// 가운데 아메바와 상하좌우의 아메바 넷을 하나의 군체로 묶는다. 결합과 분리를 맡는다.
-    /// 주변 아메바는 체력을 따로 가지고, 전부 잡아야 다음 페이즈로 넘어간다. 가운데 아메바는 맞지 않는다.
+    /// 주변 아메바는 체력을 따로 가지고, 다 닳으면 방의 꼭짓점으로 물러난다. 전부 물러나야 다음 페이즈로 넘어간다. 가운데 아메바는 맞지 않는다.
     /// </summary>
     public class AmoebaColonyModule : MonoModule, IBossArea
     {
@@ -41,6 +41,11 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         [Tooltip("월드 좌표. 보스방이 넣어 준다. 크기가 0이면 벽을 신경 쓰지 않는다")]
         [SerializeField] private Rect moveArea;
 
+        [Header("Corner")]
+        [Tooltip("체력이 다 닳은 아메바가 꼭짓점으로 가는 데 걸리는 시간. 짧을수록 빠르다")]
+        [SerializeField] private float cornerTime = 0.4f;
+        [SerializeField] private Color dormantTint = new(0.5f, 0.55f, 0.6f);
+
         [Header("Phase")]
         [Tooltip("주변 아메바를 전부 잡은 뒤 가운데 아메바에서 나오는 보스. 비우면 여기서 전투가 끝난다")]
         [SerializeField] private Boss nextPhasePrefab;
@@ -53,7 +58,6 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         private const float RushFollowTime = 0.03f;
         // 돌진할 때는 바닥에 선 플레이어에게 닿을 만큼 벽과 바닥에 붙는다
         private const float RushMargin = 1.2f;
-        private const float PetalBurstRadius = 1.6f;
 
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public AmoebaCell Core => core;
@@ -102,10 +106,10 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
         private readonly Vector2[] _anchors = new Vector2[4];
         private readonly Vector2?[] _rushPoints = new Vector2?[4];
+        private readonly Vector2?[] _cornerPoints = new Vector2?[4];
 
         private Boss _boss;
         private HealthModule _health;
-        private BossBurstModule _burst;
         private Formation _formation;
         private Vector2 _corePosition;
         private float _followTime = JoinedFollowTime;
@@ -117,7 +121,6 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
             _boss = owner as Boss;
             _health = owner.GetComponent<HealthModule>();
-            _burst = owner.GetModule<BossBurstModule>();
             _corePosition = core.Position;
 
             core.Health.IsInvincible = true;
@@ -161,19 +164,27 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
         private void HandlePetalDead()
         {
-            foreach (AmoebaCell petal in petals)
-            {
-                if (!petal.IsAlive || !petal.Health.IsDead) continue;
-
-                _burst.BurstAt(petal.Position, PetalBurstRadius);
-                BossSfx.Play(BossSound.CoDissolve);
-                petal.Vanish();
-            }
+            for (int i = 0; i < petals.Length; i++)
+                if (petals[i].Health.IsDead && !_cornerPoints[i].HasValue)
+                    SendToCorner(i);
 
             if (_isPhaseShifted || AliveCount > 0) return;
 
             _isPhaseShifted = true;
             _boss.ChangeState(BossStateType.PhaseShift);
+        }
+
+        // 다음 페이즈가 시작될 때까지 꼭짓점에 잠들어 있는다
+        private void SendToCorner(int index)
+        {
+            AmoebaCell petal = petals[index];
+            _cornerPoints[index] = RoomCorner.GetPoint(moveArea, _corePosition, cellMargin, index);
+
+            petal.CancelAttack();
+            petal.Warn(dormantTint, 0f);
+            petal.SetTint(dormantTint);
+            petal.Squash(0.25f);
+            BossSfx.Play(BossSound.CoDissolve);
         }
 
         /// <summary>다음 보스에게 아메바들을 넘기고 전투에서 빠진다.</summary>
@@ -212,7 +223,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
             for (int i = 0; i < petals.Length; i++)
             {
                 _anchors[i] = ClampToArea(_corePosition + Directions[i] * splitDistance, cellMargin);
-                petals[i].PlaySplit();
+                if (petals[i].IsAlive) petals[i].PlaySplit();
             }
 
             _formation = Formation.Split;
@@ -238,14 +249,14 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
         {
             core.Warn(color, duration);
             foreach (AmoebaCell petal in petals)
-                petal.Warn(color, duration);
+                if (petal.IsAlive) petal.Warn(color, duration);
         }
 
         public void Squash(float amount)
         {
             core.Squash(amount);
             foreach (AmoebaCell petal in petals)
-                petal.Squash(amount);
+                if (petal.IsAlive) petal.Squash(amount);
         }
 
         #endregion
@@ -258,7 +269,12 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
             core.Follow(_corePosition, 0f, JoinedFollowTime);
 
             for (int i = 0; i < petals.Length; i++)
-                petals[i].Follow(_rushPoints[i] ?? GetGoal(i), GetAngle(i), _rushPoints[i].HasValue ? RushFollowTime : _followTime);
+            {
+                if (_cornerPoints[i].HasValue)
+                    petals[i].Follow(_cornerPoints[i].Value, GetAngle(i), cornerTime);
+                else
+                    petals[i].Follow(_rushPoints[i] ?? GetGoal(i), GetAngle(i), _rushPoints[i].HasValue ? RushFollowTime : _followTime);
+            }
 
             if (_boss.Target == null) return;
 

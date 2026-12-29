@@ -10,6 +10,8 @@ namespace Members.PSW._01.Code.BossSystem
         Infect = 20, Appear = 21,
         Stomp = 22, Leap = 23, Flip = 24,
         SegmentShoot = 25,
-        Rush = 26, Blind = 27, Rest = 28
+        Rush = 26, Blind = 27, Rest = 28,
+        Stun = 29,
+        Burrow = 30
     }
 }

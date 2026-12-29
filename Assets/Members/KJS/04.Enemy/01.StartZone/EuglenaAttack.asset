@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: EuglenaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.DashAttackDataSo
   attackRange: 6.4
-  windup: 0.425
-  recovery: 0.218
+  windup: 0.531
+  recovery: 0.283
   canBeParried: 1
-  dashSpeed: 18
-  dashDistance: 8.5
+  dashSpeed: 14.4
+  dashDistance: 7.225

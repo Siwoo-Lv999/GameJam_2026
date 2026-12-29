@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: HydraAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SweepAttackDataSo
   attackRange: 4.45
-  windup: 0.51
-  recovery: 0.326
+  windup: 0.637
+  recovery: 0.424
   canBeParried: 1
   reach: 4.7
   width: 0.59
   arc: 170
-  sweepTime: 0.43
-  holdTime: 0.8
+  sweepTime: 0.581
+  holdTime: 0.56

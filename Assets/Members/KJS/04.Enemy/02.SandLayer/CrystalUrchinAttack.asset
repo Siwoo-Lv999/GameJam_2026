@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: CrystalUrchinAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 8
-  windup: 0.58
-  recovery: 0.38
+  windup: 0.725
+  recovery: 0.494
   canBeParried: 0
   style: 7
   tint: {r: 1, g: 0.45, b: 0.1, a: 1}
   shot: {fileID: 577181973425963958, guid: 80e759be9ad7bbaa6411132ffd73d499, type: 3}
   waves: 2
-  rays: 13
-  spacing: 24
-  step: 48
-  interval: 0.51
-  speed: 6
+  rays: 7
+  spacing: 40
+  step: 80
+  interval: 0.612
+  speed: 4.8
   lifetime: 2.7
   distance: 5
   dashDuration: 0.37

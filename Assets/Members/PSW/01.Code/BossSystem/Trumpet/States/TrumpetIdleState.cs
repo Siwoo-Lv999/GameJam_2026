@@ -22,7 +22,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 
         public override void Enter()
         {
-            _endTime = Time.time + Random.Range(_data.idleTime.x, _data.idleTime.y);
+            _endTime = Time.time + Hurry(Random.Range(_data.idleTime.x, _data.idleTime.y));
             _body.Play(TrumpetClip.Idle);
         }
 

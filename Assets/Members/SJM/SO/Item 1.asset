@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: attack
   itemName: "\uACF5\uACA9\uB825 \uC99D\uAC00 \uBB3C\uC57D"
   description: "\uBCA0\uAE30\uAC00 \uB354 \uAC15\uD574\uC9C4\uB2E4"
-  price: 300
+  price: 450
   icon: {fileID: -5359155607973902908, guid: 7dd57ff7e52c6b24ea0531e06289017f, type: 3}
   effectType: 5
   effectValue: 2

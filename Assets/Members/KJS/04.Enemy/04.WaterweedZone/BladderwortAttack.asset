@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: BladderwortAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SnapAttackDataSo
   attackRange: 2.64
-  windup: 0.255
-  recovery: 0.96
+  windup: 0.319
+  recovery: 1.248
   canBeParried: 1
   size: {x: 1.87, y: 1.98}
-  holdTime: 1
-  spitSpeed: {x: 16, y: 8}
+  holdTime: 0.7
+  spitSpeed: {x: 12.8, y: 6.4}

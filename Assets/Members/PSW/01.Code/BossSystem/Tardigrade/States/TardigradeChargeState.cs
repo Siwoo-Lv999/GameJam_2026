@@ -3,10 +3,12 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
 {
-    /// <summary>몸을 낮췄다가 플레이어 쪽으로 돌진한다. 벽에 부딪히면 멈춘다. 내려찍기에서 이어지면 더 빨리 출발한다.</summary>
+    /// <summary>몸을 낮췄다가 플레이어 쪽으로 돌진한다. 벽에 부딪히면 비틀거리며 약점을 드러낸다. 내려찍기에서 이어지면 더 빨리 출발한다.</summary>
     public class TardigradeChargeState : TardigradeState
     {
         private enum Phase { Ready, Dash, Recover }
+
+        private const float StunShake = 0.05f;
 
         private readonly TardigradeChargeStateSO _data;
 
@@ -75,7 +77,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             if (_body.IsAtWall(_body.Facing))
             {
                 BossSfx.Play(BossSound.TdWall);
-                Recover();
+                HitWall();
                 return;
             }
 
@@ -86,11 +88,25 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
 
         private void Recover()
         {
-            _phase = Phase.Recover;
-            BossSfx.Stop(BossSound.TdDashAccel);
-            _phaseEndTime = Time.time + _data.recoverTime;
-            _body.Stop();
+            EndDash(_data.recoverTime);
             _body.Play(TardigradeClip.Idle);
+        }
+
+        private void HitWall()
+        {
+            EndDash(_data.wallStunTime);
+            _body.Play(TardigradeClip.Land);
+            _body.PlayNext(TardigradeClip.Idle);
+            _body.SetShake(StunShake);
+            _stagger.SetExposed(true);
+        }
+
+        private void EndDash(float recoverTime)
+        {
+            _phase = Phase.Recover;
+            _phaseEndTime = Time.time + recoverTime;
+            BossSfx.Stop(BossSound.TdDashAccel);
+            _body.Stop();
         }
     }
 }

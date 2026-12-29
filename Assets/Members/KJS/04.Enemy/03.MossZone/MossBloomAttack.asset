@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: MossBloomAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 8
-  windup: 0.68
-  recovery: 0.416
+  windup: 0.85
+  recovery: 0.541
   canBeParried: 0
   style: 2
   tint: {r: 0.71, g: 1, b: 0.19, a: 1}
   shot: {fileID: 148775930921192195, guid: 27a32b43d29d1c84eae71e65db029004, type: 3}
   waves: 2
-  rays: 10
-  spacing: 36
-  step: 18
-  interval: 0.493
-  speed: 5.4
+  rays: 6
+  spacing: 60
+  step: 30
+  interval: 0.592
+  speed: 4.32
   lifetime: 3.6
   distance: 5.5
   dashDuration: 0.38

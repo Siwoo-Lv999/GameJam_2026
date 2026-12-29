@@ -33,6 +33,9 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
                 _boss.ChangeState(BossStateType.Idle);
                 return;
             }
+
+            // 모든 촉수가 바닥을 쓰느라 입이 비어 있다
+            SetExposed(_tide && _body.Arena.Busy);
             if (!_tide && !_body.IsAllIdle) return;
             if (!_tide)
             {

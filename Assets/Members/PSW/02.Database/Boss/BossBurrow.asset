@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548b7f15fac997a409b507416e4c6424, type: 3}
+  m_Name: BossBurrow
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossBurrowStateSO
+  stateName: Burrow
+  className: Members.PSW._01.Code.BossSystem.States.BossBurrowState, Assembly-CSharp
+  assetIndex: 30
+  animHash: {fileID: 0}
+  diveSpeed: 2.4
+  diveTurn: 3
+  hiddenTime: 0.35
+  warningTime: 1
+  aimLockTime: 0.45
+  maxWallDistance: 17
+  slant: 0.5
+  chargeSpeed: 3.2
+  overshoot: 3
+  damage: 1
+  recoverTime: 0.5
+  recoverSpeed: 0.3

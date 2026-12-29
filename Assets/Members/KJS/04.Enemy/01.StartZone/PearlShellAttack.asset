@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: PearlShellAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 8
-  windup: 0.55
-  recovery: 0.38
+  windup: 0.688
+  recovery: 0.494
   canBeParried: 0
   style: 5
   tint: {r: 0.66, g: 0.7, b: 1, a: 1}
   shot: {fileID: 148775930921192195, guid: 78418c712e1d477e8abaa79f80b3b541, type: 3}
-  waves: 3
-  rays: 6
+  waves: 2
+  rays: 4
   spacing: 26
-  step: 8
-  interval: 0.32
-  speed: 6.5
+  step: 16
+  interval: 0.384
+  speed: 5.2
   lifetime: 2.7
   distance: 5
   dashDuration: 0.37

@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: BubblePiperAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 8
-  windup: 0.52
-  recovery: 0.32
+  windup: 0.65
+  recovery: 0.416
   canBeParried: 0
   style: 0
   tint: {r: 0.14, g: 1, b: 0.93, a: 1}
   shot: {fileID: 148775930921192195, guid: 78418c712e1d477e8abaa79f80b3b541, type: 3}
   waves: 2
-  rays: 5
+  rays: 3
   spacing: 18
   step: 9
-  interval: 0.264
-  speed: 6.2
+  interval: 0.317
+  speed: 4.96
   lifetime: 2.6
   distance: 5
   dashDuration: 0.38

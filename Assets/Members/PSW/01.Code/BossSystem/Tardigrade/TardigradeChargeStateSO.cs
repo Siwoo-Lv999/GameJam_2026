@@ -14,6 +14,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         [Tooltip("이만큼 달리거나 벽에 부딪히면 멈춘다")]
         public float distance = 18f;
         public float recoverTime = 0.7f;
+        [Tooltip("벽에 부딪혀 약점을 드러낸 채 비틀거리는 시간")]
+        public float wallStunTime = 1.2f;
         public int damage = 1;
         [Tooltip("들이받은 플레이어를 날리는 속도 (앞, 위)")]
         public Vector2 knockback = new(14f, 10f);

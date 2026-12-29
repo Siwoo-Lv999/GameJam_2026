@@ -19,7 +19,7 @@ MonoBehaviour:
   animHash: {fileID: 0}
   aimTime: 0.5
   airTime: 0.9
-  recoverTime: 0.6
+  recoverTime: 0.8
   damage: 1
   hitSize: {x: 8, y: 2.4}
   knockback: {x: 10, y: 13}

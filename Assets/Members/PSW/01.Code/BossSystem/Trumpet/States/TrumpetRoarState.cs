@@ -24,8 +24,9 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 
         public override void Enter()
         {
-            SetPhase(Phase.Warning, _data.warningTime);
-            _body.Play(TrumpetClip.RoarReady, _data.warningTime);
+            float warningTime = Hurry(_data.warningTime);
+            SetPhase(Phase.Warning, warningTime);
+            _body.Play(TrumpetClip.RoarReady, warningTime);
             _body.TurnMultiplier = 1.5f;
             _body.SwayMultiplier = 0f;
             _warning.Play(_data.warningColor);

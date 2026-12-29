@@ -38,7 +38,7 @@ namespace Members.PSW._01.Code.BossSystem
             _shapes.Clear();
 
             for (int i = 0; i < _move.Positions.Count; i++)
-                _shapes.AddCircle(transform.InverseTransformPoint(_move.Positions[i]), _move.Radiuses[i]);
+                if (!_move.IsHidden(i)) _shapes.AddCircle(transform.InverseTransformPoint(_move.Positions[i]), _move.Radiuses[i]);
 
             _collider.SetCustomShapes(_shapes);
         }

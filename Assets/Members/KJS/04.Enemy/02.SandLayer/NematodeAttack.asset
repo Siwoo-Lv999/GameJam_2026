@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: NematodeAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.DashAttackDataSo
   attackRange: 7.7
-  windup: 0.51
-  recovery: 0.326
+  windup: 0.637
+  recovery: 0.424
   canBeParried: 1
-  dashSpeed: 20.8
-  dashDistance: 12
+  dashSpeed: 16.64
+  dashDistance: 10.2
   horizontalOnly: 1
   stopOnHit: 1
