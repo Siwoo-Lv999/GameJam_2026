@@ -320,6 +320,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             twin._color = _color;
             twin._lineWidth = _lineWidth;
             twin._tint = _tint;
+            // 복제하면 상태는 따라오지 않으므로 똑같이 잘린 채로 시작한다
+            twin._phase = Phase.Cut;
 
             _stalk = Instantiate(line, transform.parent);
             _stalk.name = name + " stalk";

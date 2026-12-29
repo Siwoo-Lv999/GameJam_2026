@@ -56,9 +56,9 @@
     align-items: flex-start;
 }
 
-/* 꼬리 마디는 최대 체력만큼 코드에서 넣는다. 한 줄에 10개, 넘치면 다음 줄로 넘어간다 */
+/* 꼬리 마디는 최대 체력만큼 코드에서 넣는다. 한 줄에 11개, 넘치면 다음 줄로 넘어간다 */
 .health {
-    max-width: 1000px;
+    max-width: 700px;
     flex-direction: row;
     flex-wrap: wrap;
 }
@@ -74,8 +74,10 @@
 
 .tail {
     flex-shrink: 0;
-    width: 91px;
+    width: 63px;
     height: 63px;
+    /* 세워진 알약이 마디 위아래로 튀어나온 만큼 다음 줄과 골드를 띄운다 */
+    margin-bottom: 16px;
     background-image: url("../../05.Sprite/Player/Hud/HudTail.png");
 }
 
@@ -87,9 +89,9 @@
 }
 
 .pill {
-    margin-left: 3.5px;
-    width: 84px;
-    height: 63px;
+    margin-top: -7px;
+    width: 63px;
+    height: 77px;
     background-image: url("../../05.Sprite/Player/Hud/HudPill.png");
     transition-property: scale;
     transition-duration: 0.2s;
