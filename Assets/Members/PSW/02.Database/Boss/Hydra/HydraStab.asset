@@ -24,5 +24,8 @@ MonoBehaviour:
     strikeSpeed: 60
     holdTime: 0.25
     overshoot: 2
+    isBlockedByGround: 0
     damage: 1
+    sound: 42
+    hitSound: 43
   recoverTime: 0.5

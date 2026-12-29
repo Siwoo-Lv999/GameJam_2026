@@ -38,8 +38,8 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         [SerializeField] private float meltWarningTime = 1.5f;
         [SerializeField] private float meltTime = 1f;
         [SerializeField] private int damage = 1;
-        [SerializeField] private Color activeTint = new(0.92f, 0.75f, 1f);
-        [SerializeField] private Color warningColor = new(1f, 0.45f, 0.4f);
+        [SerializeField] private Color activeTint = new(1f, 0.52f, 0.48f);
+        [SerializeField] private Color warningColor = new(1f, 0.3f, 0.25f);
 
         // 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래
         private static readonly Vector2[] Corners = { new(-1f, 1f), new(1f, 1f), new(1f, -1f), new(-1f, -1f) };
@@ -50,6 +50,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         private Boss _boss;
         private TupanBodyModule _body;
         private AmoebaCell _core;
+        private bool _isChaseSoundOn;
 
         public bool HasDormant => _hosts.Exists(host => host.phase == Phase.Dormant);
 
@@ -74,6 +75,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         {
             _core = core;
             _core.transform.SetParent(_boss.transform.parent, true);
+            _body.SetFacing(_core.IsFacingRight);
 
             foreach (AmoebaCell petal in petals)
             {
@@ -87,12 +89,13 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
             }
         }
 
-        /// <summary>가운데 아메바를 녹인다. 1이 되면 없앤다.</summary>
-        public void MeltCore(float progress)
+        /// <summary>감싸인 가운데 아메바가 풀리며 보스의 모습이 드러난다. 1이 되면 없앤다.</summary>
+        public void UnwrapCore(float progress)
         {
             if (_core == null) return;
 
-            _core.SetMelt(progress);
+            _core.SetShift(Mathf.Lerp(AmoebaCell.WrapProgress, 1f, progress));
+            _core.Squash(0.06f);
             if (progress < 1f) return;
 
             Destroy(_core.gameObject);
@@ -139,6 +142,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
             if (host == null || host.phase != Phase.Dormant) return;
 
             SetPhase(host, Phase.Wake, wakeTime);
+            BossSfx.Play(BossSound.ViInfect);
             cell.SetTint(activeTint);
             cell.Squash(0.25f);
             cell.Warn(warningColor, wakeTime);
@@ -165,6 +169,8 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
                 Destroy(host.cell.gameObject);
                 _hosts.RemoveAt(i);
             }
+
+            SetChaseSound(_hosts.Exists(host => host.phase == Phase.Chase));
         }
 
         private void UpdateHost(Host host)
@@ -199,7 +205,22 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
             if (remain <= meltWarningTime)
                 host.cell.Warn(dormantTint, 0.1f);
             if (remain <= 0f)
+            {
                 SetPhase(host, Phase.Melt, meltTime);
+                BossSfx.Play(BossSound.ViDissolve);
+            }
+        }
+
+        private void OnDisable() => SetChaseSound(false);
+
+        // 여럿이 쫓아와도 소리는 하나만 낸다
+        private void SetChaseSound(bool isOn)
+        {
+            if (_isChaseSoundOn == isOn) return;
+
+            _isChaseSoundOn = isOn;
+            if (isOn) BossSfx.Play(BossSound.ViChase);
+            else BossSfx.Stop(BossSound.ViChase, 0.3f);
         }
 
         private static void SetPhase(Host host, Phase phase, float duration)

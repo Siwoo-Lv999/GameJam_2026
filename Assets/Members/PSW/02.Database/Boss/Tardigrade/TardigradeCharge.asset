@@ -20,7 +20,7 @@ MonoBehaviour:
   readyTime: 0.75
   speed: 18
   distance: 18
-  recoverTime: 0.7
+  recoverTime: 0.45
   damage: 1
   knockback: {x: 14, y: 10}
   hitSize: {x: 5.8, y: 2.8}

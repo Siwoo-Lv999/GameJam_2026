@@ -54,13 +54,15 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
         {
             if (_boss.Target != null) _landingX = _boss.Target.position.x;
             _body.Face(_landingX);
-            _body.ShowMark(_landingX);
+            _body.ShowMark(_landingX, false);
         }
 
         private void Jump()
         {
             _phase = Phase.Up;
+            _body.ShowMark(_landingX, true);
             _body.Play(TardigradeClip.LeapUp);
+            BossSfx.Play(BossSound.TdJump);
             _body.LeapTo(_landingX, _data.airTime);
         }
 
@@ -76,6 +78,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             _phaseEndTime = Time.time + _data.recoverTime;
             _body.HideMark();
             _body.Play(TardigradeClip.Land);
+            BossSfx.Play(BossSound.TdLand);
             _body.PlayNext(TardigradeClip.Idle);
 
             // 맞은 쪽 바깥으로 밀어낸다

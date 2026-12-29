@@ -53,6 +53,7 @@ namespace Members.KJS._01.Scripts.Modules
             area.enabled = true;
             area.flipX = _facing < 0f;
             _nextStream = 0;
+            EnemySfx.Play(EnemySfx.Cue.Dash, Mouth);
             CombatParticles.Instance.Pulse(Mouth, Mint, 1.35f);
             DrawSuction();
         }

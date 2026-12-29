@@ -19,8 +19,12 @@ MonoBehaviour:
   animHash: {fileID: 0}
   popSpeed: 11
   tumbleTime: 0.5
-  openTime: 4
-  inflateTime: 3
+  openTime: 2
+  shootCount: 12
+  shootSpeed: 9
+  shootDamage: 1
+  shootWarningColor: {r: 1, g: 0.45, b: 0.4, a: 1}
+  inflateTime: 2.1
   inflateScale: 1.25
   burstTime: 0.35
   burstScale: 1.55

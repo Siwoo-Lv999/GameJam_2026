@@ -70,7 +70,6 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private Vector2 _offset;
         private Color _color;
         private float _lineWidth;
-        private float _widthScale = 1f;
         private bool _isLimp;
 
         public override void Initialize(ModuleOwner owner)
@@ -166,14 +165,6 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 tentacle.GoLimp();
         }
 
-        /// <summary>사라질 때 쓴다. 1이면 원래 굵기, 0이면 안 보인다.</summary>
-        public void SetVanish(float scale)
-        {
-            _widthScale = Mathf.Clamp01(scale);
-            foreach (HydraTentacle tentacle in tentacles)
-                tentacle.SetWidthScale(_widthScale);
-        }
-
         private void Update()
         {
             float side = _boss.Target == null ? 0f : Mathf.Clamp((_boss.Target.position.x - FootPosition.x) / 6f, -1f, 1f);
@@ -203,12 +194,12 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _shapes.Clear();
             for (int i = 1; i < PointCount - 1; i++)
                 _shapes.AddCircle(transform.InverseTransformPoint(_chain.Points[i]), Mathf.Max(GetWidth(i) * 0.5f, 0.05f));
-            _shapes.AddCircle(transform.InverseTransformPoint(CrownPosition), Mathf.Max(crownRadius * _widthScale, 0.05f));
+            _shapes.AddCircle(transform.InverseTransformPoint(CrownPosition), crownRadius);
 
             _collider.SetCustomShapes(_shapes);
         }
 
-        private float GetWidth(int index) => hitWidth.Evaluate(index / (PointCount - 1f)) * _lineWidth * _widthScale;
+        private float GetWidth(int index) => hitWidth.Evaluate(index / (PointCount - 1f)) * _lineWidth;
 
         private void UpdateShape()
         {
@@ -216,7 +207,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 _linePoints[i] = new Vector3(_chain.Points[i].x, _chain.Points[i].y, transform.position.z);
 
             line.SetPositions(_linePoints);
-            line.widthMultiplier = _lineWidth * _widthScale;
+            line.widthMultiplier = _lineWidth;
 
             Vector2 direction = _chain.TipDirection;
             crown.SetPositionAndRotation(_linePoints[^1],

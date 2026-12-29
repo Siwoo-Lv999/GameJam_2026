@@ -41,11 +41,11 @@ MonoBehaviour:
     frames:
     - {fileID: -1315918301, guid: 289299722d2276440b126bda0c033e57, type: 3}
     - {fileID: 390801139, guid: 289299722d2276440b126bda0c033e57, type: 3}
-    - {fileID: -1708636346, guid: 289299722d2276440b126bda0c033e57, type: 3}
   - type: 4
     frameTime: 0.08
     isLooping: 0
     frames:
+    - {fileID: -1708636346, guid: 289299722d2276440b126bda0c033e57, type: 3}
     - {fileID: -1857801180, guid: 289299722d2276440b126bda0c033e57, type: 3}
     - {fileID: 1518454463, guid: 289299722d2276440b126bda0c033e57, type: 3}
     - {fileID: 514227071, guid: 289299722d2276440b126bda0c033e57, type: 3}

@@ -13,6 +13,12 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         [SerializeField] private SpriteRenderer headRenderer;
         [SerializeField] private HydraTentacle tail;
 
+        [Header("Animation")]
+        [Tooltip("반복해서 보여 줄 머리 그림. 왼쪽을 보고 있다")]
+        [SerializeField] private Sprite[] idleFrames;
+        [SerializeField, Min(0.01f)] private float frameTime = 0.15f;
+        [SerializeField] private Sprite deadFrame;
+
         [Header("Move")]
         [SerializeField] private float moveSpeed = 4f;
         [Tooltip("플레이어와 가로로 이만큼 떨어진 곳을 맴돈다")]
@@ -33,6 +39,8 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         [SerializeField] private Rect moveArea;
 
         private const float BlinkInterval = 0.08f;
+        // 바로 위아래를 볼 때 좌우로 계속 뒤집히지 않게 한다
+        private const float FlipDistance = 0.4f;
 
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public Vector2 Position => transform.position;
@@ -42,7 +50,8 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         private Vector2 _goal;
         private Vector2 _velocity;
         private float _speed;
-        private float _scale;
+        private float _tailScale;
+        private bool _isDead;
         private float _shake;
         private Color _warningColor;
         private float _warningEndTime;
@@ -54,7 +63,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
             _collider = owner.GetComponent<Collider2D>();
             _goal = Position;
             _speed = moveSpeed;
-            // 등장할 때 커지며 나타난다
+            // 아메바가 다 풀릴 때까지 보이지 않는다
             SetScale(0f);
             SetHittable(false);
         }
@@ -63,6 +72,9 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         public void Drift(Vector2 target)
         {
             float side = Position.x < target.x ? -1f : 1f;
+            if (Mathf.Abs(target.x - Position.x) > FlipDistance)
+                SetFacing(target.x > Position.x);
+
             MoveTo(target + new Vector2(side * keepDistance, hoverHeight), moveSpeed);
         }
 
@@ -78,12 +90,23 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
 
         public void SetHittable(bool isHittable) => _collider.enabled = isHittable;
 
+        public void SetFacing(bool isRight) => headRenderer.flipX = isRight;
+
+        public void ShowDead() => _isDead = true;
+
         /// <summary>0이면 보이지 않고 1이면 원래 크기</summary>
         public void SetScale(float scale)
         {
-            _scale = Mathf.Clamp01(scale);
-            head.localScale = Vector3.one * _scale;
-            tail.SetWidthScale(_scale);
+            SetHeadScale(scale);
+            SetTailScale(scale);
+        }
+
+        public void SetHeadScale(float scale) => head.localScale = Vector3.one * Mathf.Clamp01(scale);
+
+        public void SetTailScale(float scale)
+        {
+            _tailScale = Mathf.Clamp01(scale);
+            tail.SetWidthScale(_tailScale);
         }
 
         /// <summary>머리를 떤다. 0을 넣으면 멈춘다.</summary>
@@ -100,11 +123,13 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
             transform.position = Vector2.SmoothDamp(Position, _goal, ref _velocity, smoothTime, _speed);
             transform.rotation = Quaternion.Euler(0f, 0f, -_velocity.x * tilt);
 
-            float bob = Mathf.Sin(Time.time * floatSpeed) * floatAmount;
+            // 막 드러났을 때 아메바가 있던 자리에서 튀지 않게 꼬리와 함께 서서히 떠다닌다
+            float bob = Mathf.Sin(Time.time * floatSpeed) * floatAmount * _tailScale;
             head.localPosition = new Vector3(Mathf.Sin(Time.time * 55f) * _shake, bob, 0f);
 
             bool isBlinkOn = Time.time < _warningEndTime && (int)(Time.time / BlinkInterval) % 2 == 0;
             headRenderer.color = isBlinkOn ? _warningColor : Color.white;
+            headRenderer.sprite = _isDead ? deadFrame : idleFrames[(int)(Time.time / frameTime) % idleFrames.Length];
         }
 
         private Vector2 ClampToArea(Vector2 point)

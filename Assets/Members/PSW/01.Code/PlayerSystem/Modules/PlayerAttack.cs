@@ -4,6 +4,7 @@ using _LumenLib.ModuleSystem;
 using _LumenLib.ServiceLocatorSystem;
 using _LumenLib.SoundSystem.Runtime;
 using Members.KJS._01.Scripts.Modules;
+using Members.PSW._01.Code.BossSystem;
 using Members.PSW._01.Code.CombatSystem;
 using Members.PSW._01.Code.PlayerSystem.States;
 using UnityEngine;
@@ -114,7 +115,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 _killedEnemy |= target.IsDead;
             }
             else
+            {
                 CombatParticles.Instance.Splash(point, _direction, Color.cyan, 8);
+                // 보스는 맞는 소리를 스스로 낸다
+                if (target.GetComponentInParent<Boss>() == null) BossSfx.Play(BossSound.PlHit);
+            }
 
             if (_power > 1f) CombatParticles.Instance.Ripple(point, 1.25f * _power);
         }

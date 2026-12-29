@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: PlayerAttackSound
   m_EditorClassIdentifier: LumenLib.SoundSystem.Runtime::_LumenLib.SoundSystem.Runtime.SoundClipSO
   <Type>k__BackingField: 1
-  <Clip>k__BackingField: {fileID: 8300000, guid: 5aa5f1e5c70edc043a8faf6aec495742, type: 3}
-  <Volume>k__BackingField: 1
+  <Clip>k__BackingField: {fileID: 8300000, guid: 82d168faee7c77944856fc34993d604b, type: 3}
+  <Volume>k__BackingField: 0.56
   <Pitch>k__BackingField: 1
   <RandomizePitch>k__BackingField: 0
   <RandomPitchRange>k__BackingField: 0.1
-  <StartTime>k__BackingField: 0.13
-  <EndTime>k__BackingField: 0.6
+  <StartTime>k__BackingField: 0
+  <EndTime>k__BackingField: 0
+  <Loop>k__BackingField: 0

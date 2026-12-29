@@ -61,6 +61,7 @@ namespace Members.PSW._01.Code.BossSystem.States
         private void ShootVolley()
         {
             _shoot.Shoot(_data.projectileCount, _data.spreadAngle, _data.projectileSpeed, _data.damage);
+            BossSfx.Play(BossSound.TaAcid);
             _remainCount--;
 
             bool isDone = _remainCount <= 0;

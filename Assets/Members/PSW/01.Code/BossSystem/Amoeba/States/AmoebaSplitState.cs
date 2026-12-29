@@ -58,6 +58,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
             _isSplit = true;
             _splitTime = Time.time;
             _colony.Split(_data.splitTime);
+            BossSfx.Play(BossSound.CoSplit);
             _colony.Squash(0.2f);
         }
     }

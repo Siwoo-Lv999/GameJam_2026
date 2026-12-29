@@ -27,6 +27,14 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
             _body.AimUp();
             _body.SwayMultiplier = 0f;
             _warning.Play(_data.warningColor);
+            BossSfx.Play(BossSound.StSplitReady);
+        }
+
+        // 갈라지기 전에 죽으면 준비하던 소리도 멈춘다
+        public override void Exit()
+        {
+            base.Exit();
+            BossSfx.Stop(BossSound.StSplitReady);
         }
 
         protected override void OnUpdate()
@@ -35,7 +43,11 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
             _body.SetStretch(0.85f + shake, 8f);
 
             if (Time.time >= _endTime)
+            {
+                BossSfx.Stop(BossSound.StSplitReady, 0.05f);
+                BossSfx.Play(BossSound.StSplit);
                 _split.Split();
+            }
         }
     }
 }

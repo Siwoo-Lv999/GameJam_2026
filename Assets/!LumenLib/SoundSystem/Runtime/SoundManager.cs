@@ -12,6 +12,9 @@ namespace _LumenLib.SoundSystem.Runtime
         [SerializeField] private AudioMixerGroup sfxGroup;
         [SerializeField] private AudioMixerGroup uiGroup;
 
+        /// <summary>지금 흐르는 BGM. 없거나 줄어드는 중이면 null</summary>
+        public SoundClipSO CurrentBgm => _currentBgm != null ? _currentBgm.Data : null;
+
         private SoundPlayer _currentBgm;
 
         private void Awake() => ServiceLocator.Register(this);
@@ -33,8 +36,8 @@ namespace _LumenLib.SoundSystem.Runtime
                 _currentBgm = player;
         }
 
-        /// <summary>data로 재생 중인 소리만 모두 멈춘다.</summary>
-        public void Stop(SoundClipSO data)
+        /// <summary>data로 재생 중인 소리만 모두 멈춘다. fadeTime을 주면 그동안 줄이며 멈춘다.</summary>
+        public void Stop(SoundClipSO data, float fadeTime = 0f)
         {
             if (data == null)
                 return;
@@ -42,7 +45,7 @@ namespace _LumenLib.SoundSystem.Runtime
             if (_currentBgm != null && _currentBgm.Data == data)
                 _currentBgm = null;
 
-            SoundPlayer.Stop(data);
+            SoundPlayer.Stop(data, fadeTime);
         }
 
         public void StopBGM()

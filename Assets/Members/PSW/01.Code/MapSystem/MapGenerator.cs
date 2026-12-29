@@ -103,6 +103,8 @@ namespace Members.PSW._01.Code.MapSystem
             PlaceEnemies();
             RestoreProgress();
             UpdateHealthScale();
+            foreach (BossRoom room in bossRooms.Append(finalRoom))
+                room.IntroPrefab = settings.bossIntroPrefab;
 
             startTrigger.OnEntered += StartGame;
             finalRoom.OnCleared += HandleGameCleared;

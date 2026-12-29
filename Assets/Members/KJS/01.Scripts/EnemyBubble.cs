@@ -77,6 +77,7 @@ namespace Members.KJS._01.Scripts
                 return;
 
             _isDone = true;
+            EnemySfx.Play(EnemySfx.Cue.Pop, transform.position);
             Modules.CombatParticles.Instance.Pulse(transform.position,Foam,1.45f);
             Modules.CombatParticles.Instance.Splash(transform.position, Vector2.up,Foam,7);
             ReturnToPool();

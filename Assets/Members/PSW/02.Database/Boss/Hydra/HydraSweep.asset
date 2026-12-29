@@ -24,4 +24,6 @@ MonoBehaviour:
     groundGap: 0.4
     hitFrom: 0.6
     damage: 1
+    sound: 41
+    hitSound: 0
   recoverTime: 0.6

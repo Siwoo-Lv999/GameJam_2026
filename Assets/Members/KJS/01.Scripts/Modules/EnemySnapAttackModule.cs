@@ -45,6 +45,7 @@ namespace Members.KJS._01.Scripts.Modules
         {
             CanBeParried = false;
             lid.enabled = true;
+            EnemySfx.Play(EnemySfx.Cue.Pop, Origin);
             if (!TryHit(out HealthModule target))
             {
                 Finish();

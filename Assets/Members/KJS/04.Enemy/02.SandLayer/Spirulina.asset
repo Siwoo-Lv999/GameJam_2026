@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Spirulina
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyInfoSo
   enemyName: "\uc2a4\ud53c\ub8f0\ub9ac\ub098"
-  enemySprite: {fileID: -3066471398902019337, guid: 7827e370bb487f1d1f3bfb1ab5bf7fb5, type: 3}
-  spriteFacesLeft: 1
+  enemySprite: {fileID: 21300000, guid: a93589b078c64c1c838b904b7d1d3b7a, type: 3}
+  spriteFacesLeft: 0
   enemySpeed: 1.8
   health: 16
   damage: 2

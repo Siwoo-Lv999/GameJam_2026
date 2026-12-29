@@ -1588,6 +1588,7 @@ GameObject:
   - component: {fileID: 2554419466017667951}
   - component: {fileID: 2374835973705532366}
   - component: {fileID: 1916156070595594692}
+  - component: {fileID: 836139613362600528}
   m_Layer: 8
   m_Name: HydraBoss
   m_TagString: Untagged
@@ -1693,6 +1694,8 @@ MonoBehaviour:
   stateList: {fileID: 11400000, guid: d048802e69b1805488fcd3817d952e18, type: 2}
   startState: 0
   target: {fileID: 0}
+  hitSound: 1
+  bgm: {fileID: 11400000, guid: 7293bbfbc89c88b41a53447d5e1f6148, type: 2}
 --- !u!114 &1622850798382202212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1897,6 +1900,30 @@ MonoBehaviour:
   whatIsGround:
     serializedVersion: 2
     m_Bits: 128
+--- !u!114 &836139613362600528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5908239672996645911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7831f6a6a3dae2948b5ea4f161a22a57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossBurstModule
+  burstPrefab: {fileID: 1749102579719029876, guid: 25548a8c4c7b0a243b4ad3985c8dbbc1, type: 3}
+  colors:
+  - {r: 0.7764706, g: 0.3529412, b: 0.16470589, a: 1}
+  - {r: 0.7764706, g: 0.3529412, b: 0.16470589, a: 1}
+  - {r: 0.9647059, g: 0.7372549, b: 0.21960784, a: 1}
+  - {r: 0.78431374, g: 0.85490197, b: 0.84705883, a: 1}
+  popInterval: 0.12
+  popCount: 5
+  popSpeed: {x: 2, y: 6}
+  spacing: 0.8
+  countPerPoint: 3
+  burstSpeed: {x: 4, y: 13}
 --- !u!1 &6235944756331455327
 GameObject:
   m_ObjectHideFlags: 0

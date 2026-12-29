@@ -46,14 +46,17 @@
 .bar__marks {
     position: absolute;
     right: 40px;
-    top: -16px;
+    top: -48px;
+    width: 224px;
     flex-direction: row;
+    flex-wrap: wrap;
 }
 
 .mark {
     width: 24px;
     height: 24px;
     margin-left: 4px;
+    margin-top: 4px;
     background-image: url("../../05.Sprite/Boss/Tardigrade/HealthBar/TardigradeBarHitOff.png");
 }
 

@@ -36,7 +36,11 @@ namespace Members.KJS._01.Scripts.Modules
             Draw(AimLineWidth);
         }
 
-        public override void Execute() => Tick();
+        public override void Execute()
+        {
+            EnemySfx.Play(EnemySfx.Cue.Dash, Origin);
+            Tick();
+        }
 
         // 프레임이 길어도 플레이어를 건너뛰지 않도록 조금씩 나눠 돌린다.
         public override void Tick()

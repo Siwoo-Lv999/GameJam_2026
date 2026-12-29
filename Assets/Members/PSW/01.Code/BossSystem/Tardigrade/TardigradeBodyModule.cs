@@ -34,6 +34,9 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         private const float BlinkInterval = 0.08f;
         private const float FloorFollowSpeed = 14f;
         private const float FootSpread = 1.5f;
+        private const float AimAlpha = 0.45f;
+        // 앞쪽을 들 때 뒷발이 바닥에 파묻히지 않을 만큼 몸을 올린다
+        private const float TiltLift = 1f;
 
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public Renderer Mark => landingMark;
@@ -63,6 +66,10 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         private float _scale = 1f, _scaleGoal = 1f;
         private float _shake;
         private float _bump;
+        private float _tilt, _tiltGoal;
+
+        private Vector3 _markPosition;
+        private Quaternion _markRotation;
 
         private Color _warningColor;
         private float _warningEndTime;
@@ -144,17 +151,32 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
 
         public void SetShake(float amount) => _shake = amount;
 
+        /// <summary>뒷발을 바닥에 붙인 채 앞쪽을 이 각도만큼 든다.</summary>
+        public void SetTilt(float angle) => _tiltGoal = angle;
+
         public void Warn(Color color, float duration)
         {
             _warningColor = color;
             _warningEndTime = Time.time + duration;
         }
 
-        public void ShowMark(float x)
+        /// <summary>떨어질 자리를 보여 준다. 조준하는 동안에는 흐리고, 자리가 정해지면 진해진다.</summary>
+        public void ShowMark(float x, bool isLocked)
         {
+            x = ClampX(x);
+            float slope = GetFloor(x + FootSpread) - GetFloor(x - FootSpread);
+            _markPosition = new Vector3(x, GetFloor(x) + 0.1f, 0f);
+            _markRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(slope, FootSpread * 2f) * Mathf.Rad2Deg);
+
+            Color color = landingMark.color;
+            color.a = isLocked ? 1f : AimAlpha;
+            landingMark.color = color;
             landingMark.enabled = true;
-            landingMark.transform.position = new Vector3(ClampX(x), GetFloor(x) + 0.1f, 0f);
+            PlaceMark();
         }
+
+        // 표시는 몸의 자식이라 뛰어오를 때 따라 올라가지 않게 매번 바닥에 다시 놓는다
+        private void PlaceMark() => landingMark.transform.SetPositionAndRotation(_markPosition, _markRotation);
 
         public void HideMark() => landingMark.enabled = false;
 
@@ -162,6 +184,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         {
             if (IsGrounded) UpdateWalk();
             else UpdateAir();
+            if (landingMark.enabled) PlaceMark();
 
             UpdateFrame();
             UpdatePose();
@@ -223,12 +246,15 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
             float delta = poseSpeed * Time.deltaTime;
             _scale = Mathf.Lerp(_scale, _scaleGoal, delta);
             _bump = Mathf.Lerp(_bump, 0f, delta * 0.5f);
+            // 들 때는 천천히, 내려찍을 때는 빠르게
+            _tilt = Mathf.Lerp(_tilt, _tiltGoal, _tiltGoal > _tilt ? delta : delta * 3f);
 
             // 부풀어도 발밑은 바닥에 붙어 있다
-            float height = centerHeight * _scale + Mathf.Abs(Mathf.Sin(_walkPhase)) * 0.08f;
+            float height = centerHeight * _scale + Mathf.Abs(Mathf.Sin(_walkPhase)) * 0.08f
+                + Mathf.Sin(_tilt * Mathf.Deg2Rad) * TiltLift;
             float wobble = Mathf.Sin(Time.time * 45f) * _bump;
             pivot.localPosition = new Vector3(Mathf.Sin(Time.time * 55f) * _shake, height, 0f);
-            pivot.localRotation = Quaternion.Euler(0f, 0f, wobble);
+            pivot.localRotation = Quaternion.Euler(0f, 0f, wobble + _tilt * Facing);
             pivot.localScale = new Vector3(-_scale * Facing, _scale, 1f);
         }
 

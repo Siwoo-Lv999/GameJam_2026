@@ -63,6 +63,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
         {
             SetPhase(phase, _data.swingTime);
             _body.Play(clip, _data.swingTime);
+            BossSfx.Play(BossSound.TdSwipe);
             _hasHit = false;
         }
 

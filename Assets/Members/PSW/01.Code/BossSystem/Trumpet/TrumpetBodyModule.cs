@@ -68,7 +68,6 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private float _bend;
         private float _targetBend;
         private float _lean;
-        private float _vanish = 1f;
 
         private Vector2 _swimStart;
         private Vector2 _swimEnd;
@@ -89,7 +88,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private TrumpetAnimationSO.Frame Frame => _clip.frames[_frameIndex];
 
         // 움츠리면 굵어지고 늘어나면 가늘어진다
-        private Vector2 Scale => size * _vanish * new Vector2(1f / Mathf.Sqrt(_stretch), _stretch);
+        private Vector2 Scale => size * new Vector2(1f / Mathf.Sqrt(_stretch), _stretch);
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -141,9 +140,6 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         }
 
         public void AimUp() => _targetBend = 0f;
-
-        /// <summary>사라질 때 쓴다. 1이면 원래 크기, 0이면 안 보인다.</summary>
-        public void SetVanish(float scale) => _vanish = Mathf.Clamp01(scale);
 
         /// <summary>발(0)과 입(1) 사이의 점</summary>
         public Vector2 GetPoint(float t) => Vector2.Lerp(FootPosition, MouthPosition, t);

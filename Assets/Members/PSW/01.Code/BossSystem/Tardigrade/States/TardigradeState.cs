@@ -21,6 +21,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
         {
             _body.Stop();
             _body.SetShake(0f);
+            _body.SetTilt(0f);
             _body.HideMark();
         }
 

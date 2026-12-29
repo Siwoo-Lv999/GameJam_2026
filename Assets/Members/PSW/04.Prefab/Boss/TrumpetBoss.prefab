@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 4332413782444532107}
   - component: {fileID: 6480125825281440173}
   - component: {fileID: 1835917653479737213}
+  - component: {fileID: 114227721771001706}
   m_Layer: 8
   m_Name: TrumpetBoss
   m_TagString: Untagged
@@ -126,6 +127,8 @@ MonoBehaviour:
   stateList: {fileID: 11400000, guid: 3a2ee4d4aa9131c4f9152f12286a4435, type: 2}
   startState: 11
   target: {fileID: 0}
+  hitSound: 1
+  bgm: {fileID: 11400000, guid: 1b8021ecf0cf1e24b965bdfd66b55109, type: 2}
 --- !u!114 &4593682715902184979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265,6 +268,7 @@ MonoBehaviour:
   nearSpeed: 7
   biteRange: 2.1
   bubbleSpeed: 14
+  holdSoundDelay: 1.55
 --- !u!114 &4332413782444532107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317,6 +321,29 @@ MonoBehaviour:
   count: 2
   healthRatio: 0.5
   gap: 1.5
+--- !u!114 &114227721771001706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643454846587448465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7831f6a6a3dae2948b5ea4f161a22a57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossBurstModule
+  burstPrefab: {fileID: 1749102579719029876, guid: 25548a8c4c7b0a243b4ad3985c8dbbc1, type: 3}
+  colors:
+  - {r: 0.9098039, g: 0.84705883, b: 0.89411765, a: 1}
+  - {r: 0.78431374, g: 0.78431374, b: 0.23529412, a: 1}
+  - {r: 0.5882353, g: 0.47843137, b: 0.5647059, a: 1}
+  popInterval: 0.12
+  popCount: 5
+  popSpeed: {x: 2, y: 6}
+  spacing: 0.8
+  countPerPoint: 3
+  burstSpeed: {x: 4, y: 13}
 --- !u!1 &2639992169177114703
 GameObject:
   m_ObjectHideFlags: 0

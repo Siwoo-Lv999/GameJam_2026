@@ -1,6 +1,8 @@
 using System;
 using _LumenLib.FsmSystem.Runtime;
 using _LumenLib.ModuleSystem;
+using _LumenLib.ServiceLocatorSystem;
+using _LumenLib.SoundSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -8,12 +10,22 @@ namespace Members.PSW._01.Code.BossSystem
 {
     public class Boss : ModuleOwner
     {
+        // 브금이 바뀔 때와 보스를 잡았을 때 앞 브금이 줄어드는 시간
+        private const float BgmChangeTime = 0.8f;
+        private const float BgmEndTime = 2.5f;
+
         [SerializeField] private StateListSO stateList;
         [SerializeField] private BossStateType startState = BossStateType.Idle;
         [Tooltip("비워두면 시작할 때 Player 태그로 찾는다")]
         [SerializeField] private Transform target;
+        [Tooltip("피해를 받을 때 나는 소리")]
+        [SerializeField] private BossSound hitSound = BossSound.CommonBossHit;
 
-        public Transform Target => target;
+        [Tooltip("나타날 때부터 전투가 끝날 때까지 흐르는 브금. 비워두면 흐르던 브금을 그대로 둔다")]
+        [SerializeField] private SoundClipSO bgm;
+
+        /// <summary>싸울 상대. 등장 연출이 끝나기 전에는 없는 것으로 쳐서 공격하지 않는다</summary>
+        public Transform Target => _isWaiting ? null : target;
 
         /// <summary>같은 전투에 속한 보스들. 분열하면 새 보스들이 이어받는다</summary>
         public BossGroup Group { get; private set; } = new();
@@ -23,6 +35,8 @@ namespace Members.PSW._01.Code.BossSystem
 
         private StateMachine _stateMachine;
         private HealthModule _health;
+        private BossStateType _state;
+        private bool _isWaiting;
 
         protected override void Awake()
         {
@@ -44,27 +58,59 @@ namespace Members.PSW._01.Code.BossSystem
 
             _health = GetComponent<HealthModule>();
             _health.OnDead += Die;
+            _health.OnDamage += PlayHitSound;
+
+            PlayBgm();
         }
 
         private void OnDestroy()
         {
-            if (_health != null)
-                _health.OnDead -= Die;
+            if (_health == null) return;
+
+            _health.OnDead -= Die;
+            _health.OnDamage -= PlayHitSound;
         }
+
+        private void PlayBgm()
+        {
+            if (bgm == null || !ServiceLocator.TryGet(out SoundManager sound) || sound.CurrentBgm == bgm) return;
+
+            sound.FadeOutBGM(BgmChangeTime);
+            sound.Play(bgm);
+        }
+
+        private void PlayHitSound() => BossSfx.Play(hitSound);
 
         private void Update() => _stateMachine.UpdateMachine();
 
-        public void ChangeState(BossStateType state) => _stateMachine.ChangeState((int)state);
+        public void ChangeState(BossStateType state)
+        {
+            _state = state;
+            _stateMachine.ChangeState((int)state);
+        }
+
+        /// <summary>StartFight를 부를 때까지 공격하지 않고 기다린다. 막 만들었을 때 부른다.</summary>
+        public void Wait() => _isWaiting = true;
+
+        public void StartFight()
+        {
+            _isWaiting = false;
+            // 기다리는 동안 쉬는 시간이 다 지나서, 처음부터 다시 쉬지 않으면 바로 공격한다
+            if (_state == BossStateType.Idle) ChangeState(BossStateType.Idle);
+        }
 
         private void Die()
         {
-            // 죽는 상태가 콜라이더를 끄기 전에 구한다
+            // 죽는 상태가 콜라이더를 끄기 전에 몸의 자리를 구한다
             Vector2 position = GetBodyPosition();
+            GetModule<BossBurstModule>().StartPopping();
             ChangeState(BossStateType.Dead);
             Group.Remove();
 
-            if (Group.IsDefeated)
-                OnAnyDefeated?.Invoke(position);
+            if (!Group.IsDefeated) return;
+
+            if (ServiceLocator.TryGet(out SoundManager sound)) sound.FadeOutBGM(BgmEndTime);
+            OnAnyDefeated?.Invoke(position);
         }
 
         // 루트가 발밑이거나 움직이지 않는 보스도 있어서 콜라이더로 구한다

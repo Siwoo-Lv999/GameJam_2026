@@ -6,39 +6,53 @@ using UnityEngine;
 namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
 {
     /// <summary>
-    /// 뒤집혀서 피해를 받는다. 잠시 버둥거리다가 서서히 부풀며 피해를 덜 받고,
+    /// 뒤집히며 사방으로 투사체를 쏘고, 뒤집힌 동안 피해를 받는다. 잠시 버둥거리다가 서서히 부풀며 피해를 덜 받고,
     /// 마지막에 크게 부풀어 플레이어를 밀어낸 뒤 다시 일어난다.
     /// </summary>
     public class TardigradeFlipState : TardigradeState
     {
         private enum Phase { Tumble, Open, Inflate, Burst, Rise }
 
+        // 점점 커지는 소리가 터지는 순간에 맞춰 끝나게 한다
+        private const float SwellSoundTime = 2.1f;
+
         private readonly TardigradeFlipStateSO _data;
+        private readonly ShootModule _shoot;
         private readonly List<HealthModule> _targets = new();
 
         private Phase _phase;
         private float _phaseEndTime;
+        private bool _hasFallen;
+        private bool _isSwelling;
 
         public TardigradeFlipState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
             _data = stateData as TardigradeFlipStateSO;
             Debug.Assert(_data != null, "Flip 상태에는 TardigradeFlipStateSO를 넣어야 한다.");
+
+            _shoot = _boss.GetModule<ShootModule>();
         }
 
         public override void Enter()
         {
             SetPhase(Phase.Tumble, _data.tumbleTime);
+            _hasFallen = false;
+            _isSwelling = false;
             _health.Open();
             _body.Launch(new Vector2(-_body.Facing * 2f, _data.popSpeed));
             _body.Play(TardigradeClip.Tumble, _data.tumbleTime);
             _body.PlayNext(TardigradeClip.FlipIdle);
+            // 바닥에 떨어질 때까지 깜빡인다
+            _body.Warn(_data.shootWarningColor, float.PositiveInfinity);
         }
 
         public override void Exit()
         {
             base.Exit();
+            BossSfx.Stop(BossSound.TdSwell);
             _health.Close();
             _body.SetScale(1f);
+            _body.Warn(_data.shootWarningColor, 0f);
         }
 
         protected override void OnUpdate()
@@ -48,6 +62,13 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             switch (_phase)
             {
                 case Phase.Tumble:
+                    if (!_hasFallen && _body.IsGrounded)
+                    {
+                        _hasFallen = true;
+                        BossSfx.Play(BossSound.TdFlip);
+                        _body.Warn(_data.shootWarningColor, 0f);
+                        _shoot.ShootAround(_data.shootCount, _data.shootSpeed, _data.shootDamage);
+                    }
                     if (isEnd && _body.IsGrounded) SetPhase(Phase.Open, _data.openTime);
                     break;
                 case Phase.Open:
@@ -70,6 +91,11 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
         {
             float progress = Mathf.Clamp01(1f - (_phaseEndTime - Time.time) / _data.inflateTime);
             _health.Inflation = progress;
+            if (!_isSwelling && _phaseEndTime - Time.time <= SwellSoundTime)
+            {
+                _isSwelling = true;
+                BossSfx.Play(BossSound.TdSwell);
+            }
             _body.SetScale(Mathf.Lerp(1f, _data.inflateScale, progress));
             // 터지기 직전에는 떨어서 알려 준다
             _body.SetShake(progress > 0.7f ? 0.06f : 0f);
@@ -79,6 +105,8 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
         private void Burst()
         {
             SetPhase(Phase.Burst, _data.burstTime);
+            BossSfx.Stop(BossSound.TdSwell, 0.05f);
+            BossSfx.Play(BossSound.TdRecover);
             _body.SetShake(0f);
             _body.SetScale(_data.burstScale);
 

@@ -23,6 +23,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         [SerializeField] private float nearSpeed = 7f;
         [SerializeField] private float biteRange = 1.3f;
         [SerializeField] private float bubbleSpeed = 14f;
+        [Tooltip("시작하는 소리가 잦아들어 반복되는 소리로 넘어가는 때")]
+        [SerializeField] private float holdSoundDelay = 1.55f;
 
         /// <summary>입에 닿은 대상. 없으면 null</summary>
         public HealthModule Bitten { get; private set; }
@@ -30,6 +32,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private readonly List<HealthModule> _targets = new();
         private PullMove _pull;
         private bool _isPlaying;
+        private float _holdSoundTime;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -53,17 +56,37 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
             Bitten = null;
             _isPlaying = true;
             bubbles.Play();
+            _holdSoundTime = Time.time + holdSoundDelay;
+            BossSfx.Play(BossSound.StSuction);
         }
 
         public void Stop()
         {
+            StopSound();
             _isPlaying = false;
             bubbles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
+        private void OnDisable() => StopSound();
+
+        // 분열한 짝이 내는 소리는 끄지 않는다
+        private void StopSound()
+        {
+            if (!_isPlaying) return;
+
+            BossSfx.Stop(BossSound.StSuction);
+            BossSfx.Stop(BossSound.StSuctionHold);
         }
 
         private void FixedUpdate()
         {
             if (!_isPlaying) return;
+
+            if (Time.time >= _holdSoundTime)
+            {
+                _holdSoundTime = float.PositiveInfinity;
+                BossSfx.Play(BossSound.StSuctionHold);
+            }
 
             ConeArea.FindTargets(mouth.position, mouth.right, length, angle, whatIsTarget, _targets);
 

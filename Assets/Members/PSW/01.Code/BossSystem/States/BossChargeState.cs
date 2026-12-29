@@ -34,6 +34,7 @@ namespace Members.PSW._01.Code.BossSystem.States
             _move.TurnMultiplier = _data.warningTurn;
             _move.WiggleMultiplier = 0f;
             _warning.Play();
+            BossSfx.Play(BossSound.TaDashPrepare);
         }
 
         protected override void OnUpdate()
@@ -64,12 +65,14 @@ namespace Members.PSW._01.Code.BossSystem.States
             _move.SetDirection(_move.HeadDirection);
             _move.SpeedMultiplier = _data.chargeSpeed;
             SetPhase(Phase.Charge, _data.chargeTime);
+            BossSfx.Stop(BossSound.TaDashPrepare, 0.05f);
+            BossSfx.Play(BossSound.TaDash);
         }
 
         private void UpdateCharge()
         {
             if (!_hasHit)
-                _hasHit = _attack.TryAttack(_move.HeadPosition, _data.damage);
+                _hasHit = _attack.TryAttack(_move.HeadPosition, _data.damage, PlayHit);
 
             if (Time.time < _phaseEndTime) return;
 
@@ -77,6 +80,8 @@ namespace Members.PSW._01.Code.BossSystem.States
             _move.WiggleMultiplier = 1f;
             SetPhase(Phase.Recover, _data.recoverTime);
         }
+
+        private static void PlayHit(HealthModule target, Vector2 point) => BossSfx.PlayHit(BossSound.TaDashHit);
 
         private void SetPhase(Phase phase, float duration)
         {
@@ -88,6 +93,7 @@ namespace Members.PSW._01.Code.BossSystem.States
         public override void Exit()
         {
             _warning.Stop();
+            BossSfx.Stop(BossSound.TaDashPrepare);
             _move.SpeedMultiplier = 1f;
             _move.TurnMultiplier = 1f;
             _move.WiggleMultiplier = 1f;

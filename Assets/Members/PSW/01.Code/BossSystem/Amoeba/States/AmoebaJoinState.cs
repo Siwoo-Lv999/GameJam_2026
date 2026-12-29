@@ -32,6 +32,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
                 _isJoined = true;
                 _endTime = Time.time + _data.recoverTime;
                 _colony.Tighten();
+                BossSfx.Play(BossSound.CoMerge);
                 _colony.Squash(_data.squash);
             }
             else if (Time.time >= _endTime)

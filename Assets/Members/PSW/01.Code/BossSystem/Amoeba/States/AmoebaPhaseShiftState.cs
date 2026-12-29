@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Amoeba.States
 {
-    /// <summary>체력이 바닥나면 공격을 멈추고 강제로 모인다. 다 모여 떨고 나면 2페이즈 보스에게 넘긴다.</summary>
+    /// <summary>체력이 바닥나면 공격을 멈추고 강제로 모인다. 가운데 아메바의 몸이 다 감싸이면 2페이즈 보스에게 넘긴다.</summary>
     public class AmoebaPhaseShiftState : AmoebaState
     {
         private readonly AmoebaPhaseShiftStateSO _data;
@@ -32,13 +32,18 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
                 case Phase.Join:
                     if (!_colony.HasArrived) return;
                     _colony.Tighten();
+                    BossSfx.Play(BossSound.CoMerge);
+                    BossSfx.Play(BossSound.CoDissolve);
                     _colony.Warn(_data.shakeColor, _data.shakeTime);
                     _phase = Phase.Shake;
                     _phaseEndTime = Time.time + _data.shakeTime;
                     break;
                 case Phase.Shake:
                     _colony.Squash(0.06f);
-                    if (Time.time >= _phaseEndTime)
+
+                    float progress = 1f - (_phaseEndTime - Time.time) / Mathf.Max(_data.shakeTime, 0.01f);
+                    _colony.Core.SetShift(Mathf.Clamp01(progress) * AmoebaCell.WrapProgress);
+                    if (progress >= 1f)
                         _colony.StartNextPhase();
                     break;
             }

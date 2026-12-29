@@ -28,6 +28,7 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
 
             _mover = player.GetModule<PlayerMover>();
             _mover.ReverseMove(duration);
+            BossSfx.Play(BossSound.ViReverseOn);
         }
 
         public void Clear()
@@ -39,7 +40,9 @@ namespace Members.PSW._01.Code.BossSystem.Tupan
         // 보스의 자식이지만 플레이어를 따라다닌다
         private void LateUpdate()
         {
+            bool wasReversed = mark.enabled;
             mark.enabled = _mover != null && _mover.IsMoveReversed;
+            if (wasReversed && !mark.enabled) BossSfx.Play(BossSound.ViReverseOff);
             if (!mark.enabled) return;
 
             mark.transform.SetPositionAndRotation(_mover.transform.position + Vector3.up * markHeight, Quaternion.identity);

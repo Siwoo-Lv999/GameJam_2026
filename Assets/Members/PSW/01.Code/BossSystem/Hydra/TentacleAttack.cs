@@ -19,6 +19,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         [Tooltip("켜면 발판이나 벽 뒤에 숨어 막을 수 있다. 끄면 노린 곳까지는 뚫고 간다")]
         public bool isBlockedByGround;
         public int damage = 1;
+        [Tooltip("뻗거나 휘두르는 순간 나는 소리")]
+        public BossSound sound;
+        [Tooltip("맞아서 다쳤을 때 일반 피격음 대신 나는 소리. None이면 일반 피격음이 난다")]
+        public BossSound hitSound;
     }
 
     /// <summary>촉수 하나로 바닥을 쓰는 공격의 수치</summary>
@@ -37,6 +41,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         [Tooltip("촉수의 이 지점부터 끝까지만 맞는다. 0은 뿌리, 1은 끝")]
         [Range(0f, 1f)] public float hitFrom = 0.6f;
         public int damage = 1;
+        [Tooltip("뻗거나 휘두르는 순간 나는 소리")]
+        public BossSound sound;
+        [Tooltip("맞아서 다쳤을 때 일반 피격음 대신 나는 소리. None이면 일반 피격음이 난다")]
+        public BossSound hitSound;
     }
 
     /// <summary>촉수 하나를 뿌리 둘레로 크게 휘두르는 공격의 수치</summary>
@@ -49,5 +57,9 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         [Tooltip("뿌리에서 촉수 끝까지의 거리. 이 밖으로 나가면 맞지 않는다")]
         public float radius = 7f;
         public int damage = 1;
+        [Tooltip("뻗거나 휘두르는 순간 나는 소리")]
+        public BossSound sound;
+        [Tooltip("맞아서 다쳤을 때 일반 피격음 대신 나는 소리. None이면 일반 피격음이 난다")]
+        public BossSound hitSound;
     }
 }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: LumenLib.SoundSystem.Runtime::_LumenLib.SoundSystem.Runtime.SoundClipSO
   <Type>k__BackingField: 1
   <Clip>k__BackingField: {fileID: 8300000, guid: d6f6f4e40aa64c82ba9091488b7b8c4c, type: 3}
-  <Volume>k__BackingField: 0.43
+  <Volume>k__BackingField: 0.66
   <Pitch>k__BackingField: 1
   <RandomizePitch>k__BackingField: 1
   <RandomPitchRange>k__BackingField: 0.055

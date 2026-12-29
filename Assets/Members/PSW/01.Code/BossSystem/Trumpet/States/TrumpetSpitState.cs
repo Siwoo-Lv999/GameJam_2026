@@ -68,6 +68,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         private void SpitVolley()
         {
             _remainCount--;
+            BossSfx.Play(BossSound.StSpit);
 
             bool isDone = _remainCount <= 0;
             float delay = isDone ? _data.recoverTime : _data.volleyInterval;

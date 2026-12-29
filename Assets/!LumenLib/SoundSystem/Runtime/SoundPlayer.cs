@@ -17,11 +17,11 @@ namespace _LumenLib.SoundSystem.Runtime
         public SoundClipSO Data { get; private set; }
 
         private static event Action StopAllRequested;
-        private static event Action<SoundClipSO> StopRequested;
+        private static event Action<SoundClipSO, float> StopRequested;
 
         public static void StopAll() => StopAllRequested?.Invoke();
 
-        public static void Stop(SoundClipSO data) => StopRequested?.Invoke(data);
+        public static void Stop(SoundClipSO data, float fadeTime = 0f) => StopRequested?.Invoke(data, fadeTime);
 
         private void Awake()
         {
@@ -41,9 +41,9 @@ namespace _LumenLib.SoundSystem.Runtime
             StopRequested -= HandleStop;
         }
 
-        private void HandleStop(SoundClipSO data)
+        private void HandleStop(SoundClipSO data, float fadeTime)
         {
-            if (Data == data) ReturnToPool();
+            if (Data == data) FadeOut(fadeTime);
         }
 
         public override void Init() { }
@@ -57,7 +57,7 @@ namespace _LumenLib.SoundSystem.Runtime
             _source.volume = data.Volume;
             _fadeSpeed = 0f;
             _source.outputAudioMixerGroup = group;
-            _loop = data.Type == SoundType.BGM;
+            _loop = data.Type == SoundType.BGM || data.Loop;
             _source.loop = _loop;
             _source.pitch = data.GetPitch();
             _startTime = Mathf.Clamp(data.StartTime, 0f, clip.length);

@@ -42,7 +42,7 @@ namespace Members.KJS._01.Scripts.Modules
             _body = view.transform;
             _move = move;
             _tint = tint;
-            if (_kind is "Nematode" or "Planarian" or "PlanarianHalf" or "Paramecium")
+            if (_kind is "Planarian" or "PlanarianHalf" or "Paramecium")
                 _ribbon = new CellRibbon(view);
             if (_kind is "Euglena" or "Didinium")
             {
@@ -247,20 +247,16 @@ namespace Members.KJS._01.Scripts.Modules
                 default:
                     bool worm = _kind == "Nematode";
                     float turn = age < _turn ? Mathf.Sin(Mathf.PI * age / _turn) : 0;
-                    float stretch = _dash ? (worm ? .39f : .28f) : -.23f*kick - .21f*turn;
+                    float stretch = _dash ? (worm ? .1f : .28f) : -.23f*kick - .21f*turn;
                     float aim = Mathf.Atan2(_dir.y*Mathf.Sign(_dir.x),Mathf.Abs(_dir.x))*Mathf.Rad2Deg;
                     float angle = _dash ? aim : 0;
                     if (age < _turn)
                         angle = aim*Mathf.SmoothStep(0,1,age/_turn) + 32*turn*Mathf.Sign(_dir.x);
                     Pose(1+stretch,1-.66f*stretch,angle,Vector2.zero);
-                    if (worm)
+                    if (worm && _dash && Time.time >= _trailAt)
                     {
-                        _ribbon.Draw(t*14, 8, _dash ? .035f : .135f);
-                        if (_dash && Time.time >= _trailAt)
-                        {
-                            _trailAt = Time.time + .057f;
-                            CombatParticles.Instance.MintTrail(Foot);
-                        }
+                        _trailAt = Time.time + .057f;
+                        CombatParticles.Instance.MintTrail(Foot);
                     }
                     Echoes();
                     break;

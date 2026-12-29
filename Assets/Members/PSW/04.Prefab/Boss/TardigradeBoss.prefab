@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: 4216571134866757549}
   - component: {fileID: 8630374244937994577}
   - component: {fileID: 8359152949250594563}
-  - component: {fileID: 5610274356734467390}
+  - component: {fileID: 8418011328106522658}
+  - component: {fileID: 5295532100110909606}
   m_Layer: 8
   m_Name: TardigradeBoss
   m_TagString: Untagged
@@ -121,6 +122,8 @@ MonoBehaviour:
   stateList: {fileID: 11400000, guid: 17cfdbe72d953c94aad1efaa97bf5178, type: 2}
   startState: 0
   target: {fileID: 0}
+  hitSound: 34
+  bgm: {fileID: 11400000, guid: 58bc7f1a7ac8e2341b11805068639d53, type: 2}
 --- !u!114 &7496542116616960980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,8 +138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tardigrade.TardigradeHealthModule
   <MaxHealth>k__BackingField: 220
   <Health>k__BackingField: 220
-  hitsToFlip: 8
-  bubbleHits: 3
+  hitsToFlip: 16
   inflatedDamageRate: 0.3
 --- !u!114 &4216571134866757549
 MonoBehaviour:
@@ -214,7 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tardigrade.StompModule
   wavePrefab: {fileID: 5169617928382616595, guid: 198adf0e98b14364f9780530e84ad47c, type: 3}
   startOffset: 1.8
---- !u!114 &5610274356734467390
+--- !u!114 &8418011328106522658
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -223,16 +225,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 2492111097522250869}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7071012b4828f4846bf6754164f937cb, type: 3}
+  m_Script: {fileID: 11500000, guid: e50999e90e703ea45948c5d09063744c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tardigrade.MossModule
-  ventPrefab: {fileID: 2475492590065740307, guid: 734cfd209db0f8c4ca746127b81cd372, type: 3}
-  places:
-  - 0.25
-  - 0.5
-  - 0.75
-  delay: 2.2
-  searchWidth: 24
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.ShootModule
+  projectilePrefab: {fileID: 7032325931296865, guid: c88b58e68c9ab0b0ebdd67c6f4818294, type: 3}
+  mouth: {fileID: 1950569474393465643}
+--- !u!114 &5295532100110909606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2492111097522250869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7831f6a6a3dae2948b5ea4f161a22a57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.BossBurstModule
+  burstPrefab: {fileID: 1749102579719029876, guid: 25548a8c4c7b0a243b4ad3985c8dbbc1, type: 3}
+  colors:
+  - {r: 0.47058824, g: 0.83137256, b: 0.5686275, a: 1}
+  - {r: 0.47058824, g: 0.83137256, b: 0.5686275, a: 1}
+  - {r: 0.8156863, g: 0.6509804, b: 0.84705883, a: 1}
+  popInterval: 0.12
+  popCount: 5
+  popSpeed: {x: 2, y: 6}
+  spacing: 0.8
+  countPerPoint: 3
+  burstSpeed: {x: 4, y: 13}
 --- !u!1 &4970466852085385944
 GameObject:
   m_ObjectHideFlags: 0
@@ -494,7 +514,7 @@ MonoBehaviour:
   fillRange: {x: 122, y: 754}
   trailDelay: 0.4
   trailSpeed: 0.5
-  markCount: 8
+  markCount: 16
 --- !u!1 &8373954216029079284
 GameObject:
   m_ObjectHideFlags: 0

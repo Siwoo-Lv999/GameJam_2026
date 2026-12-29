@@ -25,5 +25,7 @@ MonoBehaviour:
     overshoot: 3
     isBlockedByGround: 0
     damage: 1
+    sound: 61
+    hitSound: 62
   reverseTime: 3
   recoverTime: 0.5

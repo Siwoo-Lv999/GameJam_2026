@@ -54,6 +54,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             FaceTarget();
             _body.Walk(_data.walkSpeed * _body.Facing);
             _body.Play(TardigradeClip.StompReady, _data.raiseTime);
+            _body.SetTilt(_data.raiseAngle);
             _body.Warn(_data.warningColor, _data.raiseTime);
         }
 
@@ -62,8 +63,10 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             SetPhase(Phase.Down, _data.downTime);
             _leftCount--;
             _body.Stop();
+            _body.SetTilt(0f);
             _body.Play(TardigradeClip.Stomp, _data.downTime);
             _stomp.Stomp();
+            BossSfx.Play(BossSound.TdStomp);
         }
 
         private void Recover()

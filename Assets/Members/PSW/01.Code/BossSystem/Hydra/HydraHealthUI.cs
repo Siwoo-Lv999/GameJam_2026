@@ -10,7 +10,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
     /// 위의 버섯은 재생시키는 발광 버섯이 몇 개 살아 있는지 보여 준다.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public class HydraHealthUI : MonoModule
+    public class HydraHealthUI : MonoModule, IBossName
     {
         // 색 그림에서 입 쪽 외곽선 폭, 색이 끝나는 폭, 그림 전체 폭
         private const float LiquidStart = 10f;
@@ -36,6 +36,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         [SerializeField, Min(0f)] private float trailDelay = 0.4f;
         [Tooltip("잔상이 1초에 줄어드는 양. 1이면 체력바 전체")]
         [SerializeField, Min(0.01f)] private float trailSpeed = 0.5f;
+
+        public string BossName => bossName;
 
         private HealthModule _health;
         private MushroomModule _mushroom;
