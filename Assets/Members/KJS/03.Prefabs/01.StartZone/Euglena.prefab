@@ -88,6 +88,19 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &810133762202975480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15516660642383392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ba1eaddd24c06ee8c251038945bce5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyAnimationModule
+  animator: {fileID: 865434018206952212}
 --- !u!1 &698734430494327165
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,6 +114,7 @@ GameObject:
   - component: {fileID: 287109105800000039}
   - component: {fileID: 268558638623372394}
   - component: {fileID: 286853367568054338}
+  - component: {fileID: 7541762028865552240}
   m_Layer: 8
   m_Name: Euglena
   m_TagString: Untagged
@@ -226,6 +240,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Enemy
   enemyInfoSo: {fileID: 11400000, guid: d4a16693d22f004f6f1b31cea0bc6667, type: 2}
   stateList: {fileID: 11400000, guid: de2fc680910048aaa46e4087094dabe0, type: 2}
+--- !u!114 &7541762028865552240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 698734430494327165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb32863d76f693940a04c8655c14da1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyPoolObject
 --- !u!1 &1089363604070671407
 GameObject:
   m_ObjectHideFlags: 0
@@ -340,16 +366,3 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 1
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &810133762202975480
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 15516660642383392}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ba1eaddd24c06ee8c251038945bce5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyAnimationModule
-  animator: {fileID: 865434018206952212}

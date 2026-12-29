@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d244ee518d0e0a341b5aad73f7d791c6, type: 3}
+  m_Name: AmoebaGrab
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Amoeba.AmoebaGrabStateSO
+  stateName: Grab
+  className: Members.PSW._01.Code.BossSystem.Amoeba.States.AmoebaGrabState, Assembly-CSharp
+  assetIndex: 17
+  animHash: {fileID: 0}
+  tryCount: 2
+  stab:
+    aimTime: 0.7
+    lockTime: 0.25
+    strikeSpeed: 60
+    holdTime: 0.15
+    overshoot: 1
+    isBlockedByGround: 1
+    damage: 1
+  pullTime: 1.1
+  recoverTime: 0.5

@@ -28,7 +28,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
             _phase = Phase.Warning;
             _nextTime = Time.time + _data.warningTime;
             _remainCount = _data.volleyCount;
-            _body.SetStretch(0.65f, 1.5f);
+            _body.Play(TrumpetClip.SpitReady, _data.warningTime);
+            _body.TurnMultiplier = 4f;
             _body.SwayMultiplier = 0f;
             _warning.Play(_data.warningColor);
         }
@@ -66,17 +67,22 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 
         private void SpitVolley()
         {
+            _remainCount--;
+
+            bool isDone = _remainCount <= 0;
+            float delay = isDone ? _data.recoverTime : _data.volleyInterval;
+            _nextTime = Time.time + delay;
+
+            // 입을 벌려 뱉은 뒤, 남은 시간에 다시 부풀거나 입을 다문다
+            _body.Play(TrumpetClip.Spit, delay * 0.5f);
+            _body.PlayNext(isDone ? TrumpetClip.SpitEnd : TrumpetClip.SpitReady, delay * 0.5f);
+
             if (_boss.Target != null)
             {
                 _shoot.Lob(_boss.Target.position, _data.projectileCount, _data.spacing, GetFlightTime(), _data.gravity,
                     _data.damage);
             }
 
-            _body.SetStretch(_remainCount % 2 == 0 ? 1.1f : 0.8f, 5f);
-            _remainCount--;
-
-            bool isDone = _remainCount <= 0;
-            _nextTime = Time.time + (isDone ? _data.recoverTime : _data.volleyInterval);
             if (isDone)
                 _phase = Phase.Recover;
         }

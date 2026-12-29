@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../PSW/06.UI/Common/Menu.uss" />
+    <Style src="Dialogue.uss" />
+    <ui:VisualElement name="window" class="screen dialogue hidden">
+        <ui:VisualElement name="box" class="box">
+            <ui:VisualElement class="content">
+                <ui:VisualElement class="talk" picking-mode="Ignore">
+                    <ui:Label name="npc-name" text="상인" class="npc-name" picking-mode="Ignore" />
+                    <ui:Label name="text" text="대화" class="text" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="choices" class="choices hidden" />
+                <ui:Label name="next" text="Space" class="next hidden" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

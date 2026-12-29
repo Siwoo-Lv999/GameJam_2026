@@ -19,3 +19,4 @@ MonoBehaviour:
   finalBossRoomSize: {x: 3, y: 1}
   bigRoomChance: 0.35
   enemiesPerCell: {x: 1, y: 2}
+  altarPrefab: {fileID: 2115445047715811179, guid: 251032f5fc49cf540a0cfdfd4185ce96, type: 3}

@@ -9,7 +9,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         [Header("움츠리기")]
         public float warningTime = 0.65f;
         public Color warningColor = new(1f, 0.35f, 0.35f);
-        public float crouchStretch = 0.4f;
+        public float crouchStretch = 0.75f;
         [Tooltip("내려찍기 직전 이 시간 동안은 조준을 멈춘다")]
         public float aimLockTime = 0.15f;
 

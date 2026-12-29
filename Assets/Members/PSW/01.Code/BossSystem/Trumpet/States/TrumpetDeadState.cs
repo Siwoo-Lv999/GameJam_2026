@@ -19,6 +19,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         public override void Enter()
         {
             _body.StopSwim();
+            _body.Play(TrumpetClip.Dead);
             _body.TurnMultiplier = 0f;
             _body.SwayMultiplier = 0f;
             _vanishStartTime = Time.time + _data.stopTime;

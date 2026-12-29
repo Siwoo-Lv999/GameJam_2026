@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b91c63d21db397846b5cdc8a85dc8210, type: 3}
+  m_Name: TardigradeSweep
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tardigrade.TardigradeSweepStateSO
+  stateName: Sweep
+  className: Members.PSW._01.Code.BossSystem.Tardigrade.States.TardigradeSweepState,
+    Assembly-CSharp
+  assetIndex: 14
+  animHash: {fileID: 0}
+  frontReadyTime: 0.5
+  backReadyTime: 0.35
+  swingTime: 0.22
+  recoverTime: 0.6
+  damage: 1
+  hitOffset: 3.2
+  hitSize: {x: 3, y: 3}
+  legStretch: 1.7
+  knockback: {x: 12, y: 8}
+  warningColor: {r: 1, g: 0.75, b: 0.45, a: 1}

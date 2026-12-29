@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Members.KJS._01.Scripts.Modules
 {
     // EnemyAttackState가 Begin(준비) → Execute → IsFinished까지 Tick → End 순서로 호출한다.
-    public abstract class EnemyAttackModule : MonoModule
+    public abstract class EnemyAttackModule : MonoModule, IRespawnable
     {
         protected Enemy _enemy;
         protected EnemyMovementModule _movement;
@@ -24,6 +24,8 @@ namespace Members.KJS._01.Scripts.Modules
             _movement = owner.GetModule<EnemyMovementModule>();
             _detection = owner.GetModule<EnemyDetectionModule>();
         }
+
+        public void Respawn() => _readyTime = 0f;
 
         protected T GetData<T>() where T : EnemyAttackDataSo
         {

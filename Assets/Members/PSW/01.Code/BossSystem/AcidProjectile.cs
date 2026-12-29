@@ -1,5 +1,6 @@
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Members.PSW._01.Code.BossSystem
 {
@@ -9,6 +10,8 @@ namespace Members.PSW._01.Code.BossSystem
     {
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private ParticleSystem splash;
+        [Tooltip("날아가는 동안 둘레를 비춘다. 터지면 방울이 튀는 동안 꺼진다")]
+        [SerializeField] private Light2D glow;
         [SerializeField] private LayerMask whatIsGround;
         [SerializeField] private float groundRadius = 0.25f;
         [SerializeField] private float lifeTime = 4f;
@@ -19,6 +22,7 @@ namespace Members.PSW._01.Code.BossSystem
         private int _damage;
         private float _gravity;
         private float _endTime;
+        private float _glowFadeSpeed;
         private bool _hasLeftGround;
         private bool _isBurst;
 
@@ -46,6 +50,12 @@ namespace Members.PSW._01.Code.BossSystem
                 Burst();
         }
 
+        private void Update()
+        {
+            if (_isBurst)
+                glow.intensity = Mathf.MoveTowards(glow.intensity, 0f, _glowFadeSpeed * Time.deltaTime);
+        }
+
         // 보스는 발판을 통과하므로, 발판 안에서 뱉은 방울은 일단 빠져나온 뒤부터 땅에 막힌다
         private bool IsGroundHit()
         {
@@ -62,7 +72,10 @@ namespace Members.PSW._01.Code.BossSystem
             _rigid.linearVelocity = Vector2.zero;
             visual.enabled = false;
             splash.Play();
-            Destroy(gameObject, splash.main.startLifetime.constantMax);
+
+            float splashTime = splash.main.startLifetime.constantMax;
+            _glowFadeSpeed = glow.intensity / splashTime;
+            Destroy(gameObject, splashTime);
         }
     }
 }

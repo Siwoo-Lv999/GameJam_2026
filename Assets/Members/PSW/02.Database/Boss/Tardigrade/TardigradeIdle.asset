@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 060e2d162fe8cf0428d011977e785392, type: 3}
+  m_Name: TardigradeIdle
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tardigrade.TardigradeIdleStateSO
+  stateName: Idle
+  className: Members.PSW._01.Code.BossSystem.Tardigrade.States.TardigradeIdleState,
+    Assembly-CSharp
+  assetIndex: 0
+  animHash: {fileID: 0}
+  idleTime: {x: 1, y: 1.8}
+  walkSpeed: 3.2
+  stopDistance: 3.5

@@ -1,0 +1,62 @@
+/* 보스 체력. 그림, 이름, 위치, 크기는 BossHealthUI 인스펙터에서 정한다. 기준 해상도 1920x1080 */
+.bar {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 784px;
+    height: 150px;
+    margin-left: -392px;
+    transform-origin: bottom center;
+}
+
+.bar__name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -34px;
+    margin: 0;
+    padding: 0;
+    font-size: 38px;
+    letter-spacing: 8px;
+    color: rgb(236, 230, 226);
+    -unity-text-align: upper-center;
+    -unity-font-definition: url("../../07.Font/KyoboHandwriting2019 UITK.asset");
+    text-shadow: 0 2px 4px rgb(0, 0, 0);
+}
+
+/* 그림들은 크기와 자리가 모두 같다 */
+.bar__image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 784px;
+    height: 150px;
+}
+
+/* 폭이 줄면 머리 쪽만 남기고 그림을 자른다 */
+.bar__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 150px;
+    overflow: hidden;
+}
+
+/* 물곰이 뒤집히기까지 맞은 횟수. 코드에서 넣는다 */
+.bar__marks {
+    position: absolute;
+    right: 40px;
+    top: -16px;
+    flex-direction: row;
+}
+
+.mark {
+    width: 24px;
+    height: 24px;
+    margin-left: 4px;
+    background-image: url("../../05.Sprite/Boss/Tardigrade/HealthBar/TardigradeBarHitOff.png");
+}
+
+.mark--on {
+    background-image: url("../../05.Sprite/Boss/Tardigrade/HealthBar/TardigradeBarHit.png");
+}

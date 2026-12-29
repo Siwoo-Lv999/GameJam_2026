@@ -13,6 +13,8 @@ namespace Members.KJS._01.Scripts
         [SerializeField] private StateListSO stateList;
 
         private StateMachine _stateMachine;
+        private EnemyPoolObject _poolObject;
+        private IRespawnable[] _respawnables;
 
         internal CellMotion Motion { get; private set; }
         public EnemyInfoSo Info => enemyInfoSo;
@@ -32,6 +34,8 @@ namespace Members.KJS._01.Scripts
             base.Awake();
             Motion = gameObject.AddComponent<EnemyFeedbackModule>().Bind(this);
             _stateMachine = new StateMachine(gameObject, stateList.states);
+            _poolObject = GetComponent<EnemyPoolObject>();
+            _respawnables = GetComponentsInChildren<IRespawnable>(true);
         }
 
         private void Start() => ChangeState(EnemyStateType.Idle);
@@ -47,6 +51,29 @@ namespace Members.KJS._01.Scripts
 
             if (next == EnemyStateType.Dead)
                 OnEnemyDead?.Invoke(this);
+        }
+
+        // 풀에서 꺼낼 때마다 새로 태어난 것처럼 되돌린다.
+        public void Respawn()
+        {
+            if (_stateMachine == null) return;
+
+            CurrentState = EnemyStateType.Idle;
+            foreach (IRespawnable module in _respawnables)
+                module.Respawn();
+            ChangeState(EnemyStateType.Idle);
+        }
+
+        // 하던 공격을 끝내서 표시나 붙잡은 플레이어가 남지 않게 한다.
+        public void CancelAction()
+        {
+            if (_stateMachine != null) ChangeState(EnemyStateType.Idle);
+        }
+
+        public void Remove()
+        {
+            if (_poolObject != null && _poolObject.IsSpawned) _poolObject.ReturnToPool();
+            else Destroy(gameObject);
         }
 
         // 플레이어의 패링 쪽에서 호출한다. 패링할 수 있는 공격 중일 때만 성공한다.

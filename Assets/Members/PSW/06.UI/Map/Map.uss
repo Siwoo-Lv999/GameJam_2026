@@ -1,0 +1,106 @@
+/* 게임 화면 위에 맵만 반투명하게 겹친다. 기준 해상도 1920x1080 */
+
+/* 그림 크기는 코드에서 이 자리에 맞춘다 */
+.frame {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-self: stretch;
+    margin: 60px;
+    align-items: center;
+    justify-content: center;
+}
+
+.picture {
+    flex-shrink: 0;
+}
+
+/* 현재 위치는 또렷하게 보이도록 그림만 흐리게 한다. 투명도는 MapScreen의 인스펙터에서 정한다 */
+.image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.player {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    translate: -50% -50%;
+}
+
+.ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-width: 6px;
+    border-radius: 30px;
+    border-color: rgb(236, 64, 104);
+}
+
+/* 발밑이 실제 위치에 오게 세운다 */
+.body {
+    position: absolute;
+    left: -3px;
+    bottom: 20px;
+    width: 66px;
+    height: 97px;
+    background-image: url("MapPlayer.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* 포탈로 갈 곳을 고를 때만 보인다 */
+.portals {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.portal {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    translate: -50% -50%;
+}
+
+.portal__body {
+    flex-grow: 1;
+    background-image: url("MapPortal.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: scale;
+    transition-duration: 0.12s;
+}
+
+.portal--selected .portal__body {
+    scale: 1.6;
+}
+
+/* 지금 있는 포탈 */
+.portal--here .portal__body {
+    scale: 0.75;
+    opacity: 0.55;
+}
+
+.guide {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    font-size: 40px;
+    -unity-text-align: middle-center;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+.flash {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}

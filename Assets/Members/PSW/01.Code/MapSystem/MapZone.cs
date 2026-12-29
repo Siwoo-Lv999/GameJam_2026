@@ -1,4 +1,5 @@
 using System;
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -11,16 +12,20 @@ namespace Members.PSW._01.Code.MapSystem
         public string name;
         public TileBase tile;
         public GameObject bossPrefab;
+        [Tooltip("일반 방에 나오는 적. 같은 확률로 하나씩 뽑고, 비우면 나오지 않는다. PoolManager에도 있어야 한다")]
+        public PoolingObjectDataSO[] enemies;
         [Tooltip("보스방 입구를 막는 봉인. 비우면 처음부터 열려 있다. 첫 구역에는 쓰지 않는다")]
         public BossSeal sealPrefab;
         [Tooltip("봉인을 푸는 목표. 구역 곳곳에 흩어 놓는다")]
         public SealTarget sealTargetPrefab;
-        [Tooltip("같은 숫자면 이 구역은 항상 같은 모양이 된다. 첫 구역이 바뀌면 다른 구역으로 들어가는 곳도 바뀐다")]
+        [Tooltip("같은 숫자면 이 구역은 항상 같은 모양이 된다. 들어오는 구역이 바뀌면 이 구역의 입구도 바뀐다")]
         public int seed;
         [Tooltip("켜면 맵 생성 버튼을 눌러도 시드를 바꾸지 않는다")]
         public bool lockSeed;
-        [Tooltip("이 구역의 방이 놓일 수 있는 격자 범위. 첫 구역은 (0, 0) 칸이 입구다. 나머지는 첫 구역과 맞닿아야 한다")]
+        [Tooltip("이 구역의 방이 놓일 수 있는 격자 범위. 첫 구역은 (0, 0) 칸이 입구다. 나머지는 들어오는 구역과 맞닿아야 한다")]
         public RectInt cells;
+        [Tooltip("몇 번째 구역에서 들어오는지. 첫 구역이 0이고, 자기보다 앞에 있는 구역만 고를 수 있다")]
+        [Min(0)] public int entryZone;
         [Tooltip("장식에 곱하는 색")]
         public Color decorationTint = Color.white;
         [Tooltip("덩굴에 곱하는 색. 타일보다 어둡게 둔다")]

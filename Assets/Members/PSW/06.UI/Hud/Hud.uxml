@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Hud.uss" />
+    <ui:VisualElement name="grapple-gauge" picking-mode="Ignore" class="gauge">
+        <ui:VisualElement picking-mode="Ignore" class="gauge__area">
+            <ui:VisualElement name="fill" picking-mode="Ignore" class="gauge__fill">
+                <ui:VisualElement picking-mode="Ignore" class="gauge__image" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement picking-mode="Ignore" class="line" />
+    <ui:VisualElement name="health" picking-mode="Ignore" class="health">
+        <ui:VisualElement picking-mode="Ignore" class="tail-end" />
+    </ui:VisualElement>
+    <ui:VisualElement picking-mode="Ignore" class="tail-start" />
+</ui:UXML>

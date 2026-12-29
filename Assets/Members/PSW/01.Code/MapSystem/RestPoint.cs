@@ -1,31 +1,56 @@
 using System;
+using System.Collections;
 using Members.PSW._01.Code.CombatSystem;
 using Members.PSW._01.Code.PlayerSystem;
+using Members.PSW._01.Code.PlayerSystem.Modules;
 using Members.PSW._01.Code.PlayerSystem.States;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>가까이에서 상호작용 키를 누르면 유리병에 들어가 쉰다. 체력을 모두 채우고 알린다. 다시 누르면 나온다.</summary>
+    /// <summary>가까이에서 상호작용 키를 누르면 유리병에 들어가 쉰다. 체력과 갈고리 게이지를 모두 채우고 알린다. 다시 누르면 나온다.</summary>
     [RequireComponent(typeof(Collider2D))]
     public class RestPoint : MonoBehaviour
     {
         [SerializeField] private GameObject emptyBottle;
         [Tooltip("병 안에서 자는 애니메이션. 쉬는 동안 빈 병 대신 켠다")]
         [SerializeField] private GameObject sleepingBottle;
+        [Tooltip("죽었다가 병 안에서 되살아난 뒤 스스로 나올 때까지의 시간")]
+        [SerializeField] private float respawnSleepTime = 2f;
 
         public event Action OnRested;
 
         // 가까이 있거나 안에서 쉬는 플레이어
         private PlayerController _player;
         private bool _isResting;
+        private PlayerController _respawnPlayer;
 
         private void Awake() => ShowSleeping(false);
+
+        /// <summary>씬이 시작될 때 player가 이 병 안에서 자다가 깨어나게 한다. Start 전에 불러야 한다.</summary>
+        public void SetRespawn(PlayerController player) => _respawnPlayer = player;
+
+        private IEnumerator Start()
+        {
+            if (_respawnPlayer == null) yield break;
+
+            SetPlayer(_respawnPlayer);
+            // 맵이 방금 옮긴 위치를 콜라이더에도 반영해야 발 높이를 제대로 잰다
+            Physics2D.SyncTransforms();
+            Rest();
+            yield return new WaitForSeconds(respawnSleepTime);
+            WakeUp();
+        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (_player != null || !other.CompareTag("Player") || !other.TryGetComponent(out PlayerController player)) return;
 
+            SetPlayer(player);
+        }
+
+        private void SetPlayer(PlayerController player)
+        {
             _player = player;
             _player.Input.OnInteract += HandleInteract;
         }
@@ -48,6 +73,9 @@ namespace Members.PSW._01.Code.MapSystem
 
         private void HandleInteract()
         {
+            // 되살아난 뒤 키로 먼저 나왔으면 저절로 깨우지 않는다
+            StopAllCoroutines();
+
             if (_isResting) WakeUp();
             else if (_player.CurrentState is PlayerState.Idle or PlayerState.Move) Rest();
         }
@@ -65,6 +93,7 @@ namespace Members.PSW._01.Code.MapSystem
             ShowSleeping(true);
 
             health.Heal(health.MaxHealth);
+            _player.GetModule<GrappleHookModule>().FillCharge();
             OnRested?.Invoke();
         }
 

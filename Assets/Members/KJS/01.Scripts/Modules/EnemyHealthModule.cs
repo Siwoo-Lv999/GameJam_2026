@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Members.KJS._01.Scripts.Modules
 {
     // 공용 HealthModule을 EnemyInfoSo와 FSM에 연결한다.
-    public class EnemyHealthModule : MonoModule
+    public class EnemyHealthModule : MonoModule, IRespawnable
     {
         [SerializeField] private HealthModule healthModule;
         private Enemy _enemy;
@@ -30,6 +30,12 @@ namespace Members.KJS._01.Scripts.Modules
             healthModule.OnDamage += HandleDamage;
             healthModule.OnHeal += HandleHeal;
             healthModule.OnDead += HandleDead;
+        }
+
+        public void Respawn()
+        {
+            healthModule.Revive();
+            _lastHealth = healthModule.Health;
         }
 
         private void OnDestroy()

@@ -10,9 +10,9 @@ namespace Members.PSW._01.Code.PlayerSystem.States
         protected readonly PlayerMover _mover;
         protected readonly GroundChecker _ground;
         protected readonly PlayerFlip _flip;
-        private readonly PlayerAnimator _animator;
+        protected readonly PlayerAnimator _animator;
 
-        protected float InputX => _player.Input.MoveInput.x;
+        protected float InputX => _mover.IsMoveReversed ? -_player.Input.MoveInput.x : _player.Input.MoveInput.x;
         protected bool HasMoveInput => Mathf.Abs(InputX) > 0.01f;
 
         protected AbstractPlayerState(GameObject owner, StateSO stateData) : base(owner, stateData)

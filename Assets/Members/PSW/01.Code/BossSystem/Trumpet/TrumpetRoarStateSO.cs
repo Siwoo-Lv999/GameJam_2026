@@ -17,8 +17,9 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         public int damage = 2;
 
         [Header("지침")]
-        [Tooltip("입을 벌린 채 지쳐 있는 시간. 플레이어의 공격 기회")]
+        [Tooltip("어지러워하는 시간. 플레이어의 공격 기회")]
         public float tiredTime = 1.6f;
-        public float tiredStretch = 0.75f;
+        [Tooltip("그중 입을 다무는 시간")]
+        public float closeTime = 0.25f;
     }
 }

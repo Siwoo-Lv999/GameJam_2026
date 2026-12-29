@@ -22,5 +22,9 @@ namespace Members.PSW._01.Code.MapSystem
         [Header("Enemy")]
         [Tooltip("일반 방 한 칸에 나오는 적 수")]
         public Vector2Int enemiesPerCell = new(1, 2);
+
+        [Header("Final boss")]
+        [Tooltip("최종 보스방 가운데에 놓는다. 구슬이 모두 모이면 여기서 보스를 부른다")]
+        public OrbAltar altarPrefab;
     }
 }

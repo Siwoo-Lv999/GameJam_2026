@@ -3223,11 +3223,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7178062821829145155, guid: 68d6ecff3a5ed5e49b26f1aa6aed9b20, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.10678
+      value: -201.71465
       objectReference: {fileID: 0}
     - target: {fileID: 7178062821829145155, guid: 68d6ecff3a5ed5e49b26f1aa6aed9b20, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.5083008
+      value: -85.9917
       objectReference: {fileID: 0}
     - target: {fileID: 7559373167615853632, guid: 68d6ecff3a5ed5e49b26f1aa6aed9b20, type: 3}
       propertyPath: m_Name
@@ -3243,11 +3243,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7764028393044939458, guid: 68d6ecff3a5ed5e49b26f1aa6aed9b20, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.10678
+      value: -201.71465
       objectReference: {fileID: 0}
     - target: {fileID: 7764028393044939458, guid: 68d6ecff3a5ed5e49b26f1aa6aed9b20, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.5083008
+      value: -85.9917
       objectReference: {fileID: 0}
     - target: {fileID: 8391523963354107625, guid: 68d6ecff3a5ed5e49b26f1aa6aed9b20, type: 3}
       propertyPath: m_Color.b
@@ -242855,6 +242855,12 @@ MonoBehaviour:
     prefab: {fileID: 1643454846587448465, guid: 15bd7b161ac847f43bd71ff3eaa9094e, type: 3}
   - name: "\uD788\uB4DC\uB77C"
     prefab: {fileID: 5908239672996645911, guid: 3d7d414bc0ebc8f4e81705c64ea07262, type: 3}
+  - name: "\uC544\uBA54\uBC14 \uAD70\uCCB4"
+    prefab: {fileID: 1034810053180025005, guid: bd3e3fb4e05263c479727a5ce63822f2, type: 3}
+  - name: "\uD22C\uD310\uBC14\uC774\uB7EC\uC2A4 (\uC544\uBA54\uBC14 \uC5C6\uC774)"
+    prefab: {fileID: 6173735458008974231, guid: 3304b8ce8614ab840ad8d264a56d4202, type: 3}
+  - name: "\uAC70\uB300 \uBB3C\uACF0"
+    prefab: {fileID: 2492111097522250869, guid: 24a88089f42839a45bfeff27ac37262e, type: 3}
   arenas:
   - name: "\uD30C\uB791 \uAD6C\uC5ED"
     inside:
@@ -263877,6 +263883,7 @@ MonoBehaviour:
   - name: "\uBCF4\uB77C"
     tile: {fileID: 11400000, guid: 48aa8069736070a4d8febfa877b89077, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
+    enemies: []
     sealPrefab: {fileID: 0}
     sealTargetPrefab: {fileID: 0}
     seed: 31070399
@@ -263886,6 +263893,7 @@ MonoBehaviour:
       y: -5
       width: 9
       height: 6
+    entryZone: 0
     decorationTint: {r: 1, g: 1, b: 1, a: 1}
     vineColor: {r: 0.52, g: 0.15, b: 0.2, a: 1}
     backdropColor: {r: 0.29, g: 0.2, b: 0.38, a: 1}
@@ -263896,6 +263904,7 @@ MonoBehaviour:
   - name: "\uD30C\uB791"
     tile: {fileID: 11400000, guid: c5204a843d0a47c7ad2a4a0fbcc181c8, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
+    enemies: []
     sealPrefab: {fileID: 0}
     sealTargetPrefab: {fileID: 0}
     seed: 1678106607
@@ -263905,6 +263914,7 @@ MonoBehaviour:
       y: -7
       width: 9
       height: 6
+    entryZone: 0
     decorationTint: {r: 0.6, g: 0.8, b: 1, a: 1}
     vineColor: {r: 0.14, g: 0.28, b: 0.5, a: 1}
     backdropColor: {r: 0.13, g: 0.27, b: 0.4, a: 1}
@@ -263915,6 +263925,7 @@ MonoBehaviour:
   - name: "\uCD08\uB85D"
     tile: {fileID: 11400000, guid: 7a5bb711b77a464eb1b6999dda6092bb, type: 2}
     bossPrefab: {fileID: 1643454846587448465, guid: 15bd7b161ac847f43bd71ff3eaa9094e, type: 3}
+    enemies: []
     sealPrefab: {fileID: 6783072691484326231, guid: 01efe4b7440dce643baf41e0a9db5f50, type: 3}
     sealTargetPrefab: {fileID: 5566335606524750963, guid: 526cc942ab2799549bf2a95fc798e9ca, type: 3}
     seed: 1259723508
@@ -263924,6 +263935,7 @@ MonoBehaviour:
       y: -7
       width: 9
       height: 6
+    entryZone: 0
     decorationTint: {r: 0.65, g: 1, b: 0.7, a: 1}
     vineColor: {r: 0.13, g: 0.4, b: 0.2, a: 1}
     backdropColor: {r: 0.16, g: 0.33, b: 0.24, a: 1}
@@ -263934,6 +263946,7 @@ MonoBehaviour:
   - name: "\uC8FC\uD669"
     tile: {fileID: 11400000, guid: ff36acea689a44c0ad0de53cb381d1cf, type: 2}
     bossPrefab: {fileID: 92238985684627617, guid: 91c44b83f92e66140af913b6c804dc9e, type: 3}
+    enemies: []
     sealPrefab: {fileID: 0}
     sealTargetPrefab: {fileID: 0}
     seed: 54988206
@@ -263943,6 +263956,7 @@ MonoBehaviour:
       y: -11
       width: 9
       height: 6
+    entryZone: 0
     decorationTint: {r: 1, g: 0.8, b: 0.55, a: 1}
     vineColor: {r: 0.52, g: 0.3, b: 0.09, a: 1}
     backdropColor: {r: 0.42, g: 0.27, b: 0.13, a: 1}
@@ -263958,18 +263972,12 @@ MonoBehaviour:
   player: {fileID: 837464722}
   gatePrefab: {fileID: 6296133551232249723, guid: 20cd4f479127d5c49a0df38b4c3bcc6c, type: 3}
   restPrefab: {fileID: 5076549123343761361, guid: 6af7ac72ab2736c4bbcfeb248c0ef9ba, type: 3}
-  enemyPrefabs:
-  - {fileID: 2650863343387885753, guid: 8f2e8bc1032b8f14bbf4a7256d5305b4, type: 3}
-  - {fileID: 698734430494327165, guid: 674e3c3c696e6631a3caed77e409ac5c, type: 3}
-  - {fileID: 1119629947403371275, guid: 08247b0cc352e1b23f6d7bd69ed0382e, type: 3}
-  - {fileID: 856115841198925758, guid: 3e15502c636a10a0341347607e2538a8, type: 3}
-  - {fileID: 59124368570391024, guid: a070302f06e895acdca946d79164a1df, type: 3}
-  - {fileID: 658130668601941573, guid: affa178433930b5bae493112b423d9c3, type: 3}
-  - {fileID: 292092065884290107, guid: 26a184eadd138f251231488bdd9a388e, type: 3}
+  podPrefab: {fileID: 0}
   map: {fileID: 0}
   startTrigger: {fileID: 0}
   bossRooms: []
   finalRoom: {fileID: 0}
+  altar: {fileID: 0}
   seals: []
   areas: []
 --- !u!4 &2026916430

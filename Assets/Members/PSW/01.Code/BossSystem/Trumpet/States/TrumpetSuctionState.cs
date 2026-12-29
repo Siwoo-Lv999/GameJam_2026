@@ -3,13 +3,15 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 {
-    /// <summary>예고 → 빨아들이기 → 바로 포효로 이어진다. 입에 닿으면 물고 뱉어 낸다.</summary>
+    /// <summary>예고 → 빨아들이기 → 입을 다물고 바로 포효로 이어진다. 입에 닿으면 물고 뱉어 낸다.</summary>
     public class TrumpetSuctionState : TrumpetState
     {
+        private enum Phase { Warning, Suction, Close }
+
         private readonly TrumpetSuctionStateSO _data;
         private readonly SuctionModule _suction;
 
-        private bool _isSucking;
+        private Phase _phase;
         private float _phaseEndTime;
 
         public TrumpetSuctionState(GameObject owner, StateSO stateData) : base(owner, stateData)
@@ -22,37 +24,47 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 
         public override void Enter()
         {
-            _isSucking = false;
+            _phase = Phase.Warning;
             _phaseEndTime = Time.time + _data.warningTime;
             _boss.Group.Suctioner = _boss;
-            _body.SetStretch(0.8f, 1f);
+            _body.Play(TrumpetClip.SuctionReady, _data.warningTime);
             _warning.Play(_data.warningColor);
         }
 
         protected override void OnUpdate()
         {
-            AimAtTarget();
+            if (_phase != Phase.Close)
+                AimAtTarget();
 
-            if (!_isSucking)
+            if (_phase == Phase.Suction && _suction.Bitten != null)
             {
-                if (Time.time >= _phaseEndTime)
-                    StartSuction();
+                Bite();
                 return;
             }
 
-            if (_suction.Bitten != null)
-                Bite();
-            else if (Time.time >= _phaseEndTime)
-                _boss.ChangeState(BossStateType.Roar);
+            if (Time.time < _phaseEndTime) return;
+
+            switch (_phase)
+            {
+                case Phase.Warning:
+                    StartSuction();
+                    break;
+                case Phase.Suction:
+                    StartClose();
+                    break;
+                case Phase.Close:
+                    _boss.ChangeState(BossStateType.Roar);
+                    break;
+            }
         }
 
         private void StartSuction()
         {
-            _isSucking = true;
+            _phase = Phase.Suction;
             _phaseEndTime = Time.time + _data.suctionTime;
             _warning.Stop();
             _suction.Play();
-            _body.SetStretch(1.1f, 2f);
+            _body.Play(TrumpetClip.Suction);
             _body.TurnMultiplier = _data.suctionTurn;
             _body.SwayMultiplier = 0f;
         }
@@ -61,7 +73,15 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         {
             _suction.Bitten.CastDamage(_data.biteDamage);
             ConeArea.Knockback(_suction.Bitten, _body.MouthDirection * _data.spitOutSpeed + Vector2.up * 6f);
-            _boss.ChangeState(BossStateType.Roar);
+            StartClose();
+        }
+
+        private void StartClose()
+        {
+            _phase = Phase.Close;
+            _phaseEndTime = Time.time + _data.closeTime;
+            _suction.Stop();
+            _body.Play(TrumpetClip.SuctionEnd, _data.closeTime);
         }
 
         public override void Exit()

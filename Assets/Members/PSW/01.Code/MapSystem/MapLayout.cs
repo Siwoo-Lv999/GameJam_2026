@@ -6,9 +6,9 @@ namespace Members.PSW._01.Code.MapSystem
 {
     /// <summary>
     /// 어떤 방이 어디에 놓이고 어떻게 이어지는지 정한다.
-    /// 첫 구역이 가운데에 있고 나머지 구역은 첫 구역의 방 하나와만 이어진다.
+    /// 첫 구역이 가운데에 있고 나머지 구역은 들어오는 구역(entryZone)의 방 하나와만 이어진다.
     /// 구역마다 입구에서 보스까지 큰길을 하나 내고, 남는 방은 곁길로 붙인다.
-    /// 최종 보스방은 맵 입구 옆 휴식방 너머에 잠겨 있어서, 보스를 모두 잡은 뒤 왔던 길을 되돌아와야 한다.
+    /// 최종 보스방은 맵 입구 옆 휴식방 너머에 있다. 재단에 구슬이 모두 모여야 보스를 부를 수 있어서, 보스를 모두 잡은 뒤 왔던 길을 되돌아와야 한다.
     /// </summary>
     public class MapLayout
     {
@@ -39,7 +39,11 @@ namespace Members.PSW._01.Code.MapSystem
         {
             MapLayout layout = new(settings, zones);
             for (int i = 0; i < zones.Count; i++)
+            {
+                if (i > 0 && zones[i].entryZone >= i)
+                    throw new InvalidOperationException($"'{zones[i].name}' 구역의 Entry Zone은 {i}보다 작아야 한다.");
                 layout.BuildZone(i);
+            }
             return layout;
         }
 
@@ -89,9 +93,9 @@ namespace Members.PSW._01.Code.MapSystem
 
             AddLoops(firstRoom);
 
-            // 첫 구역은 다른 모든 구역으로 나갈 수 있어야 한다
-            for (int i = 1; _zone == 0 && i < _zones.Count; i++)
-                if (FindWaysInto(i).Count == 0) return false;
+            // 이 구역을 거쳐 들어가는 구역으로는 모두 나갈 수 있어야 한다
+            for (int i = _zone + 1; i < _zones.Count; i++)
+                if (_zones[i].entryZone == _zone && FindWaysInto(i).Count == 0) return false;
             return true;
         }
 
@@ -112,7 +116,7 @@ namespace Members.PSW._01.Code.MapSystem
             return room;
         }
 
-        /// <summary>첫 구역의 일반 방에서 바로 넘어갈 수 있는 칸을 모두 찾는다.</summary>
+        /// <summary>들어오는 구역의 일반 방에서 바로 넘어갈 수 있는 칸을 모두 찾는다.</summary>
         private List<(MapRoom from, Vector2Int cell)> FindWaysInto(int zone)
         {
             Vector2Int[] directions = { Vector2Int.left, Vector2Int.right, Vector2Int.down };
@@ -120,7 +124,7 @@ namespace Members.PSW._01.Code.MapSystem
 
             foreach (MapRoom room in _rooms)
             {
-                if (room.Zone != 0 || room.Type != RoomType.Normal) continue;
+                if (room.Zone != _zones[zone].entryZone || room.Type != RoomType.Normal) continue;
                 foreach (Vector2Int cell in room.Cells.allPositionsWithin)
                     foreach (Vector2Int direction in directions)
                         if (_zones[zone].cells.Contains(cell + direction))

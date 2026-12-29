@@ -1,0 +1,260 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0915fc911080948418f0e6fad36e305c, type: 3}
+  m_Name: TrumpetAnimation
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.TrumpetAnimationSO
+  clips:
+  - type: 0
+    frameTime: 0.13
+    isLooping: 1
+    lean: 0.06
+    frames:
+    - sprite: {fileID: 2028453191, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.043956045, y: 5.076923}
+      bellStart: {x: 0.043956045, y: 4.6153846}
+      bellEnd: {x: 0.043956045, y: 4.2197804}
+      bellRadius: 1.0549451
+    - sprite: {fileID: 371168813, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.043956045, y: 4.989011}
+      bellStart: {x: 0.06593407, y: 4.5934067}
+      bellEnd: {x: 0.06593407, y: 4.285714}
+      bellRadius: 1.0769231
+    - sprite: {fileID: 682904217, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.08791209, y: 5.010989}
+      bellStart: {x: 0.14285715, y: 4.5604396}
+      bellEnd: {x: 0.14285715, y: 4.4725275}
+      bellRadius: 1.1318681
+    - sprite: {fileID: 1373273892, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0, y: 5.010989}
+      bellStart: {x: 0, y: 4.6153846}
+      bellEnd: {x: 0, y: 4.3516483}
+      bellRadius: 1.1208792
+    - sprite: {fileID: -788774790, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0, y: 5.010989}
+      bellStart: {x: 0.010989011, y: 4.6043954}
+      bellEnd: {x: 0.010989011, y: 4.1868134}
+      bellRadius: 1.1098901
+  - type: 1
+    frameTime: 0.12
+    isLooping: 0
+    lean: 0.1
+    frames:
+    - sprite: {fileID: 411709368, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.08791209, y: 4.747253}
+      bellStart: {x: -0.20879121, y: 4.3626375}
+      bellEnd: {x: -0.20879121, y: 3.4395604}
+      bellRadius: 0.978022
+    - sprite: {fileID: 751911177, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.48351648, y: 4.10989}
+      bellStart: {x: -0.6043956, y: 3.6153846}
+      bellEnd: {x: -0.34065935, y: 3.6153846}
+      bellRadius: 1.2857143
+  - type: 2
+    frameTime: 0.1
+    isLooping: 1
+    lean: 0.2
+    frames:
+    - sprite: {fileID: 597741685, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.0769231, y: 3.2527473}
+      bellStart: {x: -1.4725275, y: 3.098901}
+      bellEnd: {x: -0.5494506, y: 3.098901}
+      bellRadius: 1.4285715
+    - sprite: {fileID: -1165283717, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.2527473, y: 3.186813}
+      bellStart: {x: -1.6483517, y: 3.032967}
+      bellEnd: {x: -0.7692308, y: 3.032967}
+      bellRadius: 1.5824176
+    - sprite: {fileID: -99122904, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.2967033, y: 3.186813}
+      bellStart: {x: -1.8021978, y: 2.967033}
+      bellEnd: {x: -0.50549453, y: 2.967033}
+      bellRadius: 1.3626374
+  - type: 3
+    frameTime: 0.12
+    isLooping: 0
+    lean: 0.06
+    frames:
+    - sprite: {fileID: 1796167190, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.50549453, y: 4.087912}
+      bellStart: {x: -0.6043956, y: 3.6153846}
+      bellEnd: {x: -0.34065935, y: 3.6153846}
+      bellRadius: 1.2857143
+    - sprite: {fileID: 231212300, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.13186814, y: 4.747253}
+      bellStart: {x: -0.23076923, y: 4.3626375}
+      bellEnd: {x: -0.23076923, y: 3.4395604}
+      bellRadius: 0.978022
+  - type: 4
+    frameTime: 0.12
+    isLooping: 0
+    lean: -0.1
+    frames:
+    - sprite: {fileID: -14174695, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.21978022, y: 4.923077}
+      bellStart: {x: 0.08791209, y: 4.4175825}
+      bellEnd: {x: 0.08791209, y: 3.5824175}
+      bellRadius: 0.8791209
+    - sprite: {fileID: -1984102006, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.17582418, y: 5.3626375}
+      bellStart: {x: -0.010989011, y: 4.428571}
+      bellEnd: {x: -0.010989011, y: 3.5494506}
+      bellRadius: 0.8901099
+    - sprite: {fileID: 1696222652, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.8791209, y: 4.967033}
+      bellStart: {x: -0.51648355, y: 3.989011}
+      bellEnd: {x: -0.51648355, y: 3.7252748}
+      bellRadius: 1.0879121
+  - type: 5
+    frameTime: 0.12
+    isLooping: 0
+    lean: 0.1
+    frames:
+    - sprite: {fileID: -545233368, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.5824176, y: 3.2087913}
+      bellStart: {x: -1.9120879, y: 3.3186812}
+      bellEnd: {x: -0.72527474, y: 3.3186812}
+      bellRadius: 1.3406594
+    - sprite: {fileID: 89356182, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.8241758, y: 3.054945}
+      bellStart: {x: -1.9890109, y: 3.087912}
+      bellEnd: {x: -0.6703297, y: 3.087912}
+      bellRadius: 1.3516483
+  - type: 6
+    frameTime: 0.12
+    isLooping: 0
+    lean: 0.06
+    frames:
+    - sprite: {fileID: -635637458, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.50549453, y: 4.10989}
+      bellStart: {x: -0.61538464, y: 3.6263735}
+      bellEnd: {x: -0.32967034, y: 3.6263735}
+      bellRadius: 1.2747253
+    - sprite: {fileID: -1543088171, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.13186814, y: 4.747253}
+      bellStart: {x: -0.23076923, y: 4.3626375}
+      bellEnd: {x: -0.23076923, y: 3.4395604}
+      bellRadius: 0.978022
+  - type: 7
+    frameTime: 0.12
+    isLooping: 0
+    lean: -0.05
+    frames:
+    - sprite: {fileID: -846258406, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.1978022, y: 4.923077}
+      bellStart: {x: 0.08791209, y: 4.4395604}
+      bellEnd: {x: 0.08791209, y: 3.5824175}
+      bellRadius: 0.8791209
+    - sprite: {fileID: 224202323, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.17582418, y: 5.3626375}
+      bellStart: {x: -0.010989011, y: 4.428571}
+      bellEnd: {x: -0.010989011, y: 3.5714285}
+      bellRadius: 0.8901099
+    - sprite: {fileID: -1170802759, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.5164835, y: 2.4835165}
+      bellStart: {x: -1.6153846, y: 2.6703296}
+      bellEnd: {x: -0.42857143, y: 2.6703296}
+      bellRadius: 1.2637362
+  - type: 8
+    frameTime: 0.08
+    isLooping: 1
+    lean: 0.12
+    frames:
+    - sprite: {fileID: -272360876, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.6923077, y: 2.4395604}
+      bellStart: {x: -1.9120879, y: 2.4175825}
+      bellEnd: {x: -0.61538464, y: 2.4175825}
+      bellRadius: 1.2307693
+    - sprite: {fileID: 401352183, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.94505495, y: 2.4175825}
+      bellStart: {x: -1.2967033, y: 2.2637362}
+      bellEnd: {x: -0.06593407, y: 2.2637362}
+      bellRadius: 1.1868132
+  - type: 9
+    frameTime: 0.12
+    isLooping: 0
+    lean: 0.06
+    frames:
+    - sprite: {fileID: -603837911, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.50549453, y: 4.10989}
+      bellStart: {x: -0.6043956, y: 3.6373627}
+      bellEnd: {x: -0.34065935, y: 3.6373627}
+      bellRadius: 1.2857143
+    - sprite: {fileID: 1012400455, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.13186814, y: 4.747253}
+      bellStart: {x: -0.23076923, y: 4.3626375}
+      bellEnd: {x: -0.23076923, y: 3.4395604}
+      bellRadius: 0.978022
+  - type: 10
+    frameTime: 0.12
+    isLooping: 0
+    lean: -0.15
+    frames:
+    - sprite: {fileID: 1796167190, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.50549453, y: 4.087912}
+      bellStart: {x: -0.6043956, y: 3.6153846}
+      bellEnd: {x: -0.34065935, y: 3.6153846}
+      bellRadius: 1.2857143
+  - type: 11
+    frameTime: 0.12
+    isLooping: 0
+    lean: 1
+    frames:
+    - sprite: {fileID: -1984102006, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.17582418, y: 5.3626375}
+      bellStart: {x: -0.010989011, y: 4.428571}
+      bellEnd: {x: -0.010989011, y: 3.5494506}
+      bellRadius: 0.8901099
+  - type: 12
+    frameTime: 0.12
+    isLooping: 1
+    lean: 0
+    frames:
+    - sprite: {fileID: -14174695, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.21978022, y: 4.923077}
+      bellStart: {x: 0.08791209, y: 4.4175825}
+      bellEnd: {x: 0.08791209, y: 3.5824175}
+      bellRadius: 0.8791209
+    - sprite: {fileID: -1984102006, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.17582418, y: 5.3626375}
+      bellStart: {x: -0.010989011, y: 4.428571}
+      bellEnd: {x: -0.010989011, y: 3.5494506}
+      bellRadius: 0.8901099
+  - type: 13
+    frameTime: 0.15
+    isLooping: 1
+    lean: 0
+    frames:
+    - sprite: {fileID: -658887848, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -0.9230769, y: 4.065934}
+      bellStart: {x: -1, y: 3.6593406}
+      bellEnd: {x: -0.8681319, y: 3.6593406}
+      bellRadius: 1.3076923
+    - sprite: {fileID: 1314778536, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.0329671, y: 3.956044}
+      bellStart: {x: -0.96703297, y: 3.5604396}
+      bellEnd: {x: -0.96703297, y: 3.5164835}
+      bellRadius: 1.3186814
+    - sprite: {fileID: -1519127574, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: -1.0989012, y: 3.8021977}
+      bellStart: {x: -1.0329671, y: 3.7582417}
+      bellEnd: {x: -1.0329671, y: 3.4065933}
+      bellRadius: 1.2967033
+  - type: 14
+    frameTime: 0.12
+    isLooping: 0
+    lean: 0
+    frames:
+    - sprite: {fileID: -141215645, guid: 639585d0d322b414890f4b0df20e94e6, type: 3}
+      mouth: {x: 0.06593407, y: 5.054945}
+      bellStart: {x: 0.032967035, y: 4.626374}
+      bellEnd: {x: 0.032967035, y: 4.2087913}
+      bellRadius: 1.043956

@@ -24,6 +24,9 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         /// <summary>버섯이 하나라도 살아 있는지</summary>
         public bool HasMushroom => _mushrooms.Count > 0;
+        public int AliveCount => _mushrooms.Count;
+        /// <summary>한 번에 자라는 버섯 수</summary>
+        public int MaxCount => count;
 
         private readonly List<GlowMushroom> _mushrooms = new();
         private HydraBodyModule _body;

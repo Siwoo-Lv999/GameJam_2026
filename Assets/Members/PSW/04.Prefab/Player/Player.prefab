@@ -104,6 +104,8 @@ GameObject:
   - component: {fileID: 6872857889387473010}
   - component: {fileID: 3548090968680616365}
   - component: {fileID: 7589164104729812163}
+  - component: {fileID: 4100000000000000011}
+  - component: {fileID: 4100000000000000012}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -129,6 +131,7 @@ Transform:
   - {fileID: 146113420379778722}
   - {fileID: 2402357947678456331}
   - {fileID: 3365523190760062869}
+  - {fileID: 4300828004927434302}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &8034368682566068855
@@ -234,6 +237,31 @@ MonoBehaviour:
   <MaxHealth>k__BackingField: 5
   <Health>k__BackingField: 0
   invincibleTime: 1
+--- !u!114 &4100000000000000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303325789075317046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b1454453e8ec040b8ad97760e77b5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWallet
+  gold: 500
+--- !u!114 &4100000000000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303325789075317046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c66bf37ecdc30a447ae1de7ab2ff0dfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgrades
 --- !u!1 &3427251273553808039
 GameObject:
   m_ObjectHideFlags: 0
@@ -291,6 +319,7 @@ GameObject:
   - component: {fileID: 203340500600015356}
   - component: {fileID: 1783426391251857182}
   - component: {fileID: 4827163950271836455}
+  - component: {fileID: 2989431228493235847}
   m_Layer: 0
   m_Name: GrappleHook
   m_TagString: Untagged
@@ -443,7 +472,7 @@ MonoBehaviour:
   hookSpeed: 95
   aimRadius: 0.35
   fireBufferTime: 0.13
-  cooldown: 1
+  maxCharge: 5
   pullAcceleration: 85
   swingAcceleration: 22
   maxSpeed: 27
@@ -475,6 +504,19 @@ MonoBehaviour:
   zoomOutTime: 0.08
   returnTime: 0.22
   returnDelay: 0.15
+--- !u!114 &2989431228493235847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3567053477373197385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6d55aa9c81613647ac4c17a22d65dcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.PlayerShadowSpawner
+  shadowPrefab: {fileID: 3545121598372659060, guid: 3fee8dcfffe8dc346b6c74e1c0a070a8, type: 3}
 --- !u!1 &3597099706082918774
 GameObject:
   m_ObjectHideFlags: 0
@@ -487,6 +529,7 @@ GameObject:
   - component: {fileID: 444760271293062430}
   - component: {fileID: 1817581527522778756}
   - component: {fileID: 4575972145801142235}
+  - component: {fileID: 9018590097743576078}
   m_Layer: 0
   m_Name: Body
   m_TagString: Untagged
@@ -602,6 +645,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2b9501d7b4d7c94cafefcc547dd820f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.PlayerAnimator
+  risingHash: {fileID: 11400000, guid: a8ef56ce4e184ab44a62c99ef322b26a, type: 2}
+--- !u!114 &9018590097743576078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3597099706082918774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9347ca4c043adac43bccd90dcbeb31e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.PlayerDeathEffect
+  fallTime: 0.4
+  bounceTime: 0.2
+  bounceAngle: 10
+  deadColor: {r: 0.5, g: 0.46, b: 0.55, a: 1}
 --- !u!1 &4122386435204031990
 GameObject:
   m_ObjectHideFlags: 0
@@ -5843,6 +5903,87 @@ MonoBehaviour:
     intensity: 5
     radius: 7
     time: 0.35
+--- !u!1 &6539106533058133521
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4300828004927434302}
+  - component: {fileID: 525859938318131485}
+  - component: {fileID: 3316106900408768456}
+  - component: {fileID: 750970127832644496}
+  m_Layer: 0
+  m_Name: Hud
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4300828004927434302
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6539106533058133521}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7120596570935269584}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &525859938318131485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6539106533058133521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: d2ff0f814377fcb4496a7cab229c1ffc, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: d89e53f7696451c4bb0735efc08c7102, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &3316106900408768456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6539106533058133521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbad5881abd625743821c58b327b1b15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.GrappleGaugeUI
+--- !u!114 &750970127832644496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6539106533058133521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28bb2a99626fb7940b15518d734d8b66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.PlayerHealthUI
 --- !u!1 &6791333964532468827
 GameObject:
   m_ObjectHideFlags: 0

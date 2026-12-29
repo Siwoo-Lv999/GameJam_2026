@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../PSW/06.UI/Common/Menu.uss" />
+    <Style src="Shop.uss" />
+    <ui:VisualElement name="window" class="screen window hidden">
+        <ui:Label text="상점" class="heading" />
+
+        <ui:VisualElement class="top">
+            <ui:VisualElement class="talk">
+                <ui:Label name="npc-name" text="상인" class="npc-name" />
+                <ui:Label name="line" text="어서 와." class="line" />
+            </ui:VisualElement>
+            <ui:Label name="gold" text="0 G" class="gold" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="items" class="items" />
+
+        <ui:Button name="close-button" class="close">
+            <ui:VisualElement class="close__line close__line--down" picking-mode="Ignore" />
+            <ui:VisualElement class="close__line close__line--up" picking-mode="Ignore" />
+        </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>

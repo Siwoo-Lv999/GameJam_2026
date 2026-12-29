@@ -27,8 +27,18 @@ namespace Members.PSW._01.Code.MapSystem
         public List<int> clearedBosses = new();
         public bool isFinalBossCleared;
         public List<SealProgress> brokenSeals = new();
+        /// <summary>한 번이라도 들른 포탈 방 번호</summary>
+        public List<int> visitedPortals = new();
         /// <summary>마지막으로 쉰 휴식 지점 번호. 아직 쉬지 않았으면 -1</summary>
         public int restIndex = -1;
+        /// <summary>죽은 자리에 아직 잡지 않은 그림자가 있는지</summary>
+        public bool hasShadow;
+        public Vector2 shadowPosition;
+
+        /// <summary>가진 골드. 아직 저장하지 않았으면 -1</summary>
+        public int gold = -1;
+        /// <summary>상점에서 산 강화</summary>
+        public List<PurchasedUpgrade> upgrades = new();
     }
 
     /// <summary>맵과 진행 상황을 파일로 저장하고 불러온다.</summary>
@@ -69,7 +79,7 @@ namespace Members.PSW._01.Code.MapSystem
             return data != null;
         }
 
-        /// <summary>맵은 두고 잡은 보스, 봉인, 휴식 지점만 지운다.</summary>
+        /// <summary>맵은 두고 잡은 보스, 봉인, 휴식 지점, 그림자만 지운다.</summary>
         public void ResetProgress()
         {
             if (TryLoad(out MapSaveData data))

@@ -43,6 +43,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         public float MaxFallSpeed => maxFallSpeed;
         /// <summary>물속에서는 걷기와 낙하만 느려진다. 점프, 대시, 갈고리는 그대로다.</summary>
         public bool IsInWater { get; set; }
+        public bool IsMoveReversed => Time.time < _reverseEnd;
 
         private PlayerController _player;
         private GroundChecker _ground;
@@ -52,6 +53,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private float _jumpBufferEnd;
         private bool _wasInAir;
         private float _airVelocityX;
+        private float _reverseEnd;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -69,7 +71,14 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _player.Input.OnJump -= HandleJump;
         }
 
+        /// <summary>지금부터 duration초 동안 좌우 입력이 반대로 들어간다. 0을 넣으면 바로 풀린다.</summary>
+        public void ReverseMove(float duration) => _reverseEnd = Time.time + duration;
+
         public void SetXMove(float dir) => MoveDirX = Mathf.Abs(dir) < 0.01f ? 0f : Mathf.Sign(dir);
+
+        public void AddMoveSpeed(float amount) => moveSpeed += amount;
+
+        public void AddJumpPower(float amount) => jumpPower += amount;
 
         public void ResetAirJump() => _airJumpLeft = airJumpCount;
 

@@ -18,7 +18,7 @@ MonoBehaviour:
   animHash: {fileID: 0}
   warningTime: 0.65
   warningColor: {r: 1, g: 0.35, b: 0.35, a: 1}
-  crouchStretch: 0.4
+  crouchStretch: 0.75
   aimLockTime: 0.15
   maxStretch: 1.8
   strikeSpeed: 14

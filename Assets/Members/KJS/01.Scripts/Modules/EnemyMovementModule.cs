@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.KJS._01.Scripts.Modules
 {
-    public abstract class EnemyMovementModule : MonoModule
+    public abstract class EnemyMovementModule : MonoModule, IRespawnable
     {
         protected const float PatrolSpeedRate = 0.5f;
 
@@ -37,6 +37,15 @@ namespace Members.KJS._01.Scripts.Modules
             _rigidbody.freezeRotation = true;
             _visual = owner.GetComponentInChildren<SpriteRenderer>();
             if (_visual != null && info.enemySprite != null) _visual.sprite = info.enemySprite;
+        }
+
+        public void Respawn()
+        {
+            _home = _rigidbody.transform.position;
+            _velocity = _push = Vector2.zero;
+            _remainingPush = 0f;
+            _rigidbody.simulated = true;
+            _rigidbody.linearVelocity = Vector2.zero;
         }
 
         public abstract void Patrol();

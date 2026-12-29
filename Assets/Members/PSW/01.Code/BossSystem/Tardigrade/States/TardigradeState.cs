@@ -1,0 +1,33 @@
+using _LumenLib.FsmSystem.Runtime;
+using UnityEngine;
+
+namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
+{
+    public abstract class TardigradeState : AbstractState
+    {
+        protected readonly Boss _boss;
+        protected readonly TardigradeBodyModule _body;
+        protected readonly TardigradeHealthModule _health;
+
+        protected TardigradeState(GameObject owner, StateSO stateData) : base(owner, stateData)
+        {
+            _boss = owner.GetComponent<Boss>();
+            _body = _boss.GetModule<TardigradeBodyModule>();
+            _health = owner.GetComponent<TardigradeHealthModule>();
+        }
+
+        // 공격 도중에 뒤집혀도 자세와 표시가 남지 않게 한다
+        public override void Exit()
+        {
+            _body.Stop();
+            _body.ResetPose();
+            _body.HideMark();
+        }
+
+        protected void FaceTarget()
+        {
+            if (_boss.Target != null)
+                _body.Face(_boss.Target.position.x);
+        }
+    }
+}

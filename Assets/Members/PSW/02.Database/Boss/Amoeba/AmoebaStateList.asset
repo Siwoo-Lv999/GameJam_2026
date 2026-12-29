@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f72609441d21146947955d78de057d, type: 3}
+  m_Name: AmoebaStateList
+  m_EditorClassIdentifier: LumenLib.FsmSystem.Runtime::_LumenLib.FsmSystem.Runtime.StateListSO
+  generatePath: 
+  enumName: BossStateType
+  states:
+  - {fileID: 11400000, guid: b6ff8d3cdf5398b4896fa275edae9ce0, type: 2}
+  - {fileID: 11400000, guid: 8cdca4e8afe428243ac2ee60385e6f5e, type: 2}
+  - {fileID: 11400000, guid: 6c6d291c3c4e5de499243af9b969fd28, type: 2}
+  - {fileID: 11400000, guid: 795e186b1ef64714392c854746030505, type: 2}
+  - {fileID: 11400000, guid: b9be941374547b44ea366700247b507d, type: 2}
+  - {fileID: 11400000, guid: fd6e0718a70a4684580c7208929b7ab5, type: 2}
+  - {fileID: 11400000, guid: 9dbcce8f9c7486948a460a316d76abbb, type: 2}
+  - {fileID: 11400000, guid: a26105bf86942aa42a4e31eca19299ff, type: 2}

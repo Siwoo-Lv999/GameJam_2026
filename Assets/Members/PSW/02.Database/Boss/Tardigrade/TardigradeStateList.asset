@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f72609441d21146947955d78de057d, type: 3}
+  m_Name: TardigradeStateList
+  m_EditorClassIdentifier: LumenLib.FsmSystem.Runtime::_LumenLib.FsmSystem.Runtime.StateListSO
+  generatePath: 
+  enumName: BossStateType
+  states:
+  - {fileID: 11400000, guid: 5b96d2b637b485147bc243cc8ff31d32, type: 2}
+  - {fileID: 11400000, guid: a774ecf2c57aebc48b4a8f8ce043f114, type: 2}
+  - {fileID: 11400000, guid: 617bdf1e4741a3449898ce94dc4b10fe, type: 2}
+  - {fileID: 11400000, guid: da228bdcb4fa9eb4eb1ebee9101e2a4f, type: 2}
+  - {fileID: 11400000, guid: 44220aabbc5851a48ae5fef80eaed351, type: 2}
+  - {fileID: 11400000, guid: 4e65f470ffbfe1b4cae2a7bcfa9f1f6d, type: 2}
+  - {fileID: 11400000, guid: d3b6d28de9408cf4d91b775c23af3265, type: 2}

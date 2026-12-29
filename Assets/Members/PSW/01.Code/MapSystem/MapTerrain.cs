@@ -238,6 +238,35 @@ namespace Members.PSW._01.Code.MapSystem
             return false;
         }
 
+        /// <summary>칸 가운데에서 가장 가까운, 평평하고 위가 height만큼 빈 마른 땅을 찾는다.</summary>
+        public bool TryFindOpenFloor(Vector2Int cell, int halfWidth, int height, out Vector2 position)
+        {
+            int floor = GetFloor(cell);
+            int center = cell.x * CellWidth + CellWidth / 2;
+            // 옆방으로 이어지는 통로에 걸치지 않게 가운데만 본다
+            for (int i = 0; i < CellWidth - 10; i++)
+            {
+                int x = center + ((i & 1) == 0 ? i / 2 : -(i + 1) / 2);
+                int y = floor;
+                while (y < floor + MaxHill && IsSolid(x, y + 1)) y++;
+                if (!IsFlat(x, y, halfWidth) || !IsOpen(x, y, halfWidth, height)) continue;
+
+                position = new Vector2(x, y + SurfaceOffset);
+                return true;
+            }
+
+            position = default;
+            return false;
+        }
+
+        private bool IsOpen(int centerX, int y, int halfWidth, int height)
+        {
+            for (int x = centerX - halfWidth; x <= centerX + halfWidth; x++)
+                for (int up = 1; up <= height; up++)
+                    if (IsSolid(x, y + up)) return false;
+            return true;
+        }
+
         private bool IsPool(int x, int floor) =>
             _pools.Exists(pool => pool.y == floor && x >= pool.xMin && x < pool.xMax);
 
@@ -829,7 +858,7 @@ namespace Members.PSW._01.Code.MapSystem
             }
         }
 
-        /// <summary>첫 구역 타일 위에 다른 구역의 타일을 겹쳐 그린다. 경계에서는 서서히 바뀐다.</summary>
+        /// <summary>들어오는 구역의 타일 위에 이 구역의 타일을 겹쳐 그린다. 경계에서는 서서히 바뀐다.</summary>
         public void PaintZone(Tilemap ground, Tilemap overlay, int zone)
         {
             // 이보다 위는 지상 타일이 완전히 가린다
@@ -845,7 +874,9 @@ namespace Members.PSW._01.Code.MapSystem
 
                 // 옅은 쪽 끝에 테두리가 보이지 않게 조금 더 넓게 깐다
                 weights[i] = GetZoneWeight(zone, x + 0.5f, y + 0.5f);
-                if (weights[i] > -0.2f) tiles[i] = _zones[zone].tile;
+                float cover = GetCover(zone, x + 0.5f, y + 0.5f);
+                if (weights[i] > -0.2f && cover < 1.2f) tiles[i] = _zones[zone].tile;
+                if (cover >= 1f) weights[i] = 0f;
             }
 
             overlay.SetTilesBlock(area, tiles);
@@ -858,12 +889,24 @@ namespace Members.PSW._01.Code.MapSystem
             }
         }
 
+        // 이 구역에서 들어가는 구역의 타일이 위를 가리는 정도. 1부터는 완전히 가린다
+        private float GetCover(int zone, float x, float y)
+        {
+            float cover = 0f;
+            for (int i = zone + 1; i < _zones.Count; i++)
+                if (IsEntered(i, zone)) cover = Mathf.Max(cover, GetZoneWeight(i, x, y));
+            return cover;
+        }
+
+        // zone에서 inner로 들어가는지. 이때는 inner가 위에서 옅어지고 zone은 그 밑에 그대로 깔린다
+        private bool IsEntered(int inner, int zone) => inner > zone && _zones[inner].entryZone == zone;
+
         // 1이면 이 구역 타일만, 0이면 다른 구역 타일만 보인다
         private float GetZoneWeight(int zone, float x, float y)
         {
             float other = float.MaxValue;
             for (int i = 0; i < _zones.Count; i++)
-                if (i != zone) other = Mathf.Min(other, GetZoneDistance(i, x, y));
+                if (i != zone && !IsEntered(i, zone)) other = Mathf.Min(other, GetZoneDistance(i, x, y));
 
             float wobble = (Noise(x, y) - 0.5f) * ZoneWobble;
             return 0.5f + (other - GetZoneDistance(zone, x, y) + wobble) / (ZoneFade * 2f);

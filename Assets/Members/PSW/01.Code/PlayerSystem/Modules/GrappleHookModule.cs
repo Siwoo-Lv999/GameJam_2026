@@ -24,8 +24,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [Tooltip("고리와 적에게 적용하는 조준 보정 반지름")]
         [SerializeField] private float aimRadius = 0.35f;
         [SerializeField] private float fireBufferTime = 0.13f;
-        [Tooltip("쏜 뒤 버튼을 뗀 순간부터 다시 쏠 수 있을 때까지의 시간. 기습에 성공하거나 적을 처치하면 바로 풀린다")]
-        [SerializeField] private float cooldown = 1f;
+        [Tooltip("게이지가 가득 찼을 때 쏠 수 있는 횟수. 쏠 때마다 한 칸 줄고 일반 공격을 맞히면 한 칸 찬다")]
+        [SerializeField, Min(1)] private int maxCharge = 5;
 
         [Header("Swing")]
         [SerializeField] private float pullAcceleration = 85f;
@@ -64,7 +64,13 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         public event Action OnControlStarted;
         /// <summary>갈고리가 스스로 끝났을 때. Cancel로 끊으면 호출되지 않는다</summary>
         public event Action OnControlEnded;
+        /// <summary>게이지가 줄거나 찼을 때, 잠기거나 풀렸을 때</summary>
+        public event Action OnChargeChanged;
 
+        /// <summary>쓸 수 있는 게이지의 정도 (0~1). 잠겨 있으면 0</summary>
+        public float ChargeRatio => IsLocked ? 0f : (float)_charge / maxCharge;
+        /// <summary>잠겨서 쏠 수 없는 상태. 게이지는 그대로 남아 있다</summary>
+        public bool IsLocked { get; private set; }
         public bool IsControlling => _phase is HookPhase.Swing or HookPhase.Pierce or HookPhase.Hover;
         /// <summary>적을 뚫고 지나가는 중</summary>
         public bool IsPiercing => _phase == HookPhase.Pierce;
@@ -88,8 +94,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private bool _hasHit;
         private bool _isHeld;
         private float _fireBufferEnd;
-        private float _cooldownEnd;
-        private bool _isWaitingRelease;
+        private int _charge;
         private float _phaseTime;
         private float _flyTime;
         private float _ropeLength;
@@ -114,6 +119,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _health = _player.GetComponent<PlayerHealthModule>();
             _feedback = owner.GetModule<PlayerFeedback>();
             _pierceEffect = owner.GetModule<PlayerPierceEffect>();
+            _charge = maxCharge;
 
             _filter.SetLayerMask(whatIsTarget);
             _filter.useTriggers = true;
@@ -135,21 +141,26 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _isHeld = isPressed;
             if (isPressed)
                 _fireBufferEnd = Time.time + fireBufferTime;
-            else if (_isWaitingRelease)
-                StartCooldown();
         }
 
-        private void StartCooldown()
+        public void AddRange(float amount) => range += amount;
+
+        /// <summary>게이지를 한 칸 채운다.</summary>
+        public void AddCharge() => SetCharge(_charge + 1);
+
+        /// <summary>게이지를 가득 채운다.</summary>
+        public void FillCharge() => SetCharge(maxCharge);
+
+        public void SetLocked(bool value)
         {
-            _isWaitingRelease = false;
-            _cooldownEnd = Time.time + cooldown;
+            IsLocked = value;
+            OnChargeChanged?.Invoke();
         }
 
-        /// <summary>쿨타임을 없앤다. 버튼을 아직 누르고 있어도 떼는 순간 쿨타임이 돌지 않는다.</summary>
-        public void ResetCooldown()
+        private void SetCharge(int charge)
         {
-            _isWaitingRelease = false;
-            _cooldownEnd = 0f;
+            _charge = Mathf.Clamp(charge, 0, maxCharge);
+            OnChargeChanged?.Invoke();
         }
 
         /// <summary>피격처럼 밖에서 갈고리를 끊어야 할 때 쓴다.</summary>
@@ -173,7 +184,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private void FixedUpdate()
         {
-            if (Time.time < _fireBufferEnd && Time.time >= _cooldownEnd && !IsPiercing)
+            if (Time.time < _fireBufferEnd && !IsLocked && _charge > 0 && !IsPiercing)
             {
                 _fireBufferEnd = 0f;
                 Release();
@@ -208,10 +219,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _flip.Flip(direction.x);
             SetPhase(HookPhase.Flying);
             SetVisual(true);
-
-            // 짧게 눌러서 쏘기 전에 이미 뗐으면 바로 쿨타임이 돈다
-            _isWaitingRelease = _isHeld;
-            if (!_isHeld) StartCooldown();
+            SetCharge(_charge - 1);
         }
 
         private void FindTarget(Vector2 origin, Vector2 direction)

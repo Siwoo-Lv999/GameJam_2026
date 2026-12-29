@@ -1,0 +1,93 @@
+/* 히드라 체력. 이름, 위치, 크기는 HydraHealthUI 인스펙터에서 정한다. 기준 해상도 1920x1080 */
+.bar {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 784px;
+    height: 130px;
+    margin-left: -362px;
+    transform-origin: bottom center;
+}
+
+.bar__name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -34px;
+    margin: 0;
+    padding: 0;
+    font-size: 38px;
+    letter-spacing: 8px;
+    color: rgb(236, 230, 226);
+    -unity-text-align: upper-center;
+    -unity-font-definition: url("../../07.Font/KyoboHandwriting2019 UITK.asset");
+    text-shadow: 0 2px 4px rgb(0, 0, 0);
+}
+
+.bar__tentacles {
+    position: absolute;
+    left: -90px;
+    top: -25px;
+    width: 170px;
+    height: 190px;
+    background-image: url("../../05.Sprite/Boss/Hydra/HealthBar/HydraBarTentacles.png");
+}
+
+.bar__crown {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 112px;
+    height: 112px;
+    background-image: url("../../05.Sprite/Boss/Hydra/HealthBar/HydraBarCrown.png");
+}
+
+.bar__shell {
+    position: absolute;
+    left: 84px;
+    top: 23px;
+    width: 700px;
+    height: 94px;
+    background-image: url("../../05.Sprite/Boss/Hydra/HealthBar/HydraBarBodyEmpty.png");
+}
+
+/* 폭이 줄면 머리 쪽만 남기고 그림을 자른다 */
+.bar__fill {
+    position: absolute;
+    left: 84px;
+    top: 23px;
+    height: 94px;
+    overflow: hidden;
+}
+
+.bar__liquid {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 700px;
+    height: 94px;
+    background-image: url("../../05.Sprite/Boss/Hydra/HealthBar/HydraBarBodyLive.png");
+}
+
+.bar__liquid--trail {
+    background-image: url("../../05.Sprite/Boss/Hydra/HealthBar/HydraBarBodyTrail.png");
+}
+
+/* 재생 버섯은 코드에서 넣고 위치도 코드에서 정한다 */
+.bar__mushrooms {
+    position: absolute;
+    left: 584px;
+    top: 13px;
+}
+
+.mushroom {
+    position: absolute;
+    width: 42px;
+    height: 46px;
+    transform-origin: bottom center;
+    background-image: url("../../05.Sprite/Boss/Hydra/HealthBar/HydraBarMushroom.png");
+}
+
+.mushroom--off {
+    background-image: url("../../05.Sprite/Boss/Hydra/HealthBar/HydraBarMushroomOff.png");
+}

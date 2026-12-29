@@ -89,6 +89,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df4c48f5d47a438499cc6ce8563c1c33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.EnemyMovementModule
+  stopAtLedge: 0
+  wanderPause: 0
 --- !u!114 &7861085940598679836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,6 +119,7 @@ GameObject:
   - component: {fileID: 2864313959524977837}
   - component: {fileID: 6880160613194748692}
   - component: {fileID: 2616248127974977359}
+  - component: {fileID: 2363789284550025394}
   m_Layer: 8
   m_Name: Enemy
   m_TagString: Untagged
@@ -242,6 +245,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Enemy
   enemyInfoSo: {fileID: 11400000, guid: f1082bf64d13e5941ad425fcc265175c, type: 2}
   stateList: {fileID: 11400000, guid: de2fc680910048aaa46e4087094dabe0, type: 2}
+--- !u!114 &2363789284550025394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2650863343387885753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb32863d76f693940a04c8655c14da1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemyPoolObject
 --- !u!1 &4890952897929822936
 GameObject:
   m_ObjectHideFlags: 0

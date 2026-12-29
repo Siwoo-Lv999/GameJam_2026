@@ -1,0 +1,974 @@
+fileFormatVersion: 2
+guid: 639585d0d322b414890f4b0df20e94e6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1386310269335787193
+    second: TrumpetWorm_0
+  - first:
+      213: 443126371464696726
+    second: TrumpetWorm_1
+  - first:
+      213: 1219042571214359340
+    second: TrumpetWorm_2
+  - first:
+      213: -2113010265368321992
+    second: TrumpetWorm_3
+  - first:
+      213: -7958266734024974268
+    second: TrumpetWorm_4
+  - first:
+      213: 4046556651629186246
+    second: TrumpetWorm_5
+  - first:
+      213: -3124891034687578413
+    second: TrumpetWorm_6
+  - first:
+      213: 337218996997828275
+    second: TrumpetWorm_7
+  - first:
+      213: -8718446834378871325
+    second: TrumpetWorm_8
+  - first:
+      213: -246837578518878973
+    second: TrumpetWorm_9
+  - first:
+      213: 3488660447847377512
+    second: TrumpetWorm_10
+  - first:
+      213: 7257598708072886294
+    second: TrumpetWorm_11
+  - first:
+      213: 1712772784246564795
+    second: TrumpetWorm_12
+  - first:
+      213: 7018893310899999581
+    second: TrumpetWorm_13
+  - first:
+      213: -4144284591822069222
+    second: TrumpetWorm_14
+  - first:
+      213: -8640493140180663775
+    second: TrumpetWorm_15
+  - first:
+      213: -2861902404914521774
+    second: TrumpetWorm_16
+  - first:
+      213: -7315859966904516500
+    second: TrumpetWorm_17
+  - first:
+      213: 602864985768039506
+    second: TrumpetWorm_18
+  - first:
+      213: 5881585880763953503
+    second: TrumpetWorm_19
+  - first:
+      213: -411781300973688220
+    second: TrumpetWorm_20
+  - first:
+      213: -1142216678556896162
+    second: TrumpetWorm_21
+  - first:
+      213: -411155747242100640
+    second: TrumpetWorm_22
+  - first:
+      213: 7726030946879134956
+    second: TrumpetWorm_23
+  - first:
+      213: -550363713846471678
+    second: TrumpetWorm_24
+  - first:
+      213: -992376103984084453
+    second: TrumpetWorm_25
+  - first:
+      213: 9205318428475664142
+    second: TrumpetWorm_26
+  - first:
+      213: -3255355155648516937
+    second: TrumpetWorm_27
+  - first:
+      213: 3639731102681639962
+    second: TrumpetWorm_28
+  - first:
+      213: 4119773992662294393
+    second: TrumpetWorm_29
+  - first:
+      213: -6597512077842705130
+    second: TrumpetWorm_30
+  - first:
+      213: -914924419419091670
+    second: TrumpetWorm_31
+  - first:
+      213: -4832151919921992618
+    second: TrumpetWorm_32
+  - first:
+      213: 8465464015051761579
+    second: TrumpetWorm_33
+  - first:
+      213: 8407049927008286149
+    second: TrumpetWorm_34
+  - first:
+      213: -7585274770420766788
+    second: TrumpetWorm_35
+  - first:
+      213: 1741191255057405379
+    second: TrumpetWorm_36
+  - first:
+      213: -6175662526190749817
+    second: TrumpetWorm_37
+  - first:
+      213: 5967572432485193367
+    second: TrumpetWorm_38
+  - first:
+      213: -4655384524463351013
+    second: TrumpetWorm_39
+  - first:
+      213: -7072401923608030590
+    second: TrumpetWorm_40
+  - first:
+      213: 1708229791076392427
+    second: TrumpetWorm_41
+  - first:
+      213: -877580743953471735
+    second: TrumpetWorm_42
+  - first:
+      213: -2386700469616735670
+    second: TrumpetWorm_43
+  - first:
+      213: 1190320707938558696
+    second: TrumpetWorm_44
+  - first:
+      213: 8722801288829573892
+    second: TrumpetWorm_45
+  - first:
+      213: 1458108679025382017
+    second: TrumpetWorm_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 45.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TrumpetIdle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.020833334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3e38ede3e0eb0e4ea8cf4d6d19b12d6
+      internalID: 2028453191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetIdle_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1152
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7291b094bbccd44db46f2a4688df2cb
+      internalID: 371168813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetIdle_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1152
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.024305556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bb6df9ba1686904690999a096a83b29
+      internalID: 682904217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetIdle_3
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1152
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.020833334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 500dd68356a013e449e364514e128898
+      internalID: 1373273892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetIdle_4
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1152
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.48958334, y: 0.020833334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc3ea26bedbae6d4187b13f62a876f3c
+      internalID: -788774790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSuctionReady_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 864
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5173611, y: 0.034722224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a464af3d0c6be77438137812df2b4224
+      internalID: 411709368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSuctionReady_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 864
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5381944, y: 0.038194444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7080821aab203094fa34478b3dca00fd
+      internalID: 751911177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSuction_0
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 864
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5659722, y: 0.048611112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4137c578d251b67428fa80a4ed82cd96
+      internalID: 597741685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSuction_1
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 864
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5659722, y: 0.059027776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4449784dcc3a3b04f83d3bf40132e2d2
+      internalID: -1165283717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSuction_2
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 864
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.059027776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17fe7f7566031fd4eb0bf4a1585cd470
+      internalID: -99122904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSuctionEnd_0
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 864
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5381944, y: 0.038194444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5108952674bbdc1489f09bfe89b96f1a
+      internalID: 1796167190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSuctionEnd_1
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 864
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.034722224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da9f35620048714bbd33b64b1cfe9db
+      internalID: 231212300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSpitReady_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4826389, y: 0.024305556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 135e0bf76cc261848ad7cb2027d4a71d
+      internalID: -14174695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSpitReady_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 576
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 017c221b4fe416843885307816fa3670
+      internalID: -1984102006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSpitReady_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5173611, y: 0.020833334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e393a48cd123b4793177a567e201ee
+      internalID: 1696222652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSpit_0
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 576
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5659722, y: 0.038194444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13c47c0779781c54fb890b0819468e18
+      internalID: -545233368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSpit_1
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 576
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5659722, y: 0.020833334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1867773d34fc4244fa22a53139a7afeb
+      internalID: 89356182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSpitEnd_0
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 576
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5381944, y: 0.038194444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b48e6187dca117b4c88f8bfb0345c700
+      internalID: -635637458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetSpitEnd_1
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 576
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.034722224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14e5f8a17cbe1a34d800b22169494ea1
+      internalID: -1543088171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetRoarReady_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.4826389, y: 0.024305556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f93ac24bc537d46abf53cc3d790c6f
+      internalID: -846258406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetRoarReady_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32ba7ffa8fc36134e8d2f639a4b2e142
+      internalID: 224202323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetRoarReady_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 288
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5243056, y: 0.045138888}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 495b68a49963d9d46a3adf07ae1c8e18
+      internalID: -1170802759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetRoar_0
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 288
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5659722, y: 0.048611112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1454c14c217dde94f8c5c9908fb550f0
+      internalID: -272360876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetRoar_1
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 288
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.53125, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9cfd5ec82f032641be1ec290530809e
+      internalID: 401352183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetRoarEnd_0
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 288
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5381944, y: 0.038194444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 467d738f5c920694083ecec705dc5558
+      internalID: -603837911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetRoarEnd_1
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 288
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.034722224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 067975c887b96d24f8100620c0af10c3
+      internalID: 1012400455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetStun_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.49305555, y: 0.038194444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a113a94acef8b00418913fd33227c1e4
+      internalID: -658887848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetStun_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5034722, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 611573aeccb57cb4c8c371be646b0369
+      internalID: 1314778536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetStun_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5069444, y: 0.059027776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9726f505349ffa48a3a2f7f9db9ca48
+      internalID: -1519127574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrumpetDead_0
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 288
+        height: 288
+      alignment: 9
+      pivot: {x: 0.47569445, y: 0.020833334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14e6e987017079043846db6f19015ba4
+      internalID: -141215645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 45cb9769fcf4f2449afe1869d913daa1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TrumpetDead_0: -141215645
+      TrumpetIdle_0: 2028453191
+      TrumpetIdle_1: 371168813
+      TrumpetIdle_2: 682904217
+      TrumpetIdle_3: 1373273892
+      TrumpetIdle_4: -788774790
+      TrumpetRoarEnd_0: -603837911
+      TrumpetRoarEnd_1: 1012400455
+      TrumpetRoarReady_0: -846258406
+      TrumpetRoarReady_1: 224202323
+      TrumpetRoarReady_2: -1170802759
+      TrumpetRoar_0: -272360876
+      TrumpetRoar_1: 401352183
+      TrumpetSpitEnd_0: -635637458
+      TrumpetSpitEnd_1: -1543088171
+      TrumpetSpitReady_0: -14174695
+      TrumpetSpitReady_1: -1984102006
+      TrumpetSpitReady_2: 1696222652
+      TrumpetSpit_0: -545233368
+      TrumpetSpit_1: 89356182
+      TrumpetStun_0: -658887848
+      TrumpetStun_1: 1314778536
+      TrumpetStun_2: -1519127574
+      TrumpetSuctionEnd_0: 1796167190
+      TrumpetSuctionEnd_1: 231212300
+      TrumpetSuctionReady_0: 411709368
+      TrumpetSuctionReady_1: 751911177
+      TrumpetSuction_0: 597741685
+      TrumpetSuction_1: -1165283717
+      TrumpetSuction_2: -99122904
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

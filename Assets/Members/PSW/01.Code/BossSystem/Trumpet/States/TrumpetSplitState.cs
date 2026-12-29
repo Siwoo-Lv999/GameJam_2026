@@ -23,6 +23,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         {
             _endTime = Time.time + _data.splitTime;
             _body.StopSwim();
+            _body.Play(TrumpetClip.Stun);
             _body.AimUp();
             _body.SwayMultiplier = 0f;
             _warning.Play(_data.warningColor);
@@ -31,7 +32,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         protected override void OnUpdate()
         {
             float shake = Mathf.Sin(Time.time * 40f) * _data.shakeAmount;
-            _body.SetStretch(0.6f + shake, 8f);
+            _body.SetStretch(0.85f + shake, 8f);
 
             if (Time.time >= _endTime)
                 _split.Split();

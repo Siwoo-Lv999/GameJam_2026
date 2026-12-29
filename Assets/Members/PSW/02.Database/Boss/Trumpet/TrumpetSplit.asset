@@ -18,4 +18,4 @@ MonoBehaviour:
   animHash: {fileID: 0}
   splitTime: 1
   warningColor: {r: 1, g: 0.5, b: 0.6, a: 1}
-  shakeAmount: 0.25
+  shakeAmount: 0.12

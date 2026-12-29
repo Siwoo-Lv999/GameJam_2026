@@ -2,84 +2,42 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>파는 물건과 구매 규칙. 골드는 PlayerWallet, 산 강화는 PlayerUpgrades가 갖고 화면은 ShopScreen이 맡는다.</summary>
 public class ShopSystem : MonoBehaviour
 {
+    [Tooltip("비워 두면 말을 건 플레이어의 지갑을 쓴다")]
     [SerializeField] private PlayerWallet wallet;
-    [SerializeField] private GrappleHook2D targetGrappleHook;
-    [SerializeField] private PlayerMove targetPlayerMove;
     [SerializeField] private List<ShopItemData> items = new List<ShopItemData>();
 
-    private readonly Dictionary<string, int> purchaseCounts = new Dictionary<string, int>();
+    private PlayerUpgrades _upgrades;
 
     public IReadOnlyList<ShopItemData> Items => items;
+    public int Gold => wallet != null ? wallet.Gold : 0;
     public event Action<ShopItemData> OnItemPurchased;
 
-    private void Awake()
+    /// <summary>물건을 살 플레이어를 정한다.</summary>
+    public void SetCustomer(PlayerWallet customerWallet, PlayerUpgrades upgrades)
     {
-        if (wallet == null)
-        {
-            wallet = FindFirstObjectByType<PlayerWallet>();
-        }
-
-        if (targetGrappleHook == null)
-        {
-            targetGrappleHook = FindFirstObjectByType<GrappleHook2D>();
-        }
-
-        if (targetPlayerMove == null)
-        {
-            targetPlayerMove = FindFirstObjectByType<PlayerMove>();
-        }
+        wallet = customerWallet;
+        _upgrades = upgrades;
     }
 
-    public int GetPurchaseCount(ShopItemData item)
-    {
-        if (item == null) return 0;
-        return purchaseCounts.TryGetValue(item.itemId, out int count) ? count : 0;
-    }
+    public int GetPurchaseCount(ShopItemData item) =>
+        item != null && _upgrades != null ? _upgrades.GetCount(item) : 0;
 
-    public bool TryBuyItem(int index)
-    {
-        if (index < 0 || index >= items.Count) return false;
-        return TryBuyItem(items[index]);
-    }
+    public bool IsSoldOut(ShopItemData item) => item.maxCount > 0 && GetPurchaseCount(item) >= item.maxCount;
+
+    public bool CanBuy(ShopItemData item) =>
+        item != null && wallet != null && _upgrades != null && !IsSoldOut(item) && wallet.CanAfford(item.price);
+
+    public bool TryBuyItem(int index) => index >= 0 && index < items.Count && TryBuyItem(items[index]);
 
     public bool TryBuyItem(ShopItemData item)
     {
-        if (item == null || wallet == null) return false;
-        if (!wallet.SpendGold(item.price)) return false;
+        if (!CanBuy(item) || !wallet.SpendGold(item.price)) return false;
 
-        int nextCount = GetPurchaseCount(item) + 1;
-        purchaseCounts[item.itemId] = nextCount;
-        ApplyEffect(item);
+        _upgrades.Add(item);
         OnItemPurchased?.Invoke(item);
         return true;
-    }
-
-    private void ApplyEffect(ShopItemData item)
-    {
-        switch (item.effectType)
-        {
-            case ShopItemData.ItemEffectType.HookRangeUp:
-                if (targetGrappleHook != null)
-                {
-                    targetGrappleHook.maxDistance += item.effectValue;
-                }
-                break;
-
-            case ShopItemData.ItemEffectType.MoveSpeedUp:
-                if (targetPlayerMove != null)
-                {
-                    targetPlayerMove.moveSpeed += item.effectValue;
-                }
-                break;
-
-            case ShopItemData.ItemEffectType.JumpForceUp:
-                if (targetPlayerMove != null)
-                {
-                    targetPlayerMove.jumpForce += item.effectValue;
-                }
-                break;
-        }
     }
 }

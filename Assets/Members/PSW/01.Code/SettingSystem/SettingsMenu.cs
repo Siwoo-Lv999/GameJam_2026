@@ -1,4 +1,5 @@
 using System;
+using Members.PSW._01.Code.MapSystem;
 using Members.PSW._01.Code.PlayerSystem;
 using Members.PSW._01.Code.ScreenSystem;
 using UnityEngine;
@@ -90,7 +91,8 @@ namespace Members.PSW._01.Code.SettingSystem
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 if (IsOpen) Close();
-                else _isOpenRequested = isPauseMenu;
+                // 맵, 대화, 상점이 열려 있을 때의 Esc는 그 창만 닫는다
+                else _isOpenRequested = isPauseMenu && !MapScreen.IsOpen && !DialogueScreen.IsOpen && !ShopScreen.IsOpen;
             }
 
             // 타격감으로 잠깐 멈춘 중이면 풀린 뒤에 연다. 그대로 열면 닫을 때 멈춘 시간으로 되돌리게 된다

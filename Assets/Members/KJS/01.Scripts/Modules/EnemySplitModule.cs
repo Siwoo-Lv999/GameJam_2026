@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
+using _LumenLib.ServiceLocatorSystem;
 using UnityEngine;
 
 namespace Members.KJS._01.Scripts.Modules
@@ -7,7 +9,7 @@ namespace Members.KJS._01.Scripts.Modules
     // 죽으면 작은 조각 둘로 나뉜다. 같은 공격에 함께 죽지 않도록 조금 뒤에 나온다.
     public class EnemySplitModule : MonoModule
     {
-        [SerializeField] private Enemy halfPrefab;
+        [SerializeField] private PoolingObjectDataSO half;
         [Tooltip("EnemyInfoSo의 deadDelay보다 짧아야 한다.")]
         [SerializeField] private float splitDelay = 0.25f;
         [SerializeField] private float spread = 0.5f;
@@ -47,12 +49,14 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void SpawnHalf(float side)
         {
-            Vector2 size = halfPrefab.GetComponent<BoxCollider2D>().size;
+            Vector2 size = half.Prefab.GetComponent<BoxCollider2D>().size;
             Vector2 center = (Vector2)_enemy.transform.position + Vector2.up * (size.y * 0.5f - _footOffset + 0.02f);
             Vector2 position = center + Vector2.right * (side * spread);
             // 옆이 막혔거나 땅이 없으면 원래 몸이 있던 자리에서 나온다.
             if (!IsFree(center, position, size)) position = center;
-            Instantiate(halfPrefab, position, Quaternion.identity, _enemy.transform.parent);
+            // 풀이 없는 테스트 씬에서는 그냥 만든다.
+            if (ServiceLocator.TryGet(out PoolManager pool)) pool.Pop(half.ID, position);
+            else Instantiate(half.Prefab, position, Quaternion.identity, _enemy.transform.parent);
         }
 
         private bool IsFree(Vector2 center, Vector2 position, Vector2 size) =>

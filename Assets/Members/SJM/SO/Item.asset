@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04d9a9e2b4696c84ea79427c47f954f4, type: 3}
   m_Name: Item
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
-  itemId: test_hook_range
-  itemName: Test Hook Extender
+  itemId: hook_range
+  itemName: "\uc9c8\uae34 \uaf2c\ub9ac\uc2e4"
+  description: "\uac08\uace0\ub9ac\uac00 \ub354 \uba40\ub9ac \ub2ff\ub294\ub2e4"
   price: 100
-  icon: {fileID: 21300000, guid: e802b29e86b4ef74abe728250ecaf37c, type: 3}
+  icon: {fileID: 21300000, guid: be71f99cb8d947268eadd8320f43073e, type: 3}
   effectType: 0
-  effectValue: 4
-  oneTimePurchase: 0
+  effectValue: 2
+  maxCount: 3

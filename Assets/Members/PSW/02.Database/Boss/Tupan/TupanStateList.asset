@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f72609441d21146947955d78de057d, type: 3}
+  m_Name: TupanStateList
+  m_EditorClassIdentifier: LumenLib.FsmSystem.Runtime::_LumenLib.FsmSystem.Runtime.StateListSO
+  generatePath: 
+  enumName: BossStateType
+  states:
+  - {fileID: 11400000, guid: 1c94c06a675e63747920a82fcac50d11, type: 2}
+  - {fileID: 11400000, guid: 2d0d17767033a0a409ba1eb6b31dfe3e, type: 2}
+  - {fileID: 11400000, guid: ed689b58ac990534fa27f93d765bac6f, type: 2}
+  - {fileID: 11400000, guid: 53a1ac777aaf1d04cbbfa60cf1c7f226, type: 2}
+  - {fileID: 11400000, guid: 5db61dfd6346bba4d853fdc3fd1674dd, type: 2}
+  - {fileID: 11400000, guid: efcffc7bde853c44fbd231bb4d10aefe, type: 2}
+  - {fileID: 11400000, guid: f8ea50285e719a04c8aa16782ace822c, type: 2}

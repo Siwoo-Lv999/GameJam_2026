@@ -19,7 +19,11 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
             _pattern = _boss.GetModule<PatternModule>();
         }
 
-        public override void Enter() => _endTime = Time.time + Random.Range(_data.idleTime.x, _data.idleTime.y);
+        public override void Enter()
+        {
+            _endTime = Time.time + Random.Range(_data.idleTime.x, _data.idleTime.y);
+            _body.Play(TrumpetClip.Idle);
+        }
 
         protected override void OnUpdate()
         {

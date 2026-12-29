@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7490bad31c3c473458e6596968c487e9, type: 3}
+  m_Name: TardigradeCharge
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tardigrade.TardigradeChargeStateSO
+  stateName: Charge
+  className: Members.PSW._01.Code.BossSystem.Tardigrade.States.TardigradeChargeState,
+    Assembly-CSharp
+  assetIndex: 2
+  animHash: {fileID: 0}
+  readyTime: 0.75
+  speed: 18
+  distance: 18
+  recoverTime: 0.7
+  damage: 1
+  knockback: {x: 14, y: 10}
+  hitSize: {x: 5.8, y: 2.8}
+  warningColor: {r: 1, g: 0.55, b: 0.45, a: 1}

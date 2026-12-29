@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="TapewormHealth.uss" />
+    <ui:VisualElement name="bar" picking-mode="Ignore" class="bar">
+        <ui:Label name="name" picking-mode="Ignore" class="bar__name" />
+        <ui:VisualElement name="tail" picking-mode="Ignore" class="bar__tail" />
+        <ui:VisualElement name="segments" picking-mode="Ignore" class="bar__segments" />
+        <ui:VisualElement picking-mode="Ignore" class="bar__head" />
+    </ui:VisualElement>
+</ui:UXML>

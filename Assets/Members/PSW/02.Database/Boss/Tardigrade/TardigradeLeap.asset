@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69cf975a89f3fc048a43e243fe3e1dd2, type: 3}
+  m_Name: TardigradeLeap
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tardigrade.TardigradeLeapStateSO
+  stateName: Leap
+  className: Members.PSW._01.Code.BossSystem.Tardigrade.States.TardigradeLeapState,
+    Assembly-CSharp
+  assetIndex: 23
+  animHash: {fileID: 0}
+  aimTime: 0.8
+  airTime: 1.2
+  recoverTime: 0.9
+  damage: 1
+  hitSize: {x: 8, y: 2.4}
+  knockback: {x: 10, y: 13}
+  warningColor: {r: 1, g: 0.55, b: 0.45, a: 1}

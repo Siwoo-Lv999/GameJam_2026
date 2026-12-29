@@ -8,6 +8,7 @@ namespace Members.PSW._01.Code.CombatSystem
         public event Action OnDead;
         public event Action OnDamage;
         public event Action OnHeal;
+        public event Action OnMaxHealthChanged;
         
         [field:SerializeField] public int MaxHealth { get; private set; }
         [field:SerializeField]public int Health { get; private set; }
@@ -39,6 +40,23 @@ namespace Members.PSW._01.Code.CombatSystem
             
             Health = Mathf.Clamp(Health + value, 0, MaxHealth);
             OnHeal?.Invoke();
+        }
+
+        /// <summary>최대 체력을 늘리고, 늘어난 만큼 체력도 채운다.</summary>
+        public void IncreaseMaxHealth(int amount)
+        {
+            if(IsDead || amount <= 0) return;
+
+            MaxHealth += amount;
+            Health += amount;
+            OnMaxHealthChanged?.Invoke();
+        }
+
+        /// <summary>풀에서 다시 꺼낼 때 처음 상태로 되돌린다. 이벤트는 부르지 않는다.</summary>
+        public void Revive()
+        {
+            IsDead = false;
+            Health = MaxHealth;
         }
 
         public virtual void Dead()

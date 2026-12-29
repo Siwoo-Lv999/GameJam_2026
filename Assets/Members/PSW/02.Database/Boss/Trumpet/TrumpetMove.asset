@@ -17,5 +17,5 @@ MonoBehaviour:
   assetIndex: 11
   animHash: {fileID: 0}
   detachTime: 0.35
-  swimStretch: 0.5
+  swimStretch: 0.8
   attachTime: 0.4

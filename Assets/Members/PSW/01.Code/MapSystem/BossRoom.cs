@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>플레이어가 들어오면 문을 닫고 보스를 부른다. 보스가 죽으면 문을 연다.</summary>
+    /// <summary>플레이어가 들어오면 문을 닫고 보스를 부른다. 보스가 죽으면 문을 연다. 최종 보스방은 재단에서 불러야 보스가 나온다.</summary>
     public class BossRoom : MonoBehaviour
     {
         // 문이 플레이어 몸 위에서 닫히지 않도록 이만큼 들어온 뒤에 시작한다
@@ -14,6 +14,15 @@ namespace Members.PSW._01.Code.MapSystem
 
         public bool IsCleared { get; private set; }
         public Rect Inside => inside;
+        /// <summary>문 바깥쪽 바로 앞</summary>
+        public Vector2 Entrance
+        {
+            get
+            {
+                Vector2 door = gate.transform.position;
+                return door + Vector2.right * (Mathf.Sign(door.x - inside.center.x) * EnterDistance);
+            }
+        }
 
         // 맵을 만들 때 채워져 씬에 저장된다
         [SerializeField] private GameObject bossPrefab;
@@ -23,12 +32,12 @@ namespace Members.PSW._01.Code.MapSystem
 
         private BossGroup _bossGroup;
 
-        public void Setup(GameObject boss, GameObject door, Rect area, bool isLocked)
+        public void Setup(GameObject boss, GameObject door, Rect area)
         {
             bossPrefab = boss;
             gate = door;
             inside = area;
-            gate.SetActive(isLocked);
+            gate.SetActive(false);
 
             Rect enterArea = Rect.MinMaxRect(inside.xMin + EnterDistance, inside.yMin, inside.xMax - EnterDistance, inside.yMax);
             trigger = PlayerTrigger.Create("EnterTrigger", transform, enterArea);
@@ -36,6 +45,15 @@ namespace Members.PSW._01.Code.MapSystem
 
         // 플레이 중에 만들면 Awake가 Setup보다 먼저 불린다
         private void Start() => trigger.OnEntered += StartFight;
+
+        /// <summary>들어와도 싸움이 시작되지 않고, Summon을 부를 때까지 문을 열어 둔다.</summary>
+        public void WaitForSummon()
+        {
+            trigger.gameObject.SetActive(false);
+            Unlock();
+        }
+
+        public void Lock() => gate.SetActive(true);
 
         public void Unlock() => gate.SetActive(false);
 
@@ -51,6 +69,15 @@ namespace Members.PSW._01.Code.MapSystem
         {
             trigger.OnEntered -= StartFight;
 
+            // 플레이어 반대편 위쪽에서 나온다
+            float x = Mathf.Lerp(inside.xMin, inside.xMax, player.transform.position.x < inside.center.x ? 0.75f : 0.25f);
+            Vector3 position = new(x, Mathf.Lerp(inside.yMin, inside.yMax, 0.8f));
+            Summon(position);
+        }
+
+        /// <summary>문을 닫고 position에 보스를 부른다.</summary>
+        public void Summon(Vector2 position)
+        {
             if (bossPrefab == null)
             {
                 Debug.LogWarning("보스 프리팹이 비어 있어 바로 클리어로 처리한다.", this);
@@ -58,11 +85,8 @@ namespace Members.PSW._01.Code.MapSystem
                 return;
             }
 
-            gate.SetActive(true);
+            Lock();
 
-            // 플레이어 반대편 위쪽에서 나온다
-            float x = Mathf.Lerp(inside.xMin, inside.xMax, player.transform.position.x < inside.center.x ? 0.75f : 0.25f);
-            Vector3 position = new(x, Mathf.Lerp(inside.yMin, inside.yMax, 0.8f));
             GameObject boss = Instantiate(bossPrefab, position, Quaternion.identity, transform);
 
             if (boss.TryGetComponent(out IBossArea area))

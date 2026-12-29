@@ -91,9 +91,6 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 CombatParticles.Instance.Splash(point, _direction, Color.cyan, 8);
 
             if (_power > 1f) CombatParticles.Instance.Ripple(point, 1.25f * _power);
-
-            // 처치하면 바로 다음 적에게 갈고리를 쏠 수 있다
-            if (target.IsDead) _hook.ResetCooldown();
         }
 
         public override void Initialize(ModuleOwner owner)
@@ -226,11 +223,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             bool wasHovering = _hook.IsHovering;
             PlayFeedback(wasHovering);
 
+            // 갈고리 기습은 빼고, 여럿을 맞혀도 한 번 벨 때 한 칸만 찬다
+            if (!wasHovering) _hook.AddCharge();
+
             if (wasHovering)
-            {
-                _hook.ResetCooldown();
                 _player.ChangeState(PlayerState.Air);
-            }
 
             Vector2 velocity = _player.Rb.linearVelocity;
 

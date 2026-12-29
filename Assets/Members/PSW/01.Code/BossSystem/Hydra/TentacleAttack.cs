@@ -38,4 +38,16 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         [Range(0f, 1f)] public float hitFrom = 0.6f;
         public int damage = 1;
     }
+
+    /// <summary>촉수 하나를 뿌리 둘레로 크게 휘두르는 공격의 수치</summary>
+    [Serializable]
+    public class TentacleSwing
+    {
+        [Tooltip("촉수를 뻗어 들고 예고하는 시간")]
+        public float readyTime = 0.8f;
+        public float swingTime = 0.7f;
+        [Tooltip("뿌리에서 촉수 끝까지의 거리. 이 밖으로 나가면 맞지 않는다")]
+        public float radius = 7f;
+        public int damage = 1;
+    }
 }

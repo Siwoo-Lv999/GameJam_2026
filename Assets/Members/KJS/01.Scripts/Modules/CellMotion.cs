@@ -278,6 +278,14 @@ namespace Members.KJS._01.Scripts.Modules
             _ribbon.Hide();
         }
 
+        public void Respawn()
+        {
+            _flight = _dash = _splitDone = false;
+            _splitDuration = _turn = _trailAt = 0;
+            _at = -10;
+            if (_times != null) System.Array.Fill(_times, -10);
+        }
+
         public void Dispose() => _ribbon?.Dispose();
     }
 }

@@ -1,0 +1,87 @@
+/* 촌충 체력. 이름, 위치, 크기는 TapewormHealthUI 인스펙터에서 정한다. 기준 해상도 1920x1080 */
+.bar {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 774px;
+    height: 120px;
+    margin-left: -387px;
+    transform-origin: bottom center;
+}
+
+.bar__name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -38px;
+    margin: 0;
+    padding: 0;
+    font-size: 38px;
+    letter-spacing: 8px;
+    color: rgb(236, 230, 226);
+    -unity-text-align: upper-center;
+    -unity-font-definition: url("../../07.Font/KyoboHandwriting2019 UITK.asset");
+    text-shadow: 0 2px 4px rgb(0, 0, 0);
+}
+
+.bar__head {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 94px;
+    height: 88px;
+    background-image: url("../../05.Sprite/Boss/Tapeworm/HealthBar/TapewormBarHead.png");
+}
+
+.bar__tail {
+    position: absolute;
+    left: 686px;
+    top: 40px;
+    width: 88px;
+    height: 35px;
+    background-image: url("../../05.Sprite/Boss/Tapeworm/HealthBar/TapewormBarTailLive.png");
+}
+
+.bar__tail--trail {
+    background-image: url("../../05.Sprite/Boss/Tapeworm/HealthBar/TapewormBarTailTrail.png");
+}
+
+.bar__tail--dead {
+    background-image: url("../../05.Sprite/Boss/Tapeworm/HealthBar/TapewormBarTailDead.png");
+}
+
+.bar__segments {
+    position: absolute;
+    left: 70px;
+    top: 32px;
+}
+
+/* 마디는 코드에서 넣고 위치도 코드에서 정한다 */
+.segment {
+    position: absolute;
+    width: 42px;
+    height: 56px;
+    background-image: url("../../05.Sprite/Boss/Tapeworm/HealthBar/TapewormBarBodyDead.png");
+}
+
+/* 폭이 줄면 머리 쪽만 남기고 그림을 자른다 */
+.segment__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.segment__image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 42px;
+    height: 56px;
+    background-image: url("../../05.Sprite/Boss/Tapeworm/HealthBar/TapewormBarBodyLive.png");
+}
+
+.segment__image--trail {
+    background-image: url("../../05.Sprite/Boss/Tapeworm/HealthBar/TapewormBarBodyTrail.png");
+}

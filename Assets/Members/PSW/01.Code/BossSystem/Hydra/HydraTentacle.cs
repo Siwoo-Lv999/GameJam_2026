@@ -1,3 +1,4 @@
+using System;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
     /// </summary>
     public class HydraTentacle : MonoBehaviour
     {
-        private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, Retract, Limp }
+        private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, SwingReady, Swing, Retract, Limp, Latch }
 
         [Header("Shape")]
         [Tooltip("촉수 그림을 마디를 따라 입히는 선. 그림의 왼쪽이 뿌리, 오른쪽이 끝")]
@@ -39,8 +40,12 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private const float LimpLength = 2.4f;
         private const float BlinkInterval = 0.08f;
 
+        /// <summary>촉수에 맞아 실제로 데미지를 입은 대상을 넘긴다</summary>
+        public event Action<HealthModule> OnHit;
+
         public bool IsIdle => _phase == Phase.Idle;
         public float MaxLength => maxLength;
+        public Vector2 TipPosition => _tipPosition;
         public Vector2 RestDirection => GetDirection(restAngle);
 
         private readonly Vector3[] _linePoints = new Vector3[PointCount];
@@ -64,6 +69,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private TentacleSweep _sweep;
         private Vector2 _sweepStart;
         private Vector2 _sweepEnd;
+
+        private TentacleSwing _swing;
+        private float _swingStartAngle;
+        private float _swingArc;
 
         private Vector2 Root => transform.position;
 
@@ -111,6 +120,22 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _sweepStart = start;
             _sweepEnd = end;
             SetPhase(Phase.SweepReady, sweep.readyTime);
+        }
+
+        /// <summary>뿌리를 가운데 두고 둥글게 휘두른다. 각도는 0이 오른쪽이고 arc가 양수면 반시계 방향이다.</summary>
+        public void Swing(TentacleSwing swing, float startAngle, float arc)
+        {
+            _swing = swing;
+            _swingStartAngle = startAngle;
+            _swingArc = arc;
+            SetPhase(Phase.SwingReady, swing.readyTime);
+        }
+
+        /// <summary>대상에 들러붙는다. Cancel을 부를 때까지 촉수 끝이 대상을 따라다닌다.</summary>
+        public void Latch(Transform target)
+        {
+            _target = target;
+            _phase = Phase.Latch;
         }
 
         /// <summary>하던 공격을 그만두고 돌아간다.</summary>
@@ -182,10 +207,27 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                     if (progress >= 1f)
                         Cancel();
                     break;
+                case Phase.SwingReady:
+                    Follow(GetSwingPoint(0f), 8f);
+                    if (Time.time >= _phaseEndTime)
+                        SetPhase(Phase.Swing, _swing.swingTime);
+                    break;
+                case Phase.Swing:
+                    float swung = Mathf.Clamp01(1f - (_phaseEndTime - Time.time) / _swing.swingTime);
+                    _tipPosition = GetSwingPoint(swung);
+                    if (swung >= 1f)
+                        Cancel();
+                    break;
                 case Phase.Retract:
                     Follow(GetRestPoint(), 7f);
                     if (Vector2.Distance(_tipPosition, GetRestPoint()) < 0.6f)
                         _phase = Phase.Idle;
+                    break;
+                case Phase.Latch:
+                    if (_target == null)
+                        Cancel();
+                    else
+                        _tipPosition = _target.position;
                     break;
                 case Phase.Limp:
                     Follow(Root + new Vector2(RestDirection.x * 1.8f, -LimpLength * 0.7f), 2.5f);
@@ -237,6 +279,12 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             return point;
         }
 
+        private Vector2 GetSwingPoint(float progress)
+        {
+            float angle = _swingStartAngle + _swingArc * Mathf.SmoothStep(0f, 1f, progress);
+            return Root + (Vector2)(Quaternion.Euler(0f, 0f, angle) * Vector3.right) * _swing.radius;
+        }
+
         private Vector2 GetRestPoint()
         {
             float time = Time.time * swaySpeed + _seed;
@@ -253,7 +301,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private void UpdateChain()
         {
             // 쉴 때는 느슨하게 늘어뜨리고, 찌를 때는 팽팽하게 당긴다
-            bool isTense = _phase is Phase.Strike or Phase.Hold;
+            bool isTense = _phase is Phase.Strike or Phase.Hold or Phase.Latch or Phase.Swing;
             float distance = Vector2.Distance(Root, _tipPosition);
             _length = Mathf.MoveTowards(_length, isTense ? 0f : GetSlackLength(), 25f * Time.deltaTime);
             _length = Mathf.Max(_length, distance * 1.02f);
@@ -278,7 +326,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             line.SetPositions(_linePoints);
             line.widthMultiplier = _lineWidth * _widthScale;
 
-            bool isWarning = _phase is Phase.Aim or Phase.Lock or Phase.SweepReady;
+            bool isWarning = _phase is Phase.Aim or Phase.Lock or Phase.SweepReady or Phase.SwingReady;
             bool isBlinkOn = (int)(Time.time / BlinkInterval) % 2 == 0;
             line.startColor = line.endColor = isWarning && isBlinkOn ? warningColor : _color * _tint;
         }
@@ -289,6 +337,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 Hit(1, _stab.damage);
             else if (_phase == Phase.Sweep)
                 Hit(Mathf.Max(1, Mathf.RoundToInt(_sweep.hitFrom * (PointCount - 1))), _sweep.damage);
+            else if (_phase == Phase.Swing)
+                Hit(1, _swing.damage);
         }
 
         // 계속 닿아 있어도 플레이어의 피격 무적 시간이 연속으로 맞는 것을 막는다
@@ -302,7 +352,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
                 if (!hit || !hit.collider.TryGetComponent(out HealthModule health)) continue;
 
+                int before = health.Health;
                 health.CastDamage(damage);
+                if (health.Health < before)
+                    OnHit?.Invoke(health);
                 return;
             }
         }

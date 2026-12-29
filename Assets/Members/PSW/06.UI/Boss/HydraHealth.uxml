@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HydraHealth.uss" />
+    <ui:VisualElement name="bar" picking-mode="Ignore" class="bar">
+        <ui:Label name="name" picking-mode="Ignore" class="bar__name" />
+        <ui:VisualElement picking-mode="Ignore" class="bar__tentacles" />
+        <ui:VisualElement name="mushrooms" picking-mode="Ignore" class="bar__mushrooms" />
+        <ui:VisualElement picking-mode="Ignore" class="bar__shell" />
+        <ui:VisualElement name="trail" picking-mode="Ignore" class="bar__fill">
+            <ui:VisualElement picking-mode="Ignore" class="bar__liquid bar__liquid--trail" />
+        </ui:VisualElement>
+        <ui:VisualElement name="fill" picking-mode="Ignore" class="bar__fill">
+            <ui:VisualElement picking-mode="Ignore" class="bar__liquid" />
+        </ui:VisualElement>
+        <ui:VisualElement picking-mode="Ignore" class="bar__crown" />
+    </ui:VisualElement>
+</ui:UXML>

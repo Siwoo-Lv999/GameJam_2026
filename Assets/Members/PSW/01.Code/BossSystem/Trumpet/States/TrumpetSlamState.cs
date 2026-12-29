@@ -31,6 +31,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         {
             _hasHit = false;
             SetPhase(Phase.Warning, _data.warningTime);
+            _body.Play(TrumpetClip.SlamReady);
             _body.SetStretch(_data.crouchStretch, 2.5f);
             _body.SetStraight(true);
             _body.TurnMultiplier = 2f;
@@ -64,14 +65,14 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         private void StartStrike()
         {
             // 플레이어가 있는 곳까지만 뻗는다
+            float reach = _body.GetReach(TrumpetClip.Slam);
             float distance = _boss.Target == null
-                ? _body.Length
+                ? reach
                 : Vector2.Distance(_boss.Target.position, _body.FootPosition);
 
-            float headLength = Vector2.Distance(_body.HeadPosition, _body.MouthPosition);
-
             _warning.Stop();
-            _body.SetStretch(Mathf.Clamp((distance - headLength) / _body.Length, 0.8f, _data.maxStretch), _data.strikeSpeed);
+            _body.Play(TrumpetClip.Slam);
+            _body.SetStretch(Mathf.Clamp(distance / reach, 0.8f, _data.maxStretch), _data.strikeSpeed);
             _body.TurnMultiplier = 0f;
             SetPhase(Phase.Strike, _data.strikeTime);
         }
@@ -92,6 +93,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 
         private void StartRecover()
         {
+            _body.Play(TrumpetClip.Idle);
             _body.SetStretch(1f, 1.5f);
             _body.SetStraight(false);
             _body.TurnMultiplier = 0.4f;

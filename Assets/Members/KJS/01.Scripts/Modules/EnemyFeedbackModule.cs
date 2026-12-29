@@ -4,13 +4,14 @@ namespace Members.KJS._01.Scripts.Modules
 {
     // Only the Visual child deforms. The physics root and its colliders keep their shape.
     [DefaultExecutionOrder(-90)]
-    public sealed class EnemyFeedbackModule : MonoBehaviour
+    public sealed class EnemyFeedbackModule : MonoBehaviour, IRespawnable
     {
         private Enemy _enemy;
         private EnemyMovementModule _move;
         private EnemyAttackModule _attack;
         private EnemyDetectionModule _target;
         private SpriteRenderer _view;
+        private SpriteRenderer[] _parts;
         private Transform _visual;
         private Vector3 _scale, _position;
         private Quaternion _restRotation;
@@ -33,6 +34,8 @@ namespace Members.KJS._01.Scripts.Modules
                 enabled = false;
                 return null;
             }
+            // 죽을 때 모두 끄므로 원래 보이던 것만 기억해 둔다.
+            _parts = System.Array.FindAll(enemy.GetComponentsInChildren<SpriteRenderer>(), part => part.enabled);
             _restRotation = _visual.localRotation;
             _scale = _visual.localScale;
             _position = _visual.localPosition;
@@ -53,6 +56,16 @@ namespace Members.KJS._01.Scripts.Modules
         }
 
         private void Died(Enemy enemy) => _hitAt = Time.time;
+
+        public void Respawn()
+        {
+            if (!_view) return;
+            Restore();
+            _hitAt = -10;
+            _popped = _charging = false;
+            foreach (SpriteRenderer part in _parts) part.enabled = true;
+            _enemy.Motion?.Respawn();
+        }
 
         public void Impact(Vector2 point, Vector2 direction, float power)
         {

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b1ed0a5758b8a4282d3348ed1ab97b, type: 3}
+  m_Name: TardigradeStomp
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Tardigrade.TardigradeStompStateSO
+  stateName: Stomp
+  className: Members.PSW._01.Code.BossSystem.Tardigrade.States.TardigradeStompState,
+    Assembly-CSharp
+  assetIndex: 22
+  animHash: {fileID: 0}
+  count: 4
+  raiseTime: 0.45
+  downTime: 0.25
+  walkSpeed: 4
+  tilt: 16
+  recoverTime: 0.6
+  warningColor: {r: 1, g: 0.75, b: 0.45, a: 1}

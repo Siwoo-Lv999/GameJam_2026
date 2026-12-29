@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Common/Menu.uss" />
+    <Style src="Map.uss" />
+    <ui:VisualElement name="window" picking-mode="Ignore" class="screen hidden">
+        <ui:VisualElement name="frame" picking-mode="Ignore" class="frame">
+            <ui:VisualElement name="picture" picking-mode="Ignore" class="picture">
+                <ui:VisualElement name="image" picking-mode="Ignore" class="image" />
+                <ui:VisualElement name="portals" picking-mode="Ignore" class="portals hidden" />
+                <ui:VisualElement name="player" picking-mode="Ignore" class="player">
+                    <ui:VisualElement name="ring" picking-mode="Ignore" class="ring" />
+                    <ui:VisualElement name="body" picking-mode="Ignore" class="body" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="portal-guide" text="방향키로 고르기     F 이동     Esc 나가기" picking-mode="Ignore" class="guide hidden" />
+        <ui:Label name="portal-empty" text="아직 이어진 포탈이 없다. 다른 포탈 방을 찾아보자     F 나가기" picking-mode="Ignore" class="guide hidden" />
+    </ui:VisualElement>
+    <ui:VisualElement name="flash" picking-mode="Ignore" class="flash hidden" />
+</ui:UXML>

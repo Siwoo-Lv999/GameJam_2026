@@ -5,27 +5,29 @@ using UnityEngine;
 namespace Members.PSW._01.Code.BossSystem.Trumpet
 {
     /// <summary>
-    /// 나팔벌레의 몸. 루트가 바닥에 붙은 발이고, 줄기는 발에서 머리까지 곡선으로 휜다.
-    /// 상태는 길이, 방향, 붙을 자리만 정하고 모양은 여기서 만든다.
+    /// 나팔벌레의 몸. 루트가 바닥에 붙은 발이고, 그림은 발을 축으로 기울거나 늘어난다.
+    /// 상태는 동작, 방향, 붙을 자리만 정하고 모양은 여기서 만든다.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(CustomCollider2D))]
     public class TrumpetBodyModule : MonoModule, IBossArea
     {
         [Header("Shape")]
-        [SerializeField] private LineRenderer outline;
-        [SerializeField] private LineRenderer fill;
-        [Tooltip("오른쪽(+X)이 입 방향. 원점이 줄기와 이어지는 곳")]
-        [SerializeField] private Transform head;
+        [Tooltip("왼쪽을 보는 그림. 발이 원점")]
+        [SerializeField] private SpriteRenderer visual;
+        [Tooltip("오른쪽(+X)이 입 방향")]
         [SerializeField] private Transform mouth;
-        [SerializeField] private Transform[] beads;
+        [SerializeField] private TrumpetAnimationSO clips;
         [SerializeField] private float size = 1f;
-        [SerializeField] private float length = 5f;
+        [Tooltip("다 편 몸의 높이. 붙을 자리에 공간이 있는지 볼 때 쓴다")]
+        [SerializeField] private float length = 6f;
 
         [Header("Aim")]
         [Tooltip("초당 휘는 각도")]
         [SerializeField] private float turnSpeed = 140f;
-        [SerializeField, Range(0f, 120f)] private float maxBend = 85f;
-        [SerializeField] private float swayAngle = 6f;
+        [Tooltip("반대편으로 돌아볼 때 빨라지는 배율")]
+        [SerializeField] private float turnAroundMultiplier = 4f;
+        [SerializeField, Range(0f, 150f)] private float maxBend = 125f;
+        [SerializeField] private float swayAngle = 2f;
         [SerializeField] private float swaySpeed = 2f;
 
         [Header("Swim")]
@@ -38,16 +40,16 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         [Tooltip("월드 좌표. 크기가 0이면 지금 자리 주변에서 찾는다")]
         [SerializeField] private Rect moveArea;
 
-        private const int PointCount = 16;
-        private const int ColliderCount = 6;
         private const int SearchCount = 40;
         private const float SearchRange = 14f;
-        private const float DefaultStem = 0.5f;
+        // 더 기울면 머리가 바닥에 묻힌다
+        private const float MaxTilt = 85f;
+        private const float LeanSpeed = 8f;
+        private const float StemRadius = 0.25f;
 
         public Rect MoveArea { get => moveArea; set => moveArea = value; }
         public float Length => length * size;
         public Vector2 FootPosition => transform.position;
-        public Vector2 HeadPosition => head.position;
         public Vector2 MouthPosition => mouth.position;
         public Vector2 MouthDirection => mouth.right;
         public float TurnMultiplier { get; set; } = 1f;
@@ -55,7 +57,6 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         public bool IsSwimming { get; private set; }
 
         private readonly PhysicsShapeGroup2D _shapes = new();
-        private readonly Vector3[] _points = new Vector3[PointCount];
 
         private Rigidbody2D _rigid;
         private CustomCollider2D _collider;
@@ -65,8 +66,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private float _stretchSpeed = 3f;
         private float _bend;
         private float _targetBend;
-        private float _stem = DefaultStem;
-        private float _targetStem = DefaultStem;
+        private float _lean;
         private float _vanish = 1f;
 
         private Vector2 _swimStart;
@@ -76,11 +76,19 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         private float _swimTime;
         private float _swimDuration;
 
-        private Vector2 _middle;
-        private Vector2 _end;
+        private TrumpetAnimationSO.Clip _clip;
+        private TrumpetClip? _nextClip;
+        private float _nextDuration;
+        private float _clipTime;
+        private float _frameTime;
+        private int _frameIndex;
+        private bool _isFacingRight;
+        private bool _isStraight;
+
+        private TrumpetAnimationSO.Frame Frame => _clip.frames[_frameIndex];
 
         // 움츠리면 굵어지고 늘어나면 가늘어진다
-        private float Thickness => size * _vanish * Mathf.Clamp(1f / Mathf.Sqrt(_stretch), 0.8f, 1.4f);
+        private Vector2 Scale => size * _vanish * new Vector2(1f / Mathf.Sqrt(_stretch), _stretch);
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -88,8 +96,28 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
 
             _rigid = GetComponent<Rigidbody2D>();
             _collider = GetComponent<CustomCollider2D>();
-            outline.positionCount = fill.positionCount = PointCount;
+            Play(TrumpetClip.Idle);
+            _lean = _clip.lean;
+        }
+
+        /// <summary>동작을 바꾼다. duration을 주면 그 시간에 맞춰 한 번 보여 준다.</summary>
+        public void Play(TrumpetClip type, float duration = 0f)
+        {
+            _clip = clips.Get(type);
+            _clipTime = 0f;
+            _frameIndex = 0;
+            _frameTime = Mathf.Max(duration > 0f ? duration / _clip.frames.Length : _clip.frameTime, 0.01f);
+            _nextClip = null;
+
+            // 바로 이어서 쏘는 공격이 새 그림의 입 위치를 쓰게 한다
             UpdateShape();
+        }
+
+        /// <summary>지금 동작이 끝나면 이어서 보여 줄 동작. Play 다음에 부른다.</summary>
+        public void PlayNext(TrumpetClip type, float duration = 0f)
+        {
+            _nextClip = type;
+            _nextDuration = duration;
         }
 
         /// <summary>몸 길이를 바꾼다. 1이 평소 길이</summary>
@@ -99,11 +127,11 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
             _stretchSpeed = speed;
         }
 
-        /// <summary>켜면 줄기가 휘지 않고 발에서부터 곧게 뻗는다.</summary>
-        public void SetStraight(bool isStraight) => _targetStem = isStraight ? 0.12f : DefaultStem;
+        /// <summary>켜면 입이 아니라 발에서부터 대상을 겨눈다. 몸을 통째로 뻗을 때 쓴다.</summary>
+        public void SetStraight(bool isStraight) => _isStraight = isStraight;
 
         /// <summary>이 점을 바라보게 서서히 휜다.</summary>
-        public void AimAt(Vector2 point) => Aim(point - (Vector2)transform.TransformPoint(_middle));
+        public void AimAt(Vector2 point) => Aim(point - (_isStraight ? FootPosition : MouthPosition));
 
         public void Aim(Vector2 direction)
         {
@@ -116,16 +144,25 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         /// <summary>사라질 때 쓴다. 1이면 원래 크기, 0이면 안 보인다.</summary>
         public void SetVanish(float scale) => _vanish = Mathf.Clamp01(scale);
 
-        public Vector2 GetPoint(float t) => transform.TransformPoint(Evaluate(t));
+        /// <summary>발(0)과 입(1) 사이의 점</summary>
+        public Vector2 GetPoint(float t) => Vector2.Lerp(FootPosition, MouthPosition, t);
+
+        /// <summary>늘어나지 않았을 때 발에서 입까지의 거리</summary>
+        public float GetReach(TrumpetClip type) => clips.Get(type).frames[0].mouth.magnitude * size;
 
         private void Update()
         {
             _stretch = Mathf.MoveTowards(_stretch, _targetStretch, _stretchSpeed * Time.deltaTime);
-            _stem = Mathf.MoveTowards(_stem, _targetStem, 3f * Time.deltaTime);
-            _bend = Mathf.MoveTowards(_bend, _targetBend, turnSpeed * TurnMultiplier * Time.deltaTime);
+            _lean = Mathf.MoveTowards(_lean, _clip.lean, LeanSpeed * Time.deltaTime);
+            _bend = Mathf.MoveTowards(_bend, _targetBend, GetTurnSpeed() * Time.deltaTime);
 
+            UpdateClip();
             UpdateShape();
         }
+
+        // 반대편으로 넘어간 대상 쪽으로는 빨리 돌아본다
+        private float GetTurnSpeed() =>
+            turnSpeed * TurnMultiplier * (_bend * _targetBend < 0f ? turnAroundMultiplier : 1f);
 
         private void FixedUpdate()
         {
@@ -137,53 +174,61 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
 
         #region Shape
 
-        private void UpdateShape()
+        private void UpdateClip()
         {
-            float bend = _bend + Mathf.Sin(Time.time * swaySpeed) * swayAngle * SwayMultiplier;
-            float rad = bend * Mathf.Deg2Rad;
-            Vector2 direction = new(-Mathf.Sin(rad), Mathf.Cos(rad));
-            float current = Length * _stretch * _vanish;
+            _clipTime += Time.deltaTime;
+            int index = (int)(_clipTime / _frameTime);
 
-            _middle = Vector2.up * (current * _stem);
-            _end = _middle + direction * (current * (1f - _stem));
-
-            for (int i = 0; i < PointCount; i++)
-                _points[i] = Evaluate(i / (PointCount - 1f));
-
-            outline.SetPositions(_points);
-            fill.SetPositions(_points);
-            outline.widthMultiplier = fill.widthMultiplier = Thickness;
-
-            head.localPosition = _end;
-            head.localRotation = Quaternion.Euler(0f, 0f, bend + 90f);
-            head.localScale = new Vector3(Thickness, Thickness, 1f);
-
-            for (int i = 0; i < beads.Length; i++)
+            if (index >= _clip.frames.Length && _nextClip != null)
             {
-                float t = Mathf.Lerp(0.3f, 0.9f, beads.Length > 1 ? i / (beads.Length - 1f) : 0f);
-                float scale = GetWidth(t);
-                beads[i].localPosition = Evaluate(t);
-                beads[i].localScale = new Vector3(scale, scale, 1f);
+                Play(_nextClip.Value, _nextDuration);
+                return;
             }
+
+            _frameIndex = _clip.isLooping
+                ? index % _clip.frames.Length
+                : Mathf.Min(index, _clip.frames.Length - 1);
         }
 
-        private Vector2 Evaluate(float t) =>
-            Vector2.Lerp(Vector2.Lerp(Vector2.zero, _middle, t), Vector2.Lerp(_middle, _end, t), t);
+        private void UpdateShape()
+        {
+            // 정면 근처에서 좌우가 깜빡이지 않게 조금 넘어간 뒤에 돌아본다
+            if (Mathf.Abs(_bend) > 5f)
+                _isFacingRight = _bend < 0f;
 
-        private float GetWidth(float t) => fill.widthCurve.Evaluate(t) * Thickness;
+            float sway = Mathf.Sin(Time.time * swaySpeed) * swayAngle * SwayMultiplier;
+            float tilt = Mathf.Clamp(_bend * _lean + sway, -MaxTilt, MaxTilt);
+            Vector2 scale = Scale;
+
+            visual.sprite = Frame.sprite;
+            visual.flipX = _isFacingRight;
+            visual.transform.localRotation = Quaternion.Euler(0f, 0f, tilt);
+            visual.transform.localScale = new Vector3(scale.x, scale.y, 1f);
+
+            mouth.localPosition = ToBody(Frame.mouth);
+            mouth.localRotation = Quaternion.Euler(0f, 0f, _bend + 90f);
+        }
+
+        // 왼쪽을 보는 그림의 좌표를 지금 모양에 맞춰 루트 기준으로 바꾼다
+        private Vector2 ToBody(Vector2 point)
+        {
+            if (_isFacingRight)
+                point.x = -point.x;
+
+            return visual.transform.localRotation * Vector2.Scale(point, Scale);
+        }
 
         private void UpdateCollider()
         {
+            Vector2 scale = Scale;
+            float thickness = Mathf.Min(scale.x, scale.y);
+            Vector2 start = ToBody(Frame.bellStart);
+            Vector2 end = ToBody(Frame.bellEnd);
+            float stem = Mathf.Max(StemRadius * thickness, 0.05f);
+
             _shapes.Clear();
-
-            for (int i = 1; i <= ColliderCount; i++)
-            {
-                float t = (float)i / ColliderCount;
-                _shapes.AddCircle(Evaluate(t), Mathf.Max(GetWidth(t) * 0.5f, 0.05f));
-            }
-
-            Vector2 bell = transform.InverseTransformPoint(Vector2.Lerp(head.position, mouth.position, 0.75f));
-            _shapes.AddCircle(bell, Mathf.Max(1.15f * Thickness, 0.05f));
+            _shapes.AddCapsule(Vector2.up * stem, (start + end) * 0.5f, stem);
+            _shapes.AddCapsule(start, end, Mathf.Max(Frame.bellRadius * thickness, 0.05f));
 
             _collider.SetCustomShapes(_shapes);
         }

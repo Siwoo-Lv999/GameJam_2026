@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="BossHealth.uss" />
+    <ui:VisualElement name="bar" picking-mode="Ignore" class="bar">
+        <ui:Label name="name" picking-mode="Ignore" class="bar__name" />
+        <ui:VisualElement name="empty" picking-mode="Ignore" class="bar__image" />
+        <ui:VisualElement name="trail" picking-mode="Ignore" class="bar__fill">
+            <ui:VisualElement name="trail-image" picking-mode="Ignore" class="bar__image" />
+        </ui:VisualElement>
+        <ui:VisualElement name="fill" picking-mode="Ignore" class="bar__fill">
+            <ui:VisualElement name="fill-image" picking-mode="Ignore" class="bar__image" />
+        </ui:VisualElement>
+        <ui:VisualElement name="head" picking-mode="Ignore" class="bar__image" />
+        <ui:VisualElement name="marks" picking-mode="Ignore" class="bar__marks" />
+    </ui:VisualElement>
+</ui:UXML>

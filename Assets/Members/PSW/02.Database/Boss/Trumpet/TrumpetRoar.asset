@@ -22,4 +22,4 @@ MonoBehaviour:
   roarTime: 0.5
   damage: 2
   tiredTime: 1.6
-  tiredStretch: 0.75
+  closeTime: 0.25

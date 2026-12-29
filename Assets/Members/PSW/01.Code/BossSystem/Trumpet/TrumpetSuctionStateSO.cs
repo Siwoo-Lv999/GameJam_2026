@@ -17,5 +17,9 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         [Tooltip("입에 닿았을 때 데미지")]
         public int biteDamage = 5;
         public float spitOutSpeed = 16f;
+
+        [Header("마무리")]
+        [Tooltip("입을 다무는 시간. 끝나면 바로 포효한다")]
+        public float closeTime = 0.25f;
     }
 }

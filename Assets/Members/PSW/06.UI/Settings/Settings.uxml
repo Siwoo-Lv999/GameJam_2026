@@ -85,8 +85,12 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="row">
-                        <ui:Label text="휴식" class="row__label row__label--wide" />
+                        <ui:Label text="휴식 · 대화" class="row__label row__label--wide" />
                         <ui:Label text="F" class="key" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label text="지도" class="row__label row__label--wide" />
+                        <ui:Label text="M" class="key" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

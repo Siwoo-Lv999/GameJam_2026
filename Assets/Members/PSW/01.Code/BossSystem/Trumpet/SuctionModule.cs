@@ -28,16 +28,14 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
         public HealthModule Bitten { get; private set; }
 
         private readonly List<HealthModule> _targets = new();
-        private readonly List<RaycastHit2D> _hits = new();
-        private ContactFilter2D _filter;
+        private PullMove _pull;
         private bool _isPlaying;
 
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
 
-            _filter.SetLayerMask(whatIsGround);
-            _filter.useTriggers = false;
+            _pull = new PullMove(whatIsGround);
 
             // 부채꼴 끝에서 생긴 거품이 입에 닿을 때 사라진다
             ParticleSystem.MainModule main = bubbles.main;
@@ -87,30 +85,8 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
                 return;
             }
 
-            // 플레이어가 매 스텝 속도를 다시 정하므로, 속도 대신 위치를 직접 옮긴다
             float speed = Mathf.Lerp(nearSpeed, farSpeed, distance / length);
-            Vector2 move = toMouth / distance * (speed * Time.fixedDeltaTime);
-
-            rigid.position += GetFreeMove(rigid, new Vector2(move.x, 0f)) + GetFreeMove(rigid, new Vector2(0f, move.y));
-        }
-
-        // 벽이나 바닥에 막히는 만큼 줄인다
-        private Vector2 GetFreeMove(Rigidbody2D rigid, Vector2 move)
-        {
-            float distance = move.magnitude;
-            if (distance < 0.0001f) return Vector2.zero;
-
-            Vector2 direction = move / distance;
-            rigid.Cast(direction, _filter, _hits, distance + Physics2D.defaultContactOffset);
-
-            foreach (RaycastHit2D hit in _hits)
-            {
-                // 옆으로 끌릴 때 밟고 있는 바닥은 막는 것이 아니다
-                if (Vector2.Dot(hit.normal, direction) > -0.1f) continue;
-                distance = Mathf.Min(distance, Mathf.Max(hit.distance - Physics2D.defaultContactOffset, 0f));
-            }
-
-            return direction * distance;
+            _pull.Pull(rigid, mouth.position, speed);
         }
 
         private void OnDrawGizmosSelected()
