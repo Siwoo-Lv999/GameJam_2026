@@ -17,11 +17,11 @@ MonoBehaviour:
   enemySpeed: 1.5
   health: 28
   damage: 2
-  damageCooldown: 0.9
+  damageCooldown: 0.72
   maxHealth: 28
   maxDamage: 2
-  detectRange: 8
-  loseRange: 11
+  detectRange: 12
+  loseRange: 15
   patrolRange: 3
   attackData: {fileID: 11400000, guid: 51a24ec1e3eca1c0a9460b93ed0f11f9, type: 2}
   hitStunTime: 0.2

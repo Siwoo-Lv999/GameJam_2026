@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d654ed71c2e4daeffba446778003fa41, type: 3}
   m_Name: RotiferAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.CurrentAttackDataSo
-  attackRange: 4.4
+  attackRange: 5.4
   windup: 0.68
-  recovery: 0.512
+  recovery: 0.435
   canBeParried: 0
-  size: {x: 5.5, y: 3.3}
-  duration: 0.5
-  knockback: 12
+  size: {x: 6.45, y: 3.85}
+  duration: 0.62
+  knockback: 15

@@ -18,10 +18,10 @@ MonoBehaviour:
   enemySpeed: 0
   health: 14
   damage: 2
-  damageCooldown: 0.48
+  damageCooldown: 0.384
   maxHealth: 14
   maxDamage: 2
-  detectRange: 9
+  detectRange: 11.4
   loseRange: 12
   patrolRange: 0
   attackData: {fileID: 11400000, guid: 1052b58472e288c8138b7def48462a1c, type: 2}

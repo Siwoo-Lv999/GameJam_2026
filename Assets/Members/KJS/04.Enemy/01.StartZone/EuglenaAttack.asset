@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da70a31cb109ff61d656fb63dab02386, type: 3}
   m_Name: EuglenaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.DashAttackDataSo
-  attackRange: 5.5
+  attackRange: 6.4
   windup: 0.425
-  recovery: 0.256
+  recovery: 0.218
   canBeParried: 1
-  dashSpeed: 15.68
-  dashDistance: 7.7
+  dashSpeed: 18
+  dashDistance: 8.5

@@ -37,7 +37,10 @@ namespace Members.KJS._01.Scripts.Modules
             _enemy.Motion?.Fire(direction);
             for (int i = 0; i < _data.projectileCount; i++)
             {
-                Vector2 shot = Quaternion.Euler(0f, 0f, 360f / _data.projectileCount * i) * direction;
+                float angle = _data.fanAngle > 0 && _data.projectileCount > 1
+                    ? (i / (float)(_data.projectileCount - 1) - .5f) * _data.fanAngle
+                    : 360f / _data.projectileCount * i;
+                Vector2 shot = Quaternion.Euler(0f, 0f, angle) * direction;
                 EnemyProjectile projectile = Instantiate(_data.projectilePrefab, position, Quaternion.identity);
                 if (_data.projectileCount > 1) projectile.transform.right = shot;
                 if (_enemy.Info.name == "Volvox") projectile.EnableColony();

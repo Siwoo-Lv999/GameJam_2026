@@ -104,6 +104,17 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             Play(impact, direction);
         }
 
+        // Called once per swing, even when it defeats several enemies.
+        public void PlayKill(Vector2 direction, float power, bool isAmbush)
+        {
+            float speed = Mathf.Clamp01(power - 1f);
+            Impact impact = isAmbush ? ambush : hit;
+            impact.stopTime = Mathf.Max(impact.stopTime, .062f + .018f * speed);
+            impact.shakePower = Mathf.Max(impact.shakePower, .19f + .09f * speed);
+            impact.shakeTime = Mathf.Max(impact.shakeTime, .16f + .04f * speed);
+            Play(impact, direction);
+        }
+
         public void PlayAmbush(Vector2 direction) => Play(ambush, direction);
 
         private void HandleDamage()

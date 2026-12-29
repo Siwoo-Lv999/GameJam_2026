@@ -20,6 +20,7 @@ namespace Members.KJS._01.Scripts.Modules
         private bool _charging, _popped, _deformed;
         private Vector2 _direction;
         private float _power;
+        private bool _slashed;
 
         internal CellMotion Bind(Enemy enemy)
         {
@@ -52,7 +53,12 @@ namespace Members.KJS._01.Scripts.Modules
             return CellMotion.Create(enemy, _view, _move, _tint);
         }
 
-        private void Died(Enemy enemy) => _hitAt = Time.time;
+        private void Died(Enemy enemy)
+        {
+            _hitAt = Time.time;
+            _direction = Vector2.right;
+            _power = 1f;
+        }
 
         public void Impact(Vector2 point, Vector2 direction, float power)
         {
@@ -60,8 +66,9 @@ namespace Members.KJS._01.Scripts.Modules
             _hitAt = Time.time;
             _direction = direction;
             _power = power;
+            if (_enemy.IsDead) return;
             CombatParticles.Instance.Splash(point, direction, _tint, power > 1 ? 10 : 7);
-            if (!_enemy.IsDead) _move.Knockback(direction, .3f + (power - 1) * .2f);
+            _move.Knockback(direction, .3f + (power - 1) * .2f);
         }
 
         private void Restore()
@@ -89,28 +96,17 @@ namespace Members.KJS._01.Scripts.Modules
         {
             if (_popped || !_view) return;
             float age = Time.time - _hitAt;
-            if (_enemy.IsDead && _enemy.Motion?.AnimateSplit(age) == true) return;
-            if (_enemy.IsDead && age >= .1f)
+            if (_enemy.IsDead)
             {
-                _popped = true;
-                Vector2 center = _view.bounds.center;
-                foreach (var part in _enemy.GetComponentsInChildren<SpriteRenderer>())
-                    part.enabled = false;
-                CombatParticles.Instance.Splash(center, Vector2.zero, _tint, 19);
-                CombatParticles.Instance.Ripple(center, 2.3f);
+                PlayDeath(age);
                 return;
             }
 
-            if (age < .15f || _enemy.IsDead)
+            if (age < .15f)
             {
                 _deformed = true;
                 if (age < .07f && CombatParticles.Instance.Flash)
                     _view.sharedMaterial = CombatParticles.Instance.Flash;
-                if (_enemy.IsDead)
-                {
-                    _visual.localScale = _scale * Mathf.Lerp(1,1.25f,age / .1f);
-                    return;
-                }
                 float t = Mathf.Clamp01(age / .15f);
                 float squash = (.21f + .05f * (_power - 1)) * Mathf.Cos(6.28f*t) * (1-t);
                 if (Mathf.Abs(_direction.y) > .5f) squash = -squash;
@@ -126,6 +122,39 @@ namespace Members.KJS._01.Scripts.Modules
                 _deformed = true;
                 swarm.Animate(_visual);
             }
+        }
+
+        private void PlayDeath(float age)
+        {
+            var fx = CombatParticles.Instance;
+            Vector2 axis = _direction.sqrMagnitude > .001f ? _direction.normalized : Vector2.right;
+            float power = Mathf.Clamp(_power,1,2);
+            if (!_slashed)
+            {
+                _slashed = true;
+                fx.Finisher.Slash(_view,axis,_tint,power);
+            }
+
+            // Scaled time holds the flash throughout the shared hit stop.
+            if (age < .035f)
+            {
+                _deformed = true;
+                if (fx.Flash) _view.sharedMaterial = fx.Flash;
+                _visual.localScale = _scale * 1.06f;
+                return;
+            }
+
+            // Planarian keeps its own tear and two live offspring.
+            if (_enemy.Motion?.AnimateSplit(age) == true) return;
+            _popped = true;
+            Vector2 center = _view.bounds.center;
+            fx.Finisher.Cut(_view,axis,power);
+            fx.Finisher.Stain(center,axis,_tint);
+            foreach (var part in _enemy.GetComponentsInChildren<SpriteRenderer>())
+                part.enabled = false;
+            fx.Splash(center,axis*power,_tint,14);
+            fx.Pulse(center,_tint,2.65f+.55f*(power-1));
+            fx.Ripple(center,1.65f);
         }
 
         private void Anticipate()
@@ -165,6 +194,10 @@ namespace Members.KJS._01.Scripts.Modules
                             CombatParticles.Instance.Trace(center+ray*(_view.bounds.extents.x+.08f),ray*.42f,_tint,.105f);
                         }
                     }
+                    break;
+                case EnemyStompAttackModule stomp when stomp.IsVolley:
+                    shape += new Vector2(.13f,-.08f)*progress;
+                    _visual.position -= Vector3.right*(side*.12f*progress);
                     break;
                 case EnemyStompAttackModule:
                     float lift = Mathf.Sin(progress*2.2f);

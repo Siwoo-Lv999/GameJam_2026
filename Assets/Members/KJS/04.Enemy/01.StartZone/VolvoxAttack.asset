@@ -12,11 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d46e3df93612a125fb652a1183767e20, type: 3}
   m_Name: VolvoxAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.ProjectileAttackDataSo
-  attackRange: 7.7
+  attackRange: 8.6
   windup: 0.34
-  recovery: 0.128
+  recovery: 0.109
   canBeParried: 0
   projectilePrefab: {fileID: 148775930921192195, guid: 27a32b43d29d1c84eae71e65db029004, type: 3}
-  projectileSpeed: 4.4
+  projectileSpeed: 5.9
   projectileLifetime: 5
   keepDistance: 5
+  projectileCount: 3
+  fanAngle: 32

@@ -64,7 +64,8 @@ namespace Members.PSW._01.Code.MapSystem
         public bool IsStarted { get; private set; }
         public int BossesLeft { get; private set; }
 
-        private System.Random[] _randoms;
+        private readonly System.Random _enemyRandom = new();
+        private readonly List<Vector2> _occupied = new();
         private MapLayout _layout;
         private MapTerrain _terrain;
         private MapSaveData _save;
@@ -92,6 +93,7 @@ namespace Members.PSW._01.Code.MapSystem
 
             if (HasMap)
             {
+                SpawnSavedRooms();
                 // 다른 맵에서 한 진행은 이 맵에 맞지 않는다
                 if (!isLoaded || _save.version != Version || !_save.seeds.SequenceEqual(zones.Select(zone => zone.seed)))
                     _save = CreateSave();
@@ -167,7 +169,6 @@ namespace Members.PSW._01.Code.MapSystem
             map = new GameObject("GeneratedMap").transform;
             map.SetParent(transform, false);
 
-            _randoms = zones.Select(zone => new System.Random(zone.seed)).ToArray();
             _layout = MapLayout.Create(settings, zones);
             _terrain = new MapTerrain(_layout, zones);
 
@@ -242,8 +243,9 @@ namespace Members.PSW._01.Code.MapSystem
             switch (room.Type)
             {
                 case RoomType.Normal:
-                    foreach (Vector2Int cell in room.Cells.allPositionsWithin)
-                        SpawnEnemies(cell, _randoms[room.Zone], parent);
+                    if (Application.isPlaying)
+                        foreach (Vector2Int cell in room.Cells.allPositionsWithin)
+                            SpawnEnemies(cell, parent);
                     break;
                 case RoomType.Rest:
                     Spawn(restPrefab, MapTerrain.GetCellFloor(room.Cells.position), parent);
@@ -312,25 +314,87 @@ namespace Members.PSW._01.Code.MapSystem
             return Instantiate(prefab, position, Quaternion.identity, parent);
         }
 
-        private void SpawnEnemies(Vector2Int cell, System.Random random, Transform parent)
+        // Baked maps retain their terrain and room bounds, never a fixed enemy roster.
+        private void SpawnSavedRooms()
+        {
+            Physics2D.SyncTransforms();
+            foreach (MapArea area in areas)
+            {
+                if (area.type != RoomType.Normal) continue;
+
+                // GetInside insets each edge by less than half a cell.
+                Rect bounds = area.inside;
+                Vector2Int min = new(Mathf.RoundToInt(bounds.xMin / MapTerrain.CellWidth),
+                    Mathf.RoundToInt(bounds.yMin / MapTerrain.CellHeight));
+                Vector2Int max = new(Mathf.RoundToInt(bounds.xMax / MapTerrain.CellWidth),
+                    Mathf.RoundToInt(bounds.yMax / MapTerrain.CellHeight));
+                Transform parent = map.Find($"{RoomType.Normal} {min}") ?? map;
+                foreach (Vector2Int cell in new RectInt(min, max - min).allPositionsWithin)
+                    SpawnEnemies(cell, parent);
+            }
+        }
+
+        private bool TryEnemyFloor(Vector2Int cell, out Vector2 floor)
+        {
+            if (_terrain != null)
+                return _terrain.TryPickFloor(_enemyRandom, cell, 2, out floor);
+
+            // The terrain grid is not serialized. Query the actual ground of the saved scene.
+            Vector2 center = MapTerrain.GetCellFloor(cell);
+            int groundLayer = 1 << tilemap.gameObject.layer;
+            for (int i = 0; i < 40; i++)
+            {
+                int x = cell.x * MapTerrain.CellWidth + _enemyRandom.Next(5, MapTerrain.CellWidth - 5);
+                Vector2 from = new(x, center.y + 6f);
+                RaycastHit2D hit = Physics2D.Raycast(from, Vector2.down, 9.5f, groundLayer);
+                if (!hit || hit.fraction == 0 || hit.normal.y < .9f ||
+                    hit.collider.gameObject != tilemap.gameObject) continue;
+
+                // Require a clear body and support on both sides of the spawn point.
+                if (Physics2D.OverlapBox(hit.point + Vector2.up * 1.55f, new Vector2(3f, 3f), 0, groundLayer))
+                    continue;
+                if (!Supported(-1f) || !Supported(1f)) continue;
+                floor = hit.point;
+                return true;
+
+                bool Supported(float side)
+                {
+                    Vector2 origin = hit.point + new Vector2(side, .2f);
+                    var edge = Physics2D.Raycast(origin, Vector2.down, .4f, groundLayer);
+                    return edge.collider == hit.collider && edge.normal.y > .9f;
+                }
+            }
+            floor = default;
+            return false;
+        }
+
+        private void SpawnEnemies(Vector2Int cell, Transform parent)
         {
             if (enemyPrefabs.Length == 0) return;
 
-            int count = random.Next(settings.enemiesPerCell.x, settings.enemiesPerCell.y + 1);
+            int count = _enemyRandom.Next(settings.enemiesPerCell.x, settings.enemiesPerCell.y + 1);
+            _occupied.Clear();
             for (int i = 0; i < count; i++)
             {
-                GameObject prefab = enemyPrefabs[random.Next(enemyPrefabs.Length)];
-                if (!_terrain.TryPickFloor(random, cell, 2, out Vector2 floor)) continue;
-
-                GameObject enemy = Spawn(prefab, floor, parent);
-                // 발이 바닥에 닿게 올린다
-                if (enemy.TryGetComponent(out BoxCollider2D box))
+                for (int attempt = 0; attempt < 8; attempt++)
                 {
-                    float bottom = (box.offset.y - box.size.y * 0.5f) * enemy.transform.localScale.y;
-                    enemy.transform.position = floor + Vector2.up * (0.05f - bottom);
+                    if (!TryEnemyFloor(cell, out Vector2 floor)) break;
+                    if (_occupied.Exists(p => (p - floor).sqrMagnitude < 9f)) continue;
+                    GameObject prefab = enemyPrefabs[_enemyRandom.Next(enemyPrefabs.Length)];
+                    if (!prefab) continue;
+                    Vector2 position = floor;
+                    if (prefab.TryGetComponent(out BoxCollider2D box))
+                    {
+                        float bottom = (box.offset.y - box.size.y * .5f) * prefab.transform.localScale.y;
+                        position.y += .05f - bottom;
+                    }
+                    Spawn(prefab, position, parent);
+                    _occupied.Add(floor);
+                    break;
                 }
             }
         }
+
 
         private void OnDrawGizmos()
         {

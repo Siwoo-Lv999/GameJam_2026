@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ea88873ae16f23d1d0dc84326cd0005, type: 3}
   m_Name: VorticellaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.StretchAttackDataSo
-  attackRange: 5.5
+  attackRange: 6.1
   windup: 0.595
-  recovery: 0.256
+  recovery: 0.218
   canBeParried: 1
-  reach: 6.6
-  extendSpeed: 31.36
-  retractSpeed: 11.2
-  neckWidth: 0.66
+  reach: 7.6
+  extendSpeed: 36
+  retractSpeed: 13.5
+  neckWidth: 0.8
   useLocalUp: 1

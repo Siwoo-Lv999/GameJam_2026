@@ -18,7 +18,7 @@ MonoBehaviour:
   enemySpeed: 6.5
   health: 14
   damage: 1
-  damageCooldown: 1.2
+  damageCooldown: 0.96
   maxHealth: 14
   maxDamage: 1
   detectRange: 9

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af9e86bc84223ff22b84e798ae891911, type: 3}
   m_Name: AmebaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.LeapAttackDataSo
-  attackRange: 4.95
+  attackRange: 5.6
   windup: 0.383
-  recovery: 0.192
+  recovery: 0.163
   canBeParried: 1
-  leapSpeed: 4.4
-  jumpSpeed: 3.5
+  leapSpeed: 6.5
+  jumpSpeed: 4.35

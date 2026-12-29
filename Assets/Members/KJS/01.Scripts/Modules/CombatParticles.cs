@@ -25,7 +25,10 @@ namespace Members.KJS._01.Scripts.Modules
 
         private readonly Drop[] _pool = new Drop[144];
         private int _next;
+        private CellFinisher _finisher;
+        internal CellFinisher Finisher => _finisher ??= new CellFinisher(transform, _dot);
         private Sprite _dot, _ring;
+        internal Sprite DotSprite => _dot;
         public Sprite RingSprite => _ring;
 
         public void MintTrail(Vector2 point) =>
@@ -112,6 +115,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void Update()
         {
+            _finisher?.Tick();
             for (int i = 0; i < _pool.Length; i++)
             {
                 ref Drop d = ref _pool[i];
@@ -138,6 +142,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void OnDestroy()
         {
+            _finisher?.Dispose();
             Destroy(_dot);
             Destroy(_ring);
             Destroy(_texture);
