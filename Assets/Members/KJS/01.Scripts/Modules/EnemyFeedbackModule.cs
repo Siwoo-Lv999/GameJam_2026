@@ -58,6 +58,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         private void Died(Enemy enemy)
         {
+            EnemySfx.Play(EnemySfx.Cue.Death, enemy.transform.position);
             _hitAt = Time.time;
             _direction = Vector2.right;
             _power = 1f;
@@ -68,7 +69,7 @@ namespace Members.KJS._01.Scripts.Modules
             if (!_view) return;
             Restore();
             _hitAt = -10;
-            _popped = _charging = false;
+            _popped = _charging = _slashed = false;
             foreach (SpriteRenderer part in _parts) part.enabled = true;
             _enemy.Motion?.Respawn();
         }
@@ -80,6 +81,7 @@ namespace Members.KJS._01.Scripts.Modules
             _direction = direction;
             _power = power;
             if (_enemy.IsDead) return;
+            EnemySfx.Play(power > 1f ? EnemySfx.Cue.HeavyHit : EnemySfx.Cue.LightHit, point);
             CombatParticles.Instance.Splash(point, direction, _tint, power > 1 ? 10 : 7);
             _move.Knockback(direction, .3f + (power - 1) * .2f);
         }

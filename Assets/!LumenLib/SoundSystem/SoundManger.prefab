@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6649402198222911160}
   - component: {fileID: 6301046882961635482}
+  - component: {fileID: 7845465119781023461}
   m_Layer: 0
   m_Name: SoundManger
   m_TagString: Untagged
@@ -48,3 +49,26 @@ MonoBehaviour:
   bgmGroup: {fileID: 1772918336751555708, guid: b7c0e17640d060a48a5b15f9c9916904, type: 2}
   sfxGroup: {fileID: 1396976027769435166, guid: b7c0e17640d060a48a5b15f9c9916904, type: 2}
   uiGroup: {fileID: -8963893305722328763, guid: b7c0e17640d060a48a5b15f9c9916904, type: 2}
+--- !u!114 &7845465119781023461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8472231222146243095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25a26eb10a914ac68cc60b050abe86a2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.EnemySfx
+  lightHits:
+  - {fileID: 11400000, guid: c88cb01887904588b428fad0b495d923, type: 2}
+  - {fileID: 11400000, guid: 1ba7c1775ae8444ba13b5a272d56fbb3, type: 2}
+  - {fileID: 11400000, guid: 4d0326bd1f724aebb012248e007db4a0, type: 2}
+  heavyHit: {fileID: 11400000, guid: 94bb5e6881bc4ed4a8060f184ad62069, type: 2}
+  death: {fileID: 11400000, guid: 8e3c4708083e4f819f66bf51ad6b2f52, type: 2}
+  dash: {fileID: 11400000, guid: a972f1077c1748b0a596953c98944755, type: 2}
+  landing: {fileID: 11400000, guid: 7f50e6c140da45bd8103bc7a69c9c945, type: 2}
+  shot: {fileID: 11400000, guid: fd49b46751e840608820309e1af00199, type: 2}
+  pop: {fileID: 11400000, guid: 0e76c741b94a4b9aba692b7a8b806a45, type: 2}
+  parry: {fileID: 11400000, guid: 14b36012b025478395a2ed6b85a821f4, type: 2}

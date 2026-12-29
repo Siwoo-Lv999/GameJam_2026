@@ -60,6 +60,7 @@ namespace Members.KJS._01.Scripts.Modules
             bool isOnPlayer = _movement.IsFalling && _detection.TryGetTouchingTarget(out _);
             if (_movement.HasLanded || isOnPlayer)
             {
+                EnemySfx.Play(EnemySfx.Cue.Landing, _enemy.transform.position);
                 TryHit();
                 Finish();
                 mark.enabled = false;

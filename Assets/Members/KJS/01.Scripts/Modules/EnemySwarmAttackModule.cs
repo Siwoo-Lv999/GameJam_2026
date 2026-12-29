@@ -87,6 +87,7 @@ namespace Members.KJS._01.Scripts.Modules
             CombatParticles.Instance.Pulse(Origin,_data.tint,1.85f);
             if (Drill)
             {
+                EnemySfx.Play(EnemySfx.Cue.Dash, Origin);
                 _dashing = true;
                 _next = Time.time+_data.dashDuration;
                 _movement.SetVelocity(_aim*_data.speed);

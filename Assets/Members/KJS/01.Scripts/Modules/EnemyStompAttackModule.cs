@@ -130,6 +130,7 @@ namespace Members.KJS._01.Scripts.Modules
             _rightReach = GroundPath.GetReach(_foot, 1f, _data.waveReach, _data.waveSize.y, _movement.SolidFilter);
             _moved = 0f;
             _nextDust = 0;
+            EnemySfx.Play(EnemySfx.Cue.Landing, _foot);
             _enemy.Motion?.Strike(_foot);
             CombatParticles.Instance.Pulse(_foot,Dust,2.6f);
             Tick();

@@ -37,6 +37,7 @@ namespace Members.KJS._01.Scripts.Modules
             // 플레이어를 벽에 밀어붙여 거리를 다 못 가도 끝나게 한다.
             _endTime = Time.time + _data.dashDistance / _data.dashSpeed + 0.1f;
             _movement.SetVelocity(_direction * _data.dashSpeed);
+            EnemySfx.Play(EnemySfx.Cue.Dash, _startPosition);
             _enemy.Motion?.Dash(_direction);
         }
 

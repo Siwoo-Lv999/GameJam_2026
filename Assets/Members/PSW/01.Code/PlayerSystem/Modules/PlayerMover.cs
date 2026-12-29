@@ -65,6 +65,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private bool _wasInAir;
         private float _airVelocityX;
         private float _reverseEnd;
+        private float _airMoveLockEnd;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -84,6 +85,9 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         /// <summary>지금부터 duration초 동안 좌우 입력이 반대로 들어간다. 0을 넣으면 바로 풀린다.</summary>
         public void ReverseMove(float duration) => _reverseEnd = Time.time + duration;
+
+        /// <summary>지금부터 duration초 동안 공중에서 좌우 속도를 그대로 둔다. 착지하면 바로 움직일 수 있다.</summary>
+        public void LockAirMove(float duration) => _airMoveLockEnd = Time.time + duration;
 
         public void SetXMove(float dir) => MoveDirX = Mathf.Abs(dir) < 0.01f ? 0f : Mathf.Sign(dir);
 
@@ -119,12 +123,13 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             if (isGround)
             {
                 _coyoteEnd = Time.time + coyoteTime;
+                _airMoveLockEnd = 0f;
                 ResetAirJump();
 
                 velocity = GetGroundVelocity(velocity);
                 SnapToGround();
             }
-            else
+            else if (Time.time >= _airMoveLockEnd)
             {
                 velocity.x = GetMoveVelocity(velocity.x);
             }

@@ -37,6 +37,12 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private float recoilSpeed = 5f;
         [Tooltip("아래로 벴을 때 튀어 오르는 속도 (점프 속도 배율)")]
         [SerializeField] private float pogoJumpMultiplier = 0.8f;
+        [Tooltip("착지하지 않고 이어서 튀어 오를 때마다 순서대로 곱하는 배율. 다 쓴 뒤에 또 아래로 베면 옆으로 밀려난다. 착지하면 처음부터 다시 센다")]
+        [SerializeField] private float[] pogoFalloff = { 1f, 0.6f, 0.3f };
+        [Tooltip("다 튀어 오른 뒤 적에게서 밀려나는 속도 (옆, 위)")]
+        [SerializeField] private Vector2 pogoKnockback = new(9f, 5f);
+        [Tooltip("밀려나는 동안 좌우로 움직일 수 없는 시간")]
+        [SerializeField] private float pogoKnockbackTime = 0.35f;
         [Tooltip("갈고리로 맞힌 적을 벴을 때 떠오르는 속도")]
         [SerializeField] private float hoverHitUpSpeed = 6f;
         [Tooltip("체액이 튀는 레이어. AttackModule이 때리는 레이어와 같게 둔다")]
@@ -83,6 +89,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private float _cooldownEnd;
         private float _bufferEnd;
         private bool _hasHit;
+        private int _pogoCount;
+        private float _hitCenterX;
         private bool _isReversed = true;
         private float _effectAge;
         private readonly List<Vector2> _hitPoints = new();
@@ -164,6 +172,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
         private void FixedUpdate()
         {
+            if (_ground.IsGround) _pogoCount = 0;
+
             bool isPressed = Time.time < _bufferEnd;
             if (isPressed && Time.time >= _cooldownEnd && !_hook.IsPiercing)
                 StartSlash();
@@ -266,15 +276,23 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             Vector2 velocity = _player.Rb.linearVelocity;
 
-            if (_direction.y < DownHitThreshold)
+            if (_direction.y < DownHitThreshold && _pogoCount < pogoFalloff.Length)
             {
-                velocity.y = _mover.JumpPower * pogoJumpMultiplier;
+                velocity.y = _mover.JumpPower * pogoJumpMultiplier * pogoFalloff[_pogoCount++];
                 _mover.ResetAirJump();
                 _dash.ResetDash();
             }
             else if (wasHovering)
             {
                 velocity.y = hoverHitUpSpeed;
+            }
+            else if (!_hook.IsControlling && _direction.y < DownHitThreshold)
+            {
+                // 적 머리 위에 서서 계속 베지 못하게 가까운 옆으로 떨어뜨린다
+                float side = _player.Rb.position.x - _hitCenterX;
+                if (Mathf.Abs(side) < 0.05f) side = -_flip.FacingDir;
+                velocity = new Vector2(Mathf.Sign(side) * pogoKnockback.x, pogoKnockback.y);
+                _mover.LockAirMove(pogoKnockbackTime);
             }
             else if (!_hook.IsControlling && Mathf.Abs(_direction.x) > 0.5f)
             {
@@ -290,8 +308,10 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             using var _ = OverlapQuery.Circle(center, _slashReach, whatIsEnemy, out List<Collider2D> hits);
             foreach (Collider2D hit in hits)
             {
-                if (hit.TryGetComponent(out HealthModule health) && !health.IsDead)
-                    _hitPoints.Add(hit.ClosestPoint(_player.Rb.position));
+                if (!hit.TryGetComponent(out HealthModule health) || health.IsDead) continue;
+
+                _hitPoints.Add(hit.ClosestPoint(_player.Rb.position));
+                _hitCenterX = hit.bounds.center.x;
             }
         }
 

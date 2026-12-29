@@ -39,6 +39,7 @@ namespace Members.KJS._01.Scripts
 
         internal void Launch(HealthModule target, StompAttackDataSo data, int damage)
         {
+            EnemySfx.Play(EnemySfx.Cue.Shot, transform.position);
             _target = target;
             _data = data;
             _damage = damage;
