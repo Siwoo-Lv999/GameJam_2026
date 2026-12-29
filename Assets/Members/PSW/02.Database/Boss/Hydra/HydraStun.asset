@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a56c612f4630b4c9db355ddd3b196a, type: 3}
+  m_Name: HydraStun
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Hydra.HydraStunStateSO
+  stateName: Stun
+  className: Members.PSW._01.Code.BossSystem.Hydra.States.HydraStunState, Assembly-CSharp
+  assetIndex: 29
+  animHash: {fileID: 0}
+  stunTime: 2
+  burstRadius: 1.4

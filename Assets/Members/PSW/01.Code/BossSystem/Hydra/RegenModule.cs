@@ -19,6 +19,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private HealthModule _health;
         private MushroomModule _mushroom;
         private HydraBodyModule _body;
+        private StaggerModule _stagger;
 
         // 체력이 정수라서 1이 모일 때까지 쌓아 둔다
         private float _stored;
@@ -35,6 +36,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _health = owner.GetComponent<HealthModule>();
             _mushroom = owner.GetModule<MushroomModule>();
             _body = owner.GetModule<HydraBodyModule>();
+            _stagger = owner.GetModule<StaggerModule>();
         }
 
         private void Update()
@@ -47,6 +49,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
             bool canRegen = _mushroom.HasMushroom;
             _body.SetTint(canRegen ? regenTint : weakTint);
+            // 재생하는 동안에는 때린 만큼 다시 차서 무너뜨려도 소용이 없다
+            _stagger.IsBlocked = canRegen;
 
             bool isHealing = canRegen && _health.Health < _health.MaxHealth;
             if (isHealing) _soundEndTime = Time.time + SoundTail;

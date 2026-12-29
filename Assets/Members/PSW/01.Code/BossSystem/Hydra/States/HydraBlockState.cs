@@ -3,13 +3,17 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Hydra.States
 {
-    /// <summary>Pin the sides, then erupt at successive locked player positions.</summary>
+    /// <summary>
+    /// Pin the sides, then erupt at successive locked player positions.
+    /// 촉수가 땅에 박혀 있는 동안 입을 갈고리로 뚫으면 무너진다.
+    /// </summary>
     public class HydraBlockState : HydraState
     {
         private readonly HydraBlockStateSO _data;
 
         private int _remaining;
         private float _next;
+        private float _plantTime;
 
         public HydraBlockState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
@@ -21,6 +25,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
         {
             _remaining = _data.attackCount;
             _next = Time.time + _data.attackDelay;
+            _plantTime = Time.time + _data.block.aimTime + _data.block.lockTime;
             if (_boss.Target) _body.Arena.Enclose(_boss.Target.position.x, _data);
         }
 
@@ -31,6 +36,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
                 _boss.ChangeState(BossStateType.Idle);
                 return;
             }
+
+            SetExposed(Time.time >= _plantTime && Time.time < _plantTime + _data.block.holdTime);
             if (_remaining > 0)
             {
                 if (Time.time < _next) return;

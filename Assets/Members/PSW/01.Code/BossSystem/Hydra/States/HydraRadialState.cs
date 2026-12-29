@@ -11,7 +11,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
         private int _remaining;
         private float _angle;
         private float _endTime;
-        private bool _cut, _tide;
+        private bool _cut, _tide, _isTideOn;
 
         public HydraRadialState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
@@ -23,7 +23,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
         {
             _remaining = _data.volleyCount;
             _angle = Random.Range(0f, 360f);
-            _cut = _tide = false;
+            _cut = _tide = _isTideOn = false;
             _endTime = Time.time;
         }
 
@@ -36,6 +36,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
             }
 
             var arena = _body.Arena;
+            // 모든 촉수가 바닥을 쓰느라 입이 비어 있다
+            SetExposed(_isTideOn && arena.Busy);
             if (arena.Busy)
             {
                 _endTime = Time.time + _data.recoverTime;
@@ -51,6 +53,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
             else if (_tide)
             {
                 _tide = false;
+                _isTideOn = true;
                 arena.Tide(_boss.Target, _data.tideWarning, _data.stab.damage);
             }
             else if (Time.time >= _endTime) _boss.ChangeState(BossStateType.Idle);

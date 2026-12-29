@@ -225,6 +225,13 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             _phase = Phase.Limp;
         }
 
+        /// <summary>늘어졌던 촉수에 다시 힘이 들어간다.</summary>
+        public void WakeUp()
+        {
+            if (_phase == Phase.Limp)
+                _phase = Phase.Retract;
+        }
+
         public void SetTint(Color tint) => _tint = tint;
 
         public void SetWidthScale(float scale) => _widthScale = scale;

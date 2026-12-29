@@ -32,6 +32,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private readonly List<GlowMushroom> _mushrooms = new();
         private HydraBodyModule _body;
         private HealthModule _health;
+        private StaggerModule _stagger;
         private float _nextGrowTime;
 
         public override void Initialize(ModuleOwner owner)
@@ -40,6 +41,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
             _body = owner.GetModule<HydraBodyModule>();
             _health = owner.GetComponent<HealthModule>();
+            _stagger = owner.GetModule<StaggerModule>();
             _health.OnDead += WitherAll;
         }
 
@@ -53,7 +55,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         private void Update()
         {
-            if (!_health.IsDead && !HasMushroom && Time.time >= _nextGrowTime)
+            // 무너져 있는 동안 버섯이 자라 때릴 기회를 뺏지 않게 그만큼 미룬다
+            if (_stagger.IsStaggered) _nextGrowTime += Time.deltaTime;
+
+            if (!_health.IsDead && !HasMushroom && !_stagger.IsStaggered && Time.time >= _nextGrowTime)
                 Grow();
         }
 

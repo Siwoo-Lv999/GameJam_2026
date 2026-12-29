@@ -33,6 +33,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         [Tooltip("플레이어 쪽으로 기우는 거리")]
         [SerializeField] private float lean = 1.2f;
         [SerializeField] private float leanSpeed = 2f;
+        [Tooltip("무너질 때 주저앉는 빠르기")]
+        [SerializeField] private float stunLeanSpeed = 6f;
         [SerializeField] private float swayAmount = 0.35f;
         [SerializeField] private float swaySpeed = 1.2f;
 
@@ -73,6 +75,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private Color _color;
         private float _lineWidth;
         private bool _isLimp;
+        private bool _isStunned;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -178,14 +181,25 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 tentacle.GoLimp();
         }
 
+        /// <summary>무너져서 잠깐 주저앉거나, 다시 일어난다.</summary>
+        public void SetStunned(bool isStunned)
+        {
+            _isStunned = isStunned;
+            foreach (HydraTentacle tentacle in tentacles)
+            {
+                if (isStunned) tentacle.GoLimp();
+                else tentacle.WakeUp();
+            }
+        }
+
         private void Update()
         {
             Arena?.Tick();
             float side = _boss.Target == null ? 0f : Mathf.Clamp((_boss.Target.position.x - FootPosition.x) / 6f, -1f, 1f);
-            Vector2 offset = _isLimp
+            Vector2 offset = _isLimp || _isStunned
                 ? new Vector2(side * lean * 2f, height * 0.45f)
                 : new Vector2(side * lean + Mathf.Sin(Time.time * swaySpeed) * swayAmount, height);
-            _offset = Vector2.Lerp(_offset, offset, 1f - Mathf.Exp(-leanSpeed * Time.deltaTime));
+            _offset = Vector2.Lerp(_offset, offset, 1f - Mathf.Exp(-(_isStunned ? stunLeanSpeed : leanSpeed) * Time.deltaTime));
 
             _chain.Wave(Time.deltaTime * 0.5f, Time.time * swaySpeed);
             _chain.Solve(FootPosition, FootPosition + _offset, length);
