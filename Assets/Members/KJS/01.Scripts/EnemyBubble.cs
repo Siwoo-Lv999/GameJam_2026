@@ -58,6 +58,7 @@ namespace Members.KJS._01.Scripts
 
         public void Release(Vector2 velocity, float liftSpeed, float lifetime)
         {
+            EnemySfx.Play(EnemySfx.Cue.Shot, transform.position);
             _liftSpeed = liftSpeed;
             _born = Time.time;
             _expire = _born + lifetime;

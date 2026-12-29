@@ -39,6 +39,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         public override void Tick()
         {
+            if (_movement.HasLanded) EnemySfx.Play(EnemySfx.Cue.Landing, _enemy.transform.position);
             if (TryHit() || _movement.HasLanded || Time.time >= _endTime)
                 Finish();
             // 벽을 계속 밀면 마찰 때문에 벽에 붙어 안 떨어진다.

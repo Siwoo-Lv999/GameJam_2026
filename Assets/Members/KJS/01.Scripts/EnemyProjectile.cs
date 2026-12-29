@@ -68,6 +68,7 @@ namespace Members.KJS._01.Scripts
 
         public void Launch(Vector2 velocity, int damage, float lifetime)
         {
+            EnemySfx.Play(EnemySfx.Cue.Shot, transform.position);
             _damage = damage;
             _expire = Time.time + lifetime;
             _body.linearVelocity = velocity;

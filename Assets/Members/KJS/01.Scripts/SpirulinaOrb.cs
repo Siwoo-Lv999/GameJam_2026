@@ -21,6 +21,7 @@ namespace Members.KJS._01.Scripts
 
         public void Launch(Vector2 velocity, int damage, float life, HashSet<HealthModule> wave, float rotation)
         {
+            EnemySfx.Play(EnemySfx.Cue.Shot, transform.position);
             GetComponent<Rigidbody2D>().linearVelocity = velocity;
             _damage = damage;
             _wave = wave;

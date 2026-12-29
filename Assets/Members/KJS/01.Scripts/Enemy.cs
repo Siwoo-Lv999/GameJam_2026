@@ -85,6 +85,7 @@ namespace Members.KJS._01.Scripts
             if (attack == null || !attack.CanBeParried) return false;
 
             ChangeState(EnemyStateType.Stun);
+            EnemySfx.Play(EnemySfx.Cue.Parry, transform.position);
             return true;
         }
     }
