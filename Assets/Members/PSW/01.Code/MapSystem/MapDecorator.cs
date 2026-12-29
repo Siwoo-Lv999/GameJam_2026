@@ -42,6 +42,7 @@ namespace Members.PSW._01.Code.MapSystem
                 if (group.sprites.Length > 0)
                     Place(group, terrain, layout, ground, parent);
 
+            PlaceSurface(terrain, ground, map);
             PlaceGlows(terrain, layout, ground, map);
             CreateShade(terrain, ground, map);
             CreateVines(terrain, ground, player, map);
@@ -73,6 +74,48 @@ namespace Members.PSW._01.Code.MapSystem
                     nextX = x + group.spacing;
                 }
             }
+        }
+
+        /// <summary>지상 땅 위에 장식을 놓는다. 시작 구멍과 휴식 지점은 비운다.</summary>
+        private void PlaceSurface(MapTerrain terrain, TilemapRenderer ground, Transform map)
+        {
+            Transform parent = new GameObject("SurfaceDecorations").transform;
+            parent.SetParent(map, false);
+
+            // 지하 장식의 자리가 달라지지 않게 난수를 따로 쓴다
+            _random = new System.Random(_zones[0].seed / 2 + 7);
+            HashSet<int> used = new();
+            foreach (DecorationGroup group in settings.surfaceGroups)
+            {
+                if (group.sprites.Length == 0) continue;
+                for (int x = terrain.SkyArea.xMin; x < terrain.SkyArea.xMax; x++)
+                {
+                    int y = Mathf.RoundToInt(terrain.GetSurfaceHeight(x) - MapTerrain.SurfaceOffset);
+                    if (!CanPlace(group, terrain, x, y) || IsSurfaceKept(terrain, x, group.halfWidth)) continue;
+                    if (!group.inFront && IsUsed(x, group.halfWidth)) continue;
+                    if (_random.NextDouble() >= group.chance) continue;
+
+                    Create(group, x, y, ground, parent);
+                    for (int near = x - group.halfWidth; !group.inFront && near <= x + group.halfWidth; near++)
+                        used.Add(near);
+                    x += group.spacing - 1;
+                }
+            }
+
+            bool IsUsed(int x, int halfWidth)
+            {
+                for (int near = x - halfWidth; near <= x + halfWidth; near++)
+                    if (used.Contains(near)) return true;
+                return false;
+            }
+        }
+
+        private static bool IsSurfaceKept(MapTerrain terrain, int x, int halfWidth)
+        {
+            float rest = terrain.SurfaceRest.x;
+            bool isNearHole = x + halfWidth >= terrain.StartHole.xMin - 1 && x - halfWidth <= terrain.StartHole.xMax + 1;
+            bool isNearRest = x + halfWidth >= rest - 2f && x - halfWidth <= rest + 3f;
+            return isNearHole || isNearRest;
         }
 
         /// <summary>스스로 빛나는 장식과 조명을 서로 떨어뜨려 놓는다.</summary>

@@ -5787,6 +5787,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 857e1ae9dc9ce874ca7388ea43c46e95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.PlayerSystem.Modules.PlayerFeedback
+  hit:
+    stopTime: 0
+    shakePower: 0.07
+    shakeTime: 0.1
   latch:
     stopTime: 0.06
     shakePower: 0.1
@@ -5899,7 +5903,14 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   slashEffect: {fileID: 3248610946277880855}
-  sweepAngle: 35
+  slashFrames:
+  - {fileID: 5367997272747704008, guid: 7dd57ff7e52c6b24ea0531e06289017f, type: 3}
+  - {fileID: -2436340307231416073, guid: 7dd57ff7e52c6b24ea0531e06289017f, type: 3}
+  - {fileID: -5359155607973902908, guid: 7dd57ff7e52c6b24ea0531e06289017f, type: 3}
+  - {fileID: 7956703403451741366, guid: 7dd57ff7e52c6b24ea0531e06289017f, type: 3}
+  - {fileID: 1286175501041649981, guid: 7dd57ff7e52c6b24ea0531e06289017f, type: 3}
+  - {fileID: 1545853052786943115, guid: 7dd57ff7e52c6b24ea0531e06289017f, type: 3}
+  effectTime: 0.22
   attackHash: {fileID: 11400000, guid: b286d9a63483db0429a27147cf10475b, type: 2}
 --- !u!1 &7550441523110152997
 GameObject:
@@ -6144,7 +6155,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6167,7 +6178,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 12
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 2ba51351536978341b1f3cf2bceb173e, type: 3}
+  m_Sprite: {fileID: -5359155607973902908, guid: 7dd57ff7e52c6b24ea0531e06289017f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

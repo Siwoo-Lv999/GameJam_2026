@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84b26ddddec67604bac7cac006737d39, type: 3}
+  m_Name: HydraBlock
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Hydra.HydraBlockStateSO
+  stateName: Block
+  className: Members.PSW._01.Code.BossSystem.Hydra.States.HydraBlockState, Assembly-CSharp
+  assetIndex: 15
+  animHash: {fileID: 0}
+  gap: 3.5
+  block:
+    aimTime: 0.6
+    lockTime: 0.25
+    strikeSpeed: 60
+    holdTime: 3
+    overshoot: 4
+    damage: 1
+  attackDelay: 1.1
+  attackCount: 3
+  attackInterval: 0.7
+  attack:
+    aimTime: 0.5
+    lockTime: 0.2
+    strikeSpeed: 60
+    holdTime: 0.25
+    overshoot: 2
+    damage: 1
+  recoverTime: 0.5

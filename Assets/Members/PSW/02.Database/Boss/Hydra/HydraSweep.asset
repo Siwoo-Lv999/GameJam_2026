@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5d046a71c676c84faab18a609a1cd21, type: 3}
+  m_Name: HydraSweep
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Hydra.HydraSweepStateSO
+  stateName: Sweep
+  className: Members.PSW._01.Code.BossSystem.Hydra.States.HydraSweepState, Assembly-CSharp
+  assetIndex: 14
+  animHash: {fileID: 0}
+  sweep:
+    readyTime: 0.7
+    sweepTime: 0.75
+    range: 10
+    lift: 5
+    groundGap: 0.4
+    hitFrom: 0.6
+    damage: 1
+  recoverTime: 0.6

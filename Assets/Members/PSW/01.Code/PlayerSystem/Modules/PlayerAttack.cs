@@ -36,15 +36,21 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         [SerializeField] private LayerMask whatIsEnemy;
 
         [Header("Visual")]
-        [Tooltip("오른쪽(+X)을 향해 그려진 스프라이트")]
         [SerializeField] private SpriteRenderer slashEffect;
-        [SerializeField] private float sweepAngle = 35f;
+        [Tooltip("오른쪽(+X)을 위에서 아래로 베는 그림을 순서대로 넣는다")]
+        [SerializeField] private Sprite[] slashFrames;
+        [Tooltip("베기 그림이 다 사라질 때까지의 시간. 판정과는 상관없다")]
+        [SerializeField] private float effectTime = 0.22f;
         [Tooltip("베기 시작할 때 켜는 애니메이터 트리거")]
         [SerializeField] private AnimationHashSO attackHash;
 
         // 세로로 조금 더 기울어야 위아래 베기가 나간다
         private const float VerticalAimRatio = 1.15f;
         private const float DownHitThreshold = -0.6f;
+        // 처음엔 빠르게, 흩어질 때는 느리게 넘어간다
+        private const float FrameEase = 0.7f;
+        // 이때 베기 그림이 가장 크다
+        private const float PeakProgress = 0.25f;
 
         public bool IsSlashing { get; private set; }
 
@@ -64,7 +70,8 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         private float _cooldownEnd;
         private float _bufferEnd;
         private bool _hasHit;
-        private float _sweepSign = 1f;
+        private bool _isReversed = true;
+        private float _effectAge;
         private readonly List<Vector2> _hitPoints = new();
         private float _dashUntil = -1f, _hookUntil = -1f;
         private float _power;
@@ -84,6 +91,9 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
                 CombatParticles.Instance.Splash(point, _direction, Color.cyan, 8);
 
             if (_power > 1f) CombatParticles.Instance.Ripple(point, 1.25f * _power);
+
+            // 처치하면 바로 다음 적에게 갈고리를 쏠 수 있다
+            if (target.IsDead) _hook.ResetCooldown();
         }
 
         public override void Initialize(ModuleOwner owner)
@@ -123,8 +133,13 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
         /// <summary>피격처럼 밖에서 베기를 끊어야 할 때 쓴다.</summary>
         public void Cancel()
         {
-            IsSlashing = false;
+            EndSlash();
             slashEffect.enabled = false;
+        }
+
+        private void EndSlash()
+        {
+            IsSlashing = false;
             _flip.Unlock();
         }
 
@@ -141,7 +156,7 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
 
             _slashTimer += Time.fixedDeltaTime;
             if (_slashTimer >= slashTime)
-                Cancel();
+                EndSlash();
         }
 
         private void StartSlash()
@@ -167,13 +182,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _direction = GetDirection();
             _slashTimer = 0f;
             _hasHit = false;
-            _sweepSign = -_sweepSign;
             IsSlashing = true;
 
             _flip.LockFacing(_direction.x);
             _animator.SetTrigger(attackHash);
-            slashEffect.enabled = true;
-            UpdateEffect();
+            StartEffect();
         }
 
         private Vector2 GetDirection()
@@ -254,27 +267,47 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             foreach (Vector2 point in _hitPoints)
                 _feedback.PlaySplash(point, _direction, isAmbush);
 
-            if (isAmbush) _feedback.PlayAmbush(_direction);
-            else _feedback.PlayHit(_direction, _power);
+            if (!isAmbush)
+            {
+                _feedback.PlayHit(_direction, _power);
+                return;
+            }
+
+            // 게임이 멈춘 동안 가장 큰 그림이 보이게 한다
+            _effectAge = Mathf.Max(_effectAge, effectTime * PeakProgress);
+            UpdateEffect();
+            _feedback.PlayAmbush(_direction);
+        }
+
+        private void StartEffect()
+        {
+            // 벨 때마다 위아래를 번갈아 바꾼다. 왼쪽은 그림이 반 바퀴 돌아 있어서 반대로 뒤집는다
+            _isReversed = !_isReversed;
+            slashEffect.flipY = _isReversed != _direction.x < 0f;
+
+            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
+            slashEffect.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+            _effectAge = 0f;
+            slashEffect.enabled = true;
+            UpdateEffect();
         }
 
         private void LateUpdate()
         {
-            if (IsSlashing) UpdateEffect();
+            if (!slashEffect.enabled) return;
+
+            _effectAge += Time.deltaTime;
+            UpdateEffect();
         }
 
         private void UpdateEffect()
         {
-            float progress = Mathf.Clamp01(_slashTimer / slashTime);
-            float sweep = Mathf.Lerp(-sweepAngle, sweepAngle * 0.3f, 1f - (1f - progress) * (1f - progress));
-            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
+            float progress = _effectAge / effectTime;
+            int frame = (int)(Mathf.Pow(progress, FrameEase) * slashFrames.Length);
 
-            slashEffect.transform.rotation = Quaternion.Euler(0f, 0f, angle + sweep * _sweepSign);
-            slashEffect.flipY = _sweepSign < 0f;
-
-            Color color = slashEffect.color;
-            color.a = 1f - progress * progress;
-            slashEffect.color = color;
+            if (frame < slashFrames.Length) slashEffect.sprite = slashFrames[frame];
+            else slashEffect.enabled = false;
         }
 
         private void OnDrawGizmosSelected()

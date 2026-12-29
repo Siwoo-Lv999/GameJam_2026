@@ -31,6 +31,8 @@ namespace Members.PSW._01.Code.MapSystem
     public class MapDecorationSO : ScriptableObject
     {
         public DecorationGroup[] groups;
+        [Tooltip("지상의 나무, 풀, 돌. 앞에 있는 묶음이 먼저 자리를 잡고, 땅 뒤에 그리는 묶음끼리는 겹치지 않는다")]
+        public DecorationGroup[] surfaceGroups;
 
         [Header("Glow")]
         [Tooltip("스스로 빛나는 장식. spacing은 위아래까지 따진 거리다. 색은 구역에서 정한다")]

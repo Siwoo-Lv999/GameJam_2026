@@ -5,6 +5,15 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.MapSystem
 {
+    /// <summary>해낸 봉인 목표 하나</summary>
+    [Serializable]
+    public struct SealProgress
+    {
+        public int zone;
+        /// <summary>그 구역에서 몇 번째 목표인지</summary>
+        public int index;
+    }
+
     /// <summary>파일에 저장되는 맵 데이터</summary>
     [Serializable]
     public class MapSaveData
@@ -17,6 +26,7 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>잡은 보스방 번호 (최종 보스 제외)</summary>
         public List<int> clearedBosses = new();
         public bool isFinalBossCleared;
+        public List<SealProgress> brokenSeals = new();
         /// <summary>마지막으로 쉰 휴식 지점 번호. 아직 쉬지 않았으면 -1</summary>
         public int restIndex = -1;
     }
@@ -59,7 +69,7 @@ namespace Members.PSW._01.Code.MapSystem
             return data != null;
         }
 
-        /// <summary>맵은 두고 잡은 보스와 휴식 지점만 지운다.</summary>
+        /// <summary>맵은 두고 잡은 보스, 봉인, 휴식 지점만 지운다.</summary>
         public void ResetProgress()
         {
             if (TryLoad(out MapSaveData data))
