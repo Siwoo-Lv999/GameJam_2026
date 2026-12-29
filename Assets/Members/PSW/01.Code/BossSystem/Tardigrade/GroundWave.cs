@@ -1,9 +1,10 @@
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tardigrade
 {
     /// <summary>바닥을 타고 퍼지는 충격파. 갈수록 낮아지다가 사라진다.</summary>
-    public class GroundWave : MonoBehaviour
+    public class GroundWave : PoolingObject
     {
         [SerializeField] private float speed = 11f;
         [SerializeField] private float distance = 10f;
@@ -17,6 +18,12 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         private float _direction;
         private float _moved;
         private bool _hasHit;
+
+        public override void Init()
+        {
+            _moved = 0f;
+            _hasHit = false;
+        }
 
         public void Play(float direction, Rect area, LayerMask whatIsGround, LayerMask whatIsTarget)
         {
@@ -40,7 +47,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
             bool isOutside = RoomFloor.HasArea(_area) && (position.x < _area.xMin || position.x > _area.xMax);
             if (_moved >= distance || isOutside)
             {
-                Destroy(gameObject);
+                ReturnToPool();
                 return;
             }
 

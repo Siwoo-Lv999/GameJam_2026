@@ -1,4 +1,5 @@
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem
@@ -17,7 +18,7 @@ namespace Members.PSW._01.Code.BossSystem
                 float offset = count > 1 ? Mathf.Lerp(-0.5f, 0.5f, (float)i / (count - 1)) * spreadAngle : 0f;
                 Quaternion rotation = Quaternion.Euler(0f, 0f, mouth.eulerAngles.z + offset);
 
-                AcidProjectile projectile = Instantiate(projectilePrefab, mouth.position, rotation);
+                AcidProjectile projectile = PoolManager.Spawn(projectilePrefab, mouth.position, rotation);
                 projectile.Shoot(rotation * Vector3.right * speed, damage);
             }
         }
@@ -29,7 +30,7 @@ namespace Members.PSW._01.Code.BossSystem
             {
                 Vector2 point = target + Vector2.right * ((i - (count - 1) * 0.5f) * spacing);
 
-                AcidProjectile projectile = Instantiate(projectilePrefab, mouth.position, Quaternion.identity);
+                AcidProjectile projectile = PoolManager.Spawn(projectilePrefab, mouth.position, Quaternion.identity);
                 projectile.Shoot(GetLobVelocity(mouth.position, point, flightTime, gravity), damage, gravity);
             }
         }

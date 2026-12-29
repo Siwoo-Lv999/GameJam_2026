@@ -33,7 +33,7 @@ namespace Members.PSW._01.Code.BossSystem
 
         private void FixedUpdate() => UpdateShapes();
 
-        private void UpdateShapes()
+        public void UpdateShapes()
         {
             _shapes.Clear();
 

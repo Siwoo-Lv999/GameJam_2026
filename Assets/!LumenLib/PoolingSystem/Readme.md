@@ -12,3 +12,4 @@ PoolManager 세팅
 Push 및 Pop 방법
 - pool에 다시 넣기 : PoolingObject 내에 있는 ReturnToPool() 메서드를 사용
 - pool에서 꺼내오기 : ServiceLocator.Get<PoolManager>.Pop(Id, position, rotation);을 사용한다. (roation은 없어도 사용 가능)
+- 프리팹으로 꺼내오기 : PoolManager.Spawn(prefab, position, rotation);을 Instantiate 대신 사용한다. SO와 PoolManager 등록이 없어도 처음 꺼낼 때 풀이 만들어진다.

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -77,7 +78,7 @@ namespace Members.KJS._01.Scripts.Modules
             {
                 float angle = _angle + (i + index * .5f) * 360f / _seeds.Length;
                 Vector2 dir = Quaternion.Euler(0,0,angle) * Vector2.right;
-                var orb = Instantiate(_data.orbPrefab, origin, Quaternion.identity);
+                var orb = PoolManager.Spawn(_data.orbPrefab, origin, Quaternion.identity);
                 orb.Launch(dir * _data.orbSpeed, _enemy.Info.damage, _data.orbLifetime,
                     victims, index == 0 ? -475 : 475);
                 _seeds[i].enabled = false;

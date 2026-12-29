@@ -1,16 +1,19 @@
+using _LumenLib.PoolingSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
 namespace Members.KJS._01.Scripts
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public class EnemyProjectile : MonoBehaviour
+    public class EnemyProjectile : PoolingObject
     {
         [SerializeField] private LayerMask whatIsTarget;
+        private Rigidbody2D _body;
         private int _damage;
         private bool _isDone;
         private Transform _colony;
-        private float _nextTrail;
+        private Quaternion _colonyRotation;
+        private float _nextTrail, _expire;
         private Vector2 _spine;
         private Color _swarmTint;
 
@@ -22,11 +25,30 @@ namespace Members.KJS._01.Scripts
         internal void EnableColony()
         {
             _colony = transform.Find("Visual");
+            if (_colony) _colonyRotation = _colony.localRotation;
+        }
+
+        private void Awake() => _body = GetComponent<Rigidbody2D>();
+
+        // 같은 프리팹을 여러 적이 나눠 쓰므로 앞에 쏜 적이 켠 연출을 지운다.
+        public override void Init()
+        {
+            _isDone = false;
+            _nextTrail = 0f;
+            _spine = Vector2.zero;
+            _swarmTint = default;
+            if (_colony) _colony.localRotation = _colonyRotation;
+            _colony = null;
         }
 
         private void Update()
         {
             if (_isDone) return;
+            if (Time.time >= _expire)
+            {
+                ReturnToPool();
+                return;
+            }
             if (_swarmTint.a > 0 && Time.time >= _nextTrail)
             {
                 _nextTrail = Time.time+.16f;
@@ -47,8 +69,8 @@ namespace Members.KJS._01.Scripts
         public void Launch(Vector2 velocity, int damage, float lifetime)
         {
             _damage = damage;
-            GetComponent<Rigidbody2D>().linearVelocity = velocity;
-            Destroy(gameObject, lifetime);
+            _expire = Time.time + lifetime;
+            _body.linearVelocity = velocity;
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -72,7 +94,7 @@ namespace Members.KJS._01.Scripts
                 Modules.CombatParticles.Instance.Splash(_colony.position, Vector2.zero, new Color32(160,249,92,255), 9);
                 Modules.CombatParticles.Instance.Ripple(_colony.position, 1.25f);
             }
-            Destroy(gameObject);
+            ReturnToPool();
         }
     }
 }

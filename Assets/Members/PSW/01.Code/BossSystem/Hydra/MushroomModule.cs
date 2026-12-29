@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -64,7 +65,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             {
                 if (!TryFindGround(out Vector2 point)) continue;
 
-                GlowMushroom mushroom = Instantiate(mushroomPrefab, point, Quaternion.identity, transform.parent);
+                GlowMushroom mushroom = PoolManager.Spawn(mushroomPrefab, point, Quaternion.identity);
                 mushroom.OnBroken += HandleBroken;
                 _mushrooms.Add(mushroom);
             }

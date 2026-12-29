@@ -1,4 +1,5 @@
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 using Style = Members.KJS._01.Scripts.Modules.SwarmAttackDataSo.Style;
 
@@ -73,7 +74,7 @@ namespace Members.KJS._01.Scripts.Modules
 
         void Fire(Vector2 dir, float speed)
         {
-            var shot = Instantiate(_data.shot,Origin,Quaternion.identity);
+            var shot = PoolManager.Spawn(_data.shot,Origin,Quaternion.identity);
             shot.transform.right = dir;
             shot.SetSwarmTint(_data.tint);
             shot.Launch(dir*speed,_enemy.Info.damage,_data.lifetime);

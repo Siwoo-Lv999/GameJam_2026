@@ -50,6 +50,8 @@ namespace Members.PSW._01.Code.BossSystem
 
         private const float DepthStep = 0.01f;
 
+        private Vector3 _headPosition;
+        private Quaternion _headRotation;
         private float _angle;
         private float _targetAngle;
         private float _wiggleWeight = 1f;
@@ -58,6 +60,8 @@ namespace Members.PSW._01.Code.BossSystem
         {
             base.Initialize(owner);
 
+            _headPosition = head.transform.localPosition;
+            _headRotation = head.transform.localRotation;
             _angle = _targetAngle = head.transform.eulerAngles.z;
             AddBody(head, head.transform.position, head.transform.localScale.x);
             CreateSegments();
@@ -79,6 +83,27 @@ namespace Members.PSW._01.Code.BossSystem
                 segment.transform.localScale = Vector3.one * scale;
 
                 AddBody(segment, position, scale);
+            }
+        }
+
+        /// <summary>머리를 루트의 처음 자리로 되돌리고 마디를 그 뒤로 곧게 편다. 풀에서 다시 꺼낼 때 쓴다.</summary>
+        public void ResetBody()
+        {
+            SpeedMultiplier = TurnMultiplier = WiggleMultiplier = 1f;
+            _wiggleWeight = 1f;
+
+            head.transform.SetLocalPositionAndRotation(_headPosition, _headRotation);
+            _angle = _targetAngle = head.transform.eulerAngles.z;
+            _positions[0] = head.transform.position;
+
+            Vector2 back = -HeadDirection;
+            for (int i = 1; i < _bodies.Count; i++)
+            {
+                _positions[i] = _positions[i - 1] + back * GetGap(_scales[i - 1], _scales[i]);
+
+                Transform segment = _bodies[i].transform;
+                Vector3 position = new(_positions[i].x, _positions[i].y, segment.position.z);
+                segment.SetPositionAndRotation(position, Quaternion.Euler(0f, 0f, _angle));
             }
         }
 

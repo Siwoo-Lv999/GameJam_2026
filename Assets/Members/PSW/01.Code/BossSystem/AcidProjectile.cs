@@ -1,3 +1,4 @@
+using _LumenLib.PoolingSystem.Runtime;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -6,7 +7,7 @@ namespace Members.PSW._01.Code.BossSystem
 {
     /// <summary>보스가 뱉는 산성 방울. 곧게 또는 포물선으로 날아가다 플레이어나 땅에 닿으면 터진다.</summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(AttackModule))]
-    public class AcidProjectile : MonoBehaviour
+    public class AcidProjectile : PoolingObject
     {
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private ParticleSystem splash;
@@ -22,6 +23,7 @@ namespace Members.PSW._01.Code.BossSystem
         private int _damage;
         private float _gravity;
         private float _endTime;
+        private float _glowIntensity;
         private float _glowFadeSpeed;
         private bool _hasLeftGround;
         private bool _isBurst;
@@ -30,6 +32,16 @@ namespace Members.PSW._01.Code.BossSystem
         {
             _rigid = GetComponent<Rigidbody2D>();
             _attack = GetComponent<AttackModule>();
+            _glowIntensity = glow.intensity;
+        }
+
+        public override void Init()
+        {
+            _isBurst = false;
+            _hasLeftGround = false;
+            visual.enabled = true;
+            glow.intensity = _glowIntensity;
+            splash.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         public void Shoot(Vector2 velocity, int damage, float gravity = 0f)
@@ -52,8 +64,10 @@ namespace Members.PSW._01.Code.BossSystem
 
         private void Update()
         {
-            if (_isBurst)
-                glow.intensity = Mathf.MoveTowards(glow.intensity, 0f, _glowFadeSpeed * Time.deltaTime);
+            if (!_isBurst) return;
+
+            glow.intensity = Mathf.MoveTowards(glow.intensity, 0f, _glowFadeSpeed * Time.deltaTime);
+            if (Time.time >= _endTime) ReturnToPool();
         }
 
         // 보스는 발판을 통과하므로, 발판 안에서 뱉은 방울은 일단 빠져나온 뒤부터 땅에 막힌다
@@ -75,7 +89,7 @@ namespace Members.PSW._01.Code.BossSystem
 
             float splashTime = splash.main.startLifetime.constantMax;
             _glowFadeSpeed = glow.intensity / splashTime;
-            Destroy(gameObject, splashTime);
+            _endTime = Time.time + splashTime;
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _LumenLib.ModuleSystem;
+using _LumenLib.PoolingSystem.Runtime;
 using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem
@@ -13,24 +14,25 @@ namespace Members.PSW._01.Code.BossSystem
         [Tooltip("꼬리 뒤쪽을 기준으로 퍼져 나오는 각도")]
         [SerializeField, Range(0f, 360f)] private float spreadAngle = 120f;
 
-        public int AliveCount
-        {
-            get
-            {
-                _minis.RemoveAll(mini => mini == null);
-                return _minis.Count;
-            }
-        }
+        public int AliveCount => _minis.Count;
 
         public bool CanSummon => AliveCount < maxAlive;
 
         private readonly List<MiniTapeworm> _minis = new();
+        private MiniTapewormPoolObject _miniPool;
         private WormMoveModule _move;
 
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
             _move = owner.GetModule<WormMoveModule>();
+            _miniPool = miniPrefab.GetComponent<MiniTapewormPoolObject>();
+        }
+
+        private void OnDestroy()
+        {
+            foreach (MiniTapeworm mini in _minis)
+                if (mini != null) mini.OnDied -= HandleDied;
         }
 
         public void Summon(Transform target)
@@ -42,9 +44,16 @@ namespace Members.PSW._01.Code.BossSystem
             Vector2 back = tail - positions[^2];
             float angle = Mathf.Atan2(back.y, back.x) * Mathf.Rad2Deg + Random.Range(-0.5f, 0.5f) * spreadAngle;
 
-            MiniTapeworm mini = Instantiate(miniPrefab, tail, Quaternion.Euler(0f, 0f, angle));
+            MiniTapeworm mini = PoolManager.Spawn(_miniPool, tail, Quaternion.Euler(0f, 0f, angle)).Mini;
             mini.Setup(target, _move.MoveArea);
+            mini.OnDied += HandleDied;
             _minis.Add(mini);
+        }
+
+        private void HandleDied(MiniTapeworm mini)
+        {
+            mini.OnDied -= HandleDied;
+            _minis.Remove(mini);
         }
     }
 }
