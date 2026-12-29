@@ -1708,7 +1708,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a4d6c34e52ed2a49bd4502d91662ce9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.CombatSystem.HealthModule
-  <MaxHealth>k__BackingField: 150
+  <MaxHealth>k__BackingField: 240
   <Health>k__BackingField: 0
 --- !u!114 &6127891321395718122
 MonoBehaviour:
@@ -1877,7 +1877,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdbc1364026f7d54294e4f5da4408235, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Hydra.RegenModule
-  healPerSecond: 60
+  healPerMushroomPerSecond: 5
   regenTint: {r: 0.86, g: 1, b: 0.84, a: 1}
   weakTint: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1916156070595594692

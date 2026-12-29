@@ -16,25 +16,25 @@ MonoBehaviour:
   className: Members.PSW._01.Code.BossSystem.Hydra.States.HydraBlockState, Assembly-CSharp
   assetIndex: 15
   animHash: {fileID: 0}
-  gap: 3.5
+  gap: 7.5
   block:
-    aimTime: 0.6
-    lockTime: 0.25
+    aimTime: 0.25
+    lockTime: 0.15
     strikeSpeed: 60
-    holdTime: 5.1
+    holdTime: 3.7
     overshoot: 4
     isBlockedByGround: 0
     damage: 1
     sound: 36
     hitSound: 43
-  attackDelay: 1.1
-  attackCount: 5
-  attackInterval: 0.88
+  attackDelay: 0.6
+  attackCount: 8
+  attackInterval: 0.36
   attack:
-    aimTime: 0.25
-    lockTime: 0.2
+    aimTime: 0.14
+    lockTime: 0.08
     strikeSpeed: 60
-    holdTime: 0.22
+    holdTime: 0.12
     overshoot: 2
     isBlockedByGround: 0
     damage: 1

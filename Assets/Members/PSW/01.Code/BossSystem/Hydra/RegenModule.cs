@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Hydra
 {
-    /// <summary>발광 버섯이 살아 있는 동안 체력을 빠르게 회복한다. 버섯이 전부 부서지면 재생이 풀린다.</summary>
+    /// <summary>Each living mushroom contributes to regeneration.</summary>
     public class RegenModule : MonoModule
     {
-        [Tooltip("초당 회복량. 플레이어가 때리는 것보다 빨라야 한다")]
-        [SerializeField] private int healPerSecond = 60;
+        [Tooltip("HP restored per second by each living mushroom.")]
+        [SerializeField, Min(0)] private int healPerMushroomPerSecond = 5;
 
         [Header("Color")]
         [Tooltip("재생하는 동안의 색")]
@@ -45,7 +45,8 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 return;
             }
 
-            bool canRegen = _mushroom.HasMushroom;
+            int rate = _mushroom.AliveCount * healPerMushroomPerSecond;
+            bool canRegen = rate > 0;
             _body.SetTint(canRegen ? regenTint : weakTint);
 
             bool isHealing = canRegen && _health.Health < _health.MaxHealth;
@@ -58,7 +59,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                 return;
             }
 
-            _stored += healPerSecond * Time.deltaTime;
+            _stored += rate * Time.deltaTime;
             int amount = (int)_stored;
             if (amount <= 0) return;
 

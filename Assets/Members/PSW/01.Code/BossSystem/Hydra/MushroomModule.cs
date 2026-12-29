@@ -6,13 +6,13 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Hydra
 {
-    /// <summary>방 안 바닥과 발판에 발광 버섯을 키운다. 전부 부서지면 잠시 뒤에 다시 자란다.</summary>
+    /// <summary>Start full, then replace one missing mushroom per interval.</summary>
     public class MushroomModule : MonoModule
     {
         [SerializeField] private GlowMushroom mushroomPrefab;
         [SerializeField, Min(1)] private int count = 5;
-        [Tooltip("버섯이 전부 부서진 뒤 다시 자라기까지의 시간. 이 동안 히드라가 재생하지 못한다")]
-        [SerializeField] private float growInterval = 11f;
+        [Tooltip("Seconds between individual mushroom spawns.")]
+        [SerializeField, Min(.1f)] private float growInterval = 11f;
 
         [Header("Place")]
         [Tooltip("버섯끼리, 그리고 히드라와의 최소 거리")]
@@ -33,6 +33,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private HydraBodyModule _body;
         private HealthModule _health;
         private float _nextGrowTime;
+        private bool _initialGrowth = true;
 
         public override void Initialize(ModuleOwner owner)
         {
@@ -53,8 +54,11 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         private void Update()
         {
-            if (!_health.IsDead && !HasMushroom && Time.time >= _nextGrowTime)
-                Grow();
+            // Wait for HydraBodyModule.Start to land the boss before sampling the floor.
+            if (_health.IsDead || AliveCount >= count || Time.time < _nextGrowTime) return;
+            int attempts = _initialGrowth ? count - AliveCount : 1;
+            _initialGrowth = false;
+            for (int i = 0; i < attempts; i++) Grow();
         }
 
         private void Grow()
@@ -63,23 +67,25 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
             Rect area = GetArea();
             // Scan the floor if random samples left gaps in a small room.
-            for (int i = 0; i < SearchCount * 2 && _mushrooms.Count < count; i++)
+            for (int i = 0; i < SearchCount * 2; i++)
             {
                 if (!TryFindGround(area, i, out Vector2 point)) continue;
 
                 GlowMushroom mushroom = PoolManager.Spawn(mushroomPrefab, point, Quaternion.identity);
                 mushroom.OnBroken += HandleBroken;
                 _mushrooms.Add(mushroom);
+                return;
             }
         }
 
         private void HandleBroken(GlowMushroom mushroom)
         {
             mushroom.OnBroken -= HandleBroken;
+            // Only restart a paused timer when the first slot opens at capacity.
+            if (AliveCount == count) _nextGrowTime = Time.time + growInterval;
             _mushrooms.Remove(mushroom);
             BossSfx.Play(BossSound.HyWeed);
             if (!HasMushroom) BossSfx.Play(BossSound.HyStop);
-            _nextGrowTime = Time.time + growInterval;
         }
 
         private void WitherAll()

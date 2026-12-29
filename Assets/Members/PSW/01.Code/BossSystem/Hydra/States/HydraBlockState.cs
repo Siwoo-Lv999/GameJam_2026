@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Hydra.States
 {
-    /// <summary>Pin the sides, then erupt at successive locked player positions.</summary>
+    /// <summary>Close the enclosure, then strike from alternating sides and corners.</summary>
     public class HydraBlockState : HydraState
     {
         private readonly HydraBlockStateSO _data;
@@ -21,7 +21,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
         {
             _remaining = _data.attackCount;
             _next = Time.time + _data.attackDelay;
-            if (_boss.Target) _body.Arena.Enclose(_boss.Target.position.x, _data);
+            if (_boss.Target) _body.Arena.Enclose(_boss.Target, _data);
         }
 
         protected override void OnUpdate()
@@ -34,7 +34,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra.States
             if (_remaining > 0)
             {
                 if (Time.time < _next) return;
-                _body.Arena.Erupt(_boss.Target.position, _data.attack);
+                if (!_body.Arena.TryCageStrike(_boss.Target.position, _data.attack, _data.attackCount - _remaining)) return;
                 _remaining--;
                 _next = Time.time + _data.attackInterval;
             }

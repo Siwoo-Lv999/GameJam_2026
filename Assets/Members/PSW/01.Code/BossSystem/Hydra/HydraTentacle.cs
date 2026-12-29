@@ -10,7 +10,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
     /// </summary>
     public class HydraTentacle : MonoBehaviour, IBodyMark
     {
-        private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, SwingReady, Swing, Retract, Limp, Latch, PlantReady, Extend, Sustain, Withdraw }
+        private enum Phase { Idle, Aim, Lock, Strike, Hold, SweepReady, Sweep, SwingReady, Swing, Retract, Limp, Latch, PlantReady, Extend, Sustain, Withdraw, Coil }
 
         [Header("Shape")]
         [Tooltip("촉수 그림을 마디를 따라 입히는 선. 그림의 왼쪽이 뿌리, 오른쪽이 끝")]
@@ -43,6 +43,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         /// <summary>촉수에 맞아 실제로 데미지를 입은 대상을 넘긴다</summary>
         public event Action<HealthModule> OnHit;
 
+        internal bool IsPlanted => _phase == Phase.Sustain;
         public bool IsIdle => _phase == Phase.Idle;
         public Renderer Mark => aimLine;
         public float MaxLength => maxLength;
@@ -82,6 +83,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         private float _warning, _travel, _hold, _lift, _reach;
         private int _damage;
         private BossSound _sound, _hitSound;
+        private float _coilSide, _coilStart;
         private bool _returningFromPlant;
         private bool Extended => _phase is Phase.Extend or Phase.Sustain or Phase.Withdraw;
 
@@ -197,6 +199,29 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
             }
         }
 
+        internal void Coil(Transform target, float side)
+        {
+            Cancel();
+            _target = target;
+            _coilSide = side;
+            _coilStart = Time.time;
+            _origin = _tipPosition;
+            _phase = Phase.Coil;
+        }
+
+        private float CoilTime => Time.time - _coilStart;
+        private float Squeeze => Mathf.SmoothStep(0f, 1f, (CoilTime - .48f) / .48f);
+
+        private Vector2 CoilPoint(float fraction)
+        {
+            float angle = -1.2f + fraction * 5.4f * Mathf.SmoothStep(0f, 1f, CoilTime / .48f);
+            float radius = Mathf.Lerp(.84f, .36f, Squeeze);
+            float shake = .045f * Squeeze * Mathf.Sin(CoilTime * 85f);
+            return (Vector2)_target.position + new Vector2(
+                _coilSide * Mathf.Cos(angle) * radius + shake,
+                Mathf.Sin(angle) * (radius + .18f) + _coilSide * .12f);
+        }
+
         public void Latch(Transform target)
         {
             _target = target;
@@ -208,7 +233,7 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
         {
             _target = null;
             aimLine.enabled = false;
-            if (Extended || _phase == Phase.PlantReady)
+            if (Extended || _phase is Phase.PlantReady or Phase.Coil)
             {
                 line.positionCount = PointCount;
                 _returningFromPlant = true;
@@ -307,6 +332,10 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
                         _returningFromPlant = false;
                         _phase = Phase.Idle;
                     }
+                    break;
+                case Phase.Coil:
+                    if (!_target) Cancel();
+                    else _tipPosition = Vector2.Lerp(_origin, CoilPoint(0f), Mathf.SmoothStep(0f, 1f, CoilTime / .15f));
                     break;
                 case Phase.Latch:
                     if (_target == null)
@@ -421,20 +450,28 @@ namespace Members.PSW._01.Code.BossSystem.Hydra
 
         private void Draw()
         {
-            Vector3[] points = Extended ? _extendedPoints : _linePoints;
+            bool coiling = _phase == Phase.Coil;
+            Vector3[] points = Extended || coiling ? _extendedPoints : _linePoints;
             float z = transform.position.z;
             for (int i = 0; i < points.Length; i++)
             {
-                Vector2 point = i < PointCount ? _chain.Points[i] : _extension.Points[i - PointCount + 1];
+                Vector2 point;
+                if (i < PointCount) point = _chain.Points[i];
+                else if (coiling)
+                {
+                    float fraction = (i - PointCount + 1f) / (PointCount - 1);
+                    point = Vector2.Lerp(_chain.Tip, CoilPoint(fraction), Mathf.SmoothStep(0f, 1f, CoilTime / .15f));
+                }
+                else point = _extension.Points[i - PointCount + 1];
                 points[i] = new Vector3(point.x, point.y, z);
             }
             if (line.positionCount != points.Length) line.positionCount = points.Length;
             line.SetPositions(points);
-            line.widthMultiplier = _lineWidth * _widthScale;
+            line.widthMultiplier = _lineWidth * _widthScale * (coiling ? 1f + .45f * Squeeze : 1f);
 
             bool isWarning = _phase is Phase.Aim or Phase.Lock or Phase.SweepReady or Phase.SwingReady or Phase.PlantReady;
             bool isBlinkOn = (int)(Time.time / BlinkInterval) % 2 == 0;
-            line.startColor = line.endColor = isWarning && isBlinkOn ? warningColor : _color * _tint;
+            line.startColor = line.endColor = (isWarning && isBlinkOn || coiling && Squeeze > .8f) ? warningColor : _color * _tint;
         }
 
         private void FixedUpdate()

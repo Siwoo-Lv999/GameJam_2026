@@ -18,5 +18,6 @@ MonoBehaviour:
   <Pitch>k__BackingField: 1.12
   <RandomizePitch>k__BackingField: 1
   <RandomPitchRange>k__BackingField: 0.055
-  <StartTime>k__BackingField: 0
-  <EndTime>k__BackingField: 0
+  <StartTime>k__BackingField: 0.12566261
+  <EndTime>k__BackingField: 0.45309338
+  <Loop>k__BackingField: 0

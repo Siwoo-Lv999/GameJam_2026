@@ -18,7 +18,7 @@ MonoBehaviour:
   animHash: {fileID: 0}
   volleyCount: 1
   cutWarning: 0.85
-  tideWarning: 1.25
+  tideWarning: 0.85
   stab:
     aimTime: 0.7
     lockTime: 0.1

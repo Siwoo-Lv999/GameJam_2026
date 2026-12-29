@@ -26,5 +26,5 @@ MonoBehaviour:
     damage: 1
     sound: 41
     hitSound: 0
-  tideWarning: 1.25
+  tideWarning: 0.85
   recoverTime: 0.85
