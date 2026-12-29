@@ -16,8 +16,8 @@ MonoBehaviour:
   className: Members.PSW._01.Code.BossSystem.Amoeba.States.AmoebaRushState, Assembly-CSharp
   assetIndex: 26
   animHash: {fileID: 0}
-  countPerPetal: 2
-  interval: 0.4
+  countPerPetal: 1
+  interval: 0.15
   readyTime: 0.5
   backDistance: 0.9
   speed: 24

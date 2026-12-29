@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: ForaminiferaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.NetAttackDataSo
   attackRange: 4.1
-  windup: 0.595
-  recovery: 0.435
+  windup: 0.744
+  recovery: 0.566
   canBeParried: 0
   reach: 4.7
   height: 0.83
-  duration: 4
-  damageInterval: 0.56
-  moveRate: 0.29
-  jumpRate: 0.5
+  duration: 3
+  damageInterval: 0.896
+  moveRate: 0.435
+  jumpRate: 0.65

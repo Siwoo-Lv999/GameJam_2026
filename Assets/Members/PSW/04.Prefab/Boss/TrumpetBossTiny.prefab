@@ -9902,6 +9902,7 @@ GameObject:
   - component: {fileID: 1835891452939871251}
   - component: {fileID: 5523923089119274024}
   - component: {fileID: 665339598021676475}
+  - component: {fileID: 5025287341564048089}
   m_Layer: 8
   m_Name: TrumpetBossTiny
   m_TagString: Untagged
@@ -10105,10 +10106,12 @@ MonoBehaviour:
     weight: 1
     minDistance: 0
     maxDistance: 60
+    unlockHealth: 0
   - state: 11
     weight: 0.9
     minDistance: 0
     maxDistance: 100
+    unlockHealth: 0
 --- !u!114 &8441841850556173733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10224,6 +10227,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.ComboModule
   chance: 0.5
+--- !u!114 &5025287341564048089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7167986744361288180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3c92604081e4354faabca0622231e30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.PSW._01.Code.BossSystem.Trumpet.RageModule
+  rageSpeed: 1.4
+  rageHealth: 30
+  rageColor: {r: 1, g: 0.5, b: 0.45, a: 1}
+  burstRadius: 1.6
 --- !u!1 &8653319070915724773
 GameObject:
   m_ObjectHideFlags: 0

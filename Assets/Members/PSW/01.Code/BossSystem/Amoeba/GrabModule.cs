@@ -25,6 +25,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
 
         private PullMove _pull;
         private HydraTentacle _tentacle;
+        private AmoebaCell _cell;
         private HealthModule _target;
         private Rigidbody2D _rigid;
         private float _maxDistance;
@@ -41,6 +42,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
             if (!target.TryGetComponent(out _rigid)) return;
 
             _tentacle = tentacle;
+            _cell = tentacle.GetComponentInParent<AmoebaCell>();
             _target = target;
             _endTime = Time.time + duration;
             _maxDistance = Vector2.Distance(tentacle.transform.position, _rigid.position) + breakDistance;
@@ -69,7 +71,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
             if (!IsGrabbing) return;
 
             // 붙잡고 있던 아메바가 죽으면 놓친다
-            if (!_tentacle.isActiveAndEnabled || _target == null || _target.IsDead || Time.time >= _endTime)
+            if (!_cell.IsAlive || _target == null || _target.IsDead || Time.time >= _endTime)
             {
                 Release();
                 return;

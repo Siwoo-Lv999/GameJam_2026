@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: KinorhynchAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.BurstAttackDataSo
   attackRange: 1.8
-  windup: 0.425
-  recovery: 0.816
+  windup: 0.531
+  recovery: 1.061
   canBeParried: 0
-  size: {x: 2.45, y: 2.4}
-  launchSpeed: 17
+  size: {x: 2.083, y: 2.04}
+  launchSpeed: 14.45

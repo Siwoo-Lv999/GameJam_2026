@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: DidiniumAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.DashAttackDataSo
   attackRange: 7
-  windup: 0.298
-  recovery: 0.49
+  windup: 0.372
+  recovery: 0.637
   canBeParried: 1
-  dashSpeed: 22
-  dashDistance: 7.6
+  dashSpeed: 17.6
+  dashDistance: 6.46
   horizontalOnly: 0
   stopOnHit: 1
   dashCount: 3
-  dashInterval: 0.22
+  dashInterval: 0.286

@@ -27,6 +27,9 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
             }
         }
 
+        /// <summary>갈라지기 시작했는지</summary>
+        public bool IsSplit => _isSplit;
+
         private bool CanSplit => smallPrefab != null;
         private float SplitRatio => CanSplit ? healthRatio : 0f;
         private float OwnHealth => _baseHealth * (1f - SplitRatio);
@@ -60,6 +63,15 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
                 _healthUI.Remove(this);
         }
 
+        /// <summary>체력을 새로 정하고 가득 채운다. 체력바도 그만큼 다시 찬다. health는 난이도에 따른 배율을 곱하기 전의 값이다</summary>
+        public void RefillHealth(int health)
+        {
+            _baseHealth = health;
+            _health.SetMaxHealth(Mathf.RoundToInt(health * _boss.Group.HealthScale));
+            if (_healthUI != null)
+                _healthUI.ShowDamage();
+        }
+
         private static float GetTotalHealth(Boss prefab)
         {
             SplitModule split = prefab.GetComponent<SplitModule>();
@@ -83,6 +95,9 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet
             if (!CanSplit || _isSplit || _health.Health > _health.MaxHealth * healthRatio) return;
 
             _isSplit = true;
+            // 같은 타격에 무너지는 상태로 바뀌면 영영 갈라지지 못한다
+            StaggerModule stagger = _boss.GetModule<StaggerModule>();
+            if (stagger != null) stagger.IsBlocked = true;
             _boss.ChangeState(BossStateType.Split);
         }
 

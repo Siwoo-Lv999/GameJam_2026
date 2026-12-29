@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem
 {
-    /// <summary>입에서 부채꼴로 불을 뿜는다. 파티클 모양은 아래 판정 값에 자동으로 맞춘다.</summary>
+    /// <summary>입에서 부채꼴로 불을 뿜는다. 머리가 돌아도 보이는 대로만 맞도록 불꽃 하나하나로 판정한다.</summary>
     public class BreathModule : MonoModule
     {
         [Tooltip("오른쪽(+X)이 불이 나가는 방향")]
@@ -15,18 +15,23 @@ namespace Members.PSW._01.Code.BossSystem
         [SerializeField, Range(1f, 180f)] private float angle = 40f;
         [Tooltip("불이 뻗어 나가는 속도")]
         [SerializeField] private float flameSpeed = 14f;
+        [Tooltip("불꽃 그림 크기에서 실제로 맞는 비율. 1이면 그림 가장자리까지 맞는다")]
+        [SerializeField, Range(0.1f, 1f)] private float hitScale = 0.7f;
 
-        private float _startTime;
+        // 머리가 움직이며 뒤에 남긴 불꽃까지 살필 만큼 넓게 찾는다
+        private const float SearchScale = 2f;
+        // 이보다 작아진 불씨는 잘 안 보이므로 맞지 않는다
+        private const float MinHitSize = 0.5f;
+
+        private ParticleSystem.Particle[] _particles;
         private bool _isPlaying;
-
-        // 불이 실제로 닿은 곳까지만 판정한다
-        private float CurrentLength => Mathf.Min(length, (Time.time - _startTime) * flameSpeed);
 
         public override void Initialize(ModuleOwner owner)
         {
             base.Initialize(owner);
+            _particles = new ParticleSystem.Particle[flame.main.maxParticles];
 
-            // 불꽃은 수명 끝에서 투명해지므로, 보이는 길이가 판정과 맞도록 조금 더 오래 살린다
+            // 불꽃은 수명 끝에서 작아지므로, 보이는 길이가 length와 맞도록 조금 더 오래 살린다
             float lifetime = length / flameSpeed * 1.25f;
             ParticleSystem.MainModule main = flame.main;
             main.startSpeed = flameSpeed;
@@ -39,7 +44,6 @@ namespace Members.PSW._01.Code.BossSystem
 
         public void Play()
         {
-            _startTime = Time.time;
             _isPlaying = true;
             flame.Play();
             BossSfx.Play(BossSound.TaFire);
@@ -62,18 +66,16 @@ namespace Members.PSW._01.Code.BossSystem
 
         public bool TryAttack(int damage)
         {
-            Vector2 origin = flame.transform.position;
-            Vector2 forward = flame.transform.right;
+            int count = flame.GetParticles(_particles);
             bool isHit = false;
 
-            using var _ = OverlapQuery.Circle(origin, CurrentLength, whatIsTarget, out List<Collider2D> hits);
+            using var _ = OverlapQuery.Circle(flame.transform.position, length * SearchScale, whatIsTarget, out List<Collider2D> hits);
             foreach (Collider2D hit in hits)
             {
                 if (!hit.TryGetComponent(out HealthModule health) || health.IsDead)
                     continue;
 
-                Vector2 toTarget = (Vector2)hit.bounds.center - origin;
-                if (Vector2.Angle(forward, toTarget) > angle * 0.5f)
+                if (!IsBurning(hit, count))
                     continue;
 
                 health.CastDamage(damage);
@@ -81,6 +83,21 @@ namespace Members.PSW._01.Code.BossSystem
             }
 
             return isHit;
+        }
+
+        private bool IsBurning(Collider2D target, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                float size = _particles[i].GetCurrentSize(flame);
+                if (size < MinHitSize) continue;
+
+                Vector2 position = _particles[i].position;
+                float radius = size * 0.5f * hitScale;
+                if ((target.ClosestPoint(position) - position).sqrMagnitude <= radius * radius) return true;
+            }
+
+            return false;
         }
 
         private void OnDrawGizmosSelected()

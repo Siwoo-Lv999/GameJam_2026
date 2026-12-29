@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: CrownMedusaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 8.5
-  windup: 0.66
-  recovery: 0.512
+  windup: 0.825
+  recovery: 0.666
   canBeParried: 0
   style: 3
   tint: {r: 1, g: 0.18, b: 0.55, a: 1}
   shot: {fileID: 577181973425963958, guid: 80e759be9ad7bbaa6411132ffd73d499, type: 3}
-  waves: 6
-  rays: 3
-  spacing: 120
+  waves: 5
+  rays: 2
+  spacing: 180
   step: 19
-  interval: 0.153
-  speed: 5.8
+  interval: 0.184
+  speed: 4.64
   lifetime: 2.9
   distance: 5
   dashDuration: 0.38

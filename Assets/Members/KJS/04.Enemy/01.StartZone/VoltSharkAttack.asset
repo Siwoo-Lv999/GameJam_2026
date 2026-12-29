@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: VoltSharkAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 7
-  windup: 0.5
-  recovery: 0.38
+  windup: 0.625
+  recovery: 0.494
   canBeParried: 1
   style: 4
   tint: {r: 0.1, g: 1, b: 0.88, a: 1}
   shot: {fileID: 148775930921192195, guid: 78418c712e1d477e8abaa79f80b3b541, type: 3}
   waves: 1
-  rays: 5
+  rays: 3
   spacing: 26
   step: 0
-  interval: 0.35
-  speed: 19
+  interval: 0.42
+  speed: 15.2
   lifetime: 2.7
   distance: 4
   dashDuration: 0.37

@@ -18,10 +18,10 @@ MonoBehaviour:
   enemySpeed: 6.4
   health: 14
   damage: 1
-  damageCooldown: 0.49
+  damageCooldown: 0.686
   maxHealth: 14
   maxDamage: 1
-  gold: 10
+  gold: 15
   detectRange: 6
   loseRange: 9
   patrolRange: 4

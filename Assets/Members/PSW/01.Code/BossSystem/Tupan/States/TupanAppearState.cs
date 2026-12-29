@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tupan.States
 {
-    /// <summary>감싸인 아메바가 풀리면서 드러나고, 이어서 꼬리와 부하들이 나온다. 다 나올 때까지는 맞지 않는다.</summary>
+    /// <summary>감싸인 아메바가 풀리면서 드러나고, 이어서 꼬리가 나온다. 다 나오면 꼭짓점의 부하들이 깨어난다. 다 나올 때까지는 맞지 않는다.</summary>
     public class TupanAppearState : TupanState
     {
         private readonly TupanAppearStateSO _data;
@@ -39,7 +39,6 @@ namespace Members.PSW._01.Code.BossSystem.Tupan.States
                 {
                     _isBorn = true;
                     _body.SetHeadScale(1f);
-                    _minion.Summon();
                 }
                 return;
             }

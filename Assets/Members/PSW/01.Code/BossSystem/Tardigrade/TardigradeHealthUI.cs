@@ -18,6 +18,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         [SerializeField, Min(1)] private int markCount = 16;
 
         private TardigradeHealthModule _tardigrade;
+        private StaggerModule _stagger;
         private VisualElement _marks;
         private bool _wasOpen;
 
@@ -25,14 +26,15 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
         {
             base.Initialize(owner);
             _tardigrade = owner.GetComponent<TardigradeHealthModule>();
-            _tardigrade.OnBlocked += ShowProgress;
+            _stagger = owner.GetModule<StaggerModule>();
+            _stagger.OnChanged += ShowProgress;
         }
 
         protected override void OnDestroy()
         {
             base.OnDestroy();
-            if (_tardigrade != null)
-                _tardigrade.OnBlocked -= ShowProgress;
+            if (_stagger != null)
+                _stagger.OnChanged -= ShowProgress;
         }
 
         protected override void OnCreated(VisualElement root)

@@ -30,7 +30,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
         public override void Enter()
         {
             _hasHit = false;
-            SetPhase(Phase.Warning, _data.warningTime);
+            SetPhase(Phase.Warning, Hurry(_data.warningTime));
             _body.Play(TrumpetClip.SlamReady);
             _body.SetStretch(_data.crouchStretch, 2.5f);
             _body.SetStraight(true);

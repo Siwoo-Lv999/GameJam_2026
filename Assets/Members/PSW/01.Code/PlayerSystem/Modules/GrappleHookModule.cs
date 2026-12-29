@@ -4,6 +4,7 @@ using _LumenLib.ModuleSystem;
 using _LumenLib.ServiceLocatorSystem;
 using _LumenLib.SoundSystem.Runtime;
 using Members.KJS._01.Scripts;
+using Members.PSW._01.Code.BossSystem;
 using Members.PSW._01.Code.CombatSystem;
 using UnityEngine;
 
@@ -456,7 +457,11 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _pierceStart = _player.Rb.position;
             _feedback.PlayLatch(_hookPoint, GetPierceDirection());
 
-            if (!TryFindBehind(out _pierceEnd))
+            // 보스가 무너지며 움직이기 전에 도착할 자리부터 구한다
+            bool hasSpace = TryFindBehind(out _pierceEnd);
+            PierceWeakPoint(hasSpace ? _pierceEnd : _hookPoint);
+
+            if (!hasSpace)
             {
                 StartHover();
                 return;
@@ -470,6 +475,17 @@ namespace Members.PSW._01.Code.PlayerSystem.Modules
             _body.excludeLayers = _excludeLayers | (1 << Enemy.gameObject.layer);
             _health.StartInvincible(pierceInvincibleTime);
             _pierceEffect.Begin(_pierceStart, _pierceEnd);
+        }
+
+        // 약점을 드러낸 보스는 뚫리면 무너진다
+        private void PierceWeakPoint(Vector2 end)
+        {
+            StaggerModule stagger = Enemy.GetComponentInParent<StaggerModule>();
+            if (stagger == null || !stagger.TryPierce(_pierceStart, _hookPoint, end)) return;
+
+            Vector2 direction = GetPierceDirection();
+            _feedback.PlaySplash(_hookPoint, -direction, true);
+            _feedback.PlayAmbush(direction);
         }
 
         // 몇 프레임 만에 끝나서 물리 주기로 움직이면 끊겨 보인다

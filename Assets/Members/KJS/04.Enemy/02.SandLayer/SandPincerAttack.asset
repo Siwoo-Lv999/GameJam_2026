@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SandPincerAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 7
-  windup: 0.46
-  recovery: 0.38
+  windup: 0.575
+  recovery: 0.494
   canBeParried: 1
   style: 6
   tint: {r: 1, g: 0.65, b: 0.1, a: 1}
@@ -23,8 +23,8 @@ MonoBehaviour:
   rays: 1
   spacing: 0
   step: 36
-  interval: 0.31
-  speed: 17
+  interval: 0.372
+  speed: 13.6
   lifetime: 2.7
   distance: 4
   dashDuration: 0.37

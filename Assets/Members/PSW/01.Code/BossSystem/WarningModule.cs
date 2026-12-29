@@ -21,6 +21,14 @@ namespace Members.PSW._01.Code.BossSystem
             _originColor = targetRenderer.color;
         }
 
+        /// <summary>깜빡이지 않을 때의 색을 바꾼다. 투명한 정도는 그대로 둔다.</summary>
+        public void SetOriginColor(Color color)
+        {
+            _originColor = color;
+            color.a = targetRenderer.color.a;
+            targetRenderer.color = color;
+        }
+
         public void Play() => Play(warningColor);
 
         public void Play(Color color)

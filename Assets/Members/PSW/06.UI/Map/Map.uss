@@ -63,7 +63,7 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
-/* 포탈로 갈 곳을 고를 때만 보인다 */
+/* 한 번이라도 들른 포탈 */
 .portals {
     position: absolute;
     left: 0;
@@ -87,7 +87,8 @@
     transition-duration: 0.12s;
 }
 
-.portal--selected .portal__body {
+/* 고를 수 있는 포탈만 마우스에 반응한다 */
+.portal:hover .portal__body {
     scale: 1.6;
 }
 

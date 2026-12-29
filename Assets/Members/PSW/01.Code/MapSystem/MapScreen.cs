@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Members.PSW._01.Code.MapSystem
 {
-    /// <summary>M이나 Tab으로 여닫는 전체 맵. 지상과 한 번이라도 들어간 방만 보인다. 게임 화면 위에 반투명하게 겹치고 플레이어의 현재 위치와 마지막으로 죽은 자리를 보여 준다. 열려 있어도 게임은 계속된다.</summary>
+    /// <summary>M이나 Tab으로 여닫는 전체 맵. 지상과 한 번이라도 들어간 방만 보인다. 게임 화면 위에 반투명하게 겹치고 플레이어의 현재 위치와 마지막으로 죽은 자리를 보여 준다. 들른 포탈은 PortalScreen이 표시한다. 열려 있어도 게임은 계속된다.</summary>
     // Esc로 맵을 닫는 프레임에 설정 창이 같이 열리지 않도록 설정 창보다 나중에 처리한다
     [DefaultExecutionOrder(10)]
     [RequireComponent(typeof(UIDocument))]

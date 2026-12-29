@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: TardigradeAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.StompAttackDataSo
   attackRange: 11
-  windup: 0.595
-  recovery: 0.435
+  windup: 0.744
+  recovery: 0.566
   canBeParried: 1
   waveSize: {x: 0.89, y: 0.78}
-  waveSpeed: 12.2
+  waveSpeed: 9.76
   waveReach: 9
-  popSpeed: 13
+  popSpeed: 11.05
   seeker: {fileID: 148775930921192195, guid: 187fb677abaf4c1fab97532daa3a0b4c, type: 3}
   stompRange: 5.5
   shotInterval: 0.18
   launchTime: 0.3
   launchSpeed: 4
   trackTime: 1.5
-  trackSpeed: 7
-  turnRate: 150
-  boostSpeed: 13
+  trackSpeed: 5.6
+  turnRate: 112.5
+  boostSpeed: 10.4
   shotLifetime: 3.5

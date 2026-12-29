@@ -52,7 +52,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
 
         private Collider2D _collider;
         private Color _baseColor;
-        private TardigradeHealthModule _health;
+        private StaggerModule _stagger;
 
         private Vector2 _airVelocity;
         private float _walkSpeed;
@@ -82,19 +82,22 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade
             _baseColor = bodyRenderer.color;
             Play(TardigradeClip.Idle);
 
-            _health = owner.GetComponent<TardigradeHealthModule>();
-            _health.OnBlocked += HandleBlocked;
+            _stagger = owner.GetModule<StaggerModule>();
+            _stagger.OnChanged += HandleStaggerChanged;
             HideMark();
         }
 
         private void OnDestroy()
         {
-            if (_health != null)
-                _health.OnBlocked -= HandleBlocked;
+            if (_stagger != null)
+                _stagger.OnChanged -= HandleStaggerChanged;
         }
 
         // 많이 맞을수록 크게 휘청여서 곧 뒤집힐 것을 알려 준다
-        private void HandleBlocked(float progress) => _bump = Mathf.Lerp(3f, 14f, progress);
+        private void HandleStaggerChanged(float progress)
+        {
+            if (progress > 0f) _bump = Mathf.Lerp(3f, 14f, progress);
+        }
 
         /// <summary>duration을 주면 그 시간에 맞춰 그림을 모두 보여 준다. 반복하지 않는 동작은 마지막 그림에서 멈춘다.</summary>
         public void Play(TardigradeClip type, float duration = 0f)

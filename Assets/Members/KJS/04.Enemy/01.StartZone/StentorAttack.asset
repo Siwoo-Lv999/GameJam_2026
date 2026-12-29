@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: StentorAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.SuckAttackDataSo
   attackRange: 6.35
-  windup: 0.51
-  recovery: 0.272
+  windup: 0.637
+  recovery: 0.354
   canBeParried: 0
   size: {x: 6.65, y: 3.8}
-  duration: 1.5
-  pullSpeed: 7
-  pushSpeed: {x: 14, y: 7}
+  duration: 1.2
+  pullSpeed: 5.6
+  pushSpeed: {x: 11.2, y: 5.6}

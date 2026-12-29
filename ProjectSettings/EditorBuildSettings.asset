@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Members/PSW/03.Scene/TitleScene.unity
     guid: 9362b27fff71bf24e901e4e3ddc5d3ea
   - enabled: 1
+    path: Assets/Members/PSW/03.Scene/TutorialScene.unity
+    guid: 020883a0e7f42f24a84adc595aa184b1
+  - enabled: 1
     path: Assets/Members/PSW/03.Scene/LumenScene.unity
     guid: 41c48e354011902438496889fe5c91d5
   - enabled: 1

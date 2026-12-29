@@ -9,7 +9,6 @@
                     <ui:Label name="text" text="대화" class="text" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <ui:VisualElement name="choices" class="choices hidden" />
-                <ui:Label name="next" text="Space" class="next hidden" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

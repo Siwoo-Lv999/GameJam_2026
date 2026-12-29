@@ -53,6 +53,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             base.Exit();
             BossSfx.Stop(BossSound.TdSwell);
             _health.Close();
+            _stagger.Recover();
             _body.SetScale(1f);
             _body.Warn(_data.shootWarningColor, 0f);
         }
@@ -131,6 +132,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
         {
             SetPhase(Phase.Rise, _data.riseTime);
             _health.Close();
+            _stagger.Recover();
             _body.SetScale(1f);
             _body.Play(TardigradeClip.Rise, _data.riseTime);
         }

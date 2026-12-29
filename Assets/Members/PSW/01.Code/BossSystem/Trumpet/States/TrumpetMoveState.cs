@@ -21,7 +21,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
 
         public override void Enter()
         {
-            SetPhase(Phase.Detach, _data.detachTime);
+            SetPhase(Phase.Detach, Hurry(_data.detachTime));
             _body.Play(TrumpetClip.Move);
             _body.SetStretch(_data.swimStretch, 2.5f);
             _body.AimUp();
@@ -41,7 +41,7 @@ namespace Members.PSW._01.Code.BossSystem.Trumpet.States
                         SetProtected(false);
                         _body.SetStretch(1f, 3f);
                         _body.Play(TrumpetClip.Idle);
-                        SetPhase(Phase.Attach, _data.attachTime);
+                        SetPhase(Phase.Attach, Hurry(_data.attachTime));
                     }
                     break;
                 case Phase.Attach:

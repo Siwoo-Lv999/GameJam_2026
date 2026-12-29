@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: CapBomberAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 8
-  windup: 0.6
-  recovery: 0.38
+  windup: 0.75
+  recovery: 0.494
   canBeParried: 0
   style: 9
   tint: {r: 0.25, g: 1, b: 0.46, a: 1}
   shot: {fileID: 148775930921192195, guid: 27a32b43d29d1c84eae71e65db029004, type: 3}
-  waves: 3
-  rays: 11
-  spacing: 32.73
+  waves: 2
+  rays: 6
+  spacing: 60
   step: 14
-  interval: 0.44
-  speed: 8
+  interval: 0.528
+  speed: 6.4
   lifetime: 2.7
   distance: 5
   dashDuration: 0.37

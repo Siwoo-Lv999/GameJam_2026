@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: AbyssLureAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.Modules.SwarmAttackDataSo
   attackRange: 9
-  windup: 0.62
-  recovery: 0.38
+  windup: 0.775
+  recovery: 0.494
   canBeParried: 0
   style: 10
   tint: {r: 0.93, g: 0.43, b: 1, a: 1}
   shot: {fileID: 577181973425963958, guid: 80e759be9ad7bbaa6411132ffd73d499, type: 3}
-  waves: 4
-  rays: 3
+  waves: 3
+  rays: 2
   spacing: 9
   step: 0
-  interval: 0.42
-  speed: 10
+  interval: 0.504
+  speed: 8
   lifetime: 2.7
   distance: 5
   dashDuration: 0.37

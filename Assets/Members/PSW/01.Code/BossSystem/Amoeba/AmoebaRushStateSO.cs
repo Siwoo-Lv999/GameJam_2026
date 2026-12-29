@@ -7,9 +7,9 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba
     public class AmoebaRushStateSO : StateSO
     {
         [Tooltip("아메바 하나가 돌진하는 횟수")]
-        [Min(1)] public int countPerPetal = 2;
-        [Tooltip("다음 아메바가 돌진을 준비하기까지의 시간차")]
-        public float interval = 0.4f;
+        [Min(1)] public int countPerPetal = 1;
+        [Tooltip("앞 아메바의 돌진이 끝나고 다음 아메바가 준비하기까지의 시간")]
+        public float interval = 0.15f;
         [Tooltip("뒤로 물러나며 예고하는 시간. 끝날 때 플레이어가 있던 쪽으로 돌진한다")]
         public float readyTime = 0.5f;
         [Tooltip("예고하며 물러나는 거리")]

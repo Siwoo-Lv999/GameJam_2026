@@ -44,7 +44,6 @@ public class DialogueScreen : MonoBehaviour
 
     private VisualElement _window;
     private VisualElement _choiceBox;
-    private VisualElement _nextMark;
     private Label _name;
     private Label _text;
 
@@ -63,7 +62,6 @@ public class DialogueScreen : MonoBehaviour
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
         _window = root.Q("window");
         _choiceBox = root.Q("choices");
-        _nextMark = root.Q("next");
         _name = root.Q<Label>("npc-name");
         _text = root.Q<Label>("text");
         root.Q("box").RegisterCallback<PointerDownEvent>(HandleBoxClicked);
@@ -151,7 +149,6 @@ public class DialogueScreen : MonoBehaviour
         _letters = 0f;
         _shownLetters = 0;
         _isTyping = true;
-        _nextMark.AddToClassList(HiddenClass);
         _text.text = InvisibleTag + _lines[_lineIndex];
     }
 
@@ -174,13 +171,11 @@ public class DialogueScreen : MonoBehaviour
     {
         _isTyping = false;
         _text.text = _lines[_lineIndex];
-        _nextMark.RemoveFromClassList(HiddenClass);
     }
 
     private void ShowChoices()
     {
         _isChoosing = true;
-        _nextMark.AddToClassList(HiddenClass);
         _choiceBox.Clear();
 
         Button first = null;
@@ -196,7 +191,7 @@ public class DialogueScreen : MonoBehaviour
             _choiceBox.schedule.Execute(() => first.Focus()).ExecuteLater(ChoiceFocusDelay);
     }
 
-    // 설정 창의 메뉴 버튼처럼 글자 양옆에 줄표를 둔다
+    // 설정 창의 메뉴 버튼처럼 글자 양옆에 줄표를 두고, 지금 골라진 버튼에만 누를 키를 보여 준다
     private Button CreateChoiceButton(DialogueChoice choice)
     {
         Button button = new();
@@ -207,8 +202,12 @@ public class DialogueScreen : MonoBehaviour
 
         Label label = new(choice.text) { pickingMode = PickingMode.Ignore };
         label.AddToClassList("menu-button__text");
+        Label key = new("(F)") { pickingMode = PickingMode.Ignore };
+        key.AddToClassList("menu-button__text");
+        key.AddToClassList("choice-key");
         button.Add(CreateMarker());
         button.Add(label);
+        button.Add(key);
         button.Add(CreateMarker());
         return button;
     }

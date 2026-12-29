@@ -42,21 +42,6 @@
     -unity-text-align: upper-left;
 }
 
-/* 다음으로 넘길 수 있다는 표시. 설정 창의 조작키 모양 */
-.next {
-    position: absolute;
-    right: 0;
-    bottom: 10px;
-    height: 60px;
-    margin: 0;
-    padding: 0 14px;
-    border-width: 3px;
-    border-radius: 10px;
-    border-color: rgb(236, 241, 255);
-    font-size: 36px;
-    -unity-text-align: middle-center;
-}
-
 /* 대화 오른쪽에 뜨는 선택지. 버튼 모양은 Menu.uss의 menu-button */
 .choices {
     justify-content: center;
@@ -64,7 +49,19 @@
 }
 
 /* 이 파일이 Menu.uss보다 나중에 적용돼도 숨겨지게 한다 */
-.next.hidden,
 .choices.hidden {
     display: none;
+}
+
+/* 골라진 선택지 글자 바로 뒤에 붙는 키 표시. 안 보일 때도 자리를 차지해 골라질 때 글자가 밀리지 않는다 */
+.choice-key {
+    /* 앞 글자의 오른쪽 여백(26px)을 지워 붙인다 */
+    margin-left: -26px;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+.menu-button:focus .choice-key {
+    opacity: 1;
 }

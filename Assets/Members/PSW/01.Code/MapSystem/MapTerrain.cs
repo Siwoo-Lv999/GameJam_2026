@@ -631,11 +631,8 @@ namespace Members.PSW._01.Code.MapSystem
         private void Decorate(MapRoom room)
         {
             _random = _randoms[room.Zone];
-            if (room.IsBossRoom)
-            {
-                AddArenaPlatforms(room);
-                return;
-            }
+            // 보스방은 발판 없이 비워 둔다
+            if (room.IsBossRoom) return;
 
             foreach (Vector2Int cell in room.Cells.allPositionsWithin)
             {
@@ -726,23 +723,6 @@ namespace Members.PSW._01.Code.MapSystem
             {
                 int half = i < length / 2 ? 1 : 0;
                 Fill(new RectInt(x - half, ceiling - 1 - i, half * 2 + 1, 1), true);
-            }
-        }
-
-        private void AddArenaPlatforms(MapRoom room)
-        {
-            RectInt points = GetPoints(room.Cells);
-            int floor = points.y + Wall - 1;
-            int center = points.x + points.width / 2;
-
-            // 가운데에서 바깥으로 갈수록 낮아졌다 높아지기를 반복한다
-            int[] heights = { 11, 7, 4 };
-            AddRock(center - 3, center + 2, floor + heights[0]);
-            for (int i = 1; points.width / 2 - i * 8 > 6; i++)
-            {
-                int y = floor + heights[i % heights.Length];
-                AddRock(center - i * 8 - 2 - _random.Next(2), center - i * 8 + 1 + _random.Next(2), y);
-                AddRock(center + i * 8 - 2 - _random.Next(2), center + i * 8 + 1 + _random.Next(2), y);
             }
         }
 

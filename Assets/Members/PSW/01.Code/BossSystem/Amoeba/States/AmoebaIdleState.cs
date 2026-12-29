@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Amoeba.States
 {
-    /// <summary>떠다니며 기다리다가 다음 공격을 고른다. 결합 → 다중 촉수 → 분리 → 돌진 → 교대 촉수와 흡착 → 재결합을 되풀이한다.</summary>
+    /// <summary>떠다니며 기다리다가 다음 공격을 고른다. 결합 → 다중 촉수 → 분리 → 돌진 → 교대 촉수와 흡착 → 돌진 → 재결합을 되풀이한다.</summary>
     public class AmoebaIdleState : AmoebaState
     {
         private readonly AmoebaIdleStateSO _data;
@@ -11,6 +11,7 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
         private float _endTime;
         private int _attackCount;
         private bool _isGrabNext;
+        private bool _hasRushedAgain;
 
         public AmoebaIdleState(GameObject owner, StateSO stateData) : base(owner, stateData)
         {
@@ -42,6 +43,14 @@ namespace Members.PSW._01.Code.BossSystem.Amoeba.States
             int maxCount = _colony.IsJoined ? _data.joinedAttackCount : _data.splitAttackCount;
             if (_attackCount >= maxCount)
             {
+                // 다시 모이기 전에 한 번 더 돌진한다
+                if (!_colony.IsJoined && !_hasRushedAgain)
+                {
+                    _hasRushedAgain = true;
+                    return BossStateType.Rush;
+                }
+
+                _hasRushedAgain = false;
                 _attackCount = 0;
                 return _colony.IsJoined ? BossStateType.Split : BossStateType.Join;
             }

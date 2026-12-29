@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: LacrymariaAttack
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJS._01.Scripts.StretchAttackDataSo
   attackRange: 8.6
-  windup: 0.595
-  recovery: 0.163
+  windup: 0.744
+  recovery: 0.212
   canBeParried: 1
   reach: 9.8
-  extendSpeed: 29
+  extendSpeed: 23.2
   retractSpeed: 13.5
   neckWidth: 0.49

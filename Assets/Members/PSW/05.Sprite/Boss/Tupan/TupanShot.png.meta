@@ -5,11 +5,20 @@ TextureImporter:
   - first:
       213: -7450788140886353602
     second: TupanShot_0
+  - first:
+      213: -1921278404692055478
+    second: TupanShot_1
+  - first:
+      213: 481106715360789146
+    second: TupanShot_2
+  - first:
+      213: -3828844005837659919
+    second: TupanShot_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -46,12 +55,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 200
+  spritePixelsToUnits: 205
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -129,12 +138,12 @@ TextureImporter:
       name: TupanShot_0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 1
-        width: 151
-        height: 163
+        x: 0
+        y: 0
+        width: 208
+        height: 208
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,6 +152,72 @@ TextureImporter:
       bones: []
       spriteID: e3996cd69ab799890800000000000000
       internalID: -7450788140886353602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TupanShot_1
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 208
+        height: 208
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a63b5687f3655e0800000000000000
+      internalID: -1921278404692055478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TupanShot_2
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 208
+        height: 208
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a928224320c3da600800000000000000
+      internalID: 481106715360789146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TupanShot_3
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 208
+        height: 208
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0a9aba9a63ddac0800000000000000
+      internalID: -3828844005837659919
       vertices: []
       indices: 
       edges: []
@@ -162,6 +237,9 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       TupanShot_0: -7450788140886353602
+      TupanShot_1: -1921278404692055478
+      TupanShot_2: 481106715360789146
+      TupanShot_3: -3828844005837659919
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

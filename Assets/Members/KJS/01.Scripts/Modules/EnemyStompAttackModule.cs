@@ -37,7 +37,7 @@ namespace Members.KJS._01.Scripts.Modules
             Vector2 offset = target - (Vector2)_body.bounds.center;
             IsVolley = _face && _data.seeker && (offset.magnitude > _data.stompRange || Mathf.Abs(offset.y) > 1.9f);
             if (!IsVolley) return;
-            _total = _remaining = Random.Range(3,5);
+            _total = _remaining = 2;
             _aimTime = Time.time;
             _lastShot = -10f;
             _chargingShot = true;

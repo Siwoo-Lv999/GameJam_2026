@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
 {
-    /// <summary>플레이어 위치를 조준한 뒤 높이 뛰어올라 그 자리를 덮친다. 떨어질 자리는 바닥에 표시된다.</summary>
+    /// <summary>플레이어 위치를 조준한 뒤 높이 뛰어올라 그 자리를 덮친다. 떨어질 자리는 바닥에 표시되고, 착지하면 잠깐 약점을 드러낸다.</summary>
     public class TardigradeLeapState : TardigradeState
     {
         private enum Phase { Aim, Up, Down, Recover }
@@ -80,6 +80,7 @@ namespace Members.PSW._01.Code.BossSystem.Tardigrade.States
             _body.Play(TardigradeClip.Land);
             BossSfx.Play(BossSound.TdLand);
             _body.PlayNext(TardigradeClip.Idle);
+            _stagger.SetExposed(true);
 
             // 맞은 쪽 바깥으로 밀어낸다
             float side = _boss.Target != null && _boss.Target.position.x < _body.Position.x ? -1f : 1f;

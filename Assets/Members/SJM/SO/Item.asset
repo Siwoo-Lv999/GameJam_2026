@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: hook_range
   itemName: "\uAC08\uACE0\uB9AC \uC0AC\uAC70\uB9AC \uC99D\uAC00"
   description: "\uAC08\uACE0\uB9AC\uAC00 \uB354 \uBA40\uB9AC \uB2FF\uB294\uB2E4"
-  price: 250
+  price: 400
   icon: {fileID: 21300000, guid: be71f99cb8d947268eadd8320f43073e, type: 3}
   effectType: 0
   effectValue: 5
