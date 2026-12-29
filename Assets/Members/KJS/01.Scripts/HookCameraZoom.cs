@@ -39,7 +39,7 @@ namespace Members.KJS._01.Scripts
         {
             if (!FindCamera()) return;
 
-            if (_hook.IsRushing || _hook.IsHovering)
+            if (_hook.IsPiercing || _hook.IsHovering)
                 _wideEnd = Time.time + returnDelay;
 
             // 시간이 멈춘 프레임에 SmoothDamp를 부르면 값이 깨진다
