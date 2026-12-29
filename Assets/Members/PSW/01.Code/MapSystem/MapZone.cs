@@ -14,6 +14,8 @@ namespace Members.PSW._01.Code.MapSystem
         public GameObject bossPrefab;
         [Tooltip("일반 방에 나오는 적. 같은 확률로 하나씩 뽑고, 비우면 나오지 않는다. PoolManager에도 있어야 한다")]
         public PoolingObjectDataSO[] enemies;
+        [Tooltip("가끔 enemies 대신 공중에 떠서 나오는 강한 적. 비우면 나오지 않는다. PoolManager에도 있어야 한다")]
+        public PoolingObjectDataSO[] flyingElites;
         [Tooltip("보스방 입구를 막는 봉인. 비우면 처음부터 열려 있다. 첫 구역에는 쓰지 않는다")]
         public BossSeal sealPrefab;
         [Tooltip("봉인을 푸는 목표. 구역 곳곳에 흩어 놓는다")]

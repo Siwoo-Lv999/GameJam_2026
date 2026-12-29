@@ -80,16 +80,15 @@ namespace Members.PSW._01.Code.MapSystem
         /// <summary>지금까지 잡은 보스 수 (최종 보스 제외)</summary>
         public int BossesCleared => bossRooms.Count - BossesLeft;
 
-        private System.Random[] _randoms;
         private MapLayout _layout;
         private MapTerrain _terrain;
         private MapSaveData _save;
         private RestPoint[] _restPoints;
-        private EnemySpawner _enemySpawner;
 
         private void Awake()
         {
             LoadOrGenerate();
+            PlaceEnemies();
             RestoreProgress();
 
             startTrigger.OnEntered += StartGame;
@@ -263,7 +262,6 @@ namespace Members.PSW._01.Code.MapSystem
             map = new GameObject("GeneratedMap").transform;
             map.SetParent(transform, false);
 
-            _randoms = zones.Select(zone => new System.Random(zone.seed)).ToArray();
             _layout = MapLayout.Create(settings, zones);
             _terrain = new MapTerrain(_layout, zones);
 
@@ -278,9 +276,7 @@ namespace Members.PSW._01.Code.MapSystem
             decorator.Decorate(_terrain, _layout, tilemap.GetComponent<TilemapRenderer>(), zones, player, map);
 
             CreateSurface();
-            _enemySpawner = new GameObject("Enemy Spawner").AddComponent<EnemySpawner>();
-            _enemySpawner.transform.SetParent(map, false);
-            _enemySpawner.Setup(player);
+            CreateEnemySpawner();
             foreach (MapRoom room in _layout.Rooms)
                 CreateContents(room);
             CreateSeals();
@@ -345,10 +341,6 @@ namespace Members.PSW._01.Code.MapSystem
 
             switch (room.Type)
             {
-                case RoomType.Normal:
-                    foreach (Vector2Int cell in room.Cells.allPositionsWithin)
-                        AddEnemies(cell, zones[room.Zone].enemies, _randoms[room.Zone]);
-                    break;
                 case RoomType.Rest:
                     Spawn(restPrefab, MapTerrain.GetCellFloor(room.Cells.position), parent);
                     break;
@@ -459,7 +451,6 @@ namespace Members.PSW._01.Code.MapSystem
                     continue;
                 }
 
-                _enemySpawner.RemovePoints(inside);
                 ClearDecorations(floor);
                 QuantumPortal portal = Spawn(portalPrefab.gameObject, floor, parent).GetComponent<QuantumPortal>();
                 portal.Setup(zones[zone].glowColor, inside);
@@ -605,18 +596,97 @@ namespace Members.PSW._01.Code.MapSystem
             return Instantiate(prefab, position, Quaternion.identity, parent);
         }
 
-        private void AddEnemies(Vector2Int cell, PoolingObjectDataSO[] enemies, System.Random random)
-        {
-            if (enemies.Length == 0) return;
+        #region Enemy
 
+        private EnemySpawner CreateEnemySpawner()
+        {
+            EnemySpawner spawner = new GameObject("Enemy Spawner").AddComponent<EnemySpawner>();
+            spawner.transform.SetParent(map, false);
+            spawner.Setup(player);
+            return spawner;
+        }
+
+        /// <summary>일반 방에 적을 새로 뽑아 놓는다. 시드와 상관없이 플레이할 때마다 달라진다.</summary>
+        private void PlaceEnemies()
+        {
+            if (zones.All(zone => zone.enemies.Length == 0 && zone.flyingElites.Length == 0)) return;
+
+            EnemySpawner spawner = map.GetComponentInChildren<EnemySpawner>();
+            if (spawner == null) spawner = CreateEnemySpawner();
+
+            // 씬에 저장된 맵에는 지형 정보가 없어 실제 땅 콜라이더로 바닥을 찾는다
+            Physics2D.SyncTransforms();
+            System.Random random = new();
+            foreach (MapArea area in areas)
+            {
+                if (area.type != RoomType.Normal || portals.Any(portal => area.inside.Contains(portal.transform.position))) continue;
+
+                foreach (Vector2Int cell in MapTerrain.GetCells(area.inside).allPositionsWithin)
+                    PlaceEnemies(spawner, cell, zones[area.zone], random);
+            }
+        }
+
+        private void PlaceEnemies(EnemySpawner spawner, Vector2Int cell, MapZone zone, System.Random random)
+        {
+            const int maxAttempts = 8;
+
+            LayerMask groundMask = 1 << tilemap.gameObject.layer;
+            List<Vector2> used = new();
             int count = random.Next(settings.enemiesPerCell.x, settings.enemiesPerCell.y + 1);
             for (int i = 0; i < count; i++)
             {
+                bool isFlying = zone.flyingElites.Length > 0
+                    && (zone.enemies.Length == 0 || random.NextDouble() < settings.flyingChance);
+                PoolingObjectDataSO[] enemies = isFlying ? zone.flyingElites : zone.enemies;
+                if (enemies.Length == 0) return;
+
                 PoolingObjectDataSO enemy = enemies[random.Next(enemies.Length)];
-                if (_terrain.TryPickFloor(random, cell, 2, out Vector2 floor))
-                    _enemySpawner.AddPoint(enemy, floor);
+                float height = isFlying ? settings.flyingHeight : 0.05f;
+                for (int attempt = 0; attempt < maxAttempts; attempt++)
+                {
+                    if (!TryPickEnemyFloor(cell, random, groundMask, out Vector2 floor)) break;
+                    if (used.Any(other => Vector2.Distance(other, floor) < settings.enemySpacing)) continue;
+                    if (!spawner.TryAddPoint(enemy, floor, height, groundMask)) continue;
+
+                    used.Add(floor);
+                    break;
+                }
             }
         }
+
+        /// <summary>땅 콜라이더에서 몸이 들어갈 만큼 비어 있고 양옆이 평평한 바닥을 아무 데나 고른다.</summary>
+        private bool TryPickEnemyFloor(Vector2Int cell, System.Random random, LayerMask groundMask, out Vector2 floor)
+        {
+            const int sideMargin = 5;
+            const float castHeight = 6f;
+            // 웅덩이 바닥까지 닿는 길이
+            const float castDistance = 9.5f;
+
+            float cellFloor = MapTerrain.GetCellFloor(cell).y;
+            for (int i = 0; i < 40; i++)
+            {
+                int x = cell.x * MapTerrain.CellWidth + random.Next(sideMargin, MapTerrain.CellWidth - sideMargin);
+                RaycastHit2D hit = Physics2D.Raycast(new Vector2(x, cellFloor + castHeight), Vector2.down, castDistance, groundMask);
+                // 거리가 0이면 바위 속에서 쏜 것이다
+                if (!IsGround(hit) || hit.distance <= 0f) continue;
+                if (Physics2D.OverlapBox(hit.point + Vector2.up * 1.55f, new Vector2(3f, 3f), 0f, groundMask)) continue;
+                if (!IsSupported(hit.point + Vector2.left) || !IsSupported(hit.point + Vector2.right)) continue;
+
+                floor = hit.point;
+                return true;
+            }
+
+            floor = default;
+            return false;
+
+            bool IsGround(RaycastHit2D hit) =>
+                hit && hit.collider.gameObject == tilemap.gameObject && hit.normal.y > 0.9f;
+
+            bool IsSupported(Vector2 point) =>
+                IsGround(Physics2D.Raycast(point + Vector2.up * 0.2f, Vector2.down, 0.4f, groundMask));
+        }
+
+        #endregion
 
         private void OnDrawGizmos()
         {

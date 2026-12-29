@@ -22,6 +22,12 @@ namespace Members.PSW._01.Code.MapSystem
         [Header("Enemy")]
         [Tooltip("일반 방 한 칸에 나오는 적 수")]
         public Vector2Int enemiesPerCell = new(1, 2);
+        [Tooltip("적 하나를 뽑을 때 구역의 비행 적이 나올 확률")]
+        [Range(0f, 1f)] public float flyingChance = 1f / 6f;
+        [Tooltip("같은 칸에 나오는 적끼리 떨어지는 최소 거리")]
+        [Min(0f)] public float enemySpacing = 3f;
+        [Tooltip("비행 적의 발이 바닥에서 떨어지는 높이")]
+        [Min(0f)] public float flyingHeight = 1.15f;
 
         [Header("Final boss")]
         [Tooltip("최종 보스방 가운데에 놓는다. 구슬이 모두 모이면 여기서 보스를 부른다")]

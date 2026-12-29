@@ -168,6 +168,15 @@ namespace Members.PSW._01.Code.MapSystem
                 points.xMax - Wall - SurfaceOffset, points.yMax - Wall - SurfaceOffset);
         }
 
+        /// <summary>GetInside로 구한 범위가 차지하는 격자 칸</summary>
+        public static RectInt GetCells(Rect inside)
+        {
+            // 벽 두께는 반 칸보다 얇아서 반올림하면 원래 칸이 나온다
+            Vector2Int min = new(Mathf.RoundToInt(inside.xMin / CellWidth), Mathf.RoundToInt(inside.yMin / CellHeight));
+            Vector2Int max = new(Mathf.RoundToInt(inside.xMax / CellWidth), Mathf.RoundToInt(inside.yMax / CellHeight));
+            return new RectInt(min, max - min);
+        }
+
         /// <summary>가로 통로의 월드 범위</summary>
         public static Rect GetDoor(MapLink link)
         {

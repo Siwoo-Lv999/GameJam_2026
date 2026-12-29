@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using _LumenLib.PoolingSystem.Runtime;
 using _LumenLib.ServiceLocatorSystem;
@@ -13,14 +12,12 @@ namespace Members.PSW._01.Code.MapSystem
     /// </summary>
     public class EnemySpawner : MonoBehaviour
     {
-        [Serializable]
         private class SpawnPoint
         {
             public PoolingObjectDataSO enemy;
             public Vector2 position;
-
-            [NonSerialized] public EnemyPoolObject spawned;
-            [NonSerialized] public bool isDead;
+            public EnemyPoolObject spawned;
+            public bool isDead;
         }
 
         [Tooltip("이 거리 안에 들어오면 적이 나온다. 화면 밖에서 나오도록 화면 절반보다 넉넉하게 둔다")]
@@ -28,31 +25,32 @@ namespace Members.PSW._01.Code.MapSystem
         [Tooltip("적이 이만큼 멀어지면 풀로 돌아간다. 다시 다가가면 원래 자리에서 체력이 찬 채로 나온다")]
         [SerializeField] private float despawnDistance = 32f;
 
-        // 맵을 만들 때 채워져 씬에 저장된다
         [SerializeField] private Transform player;
-        [SerializeField] private List<SpawnPoint> points = new();
 
+        // 플레이할 때마다 MapGenerator가 새로 뽑아 채운다
+        private readonly List<SpawnPoint> _points = new();
         private PoolManager _pool;
 
-        public int Count => points.Count;
+        public int Count => _points.Count;
 
         public void Setup(Transform target) => player = target;
 
-        /// <summary>적의 발이 floor에 닿는 자리를 스폰 지점으로 더한다.</summary>
-        public void AddPoint(PoolingObjectDataSO enemy, Vector2 floor)
+        /// <summary>적의 발이 floor보다 height만큼 위에 오는 자리를 스폰 지점으로 더한다. 몸이 blockMask에 걸리면 더하지 않는다.</summary>
+        public bool TryAddPoint(PoolingObjectDataSO enemy, Vector2 floor, float height, LayerMask blockMask)
         {
-            Vector2 position = floor;
+            Vector2 position = floor + Vector2.up * height;
             if (enemy.Prefab.TryGetComponent(out BoxCollider2D box))
             {
-                float bottom = (box.offset.y - box.size.y * 0.5f) * enemy.Prefab.transform.localScale.y;
-                position.y += 0.05f - bottom;
+                Vector2 scale = enemy.Prefab.transform.localScale;
+                Vector2 offset = box.offset * scale;
+                Vector2 size = box.size * scale;
+                position.y += size.y * 0.5f - offset.y;
+                if (Physics2D.OverlapBox(position + offset, size, 0f, blockMask)) return false;
             }
 
-            points.Add(new SpawnPoint { enemy = enemy, position = position });
+            _points.Add(new SpawnPoint { enemy = enemy, position = position });
+            return true;
         }
-
-        /// <summary>area 안의 스폰 지점을 없앤다.</summary>
-        public void RemovePoints(Rect area) => points.RemoveAll(point => area.Contains(point.position));
 
         private void Start()
         {
@@ -66,7 +64,7 @@ namespace Members.PSW._01.Code.MapSystem
         private void Update()
         {
             Vector2 center = player.position;
-            foreach (SpawnPoint point in points)
+            foreach (SpawnPoint point in _points)
             {
                 if (point.isDead) continue;
 
@@ -100,7 +98,7 @@ namespace Members.PSW._01.Code.MapSystem
         // 죽는 연출이 끝나면 적이 스스로 풀로 돌아간다
         private void HandleEnemyDead(Enemy enemy)
         {
-            SpawnPoint point = points.Find(other => other.spawned != null && other.spawned.Enemy == enemy);
+            SpawnPoint point = _points.Find(other => other.spawned != null && other.spawned.Enemy == enemy);
             if (point == null) return;
 
             point.isDead = true;
